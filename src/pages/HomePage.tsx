@@ -29,7 +29,7 @@ import {
   FlaskConical
 } from "lucide-react";
 
-const CAN_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png";
+const CAN_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796065098120-3invr65s.png";
 
 interface EinsatzbereichCard {
   id: string;
