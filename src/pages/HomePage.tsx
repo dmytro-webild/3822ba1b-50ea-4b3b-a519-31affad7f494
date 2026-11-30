@@ -92,7 +92,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     title: "Zivile Einsatzkräfte",
     category: "Feuerwehr, Polizei & Rettung",
     description: "Zuverlässige Hydration im 24/7 Schichteinsatz – schnelle Regeneration für Feuerwehr, Polizei & THW.",
-    image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=compress&w=800&q=80",
+    image: "https://images.pexels.com/photos/32115962/pexels-photo-32115962.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=32115962",
     icon: Siren,
     badgeColor: "text-red-400",
   },
