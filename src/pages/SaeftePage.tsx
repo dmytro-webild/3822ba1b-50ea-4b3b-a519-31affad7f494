@@ -294,7 +294,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Frisch & Spritzig",
     categoryBadge: "100 % Fruchtsaft (Kaltgepresst)",
     description:
-      "100 % kaltgepresster Fruchtsaft aus Äpfeln direkt aus den eigenen Obstgärten des Herstellers, verfeinert mit natürlicher Limettenfrische. Milde Apfelsüße in spritzig-fruchtiger Zitrusbalance.",
+      "Ausgewählte Äpfel aus den eigenen Obstgärten des Herstellers treffen auf natürlichen Limettensaft. Durch schonende Kaltpressung entsteht eine harmonische Verbindung aus fruchtiger Apfelsüße und erfrischender Zitrussäure. 100 % Fruchtsaft ohne Wasserzusatz, Farbstoffe oder Konservierungsstoffe. Ein ausgewogener Genuss mit lebendigem Fruchtcharakter.",
     colorTheme: {
       bg: "bg-lime-900/10 hover:bg-lime-900/15",
       border: "border-lime-300/40",
