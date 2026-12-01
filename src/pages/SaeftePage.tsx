@@ -168,7 +168,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Der Klassiker",
     categoryBadge: "100 % Natürlicher Traubensaft",
     description:
-      "100 % natürlicher Traubensaft aus sonnenverwöhnten Weintrauben, hergestellt vollkommen ohne Wasserzusatz und mit feinperliger Kohlensäure veredelt. Fruchtig, ausgewogen und sprudelnd erfrischend.",
+      "Hergestellt aus 100 % natürlichem Traubensaft ausgewählter Trauben. Die dezente Kohlensäure verleiht dem Getränk einen lebendigen und erfrischenden Charakter. Die natürliche Süße stammt ausschließlich aus den Trauben. Ohne Wasserzusatz, zugesetzten Zucker, Aromen oder Konservierungsstoffe. Eine fruchtige, alkoholfreie Alternative für besondere Genussmomente.",
     colorTheme: {
       bg: "bg-emerald-900/10 hover:bg-emerald-900/15",
       border: "border-emerald-300/40",
