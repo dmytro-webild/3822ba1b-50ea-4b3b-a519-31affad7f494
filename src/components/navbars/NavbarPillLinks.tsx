@@ -39,7 +39,6 @@ export default function NavbarPillLinks({
   navItems = [
     { name: "H2 Wasser", href: "/#top" },
     { name: "Säfte", href: "/saefte" },
-    { name: "Vorteile", href: "/#vergleich" },
     { name: "News & Studien", href: "/wissenschaft" },
     { name: "Über uns", href: "/ueber-uns" },
     { name: "Feedback & FAQ", href: "/feedback-faq" },
@@ -72,9 +71,6 @@ export default function NavbarPillLinks({
   });
 
   const isSaeftePage = location.pathname === "/saefte";
-  const isHeaderBannerPage = ["/wissenschaft", "/ueber-uns", "/feedback-faq", "/kontakt"].some((p) =>
-    location.pathname.startsWith(p)
-  );
 
   const isItemActive = (href: string) => {
     const p = location.pathname;
@@ -140,11 +136,6 @@ export default function NavbarPillLinks({
       return "bg-[#0A1C3A] text-white border border-slate-700/80 font-bold hover:bg-[#12284c] shadow-xs";
     }
 
-    if (isHeaderBannerPage) {
-      // Over header banner at top of page (dark background)
-      return "bg-white/10 backdrop-blur-md text-white border border-white/20 font-bold hover:bg-white/20 hover:border-white/40 shadow-xs";
-    }
-
     // Standard (Seitenanfang) hell, freundlich, offen on light background
     return "bg-white/80 backdrop-blur-md text-[#0A1C3A] border border-[#0099ff]/30 font-bold hover:bg-white hover:border-[#00d2ff] shadow-xs";
   };
@@ -162,18 +153,12 @@ export default function NavbarPillLinks({
           <div className="flex min-w-0 items-center gap-[0.75rem]">
             <Link
               to="/"
-              className={`min-w-0 flex items-center gap-2.5 p-1 rounded-xl transition shadow-xs ${
-                isSaeftePage
-                  ? "bg-white/90 backdrop-blur-md border border-amber-300/40 hover:bg-white"
-                  : isHeaderBannerPage && !isScrolled
-                  ? "bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20"
-                  : "bg-white/80 backdrop-blur-md border border-amber-900/10 hover:bg-white/95"
-              }`}
+              className="shrink-0 flex items-center py-1 transition hover:opacity-90"
             >
               <Media
                 src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795656931190-v9zzb3lo.png"
                 alt="FONTES VITAE Logo"
-                className="h-9 w-auto object-contain"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>
 
@@ -192,8 +177,6 @@ export default function NavbarPillLinks({
                       className={`flex size-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full transition-colors duration-300 shadow-xs ${
                         isSaeftePage
                           ? "bg-white/90 backdrop-blur-md text-[#0A1C3A] border border-amber-300/40 hover:bg-white"
-                          : isHeaderBannerPage && !isScrolled
-                          ? "bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20"
                           : "bg-white/80 backdrop-blur-md text-[#0A1C3A] border border-amber-900/10 hover:bg-white"
                       }`}
                     >
