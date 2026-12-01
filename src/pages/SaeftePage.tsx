@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 import {
   Sparkles,
   CheckCircle2,
@@ -28,12 +30,85 @@ import {
   Citrus,
   Timer,
   Thermometer,
+  Sprout,
+  Layers,
   type LucideIcon,
   type LucideProps
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
 // ─── DATA DEFINITIONS ────────────────────────────────────────────────────────
+
+interface JuiceBubbleItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  popupContent: string;
+  icon: LucideIcon;
+  floatDuration: number;
+}
+
+const LEFT_JUICE_BUBBLES: JuiceBubbleItem[] = [
+  {
+    id: "natuerlicher-genuss",
+    title: "Natürlicher Fruchtgenuss",
+    subtitle: "Ausgewählte Früchte",
+    popupContent:
+      "Unsere Fruchtgetränke werden aus ausgewählten Früchten hergestellt. Je nach Sorte genießen Sie reinen Fruchtsaft oder eine erfrischende Kombination aus Fruchtsaft und natürlichem Quellwasser.",
+    icon: Leaf,
+    floatDuration: 3.8,
+  },
+  {
+    id: "schonende-pressung",
+    title: "Schonende Pressung",
+    subtitle: "Direkt aus der Frucht",
+    popupContent:
+      "Durch schonende Pressverfahren wird der Saft direkt aus den Früchten gewonnen. Dabei steht der natürliche und unverfälschte Fruchtgeschmack im Mittelpunkt.",
+    icon: Citrus,
+    floatDuration: 4.4,
+  },
+  {
+    id: "max-60-minuten",
+    title: "Maximal 60 Minuten",
+    subtitle: "Von Pressung bis Abfüllung",
+    popupContent:
+      "Zwischen der Pressung der Früchte und der Abfüllung vergehen maximal 60 Minuten. So bleiben Frische, Geschmack und wertvolle Inhaltsstoffe optimal erhalten.",
+    icon: Timer,
+    floatDuration: 4.0,
+  },
+];
+
+const RIGHT_JUICE_BUBBLES: JuiceBubbleItem[] = [
+  {
+    id: "vegan",
+    title: "Vegan",
+    subtitle: "Rein pflanzlich",
+    popupContent:
+      "Unsere Direktsäfte und Fruchtgetränke sind 100 % vegan und frei von jeglichen tierischen Inhaltsstoffen oder Hilfsstoffen.",
+    icon: Sprout,
+    floatDuration: 3.6,
+  },
+  {
+    id: "ohne-konservierungsstoffe",
+    title: "Ohne Konservierungsstoffe",
+    subtitle: "Schonend pasteurisiert",
+    popupContent:
+      "Wir verzichten komplett auf künstliche Konservierungsstoffe. Die Haltbarkeit wird durch schonende Pasteurisierung erzielt.",
+    icon: ShieldCheck,
+    floatDuration: 4.2,
+  },
+  {
+    id: "bpani-beschichtung",
+    title: "BPANI-Schutzbeschichtung",
+    subtitle: "Ohne absichtlichen BPA-Zusatz",
+    popupContent:
+      "Modernste Innenbeschichtung (BPANI) ohne absichtlichen BPA-Zusatz schützt den Saft und garantiert unverfälschten Fruchtgeschmack.",
+    icon: Layers,
+    floatDuration: 4.6,
+  },
+];
 
 interface JuiceProduct {
   id: string;
@@ -603,6 +678,7 @@ export default function SaeftePage() {
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeCharacter, setActiveCharacter] = useState<CharacterProfile | null>(null);
+  const [activeJuiceBubble, setActiveJuiceBubble] = useState<JuiceBubbleItem | null>(null);
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion((prev) => (prev === id ? null : id));
@@ -610,6 +686,68 @@ export default function SaeftePage() {
 
   const toggleDescription = (id: string) => {
     setExpandedDescriptions((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const renderJuiceBubbleButton = (bubble: JuiceBubbleItem, alignment: "left" | "right") => {
+    const IconComponent = bubble.icon;
+    return (
+      <motion.button
+        key={bubble.id}
+        type="button"
+        onClick={() => setActiveJuiceBubble(bubble)}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          y: [0, -4, 0],
+        }}
+        transition={{
+          opacity: { duration: 0.5, delay: 0.3 },
+          scale: { duration: 0.5, delay: 0.3 },
+          y: {
+            duration: bubble.floatDuration,
+            repeat: Infinity,
+            repeatType: "mirror",
+            ease: "easeInOut",
+          },
+        }}
+        className={cn(
+          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3 lg:p-4 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3 lg:gap-4 w-full max-w-[105px] min-[360px]:max-w-[120px] xs:max-w-[150px] sm:max-w-[220px] md:max-w-[280px] lg:max-w-[320px] group",
+          alignment === "left" ? "text-right flex-row-reverse self-end" : "text-left flex-row self-start"
+        )}
+      >
+        <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors shadow-xs">
+          <IconComponent className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4.5 sm:h-4.5 lg:w-5.5 lg:h-5.5" />
+        </div>
+        <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
+          <span
+            className={cn(
+              "font-extrabold text-[8px] min-[360px]:text-[9px] xs:text-[10.5px] sm:text-xs lg:text-sm uppercase tracking-tight text-[#0A1C3A] leading-[1.15] whitespace-normal break-words",
+              alignment === "left" ? "text-right" : "text-left"
+            )}
+          >
+            {bubble.title}
+          </span>
+          <span
+            className={cn(
+              "text-[7px] min-[360px]:text-[7.5px] xs:text-[8.5px] sm:text-[10px] lg:text-xs text-amber-950/70 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-[1.15] mt-0.5 whitespace-normal break-words",
+              alignment === "left" ? "text-right" : "text-left"
+            )}
+          >
+            {bubble.subtitle}
+          </span>
+        </div>
+        {/* Visible Info (i) Icon top corner */}
+        <div
+          className={cn(
+            "absolute -top-1 flex items-center justify-center w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/50 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500 transition-all shadow-xs",
+            alignment === "left" ? "-left-1 xs:-left-1.5 sm:-left-2" : "-right-1 xs:-right-1.5 sm:-right-2"
+          )}
+        >
+          <Info className="w-2 h-2 xs:w-2.5 xs:h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 stroke-[2.5]" />
+        </div>
+      </motion.button>
+    );
   };
 
   return (
@@ -658,19 +796,64 @@ export default function SaeftePage() {
             „Von der Natur inspiriert. Mit Leidenschaft verfeinert.“
           </motion.p>
 
-          {/* Large Hero Banner Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-6 sm:mt-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400/60 bg-white/40 backdrop-blur-md group"
-          >
-            <Media
-              src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795653130858-6zykqvgj.png"
-              alt="FONTES VITAE Premium Fruchtsäfte Banner"
-              className="w-full h-auto object-cover max-h-[520px] transition-transform duration-700 group-hover:scale-[1.01]"
-            />
-          </motion.div>
+          {/* Interactive Product Showcase with 3 Cans & 6 Floating Info Bubbles */}
+          <div className="relative z-10 max-w-6xl mx-auto px-1 sm:px-4 w-full flex flex-col items-center gap-4 mt-6 sm:mt-8">
+            <div className="relative w-full max-w-5xl flex items-center justify-center py-2 sm:py-4 min-h-[300px] xs:min-h-[340px] sm:min-h-[460px] md:min-h-[520px]">
+              
+              {/* Dashed Connecting Lines SVG Overlay */}
+              <svg
+                className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
+                aria-hidden="true"
+              >
+                {/* Left Connecting Lines */}
+                <line x1="26%" y1="18%" x2="43%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="43%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+
+                <line x1="26%" y1="50%" x2="42%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="42%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+
+                <line x1="26%" y1="82%" x2="43%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="43%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+
+                {/* Right Connecting Lines */}
+                <line x1="74%" y1="18%" x2="57%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="57%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+
+                <line x1="74%" y1="50%" x2="58%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="58%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+
+                <line x1="74%" y1="82%" x2="57%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="57%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+              </svg>
+
+              {/* Symmetrical 3-Column Layout: Left Bubbles | Product Cans Center | Right Bubbles */}
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 xs:gap-2 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-0.5 sm:px-2">
+                {/* 3 Left Bubbles */}
+                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2">
+                  {LEFT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "left"))}
+                </div>
+
+                {/* Product Cans Center (Blueberry hinten links, Raspberry mittig, Grape hinten rechts) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  className="relative z-10 flex items-center justify-center px-1 sm:px-2 shrink-0"
+                >
+                  <img
+                    src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
+                    alt="FONTES VITAE Premium Säfte 3 Dosen - Blueberry, Raspberry, Grape"
+                    className="w-auto h-[190px] xs:h-[230px] sm:h-[340px] md:h-[440px] lg:h-[500px] max-w-full object-contain filter drop-shadow-2xl"
+                  />
+                </motion.div>
+
+                {/* 3 Right Bubbles */}
+                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2">
+                  {RIGHT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "right"))}
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Quick Jump & Shop Buttons */}
           <motion.div
@@ -1410,6 +1593,61 @@ export default function SaeftePage() {
                 </button>
               </div>
 
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ─── JUICE INFO BUBBLE MODAL ────────────────────────────────────────── */}
+      <AnimatePresence>
+        {activeJuiceBubble && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C3A]/60 backdrop-blur-md animate-in fade-in duration-200"
+            onClick={() => setActiveJuiceBubble(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 10 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-amber-300 text-[#0A1C3A]"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveJuiceBubble(null)}
+                className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
+                aria-label="Schließen"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+                  <activeJuiceBubble.icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block">
+                    FONTES VITAE Qualitätsversprechen
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] uppercase tracking-tight">
+                    {activeJuiceBubble.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed pt-4 border-t border-slate-200">
+                {activeJuiceBubble.popupContent}
+              </p>
+
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setActiveJuiceBubble(null)}
+                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-amber-300 text-xs font-extrabold uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition cursor-pointer"
+                >
+                  Schließen
+                </button>
+              </div>
             </motion.div>
           </div>
         )}
