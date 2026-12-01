@@ -40,6 +40,7 @@ interface JuiceProduct {
   name: string;
   flavor: string;
   tagline: string;
+  categoryBadge: string;
   description: string;
   colorTheme: {
     bg: string;
@@ -53,7 +54,6 @@ interface JuiceProduct {
   };
   image: string;
   canVolume: string;
-  packSizes: string[];
   tasteProfile: {
     sweetness: number; // 1-5
     acidity: number; // 1-5
@@ -80,8 +80,9 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     name: "Blueberry",
     flavor: "Heidelbeere",
     tagline: "Die Kraft der Beere",
+    categoryBadge: "100 % Kaltgepresster Saft",
     description:
-      "100 % natürlich gepresster Heidelbeersaft – fruchtig-mild, reich an natürlichen Antioxidantien und wertvollen Pflanzenstoffen.",
+      "100 % kaltgepresster Heidelbeersaft, ohne Wasserzusatz hergestellt. Vollmundig, fruchtig-herb und von Natur aus reich an wertvollen Pflanzenstoffen und Antioxidantien sonnengereifter Heidelbeeren.",
     colorTheme: {
       bg: "bg-purple-900/10 hover:bg-purple-900/15",
       border: "border-purple-300/40",
@@ -94,7 +95,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 4,
       acidity: 2,
@@ -102,11 +102,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 5
     },
     highlights: [
-      { title: "Reich an Antioxidantien", desc: "Zellschutz durch anthocyanreiche Beeren", icon: Sparkles },
-      { title: "Stärkt das Wohlbefinden", desc: "Reiner Pflanzengenuss ohne Zusätze", icon: Heart },
-      { title: "Natürlich fruchtig", desc: "Sonnengereifte Waldheidelbeeren", icon: Leaf }
+      { title: "100 % Kaltgepresst", desc: "Ohne Wasserzusatz schonend gekeltert", icon: Sparkles },
+      { title: "Vollmundig & Herb", desc: "Fruchtig-herbes Beerenaroma", icon: Heart },
+      { title: "Antioxidantien-Kraft", desc: "Naturgenuss aus Heidelbeeren", icon: Leaf }
     ],
-    ingredients: "100 % Heidelbeerdirektsaft (aus kontrolliertem Anbau). Ohne Rohrzuckerzusatz.",
+    ingredients: "100 % kaltgepresster Heidelbeersaft. Ohne Wasserzusatz, ohne Zuckerzusatz.",
     nutrition: {
       energy: "198 kJ / 47 kcal",
       fat: "< 0,5 g",
@@ -123,8 +123,9 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     name: "Raspberry",
     flavor: "Himbeere",
     tagline: "Intensiv & Belebend",
+    categoryBadge: "30 % Himbeersaft & 70 % Quellwasser",
     description:
-      "Fruchtig-aromatischer Himbeersaft mit natürlicher Fruchtsäure – voller Geschmack und wertvoller Vitalstoffe.",
+      "30 % natürlicher Himbeersaft, harmonisch kombiniert mit 70 % reinem Quellwasser und leicht kohlensäurehaltig. Leicht, erfrischend und voll von unverfälschtem Sommerbeeren-Aroma.",
     colorTheme: {
       bg: "bg-rose-900/10 hover:bg-rose-900/15",
       border: "border-rose-300/40",
@@ -137,7 +138,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134073186-opauqy4r.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 3,
       acidity: 4,
@@ -145,11 +145,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 5
     },
     highlights: [
-      { title: "Reich an Vitamin C", desc: "Unterstützt das Immunsystem natürlich", icon: Zap },
-      { title: "Natürliche Antioxidantien", desc: "Aus frischen aromatischen Himbeeren", icon: ShieldCheck },
-      { title: "Fruchtig-intensiv", desc: "Unverfälschtes Sommerbeeren-Aroma", icon: Sparkles }
+      { title: "30 % Natürlicher Himbeersaft", desc: "Aromatischer Fruchtgenuss", icon: Zap },
+      { title: "70 % Quellwasser", desc: "Reines Wasser für leichte Frische", icon: ShieldCheck },
+      { title: "Leicht Kohlensäurehaltig", desc: "Spritzig & erfrischend lecker", icon: Sparkles }
     ],
-    ingredients: "100 % Himbeerdirektsaft. Ohne Zuckerzusatz, ohne Konservierungsstoffe.",
+    ingredients: "70 % Quellwasser, 30 % natürlicher Himbeersaft, Kohlensäure. Ohne Zuckerzusatz.",
     nutrition: {
       energy: "185 kJ / 44 kcal",
       fat: "< 0,5 g",
@@ -166,8 +166,9 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     name: "Grape",
     flavor: "Traube",
     tagline: "Der Klassiker",
+    categoryBadge: "100 % Natürlicher Traubensaft",
     description:
-      "Reiner, natürlich gepresster Traubensaft aus sonnenverwöhnten Weintrauben – fruchtig, ausgewogen und erfrischend lecker.",
+      "100 % natürlicher Traubensaft aus sonnenverwöhnten Weintrauben, hergestellt vollkommen ohne Wasserzusatz und mit feinperliger Kohlensäure veredelt. Fruchtig, ausgewogen und sprudelnd erfrischend.",
     colorTheme: {
       bg: "bg-emerald-900/10 hover:bg-emerald-900/15",
       border: "border-emerald-300/40",
@@ -180,7 +181,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1794874862677-cd34mdsd.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 5,
       acidity: 2,
@@ -188,11 +188,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 4
     },
     highlights: [
-      { title: "Klassisch fruchtig", desc: "Voller Körper reifer Weintrauben", icon: Leaf },
-      { title: "Natürlich mild", desc: "Ausgewogene Süße ohne Säurespitzen", icon: Heart },
-      { title: "Vielseitig genießbar", desc: "Perfekt pur oder als Schorle", icon: Award }
+      { title: "100 % Traubensaft", desc: "Aus besten Weintrauben", icon: Leaf },
+      { title: "Ohne Wasserzusatz", desc: "Purer Fruchtgeschmack", icon: Heart },
+      { title: "Feinperlige Kohlensäure", desc: "Prickelnde Erfrischung", icon: Award }
     ],
-    ingredients: "100 % Traubendirektsaft aus hellem Weintraubenmost.",
+    ingredients: "100 % natürlicher Traubensaft, Kohlensäure. Ohne Wasserzusatz.",
     nutrition: {
       energy: "280 kJ / 66 kcal",
       fat: "< 0,5 g",
@@ -205,11 +205,12 @@ const PREMIUM_JUICES: JuiceProduct[] = [
   },
   {
     id: "tonic-ginger",
-    name: "Tonic Ginger",
-    flavor: "Ingwer",
-    tagline: "Würzige Frische",
+    name: "Botanical Tonic",
+    flavor: "Kräuter & Frucht",
+    tagline: "Exklusive Kräuterrezeptur",
+    categoryBadge: "Kräuter- & Fruchtspezialität",
     description:
-      "100 % natürlicher Direktsaft mit belebender Schärfe von Ingwer – feurig, aktivierend und wohltuend.",
+      "Individuelle Rezeptur aus Früchten und Kräutern mit schonender Kräutermazeration in isländischem Gletscherwasser. Enthält jeweils 4 % Apfel- und Limettensaft sowie feines Chinin und Invertzuckersirup. Ideal pur gekühlt oder als anspruchsvolles Mixgetränk.",
     colorTheme: {
       bg: "bg-amber-900/10 hover:bg-amber-900/15",
       border: "border-amber-300/40",
@@ -222,7 +223,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133989332-pq9c0ikc.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 2,
       acidity: 3,
@@ -230,11 +230,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 5
     },
     highlights: [
-      { title: "Natürliche Belebung", desc: "Feuriges Gingerol für den Energieschub", icon: Flame },
-      { title: "Angenehm würzig", desc: "Echte Frische frisch gepresster Knollen", icon: Sparkles },
-      { title: "Harmonischer Geschmack", desc: "Fein ausbalancierte Schärfe", icon: CheckCircle2 }
+      { title: "Kräutermazeration", desc: "In isländischem Gletscherwasser", icon: Mountain },
+      { title: "Je 4 % Apfel & Limette", desc: "Fruchtig balanciertes Aroma", icon: Sparkles },
+      { title: "Pur oder als Mixer", desc: "Mit Chinin & Invertzuckersirup", icon: CheckCircle2 }
     ],
-    ingredients: "Direktsaftmischung (Apfel, 18% Ingwerdirektsaft, Zitrone). Ohne Zuckerzusatz.",
+    ingredients: "Isländisches Gletscherwasser, Kräutermazerat, 4 % Apfelsaft, 4 % Limettensaft, Invertzuckersirup, Kohlensäure, Chinin.",
     nutrition: {
       energy: "160 kJ / 38 kcal",
       fat: "< 0,5 g",
@@ -249,9 +249,10 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     id: "apple-ginger",
     name: "Apple & Ginger",
     flavor: "Apfel & Ingwer",
-    tagline: "Natürlich Belebend",
+    tagline: "Fruchtig-Würziger Charakter",
+    categoryBadge: "96 % Apfel & 4 % Ingwer",
     description:
-      "Die perfekte Kombination aus mildem Apfelsaft und der natürlichen Schärfe von Ingwer – erfrischend, wärmend und harmonisch.",
+      "96 % kaltgepresster Apfelsaft kombiniert mit 4 % frischem, kaltgepresstem Ingwersaft. Ausgeprägt fruchtig-würziger Charakter, der milde Apfelsüße mit belebender Ingwerschärfe harmonisch vereint.",
     colorTheme: {
       bg: "bg-orange-900/10 hover:bg-orange-900/15",
       border: "border-orange-300/40",
@@ -264,7 +265,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 4,
       acidity: 2,
@@ -272,11 +272,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 4
     },
     highlights: [
-      { title: "Natürliche Belebung", desc: "Milde Apfelsüße trifft Ingwerschärfe", icon: Flame },
-      { title: "Angenehm würzig", desc: "Erfrischend und wärmend zugleich", icon: Leaf },
-      { title: "Harmonischer Geschmack", desc: "Beliebt bei Groß und Klein", icon: Heart }
+      { title: "96 % Apfelsaft", desc: "Kaltgepresst aus heimischen Äpfeln", icon: Flame },
+      { title: "4 % Ingwersaft", desc: "Kaltgepresste, feurige Schärfe", icon: Leaf },
+      { title: "Fruchtig-Würzig", desc: "Belebender Naturgenuss", icon: Heart }
     ],
-    ingredients: "85 % Apfeldirektsaft, 15 % Ingwerdirektsaft. 100% Natur purity.",
+    ingredients: "96 % kaltgepresster Apfelsaft, 4 % kaltgepresster Ingwersaft. Ohne Zuckerzusatz.",
     nutrition: {
       energy: "195 kJ / 46 kcal",
       fat: "< 0,5 g",
@@ -292,8 +292,9 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     name: "Apple & Lime",
     flavor: "Apfel & Limette",
     tagline: "Frisch & Spritzig",
+    categoryBadge: "100 % Fruchtsaft (Kaltgepresst)",
     description:
-      "Milder Apfelsaft trifft auf die erfrischende Note sonnengereifter Limetten – eine natürlich-fruchtige Erfrischung.",
+      "100 % kaltgepresster Fruchtsaft aus Äpfeln direkt aus den eigenen Obstgärten des Herstellers, verfeinert mit natürlicher Limettenfrische. Milde Apfelsüße in spritzig-fruchtiger Zitrusbalance.",
     colorTheme: {
       bg: "bg-lime-900/10 hover:bg-lime-900/15",
       border: "border-lime-300/40",
@@ -306,7 +307,6 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134219308-nr3iwk4m.png",
     canVolume: "250 ml",
-    packSizes: ["6er Pack", "12er Pack", "24er Pack"],
     tasteProfile: {
       sweetness: 3,
       acidity: 4,
@@ -314,11 +314,11 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 4
     },
     highlights: [
-      { title: "Erfrischend & leicht", desc: "Spritziger Durstlöscher an heißen Tagen", icon: Zap },
-      { title: "Unterstützt die Vitalität", desc: "Reich an natürlicher Zitronensäure", icon: ShieldCheck },
-      { title: "Natürlich süß-säuerlich", desc: "Perfekte Citrus-Apfel-Balance", icon: Sparkles }
+      { title: "100 % Fruchtsaft", desc: "Schonend kaltgepresster Genuss", icon: Zap },
+      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: ShieldCheck },
+      { title: "Natürliche Limette", desc: "Spritzige Frische im Abgang", icon: Sparkles }
     ],
-    ingredients: "90 % Apfeldirektsaft, 10 % Limettendirektsaft.",
+    ingredients: "100 % Fruchtsaft (kaltgepresster Apfelsaft aus eigenen Obstgärten des Herstellers, Limettensaft).",
     nutrition: {
       energy: "188 kJ / 45 kcal",
       fat: "< 0,5 g",
@@ -601,18 +601,15 @@ const SAFTE_SHOP_URL = "https://shop.fontes-vitae.com/collections/safte";
 
 export default function SaeftePage() {
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
-  const [selectedPacks, setSelectedPacks] = useState<Record<string, string>>({
-    blueberry: "12er Pack",
-    raspberry: "12er Pack",
-    grape: "12er Pack",
-    "tonic-ginger": "12er Pack",
-    "apple-ginger": "12er Pack",
-    "apple-lime": "12er Pack"
-  });
+  const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeCharacter, setActiveCharacter] = useState<CharacterProfile | null>(null);
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion((prev) => (prev === id ? null : id));
+  };
+
+  const toggleDescription = (id: string) => {
+    setExpandedDescriptions((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -704,7 +701,7 @@ export default function SaeftePage() {
       {/* ─── 2. SECHS PREMIUM-SÄFTE IM DETAIL ───────────────────────────────── */}
       <section id="saefte-detail" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
         
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-950 border border-amber-400/30 text-xs font-bold uppercase tracking-wider mb-2 backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             Sortiments-Übersicht
@@ -717,11 +714,65 @@ export default function SaeftePage() {
           </p>
         </div>
 
+        {/* HERKUNFT & QUALITÄT KOMPAKT-BLOCK */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/85 backdrop-blur-md border border-amber-300/80 shadow-lg"
+        >
+          <div className="flex items-center gap-2.5 mb-4 border-b border-amber-200/80 pb-3">
+            <Award className="w-5 h-5 text-amber-600 shrink-0" />
+            <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] tracking-tight uppercase">
+              Herkunft & Qualitätsversprechen
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <Trees className="w-5 h-5 text-amber-700 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Ausgewählte Äpfel aus eigenen Obstgärten des Herstellers
+              </span>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <Leaf className="w-5 h-5 text-emerald-700 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Rückverfolgbare Herkunft der Zitrusfrüchte und des Ingwers
+              </span>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <Citrus className="w-5 h-5 text-amber-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Schonende Kaltpressung aller Zutaten
+              </span>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <Timer className="w-5 h-5 text-orange-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Maximal 60 Minuten zwischen Pressung und Abfüllung
+              </span>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <Thermometer className="w-5 h-5 text-blue-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Kaltabfüllung und schonende Tunnelpasteurisierung
+              </span>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
+              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                Zertifizierte HACCP-Qualitätsstandards
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
         {/* List of 6 Juices */}
         <div className="space-y-8">
           {PREMIUM_JUICES.map((juice, idx) => {
             const isAccordionOpen = openAccordion === juice.id;
-            const currentPack = selectedPacks[juice.id] || "12er Pack";
+            const isDescExpanded = !!expandedDescriptions[juice.id];
 
             return (
               <motion.div
@@ -766,8 +817,8 @@ export default function SaeftePage() {
                         <span className={`px-3 py-0.5 rounded-full text-xs font-extrabold border ${juice.colorTheme.badgeBg}`}>
                           {juice.flavor}
                         </span>
-                        <span className="text-xs font-bold text-slate-600 uppercase tracking-wide">
-                          100 % Direktsaft
+                        <span className="text-xs font-extrabold text-[#0A1C3A] bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                          {juice.categoryBadge}
                         </span>
                       </div>
 
@@ -778,9 +829,31 @@ export default function SaeftePage() {
                         {juice.tagline}
                       </p>
                       
-                      <p className="mt-3 text-slate-800 text-xs sm:text-sm font-medium leading-relaxed">
-                        {juice.description}
-                      </p>
+                      {/* Description with Mobile Expandable Toggle */}
+                      <div className="mt-3">
+                        <p className={`text-slate-800 text-xs sm:text-sm font-medium leading-relaxed ${
+                          !isDescExpanded ? "line-clamp-3 sm:line-clamp-none" : ""
+                        }`}>
+                          {juice.description}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => toggleDescription(juice.id)}
+                          className="sm:hidden text-xs font-extrabold text-amber-800 hover:text-amber-950 mt-1 flex items-center gap-1 focus:outline-hidden"
+                        >
+                          {isDescExpanded ? (
+                            <>
+                              <span>Weniger anzeigen</span>
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            </>
+                          ) : (
+                            <>
+                              <span>Mehr anzeigen</span>
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
 
                     {/* Highlights Grid (3 pills) */}
@@ -871,41 +944,19 @@ export default function SaeftePage() {
                       </div>
                     </div>
 
-                    {/* Pack Sizes & CTA Button */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-slate-300/60">
+                    {/* Action Bar (Füllmenge, Zutaten/Nährwerte Toggle & Shop CTA) */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/60">
                       
-                      {/* Pack selector */}
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-extrabold text-[#0A1C3A] whitespace-nowrap">Packung:</span>
-                        <div className="flex gap-1.5">
-                          {juice.packSizes.map((pack) => {
-                            const isSelected = currentPack === pack;
-                            return (
-                              <button
-                                key={pack}
-                                type="button"
-                                onClick={() =>
-                                  setSelectedPacks((prev) => ({ ...prev, [juice.id]: pack }))
-                                }
-                                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-                                  isSelected
-                                    ? `${juice.colorTheme.buttonBg} shadow-xs`
-                                    : "bg-white text-slate-800 hover:bg-slate-100 border border-slate-300"
-                                }`}
-                              >
-                                {pack}
-                              </button>
-                            );
-                          })}
-                        </div>
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-[#0A1C3A] bg-white/80 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Füllmenge: {juice.canVolume}</span>
                       </div>
 
-                      {/* Expandable Info Toggle & Shop CTA */}
-                      <div className="flex items-center gap-3 shrink-0">
+                      <div className="flex items-center gap-3 shrink-0 ml-auto">
                         <button
                           type="button"
                           onClick={() => toggleAccordion(juice.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold border border-slate-300 hover:bg-white transition"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold border border-slate-300 hover:bg-white transition shadow-2xs"
                         >
                           <Info className="w-3.5 h-3.5 text-slate-600" />
                           <span>Zutaten & Nährwerte</span>
