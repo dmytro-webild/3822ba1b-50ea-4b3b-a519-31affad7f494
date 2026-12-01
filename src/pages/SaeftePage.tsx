@@ -775,31 +775,50 @@ export default function SaeftePage() {
                 className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
                 aria-hidden="true"
               >
-                {/* Left Connecting Lines */}
-                <line x1="26%" y1="18%" x2="41%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="41%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                {/* Desktop Left Connecting Lines */}
+                <line x1="26%" y1="18%" x2="41%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="41%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
 
-                <line x1="26%" y1="50%" x2="40%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="40%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="26%" y1="50%" x2="40%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="40%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
 
-                <line x1="26%" y1="82%" x2="41%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="41%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="26%" y1="82%" x2="41%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="41%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
 
-                {/* Right Connecting Lines */}
-                <line x1="74%" y1="18%" x2="59%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="59%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                {/* Desktop Right Connecting Lines */}
+                <line x1="74%" y1="18%" x2="59%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="59%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
 
-                <line x1="74%" y1="50%" x2="60%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="60%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="74%" y1="50%" x2="60%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="60%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
 
-                <line x1="74%" y1="82%" x2="59%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="59%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="74%" y1="82%" x2="59%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
+                <circle cx="59%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
+
+                {/* Mobile Adjusted Connecting Lines (Inward shifted bubbles) */}
+                <line x1="34%" y1="18%" x2="44%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="44%" cy="28%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
+
+                <line x1="35%" y1="50%" x2="43%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="43%" cy="50%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
+
+                <line x1="34%" y1="82%" x2="44%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="44%" cy="72%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
+
+                <line x1="66%" y1="18%" x2="56%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="56%" cy="28%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
+
+                <line x1="65%" y1="50%" x2="57%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="57%" cy="50%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
+
+                <line x1="66%" y1="82%" x2="56%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
+                <circle cx="56%" cy="72%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
               </svg>
 
               {/* Symmetrical 3-Column Layout: Left Bubbles | Product Cans Center | Right Bubbles */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0.5 min-[360px]:gap-1 xs:gap-1.5 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-0.5 sm:px-2">
-                {/* 3 Left Bubbles */}
-                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-5 min-[360px]:-mr-7 xs:-mr-10 sm:mr-0 z-20">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0.5 min-[360px]:gap-1 xs:gap-1.5 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-1 sm:px-2">
+                {/* 3 Left Bubbles (Inward shifted on mobile, covering outer left can partially, leaving center can clear) */}
+                <div className="flex flex-col justify-between items-end gap-2 xs:gap-3 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-8 min-[360px]:-mr-10 xs:-mr-12 sm:mr-0 z-20">
                   {LEFT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "left"))}
                 </div>
 
@@ -813,12 +832,12 @@ export default function SaeftePage() {
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
                     alt="FONTES VITAE Premium Säfte 3 Dosen - Blueberry, Raspberry, Grape"
-                    className="w-auto h-[180px] xs:h-[220px] sm:h-[330px] md:h-[430px] lg:h-[490px] max-w-full object-contain filter drop-shadow-2xl"
+                    className="w-auto h-[190px] xs:h-[230px] sm:h-[330px] md:h-[430px] lg:h-[490px] max-w-full object-contain filter drop-shadow-2xl"
                   />
                 </motion.div>
 
-                {/* 3 Right Bubbles */}
-                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-5 min-[360px]:-ml-7 xs:-ml-10 sm:ml-0 z-20">
+                {/* 3 Right Bubbles (Inward shifted on mobile, covering outer right can partially, leaving center can clear) */}
+                <div className="flex flex-col justify-between items-start gap-2 xs:gap-3 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-8 min-[360px]:-ml-10 xs:-ml-12 sm:ml-0 z-20">
                   {RIGHT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "right"))}
                 </div>
               </div>

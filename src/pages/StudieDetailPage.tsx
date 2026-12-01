@@ -168,12 +168,12 @@ export default function StudieDetailPage() {
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/wissenschaft"
-            className="inline-flex items-center gap-2 text-xs font-bold text-sky-300 hover:text-white transition uppercase tracking-wider bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/20 backdrop-blur-md"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1C3A] hover:text-sky-700 transition uppercase tracking-wider bg-sky-100 hover:bg-sky-200 px-4 py-2 rounded-full border border-sky-300 shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" /> ← Zurück zu News &amp; Studien
           </Link>
-          <span className="text-slate-300 text-xs font-medium flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-md">
-            <Calendar className="w-3.5 h-3.5 text-sky-400" />
+          <span className="text-slate-700 text-xs font-medium flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            <Calendar className="w-3.5 h-3.5 text-sky-600" />
             {article.publishDate}
           </span>
         </div>
