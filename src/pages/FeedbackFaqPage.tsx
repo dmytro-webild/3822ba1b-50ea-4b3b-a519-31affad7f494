@@ -20,9 +20,9 @@ export default function FeedbackFaqPage() {
         <div className="pt-2 flex justify-center">
           <button
             onClick={() => setShowAdmin(!showAdmin)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl border border-white/20 transition shadow-xs cursor-pointer backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 hover:bg-white text-[#0A1C3A] text-xs font-bold rounded-xl border border-slate-300 transition shadow-xs cursor-pointer"
           >
-            <Shield className="w-4 h-4 text-sky-400" />
+            <Shield className="w-4 h-4 text-sky-600" />
             <span>{showAdmin ? "Admin-Moderationsbereich ausblenden" : "Admin-Moderationsbereich öffnen"}</span>
           </button>
         </div>

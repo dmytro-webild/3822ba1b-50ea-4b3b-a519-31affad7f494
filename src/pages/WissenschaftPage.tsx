@@ -135,7 +135,7 @@ export default function WissenschaftPage() {
         <div className="pt-2 flex justify-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-bold text-sky-300 hover:text-white transition uppercase tracking-wider bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/20 backdrop-blur-md"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1C3A] hover:bg-[#0A1C3A] hover:text-white transition uppercase tracking-wider bg-white/80 px-4 py-2 rounded-full border border-slate-300 shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" /> Zurück zur Startseite
           </Link>

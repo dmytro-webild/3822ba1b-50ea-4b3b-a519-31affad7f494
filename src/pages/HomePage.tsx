@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
 import ProductCompareTable from "@/components/sections/product/ProductCompareTable";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
@@ -190,6 +191,200 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
   },
 ];
 
+function TechBarrierGraphic() {
+  const [activeLayer, setActiveLayer] = useState<"none" | "hover">("none");
+  const isInteractive = activeLayer !== "none";
+
+  return (
+    <div
+      onMouseEnter={() => setActiveLayer("hover")}
+      onMouseLeave={() => setActiveLayer("none")}
+      onTouchStart={() => setActiveLayer("hover")}
+      onTouchEnd={() => setActiveLayer("none")}
+      className="bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl relative overflow-hidden transition-all group select-none cursor-pointer"
+    >
+      <div className={`absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-all duration-300 ${isInteractive ? "bg-sky-400/25" : "bg-sky-500/10"}`} />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        {/* Left column */}
+        <div className="lg:col-span-4 space-y-4 text-left">
+          <div>
+            <span className="text-xs font-black text-sky-400 uppercase tracking-widest block mb-1">
+              {isInteractive ? "⚡ Interaktive Schutz-Simulation" : "Hover / Antippen zum Interagieren"}
+            </span>
+            <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-none">
+              INNOVATIVE
+              <br />
+              <span className={`inline-block pb-1 mt-1 transition-all border-b-4 ${isInteractive ? "text-sky-300 border-sky-300 drop-shadow-[0_0_10px_rgba(56,189,248,0.8)]" : "text-sky-400 border-sky-400"}`}>
+                SCHUTZBARRIERE
+              </span>
+            </h3>
+          </div>
+          
+          <div className="text-slate-300 text-xs sm:text-sm leading-relaxed pt-1">
+            {isInteractive ? (
+              <div className="text-sky-200 font-semibold bg-sky-950/80 p-3.5 rounded-2xl border border-sky-400/40 shadow-inner space-y-1 animate-in fade-in duration-150">
+                <p className="text-xs font-bold text-white uppercase tracking-wider">⚡ Schutzbarriere Aktiviert</p>
+                <p className="text-xs leading-relaxed text-sky-100">
+                  Die <strong>Aluminiumlegierung</strong> sorgt für absolute Gas-Dichtheit. Die ultradünne <strong>Polymer-Schutzschicht</strong> reflektiert gelöste H₂-Moleküle zurück in die Flüssigkeit und verhindert deren Entweichen.
+                </p>
+              </div>
+            ) : (
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed pt-1">
+                Eine spezielle Innenbeschichtung trennt das Getränk von der Aluminiumoberfläche und unterstützt den Erhalt von Geschmack und Wasserstoffgehalt.
+              </p>
+            )}
+          </div>
+
+          <div className="text-[11px] text-slate-400 flex items-center gap-2 pt-1 font-medium">
+            <span className={`w-2 h-2 rounded-full ${isInteractive ? "bg-sky-300 animate-ping" : "bg-sky-400 animate-pulse"}`} />
+            <span>{isInteractive ? "Animation läuft — Verlassen beendet sofort" : "Maus bewegen oder Antippen zum Testen"}</span>
+          </div>
+        </div>
+
+        {/* Center column: Interactive 3D Cross-section Graphic */}
+        <div className="lg:col-span-4 flex flex-col items-center justify-center relative py-4 lg:py-0">
+          <div className="relative flex items-center justify-center max-w-[320px] w-full">
+            <div className="relative z-10 w-36 sm:w-44 shrink-0 transform -rotate-3 transition duration-500">
+              <img
+                src={MIDDLE_SECTION_PRODUCT_IMAGE_URL}
+                alt="FONTES VITAE H2 Dose Querschnitt"
+                className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
+              />
+            </div>
+
+            <div className={`relative z-20 -ml-8 w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 shadow-2xl overflow-hidden bg-slate-900 shrink-0 transition-all duration-300 ${
+              isInteractive ? "border-sky-300 shadow-[0_0_35px_rgba(56,189,248,0.8)]" : "border-slate-300"
+            }`}>
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#061224] to-slate-900 flex items-center justify-center">
+                
+                {/* Layer 1: Aluminium ring (Hervorgehoben bei Hover) */}
+                <div className={`absolute inset-2 rounded-full border-[10px] transition-all duration-300 flex items-center justify-center ${
+                  isInteractive
+                    ? "border-slate-100 shadow-[0_0_20px_rgba(255,255,255,0.9)] scale-[1.03]"
+                    : "border-slate-400/90 shadow-inner"
+                }`}>
+                  
+                  {/* Layer 2: Inner polymer coating (Leuchtet blau auf bei Hover) */}
+                  <div className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
+                    isInteractive
+                      ? "border-sky-300 bg-sky-500/35 shadow-[0_0_25px_rgba(56,189,248,1)] animate-pulse"
+                      : "border-sky-400/90 shadow-[0_0_15px_rgba(56,189,248,0.5)]"
+                  }`}>
+                    
+                    {/* Layer 3: Liquid inside with schematisch abprallenden H2-Partikeln */}
+                    <div className="w-full h-full rounded-full bg-gradient-to-tr from-amber-600/70 via-sky-900/80 to-amber-500/50 flex items-center justify-center relative overflow-hidden">
+                      <div className={`absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.4)_0%,transparent_70%)] ${isInteractive ? "animate-pulse" : ""}`} />
+
+                      {/* H2 Particles bouncing off polymer wall when active */}
+                      {isInteractive ? (
+                        <>
+                          <motion.div
+                            animate={{
+                              x: [0, -30, 8],
+                              y: [0, -20, 4],
+                            }}
+                            transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+                            className="absolute top-8 left-9 bg-sky-200 text-[#0A1C3A] font-black text-[9px] px-1.5 py-0.5 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.9)] z-30"
+                          >
+                            H₂ ↗
+                          </motion.div>
+                          <motion.div
+                            animate={{
+                              x: [0, 32, -8],
+                              y: [0, 18, -4],
+                            }}
+                            transition={{ duration: 1.0, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.2 }}
+                            className="absolute bottom-8 right-9 bg-sky-300 text-[#0A1C3A] font-black text-[9px] px-1.5 py-0.5 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.9)] z-30"
+                          >
+                            H₂ ↖
+                          </motion.div>
+                          <motion.div
+                            animate={{
+                              x: [0, -22, 6],
+                              y: [0, 24, -5],
+                            }}
+                            transition={{ duration: 0.7, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.3 }}
+                            className="absolute bottom-10 left-7 bg-white text-[#0A1C3A] font-black text-[9px] px-1.5 py-0.5 rounded-full shadow-[0_0_8px_rgba(255,255,255,1)] z-30"
+                          >
+                            H₂ ↘
+                          </motion.div>
+                        </>
+                      ) : (
+                        /* Static bubbles in default state */
+                        <>
+                          <span className="w-2 h-2 rounded-full bg-sky-200/80 absolute top-4 left-6" />
+                          <span className="w-3 h-3 rounded-full bg-amber-200/90 absolute bottom-6 right-8" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-white absolute top-10 right-5" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-sky-300/80 absolute bottom-10 left-8" />
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right column: 3 Callouts */}
+        <div className="lg:col-span-4 space-y-4">
+          <div className={`flex items-center gap-4 p-3.5 rounded-2xl border backdrop-blur-sm transition-all ${
+            isInteractive
+              ? "bg-slate-700/90 border-slate-200 shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+              : "bg-slate-800/60 border-slate-700/80"
+          }`}>
+            <div className={`w-9 h-9 rounded-full font-black flex items-center justify-center text-base shrink-0 shadow-md ${
+              isInteractive ? "bg-white text-[#0A1C3A] scale-110" : "bg-slate-200 text-[#0A1C3A]"
+            }`}>
+              1
+            </div>
+            <div className="text-left">
+              <h4 className="text-sm font-extrabold text-white">Aluminiumlegierung</h4>
+              <p className="text-xs text-slate-300">
+                {isInteractive ? "Hervorgehoben: 100% Gaseigenschaften-Schutz & Stabilität" : "Stabilität und Schutz"}
+              </p>
+            </div>
+          </div>
+
+          <div className={`flex items-center gap-4 p-3.5 rounded-2xl border backdrop-blur-sm transition-all ${
+            isInteractive
+              ? "bg-sky-900/95 border-sky-300 shadow-[0_0_20px_rgba(56,189,248,0.7)] scale-[1.02]"
+              : "bg-sky-950/60 border-sky-500/40"
+          }`}>
+            <div className={`w-9 h-9 rounded-full font-black flex items-center justify-center text-base shrink-0 shadow-md ${
+              isInteractive ? "bg-sky-300 text-[#0A1C3A] shadow-sky-400/50 scale-110 animate-pulse" : "bg-sky-400 text-[#0A1C3A] shadow-sky-500/20"
+            }`}>
+              2
+            </div>
+            <div className="text-left">
+              <h4 className="text-sm font-extrabold text-white">Polymerbeschichtung (Innenbeschichtung)</h4>
+              <p className="text-xs text-sky-200">
+                {isInteractive ? "Blau leuchtend: Lässt H₂-Moleküle schematisch abprallen!" : "Funktionale Schutzbarriere"}
+              </p>
+            </div>
+          </div>
+
+          <div className={`flex items-center gap-4 p-3.5 rounded-2xl border backdrop-blur-sm transition-all ${
+            isInteractive
+              ? "bg-slate-700/80 border-slate-300"
+              : "bg-slate-800/60 border-slate-700/80"
+          }`}>
+            <div className="w-9 h-9 rounded-full bg-slate-200 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md">
+              3
+            </div>
+            <div className="text-left">
+              <h4 className="text-sm font-extrabold text-white">Getränk</h4>
+              <p className="text-xs text-slate-300">Kein direkter Metallkontakt bei intakter Beschichtung</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const einsatzbereicheRef = useRef<HTMLDivElement>(null);
 
@@ -324,94 +519,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 2) Großes Hauptbild - Innovative Schutzbarriere (3D Querschnittsdarstellung) */}
-            <div className="bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl relative overflow-hidden">
-              <div className="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                {/* Left column */}
-                <div className="lg:col-span-4 space-y-4 text-left">
-                  <div>
-                    <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-none">
-                      INNOVATIVE
-                      <br />
-                      <span className="text-sky-400 border-b-4 border-sky-400 inline-block pb-1 mt-1">
-                        SCHUTZBARRIERE
-                      </span>
-                    </h3>
-                  </div>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed pt-2">
-                    Eine spezielle Innenbeschichtung trennt das Getränk von der Aluminiumoberfläche und unterstützt den Erhalt von Geschmack und Qualität.
-                  </p>
-                </div>
-
-                {/* Center column: 3D Cross-section Graphic */}
-                <div className="lg:col-span-4 flex items-center justify-center relative py-4 lg:py-0">
-                  <div className="relative flex items-center justify-center max-w-[320px] w-full">
-                    <div className="relative z-10 w-36 sm:w-44 shrink-0 transform -rotate-3 hover:rotate-0 transition duration-500">
-                      <img
-                        src={MIDDLE_SECTION_PRODUCT_IMAGE_URL}
-                        alt="FONTES VITAE H2 Dose Querschnitt"
-                        className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
-                      />
-                    </div>
-
-                    <div className="relative z-20 -ml-8 w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 border-slate-300 shadow-2xl overflow-hidden bg-slate-900 shrink-0">
-                      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#061224] to-slate-900 flex items-center justify-center">
-                        {/* Layer 1: Aluminium ring */}
-                        <div className="absolute inset-2 rounded-full border-[10px] border-slate-400/90 shadow-inner flex items-center justify-center">
-                          {/* Layer 2: Inner polymer coating */}
-                          <div className="absolute inset-1 rounded-full border-4 border-sky-400/90 shadow-[0_0_15px_rgba(56,189,248,0.5)] flex items-center justify-center">
-                            {/* Layer 3: Liquid inside with H2 bubbles */}
-                            <div className="w-full h-full rounded-full bg-gradient-to-tr from-amber-600/70 via-sky-900/80 to-amber-500/50 flex items-center justify-center relative overflow-hidden">
-                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.4)_0%,transparent_70%)] animate-pulse" />
-                              <span className="w-2 h-2 rounded-full bg-sky-200/80 absolute top-4 left-6 animate-bounce" />
-                              <span className="w-3 h-3 rounded-full bg-amber-200/90 absolute bottom-6 right-8 animate-pulse" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-white absolute top-10 right-5" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-sky-300/80 absolute bottom-10 left-8" />
-                            </div>
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right column: 3 Callouts */}
-                <div className="lg:col-span-4 space-y-4">
-                  <div className="flex items-center gap-4 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/80 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-slate-200 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md">
-                      1
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Aluminiumlegierung</h4>
-                      <p className="text-xs text-slate-300">Stabilität und Schutz</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 bg-sky-950/60 p-3.5 rounded-2xl border border-sky-500/40 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-sky-400 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md shadow-sky-500/20">
-                      2
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Polymerbeschichtung (Innenbeschichtung)</h4>
-                      <p className="text-xs text-sky-200">Funktionale Schutzbarriere</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/80 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-slate-200 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md">
-                      3
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Getränk</h4>
-                      <p className="text-xs text-slate-300">Kein direkter Metallkontakt bei intakter Beschichtung</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* 2) Großes Hauptbild - Innovative Schutzbarriere (Interaktive Querschnittsdarstellung) */}
+            <TechBarrierGraphic />
 
             {/* 3) Unteres Raster - 3 Bildkarten */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">

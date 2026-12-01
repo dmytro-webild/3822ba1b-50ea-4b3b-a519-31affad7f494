@@ -4,7 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
-import { ShieldCheck, Droplets, Sparkles, Mountain, Flame, CheckCircle2, Quote, X } from "lucide-react";
+import { ShieldCheck, Droplets, Sparkles, Mountain, Flame, CheckCircle2, Quote, X, Info } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -280,7 +280,7 @@ const HeroWordmarkProduct = ({
             />
           </motion.div>
 
-          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles */}
+          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles (mit dezenter Schwebeanimation & Info-Icon) */}
           <div className="hidden md:block">
             {BUBBLES.map((bubble) => {
               const IconComponent = bubble.icon;
@@ -290,26 +290,42 @@ const HeroWordmarkProduct = ({
                   type="button"
                   onClick={() => setActiveBubble(bubble)}
                   initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-                  animate={show({ opacity: 1, scale: 1, y: 0 })}
+                  animate={
+                    show(
+                      reduce
+                        ? { opacity: 1, scale: 1, y: 0 }
+                        : { opacity: 1, scale: 1, y: [0, -6, 0, 6, 0] }
+                    )
+                  }
                   transition={{
                     opacity: { duration: slow, ease, delay: 0.3 },
                     scale: { duration: slow, ease, delay: 0.3 },
+                    y: {
+                      duration: bubble.floatDuration || 4,
+                      repeat: Infinity,
+                      repeatType: "mirror",
+                      ease: "easeInOut",
+                    },
                   }}
                   className={cn(
-                    "absolute z-20 backdrop-blur-md bg-white/90 border border-white/90 shadow-xl rounded-2xl px-3 md:px-5 py-2.5 md:py-3.5 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3.5 min-w-[170px] md:min-w-[210px] lg:min-w-[240px] text-left group",
+                    "absolute z-20 backdrop-blur-md bg-white/90 border border-white/90 shadow-xl rounded-2xl px-3 md:px-5 lg:px-6 py-2.5 md:py-3.5 lg:py-4 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3.5 min-w-[170px] md:min-w-[210px] lg:min-w-[260px] xl:min-w-[280px] text-left group pr-8 md:pr-10 lg:pr-11",
                     bubble.positionDesktop
                   )}
                 >
-                  <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
-                    <IconComponent className="w-4 h-4 md:w-5 md:h-5" />
+                  <div className="w-8 h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
+                    <IconComponent className="w-4 h-4 md:w-5 md:h-5 lg:w-5 lg:h-5" />
                   </div>
-                  <div className="flex flex-col overflow-hidden">
-                    <span className="font-extrabold text-xs md:text-sm uppercase tracking-tight text-[#0A1C3A] leading-tight">
+                  <div className="flex flex-col overflow-hidden min-w-0">
+                    <span className="font-extrabold text-xs md:text-sm lg:text-base uppercase tracking-tight text-[#0A1C3A] leading-tight truncate">
                       {bubble.title}
                     </span>
-                    <span className="text-[10px] md:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight">
+                    <span className="text-[10px] md:text-xs lg:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight truncate">
                       {bubble.subtitle}
                     </span>
+                  </div>
+                  {/* Sichtbares Info-Icon (i) oben rechts */}
+                  <div className="absolute top-2 right-2.5 flex items-center justify-center text-sky-500 bg-sky-100/80 rounded-full p-1 shadow-xs group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                    <Info className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
                   </div>
                 </motion.button>
               );
@@ -317,7 +333,7 @@ const HeroWordmarkProduct = ({
           </div>
         </div>
 
-        {/* Mobile Smartphone Grid Layout (<768px): Clean, Touch-Friendly, Non-Overlapping */}
+        {/* Mobile Smartphone Grid Layout (<768px): Kompakt, Textumbruch, Sichtbares Info-Icon, Dose nicht verdeckt */}
         <div className="grid grid-cols-2 gap-2.5 w-full md:hidden mt-2">
           {BUBBLES.map((bubble) => {
             const IconComponent = bubble.icon;
@@ -326,18 +342,22 @@ const HeroWordmarkProduct = ({
                 key={`mobile-${bubble.id}`}
                 type="button"
                 onClick={() => setActiveBubble(bubble)}
-                className="backdrop-blur-md bg-white/90 border border-white/90 shadow-md rounded-xl p-2.5 text-[#0A1C3A] active:bg-white flex items-center gap-2 text-left w-full"
+                className="relative backdrop-blur-md bg-white/95 border border-white/90 shadow-md rounded-xl p-2.5 pr-7 text-[#0A1C3A] active:bg-white flex items-center gap-2 text-left w-full overflow-hidden"
               >
                 <div className="w-7 h-7 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0">
                   <IconComponent className="w-3.5 h-3.5" />
                 </div>
-                <div className="flex flex-col overflow-hidden min-w-0">
-                  <span className="font-extrabold text-[11px] uppercase tracking-tight text-[#0A1C3A] truncate leading-tight">
+                <div className="flex flex-col overflow-hidden min-w-0 pr-1">
+                  <span className="font-extrabold text-[11px] uppercase tracking-tight text-[#0A1C3A] leading-tight whitespace-normal break-words">
                     {bubble.title}
                   </span>
-                  <span className="text-[9px] text-slate-500 font-semibold truncate leading-tight">
+                  <span className="text-[9px] text-slate-500 font-semibold leading-tight whitespace-normal break-words mt-0.5">
                     {bubble.subtitle}
                   </span>
+                </div>
+                {/* Sichtbares Info-Icon (i) oben rechts */}
+                <div className="absolute top-1.5 right-1.5 flex items-center justify-center text-sky-500 bg-sky-100/90 rounded-full p-0.5">
+                  <Info className="w-3 h-3" />
                 </div>
               </button>
             );

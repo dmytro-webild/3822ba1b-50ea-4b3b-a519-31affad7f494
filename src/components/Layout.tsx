@@ -5,7 +5,7 @@ import { CartProvider, useCart } from "@/context/CartContext";
 import LegalModal from "@/components/legal/LegalModal";
 import VideoModal from "@/components/video/VideoModal";
 import WaterDropsBackground from "@/components/animation/WaterDropsBackground";
-import { ShoppingBag, Home, GraduationCap, PhoneCall, ArrowUp, MessageSquareHeart, Citrus } from "lucide-react";
+import { ShoppingCart, Home, Atom, Mail, ArrowUp, ThumbsUp, Citrus } from "lucide-react";
 
 function MobileBottomBar() {
   const location = useLocation();
@@ -13,31 +13,32 @@ function MobileBottomBar() {
   const navItems = [
     { label: "Home", href: "/", icon: Home },
     { label: "Säfte", href: "/saefte", icon: Citrus },
-    { label: "Shop", href: "https://shop.fontes-vitae.com", icon: ShoppingBag },
-    { label: "Feedback", href: "/feedback-faq", icon: MessageSquareHeart },
-    { label: "Wissenschaft", href: "/wissenschaft", icon: GraduationCap },
-    { label: "Kontakt", href: "/kontakt", icon: PhoneCall },
+    { label: "Wissenschaft", href: "/wissenschaft", icon: Atom },
+    { label: "Feedback & FAQ", href: "/feedback-faq", icon: ThumbsUp },
+    { label: "Kontakt", href: "/kontakt", icon: Mail },
+    { label: "Shop", href: "https://shop.fontes-vitae.com", icon: ShoppingCart },
   ];
 
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 bg-[#0A1C3A] text-white border-t border-slate-700/80 shadow-2xl py-2 px-3 flex items-center justify-around lg:hidden font-sans"
+      className="fixed bottom-0 inset-x-0 z-40 bg-[#0A1C3A]/95 backdrop-blur-md text-white border-t border-slate-700/80 shadow-2xl py-2 px-3 flex items-center justify-around lg:hidden font-sans"
     >
       {navItems.map((item) => {
         const Icon = item.icon;
         const isExternal = item.href.startsWith("http");
-        const isActive = !isExternal && location.pathname === item.href;
+        const isActive = !isExternal && (location.pathname === item.href || (item.href === "/" && location.pathname === "/" && !location.hash));
 
         if (isExternal) {
           return (
             <a
               key={item.href}
               href={item.href}
-              className="flex flex-col items-center justify-center gap-0.5 transition py-1 px-3 rounded-lg text-slate-300 hover:text-white"
+              title={item.label}
+              aria-label={item.label}
+              className="flex items-center justify-center p-2 rounded-xl transition text-amber-300 hover:text-amber-200 hover:bg-white/10 active:scale-90"
             >
-              <Icon className="w-5 h-5 text-slate-300" />
-              <span className="text-[11px] tracking-tight">{item.label}</span>
+              <Icon className="w-6 h-6 text-amber-300" />
             </a>
           );
         }
@@ -46,12 +47,15 @@ function MobileBottomBar() {
           <Link
             key={item.href}
             to={item.href}
-            className={`flex flex-col items-center justify-center gap-0.5 transition py-1 px-3 rounded-lg ${
-              isActive ? "text-sky-400 font-extrabold" : "text-slate-300 hover:text-white"
+            title={item.label}
+            aria-label={item.label}
+            className={`flex items-center justify-center p-2 rounded-xl transition active:scale-90 ${
+              isActive
+                ? "bg-sky-500/20 text-[#00d2ff] border border-[#00d2ff]/60 shadow-[0_0_12px_rgba(0,210,255,0.4)]"
+                : "text-slate-300 hover:text-white hover:bg-white/10"
             }`}
           >
-            <Icon className={`w-5 h-5 ${isActive ? "text-sky-400" : "text-slate-300"}`} />
-            <span className="text-[11px] tracking-tight">{item.label}</span>
+            <Icon className={`w-6 h-6 ${isActive ? "text-[#00d2ff]" : "text-slate-300"}`} />
           </Link>
         );
       })}
@@ -118,10 +122,6 @@ function LayoutContent() {
             {
               name: "Säfte",
               href: "/saefte"
-            },
-            {
-              name: "Vorteile",
-              href: "/#vergleich"
             },
             {
               name: "News & Studien",
@@ -198,7 +198,6 @@ function LayoutContent() {
             <div className="flex flex-col space-y-1.5 text-xs text-slate-300">
               <Link to="/#top" onClick={() => { if (window.location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-white transition">H2 Wasser</Link>
               <Link to="/saefte" className="hover:text-white transition font-medium text-amber-300">Säfte</Link>
-              <Link to="/#vergleich" className="hover:text-white transition">Vorteile</Link>
               <Link to="/wissenschaft" className="hover:text-white transition">News &amp; Studien</Link>
               <Link to="/ueber-uns" className="hover:text-white transition">Über uns</Link>
               <Link to="/feedback-faq" className="hover:text-white transition">Feedback &amp; FAQ</Link>
