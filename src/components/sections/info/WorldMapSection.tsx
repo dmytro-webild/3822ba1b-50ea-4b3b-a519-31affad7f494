@@ -1,71 +1,144 @@
-import React, { useState, useRef, useEffect, type MouseEvent, type TouchEvent } from "react";
-import {
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  Trash2,
-  Edit2,
-  X,
-  Check,
-  Settings
-} from "lucide-react";
-import { WORLD_COUNTRIES_PATHS } from "@/utils/worldMapGeoData";
+import { useState, useEffect } from "react";
+import { X, Settings, MapPin, Globe, Edit2, Trash2 } from "lucide-react";
 
-export type PinType = "standort" | "bekanntheit" | "zielmarkt";
+export type PinCategory = "standort" | "bekanntheit" | "zielmarkt";
 
-export interface WorldPin {
+export interface EuropePin {
   id: string;
   label: string;
-  type: PinType;
-  lat: number;
-  lng: number;
-  description?: string;
+  countryCode?: string;
+  category: PinCategory;
+  top: number; // Percentage position (y)
+  left: number; // Percentage position (x)
+  locationName: string;
+  details: string;
 }
 
-const DEFAULT_PINS: WorldPin[] = [
-  // Standorte (Gold)
-  { id: "1", label: "Deutschland (HQ)", type: "standort", lat: 51.1657, lng: 10.4515, description: "Hauptvertrieb & Kundenservice DACH" },
-  { id: "2", label: "Österreich", type: "standort", lat: 47.5162, lng: 14.5501, description: "Direktversand & B2B Partner" },
-  { id: "3", label: "Schweiz", type: "standort", lat: 46.8182, lng: 8.2275, description: "Express-Belieferung & Premium Vertrieb" },
-  { id: "4", label: "Slowakei", type: "standort", lat: 48.669, lng: 19.699, description: "Zertifizierte Tiefenquelle & Abfüllung WRC SR" },
+const MAP_IMAGE_URL =
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796168555895-hjjmynz6.png";
 
-  // Produktbekanntheit (Weiß)
-  { id: "5", label: "USA", type: "bekanntheit", lat: 37.0902, lng: -95.7129, description: "Hohes Biohacking-Interesse & Bekanntheit" },
-  { id: "6", label: "Großbritannien", type: "bekanntheit", lat: 55.3781, lng: -3.436, description: "Wachsende H2-Wasser Community" },
-  { id: "7", label: "Frankreich", type: "bekanntheit", lat: 46.2276, lng: 2.2137, description: "Wellness- & Spa Resonanz" },
-  { id: "8", label: "Japan", type: "bekanntheit", lat: 36.2048, lng: 138.2529, description: "Pionierland für Wasserstoff-Wasser" },
-  { id: "9", label: "VAE (Dubai)", type: "bekanntheit", lat: 23.4241, lng: 53.8478, description: "Luxury & Fitness Expo Präsenz" },
-  { id: "10", label: "Spanien", type: "bekanntheit", lat: 40.4637, lng: -3.7492, description: "Regionale Sport- & Lifestyle-Partner" },
+const DEFAULT_EUROPE_PINS: EuropePin[] = [
+  // Gold Pins: Unternehmens- und Produktionsstandorte
+  {
+    id: "de-hq",
+    label: "Deutschland (Steinbach im Taunus)",
+    countryCode: "DE",
+    category: "standort",
+    top: 52.8,
+    left: 43.5,
+    locationName: "Steinbach im Taunus, Deutschland",
+    details: "FONTES VITAE Hauptsitz, Unternehmensführung & Kundenservice DACH"
+  },
+  {
+    id: "sk-prod",
+    label: "Slowakei (Produktion)",
+    countryCode: "SK",
+    category: "standort",
+    top: 62.5,
+    left: 55.0,
+    locationName: "Slowakei",
+    details: "Produktionsstandort des Herstellers & zertifizierte Tiefenquelle"
+  },
 
-  // Zielmärkte (Hellblau)
-  { id: "11", label: "Italien", type: "zielmarkt", lat: 41.8719, lng: 12.5674, description: "Geplante B2B Expansionsphase 2026/2027" },
-  { id: "12", label: "Niederlande", type: "zielmarkt", lat: 52.1326, lng: 5.2913, description: "Fokusmarkt Bio-Fachhandel" },
-  { id: "13", label: "Kanada", type: "zielmarkt", lat: 56.1304, lng: -106.3468, description: "Nordamerika Expansionsfokus" },
-  { id: "14", label: "Polen", type: "zielmarkt", lat: 51.9194, lng: 19.1451, description: "Osteuropäisches Partnernetzwerk" },
-  { id: "15", label: "Schweden", type: "zielmarkt", lat: 60.1282, lng: 18.6435, description: "Skandinavischer Hydro-Markt" },
-  { id: "16", label: "Australien", type: "zielmarkt", lat: -25.2744, lng: 133.7751, description: "Performance & Endurance Sports" }
+  // Weiße Pins: Produktbekanntheit laut Hersteller
+  {
+    id: "cz-bekannt",
+    label: "Tschechien (CZ)",
+    countryCode: "CZ",
+    category: "bekanntheit",
+    top: 59.5,
+    left: 51.0,
+    locationName: "Tschechien",
+    details: "Produktbekanntheit laut Hersteller"
+  },
+  {
+    id: "pl-bekannt",
+    label: "Polen (PL)",
+    countryCode: "PL",
+    category: "bekanntheit",
+    top: 48.5,
+    left: 49.5,
+    locationName: "Polen",
+    details: "Produktbekanntheit laut Hersteller"
+  },
+  {
+    id: "sk-bekannt",
+    label: "Slowakei (SK)",
+    countryCode: "SK",
+    category: "bekanntheit",
+    top: 64.8,
+    left: 53.0,
+    locationName: "Slowakei",
+    details: "Produktbekanntheit laut Hersteller"
+  },
+
+  // Türkise Pins: Zielmärkte von FONTES VITAE
+  {
+    id: "de-target",
+    label: "Deutschland (DE)",
+    countryCode: "DE",
+    category: "zielmarkt",
+    top: 50.2,
+    left: 46.2,
+    locationName: "Deutschland",
+    details: "Fokus-Zielmarkt von FONTES VITAE"
+  },
+  {
+    id: "nl-target",
+    label: "Niederlande (NL)",
+    countryCode: "NL",
+    category: "zielmarkt",
+    top: 49.5,
+    left: 37.8,
+    locationName: "Niederlande",
+    details: "Zielmarkt von FONTES VITAE"
+  },
+  {
+    id: "at-target",
+    label: "Österreich (AT)",
+    countryCode: "AT",
+    category: "zielmarkt",
+    top: 66.0,
+    left: 48.2,
+    locationName: "Österreich",
+    details: "Zielmarkt von FONTES VITAE"
+  },
+  {
+    id: "ch-target",
+    label: "Schweiz (CH)",
+    countryCode: "CH",
+    category: "zielmarkt",
+    top: 67.5,
+    left: 38.2,
+    locationName: "Schweiz",
+    details: "Zielmarkt von FONTES VITAE"
+  },
+  {
+    id: "fi-target",
+    label: "Finnland (FI)",
+    countryCode: "FI",
+    category: "zielmarkt",
+    top: 24.0,
+    left: 55.8,
+    locationName: "Finnland",
+    details: "Zielmarkt von FONTES VITAE"
+  },
+  {
+    id: "pl-target",
+    label: "Polen (PL)",
+    countryCode: "PL",
+    category: "zielmarkt",
+    top: 52.0,
+    left: 52.0,
+    locationName: "Polen",
+    details: "Zielmarkt von FONTES VITAE"
+  }
 ];
 
-// 2D Equirectangular projection helper: Lat/Lng to SVG (960 x 500)
-function geoToSvg(lat: number, lng: number): { x: number; y: number } {
-  const x = ((lng + 180) / 360) * 960;
-  const y = ((90 - lat) / 180) * 500;
-  return { x, y };
-}
-
-function svgToGeo(x: number, y: number): { lat: number; lng: number } {
-  const lng = (x / 960) * 360 - 180;
-  const lat = 90 - (y / 500) * 180;
-  return {
-    lat: Math.round(lat * 10000) / 10000,
-    lng: Math.round(lng * 10000) / 10000
-  };
-}
-
 export default function WorldMapSection() {
-  const [pins, setPins] = useState<WorldPin[]>(() => {
+  const [pins, setPins] = useState<EuropePin[]>(() => {
     if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("fontes_world_pins");
+      const saved = localStorage.getItem("fontes_europe_pins");
       if (saved) {
         try {
           return JSON.parse(saved);
@@ -74,31 +147,25 @@ export default function WorldMapSection() {
         }
       }
     }
-    return DEFAULT_PINS;
+    return DEFAULT_EUROPE_PINS;
   });
 
-  const [activePin, setActivePin] = useState<WorldPin | null>(null);
+  const [activePin, setActivePin] = useState<EuropePin | null>(null);
   const [animatingPinId, setAnimatingPinId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [isEditor, setIsEditor] = useState(false);
   const [showEditor, setShowEditor] = useState(false);
-  const [editingPin, setEditingPin] = useState<WorldPin | null>(null);
+  const [editingPin, setEditingPin] = useState<EuropePin | null>(null);
 
-  // New Pin form state
+  // Form states for Editor mode
   const [formLabel, setFormLabel] = useState("");
-  const [formType, setFormType] = useState<PinType>("standort");
-  const [formLat, setFormLat] = useState("51.1657");
-  const [formLng, setFormLng] = useState("10.4515");
-  const [formDesc, setFormDesc] = useState("");
-
-  const svgRef = useRef<SVGSVGElement>(null);
+  const [formCategory, setFormCategory] = useState<PinCategory>("standort");
+  const [formTop, setFormTop] = useState("50");
+  const [formLeft, setFormLeft] = useState("50");
+  const [formLocation, setFormLocation] = useState("");
+  const [formDetails, setFormDetails] = useState("");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      // Check if running inside editor iframe
       const inEditor =
         window.self !== window.top ||
         Boolean((window as unknown as { __webildEditorInitialized?: boolean }).__webildEditorInitialized) ||
@@ -109,74 +176,11 @@ export default function WorldMapSection() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("fontes_world_pins", JSON.stringify(pins));
+      localStorage.setItem("fontes_europe_pins", JSON.stringify(pins));
     }
   }, [pins]);
 
-  const handleZoomIn = () => setZoom((z) => Math.min(z + 0.3, 3.5));
-  const handleZoomOut = () => setZoom((z) => Math.max(z - 0.3, 0.8));
-  const handleResetZoom = () => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  };
-
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.15 : 0.85;
-    setZoom((z) => Math.min(Math.max(z * factor, 0.8), 3.5));
-  };
-
-  const handleMouseDown = (e: MouseEvent) => {
-    if ((e.target as HTMLElement).closest(".pin-element")) return;
-    setIsDragging(true);
-    setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
-  };
-
-  const handleMouseMove = (e: MouseEvent) => {
-    if (!isDragging) return;
-    setPan({
-      x: e.clientX - dragStart.x,
-      y: e.clientY - dragStart.y
-    });
-  };
-
-  const handleMouseUp = () => setIsDragging(false);
-
-  const handleTouchStart = (e: TouchEvent) => {
-    if (e.touches.length === 1) {
-      setIsDragging(true);
-      setDragStart({ x: e.touches[0].clientX - pan.x, y: e.touches[0].clientY - pan.y });
-    }
-  };
-
-  const handleTouchMove = (e: TouchEvent) => {
-    if (isDragging && e.touches.length === 1) {
-      setPan({
-        x: e.touches[0].clientX - dragStart.x,
-        y: e.touches[0].clientY - dragStart.y
-      });
-    }
-  };
-
-  const handleTouchEnd = () => setIsDragging(false);
-
-  const handleSvgClick = (e: MouseEvent<SVGSVGElement>) => {
-    if (isDragging) return;
-    if (!showEditor) return;
-    if (!svgRef.current) return;
-    const rect = svgRef.current.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const clickY = e.clientY - rect.top;
-
-    const normalizedX = (clickX - pan.x) / zoom;
-    const normalizedY = (clickY - pan.y) / zoom;
-
-    const coords = svgToGeo(normalizedX, normalizedY);
-    setFormLat(coords.lat.toString());
-    setFormLng(coords.lng.toString());
-  };
-
-  const handlePinClick = (pin: WorldPin) => {
+  const handlePinClick = (pin: EuropePin) => {
     setActivePin(pin);
     setAnimatingPinId(pin.id);
     setTimeout(() => {
@@ -194,38 +198,42 @@ export default function WorldMapSection() {
             ? {
                 ...p,
                 label: formLabel,
-                type: formType,
-                lat: parseFloat(formLat) || 0,
-                lng: parseFloat(formLng) || 0,
-                description: formDesc
+                category: formCategory,
+                top: parseFloat(formTop) || 50,
+                left: parseFloat(formLeft) || 50,
+                locationName: formLocation || formLabel,
+                details: formDetails
               }
             : p
         )
       );
       setEditingPin(null);
     } else {
-      const newPin: WorldPin = {
+      const newPin: EuropePin = {
         id: Date.now().toString(),
         label: formLabel,
-        type: formType,
-        lat: parseFloat(formLat) || 0,
-        lng: parseFloat(formLng) || 0,
-        description: formDesc
+        category: formCategory,
+        top: parseFloat(formTop) || 50,
+        left: parseFloat(formLeft) || 50,
+        locationName: formLocation || formLabel,
+        details: formDetails
       };
       setPins((prev) => [...prev, newPin]);
     }
 
     setFormLabel("");
-    setFormDesc("");
+    setFormLocation("");
+    setFormDetails("");
   };
 
-  const handleStartEdit = (pin: WorldPin) => {
+  const handleStartEdit = (pin: EuropePin) => {
     setEditingPin(pin);
     setFormLabel(pin.label);
-    setFormType(pin.type);
-    setFormLat(pin.lat.toString());
-    setFormLng(pin.lng.toString());
-    setFormDesc(pin.description || "");
+    setFormCategory(pin.category);
+    setFormTop(pin.top.toString());
+    setFormLeft(pin.left.toString());
+    setFormLocation(pin.locationName);
+    setFormDetails(pin.details);
   };
 
   const handleDeletePin = (id: string) => {
@@ -234,20 +242,44 @@ export default function WorldMapSection() {
   };
 
   const handleResetDefaultPins = () => {
-    setPins(DEFAULT_PINS);
+    setPins(DEFAULT_EUROPE_PINS);
     if (typeof window !== "undefined") {
-      localStorage.removeItem("fontes_world_pins");
+      localStorage.removeItem("fontes_europe_pins");
     }
   };
 
-  const getPinColor = (type: PinType) => {
-    switch (type) {
+  const getCategoryStyles = (category: PinCategory) => {
+    switch (category) {
       case "standort":
-        return "#f59e0b"; // Gold
+        return {
+          pinBg: "bg-amber-400",
+          border: "border-amber-600",
+          ring: "ring-amber-300",
+          badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+          badgeText: "Unternehmens- & Produktionsstandorte",
+          iconColor: "text-amber-950",
+          dotColor: "#f59e0b"
+        };
       case "bekanntheit":
-        return "#ffffff"; // White
+        return {
+          pinBg: "bg-white",
+          border: "border-slate-300",
+          ring: "ring-slate-200",
+          badgeBg: "bg-slate-100 text-slate-800 border-slate-300",
+          badgeText: "Produktbekanntheit laut Hersteller",
+          iconColor: "text-slate-900",
+          dotColor: "#ffffff"
+        };
       case "zielmarkt":
-        return "#38bdf8"; // Light Blue
+        return {
+          pinBg: "bg-cyan-400",
+          border: "border-cyan-600",
+          ring: "ring-cyan-300",
+          badgeBg: "bg-cyan-100 text-cyan-900 border-cyan-300",
+          badgeText: "Zielmärkte von FONTES VITAE",
+          iconColor: "text-cyan-950",
+          dotColor: "#06b6d4"
+        };
     }
   };
 
@@ -255,246 +287,190 @@ export default function WorldMapSection() {
     <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6">
       <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
         
-        {/* Header Title (Only "INTERNATIONALE PRÄSENZ") & Top Zoom Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        {/* Header Title (Only "INTERNATIONALE PRÄSENZ") */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#0A1C3A] tracking-tight">
               INTERNATIONALE PRÄSENZ
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Entdecken Sie unsere Standorte, weltweite Markenbekanntheit sowie strategische Zielmärkte auf unserer interaktiven 2D-Weltkarte.
+              Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und primären Zielmärkte in Europa.
             </p>
           </div>
 
-          {/* Top Controls: Zoom buttons and Editor button (Only visible in editor mode) */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner">
-              <button
-                type="button"
-                onClick={handleZoomIn}
-                title="Vergrößern"
-                aria-label="Vergrößern"
-                className="p-2 text-[#0A1C3A] hover:bg-white rounded-xl transition cursor-pointer"
-              >
-                <ZoomIn className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleZoomOut}
-                title="Verkleinern"
-                aria-label="Verkleinern"
-                className="p-2 text-[#0A1C3A] hover:bg-white rounded-xl transition cursor-pointer"
-              >
-                <ZoomOut className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleResetZoom}
-                title="Ansicht zurücksetzen"
-                aria-label="Ansicht zurücksetzen"
-                className="p-2 text-[#0A1C3A] hover:bg-white rounded-xl transition cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Editor button: ONLY visible in Editor mode */}
-            {isEditor && (
-              <button
-                type="button"
-                onClick={() => setShowEditor(!showEditor)}
-                className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-4 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider shadow-md transition cursor-pointer shrink-0"
-              >
-                <Settings className="w-4 h-4 text-amber-400" />
-                <span>{showEditor ? "Editor schließen" : "Pins im Editor bearbeiten"}</span>
-              </button>
-            )}
-          </div>
+          {/* Editor button: ONLY visible when inside Editor mode */}
+          {isEditor && (
+            <button
+              type="button"
+              onClick={() => setShowEditor(!showEditor)}
+              className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-4 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider shadow-md transition cursor-pointer shrink-0"
+            >
+              <Settings className="w-4 h-4 text-amber-400" />
+              <span>{showEditor ? "Editor schließen" : "Pins im Editor bearbeiten"}</span>
+            </button>
+          )}
         </div>
 
-        {/* 2D Geographically Correct Interactive Map Container */}
-        <div
-          className="relative w-full h-[360px] xs:h-[420px] sm:h-[500px] md:h-[560px] bg-[#cbd5e1] rounded-2xl border border-slate-300 overflow-hidden cursor-grab active:cursor-grabbing select-none shadow-inner"
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onWheel={handleWheel}
-        >
-          {/* SVG Vector Map Projection */}
-          <svg
-            ref={svgRef}
-            viewBox="0 0 960 500"
-            className="w-full h-full object-cover transition-transform duration-75"
-            style={{
-              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-              transformOrigin: "center center"
-            }}
-            onClick={handleSvgClick}
-          >
-            {/* Water Surface: Light Blue-Gray background */}
-            <rect width="960" height="500" fill="#cbd5e1" />
+        {/* Static Europe Map Container */}
+        <div className="relative w-full rounded-2xl border border-slate-200 overflow-hidden bg-[#b9dcff] shadow-inner select-none">
+          {/* Static Map Graphic */}
+          <img
+            src={MAP_IMAGE_URL}
+            alt="Europakarte – FONTES VITAE Internationale Präsenz"
+            className="w-full h-auto object-contain block"
+          />
 
-            {/* Real 2D Vector Country Landmasses (Dark Blue-Gray) & Borders (White) */}
-            <g fill="#334155" stroke="#ffffff" strokeWidth="0.6" strokeLinejoin="round" strokeLinecap="round">
-              {WORLD_COUNTRIES_PATHS.map((country) => (
-                <path
-                  key={country.id}
-                  d={country.d}
-                  className="hover:fill-[#1e293b] transition-colors duration-150"
-                >
-                  <title>{country.name}</title>
-                </path>
-              ))}
-            </g>
-
-            {/* Location Pins Layer (16-20px Small Location Pins) */}
+          {/* Location Pins Overlay */}
+          <div className="absolute inset-0 pointer-events-none">
             {pins.map((pin) => {
-              const { x, y } = geoToSvg(pin.lat, pin.lng);
-              const color = getPinColor(pin.type);
+              const styles = getCategoryStyles(pin.category);
               const isActive = activePin?.id === pin.id;
               const isAnimating = animatingPinId === pin.id;
 
               return (
-                <g
+                <div
                   key={pin.id}
-                  className="pin-element cursor-pointer group"
-                  transform={`translate(${x}, ${y})`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handlePinClick(pin);
-                  }}
+                  style={{ top: `${pin.top}%`, left: `${pin.left}%` }}
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-auto z-20"
                 >
-                  {/* Pin Ripple / Click Animation */}
-                  {isAnimating && (
-                    <circle
-                      r="16"
-                      fill="none"
-                      stroke={color}
-                      strokeWidth="2"
-                      className="animate-ping opacity-75"
-                    />
-                  )}
-
-                  {/* Pin Shadow */}
-                  <ellipse cx="0" cy="1" rx="4" ry="1.5" fill="rgba(0,0,0,0.35)" />
-
-                  {/* 16-20px Location Pin Icon */}
-                  <g
-                    transform={`translate(-9, -18) scale(${isActive ? 1.3 : 1})`}
-                    className="transition-transform duration-200 group-hover:scale-125"
+                  <button
+                    type="button"
+                    onClick={() => handlePinClick(pin)}
+                    aria-label={`Pin: ${pin.label}`}
+                    className={`relative group flex items-center justify-center p-1.5 rounded-full transition-all duration-200 cursor-pointer shadow-md focus:outline-none ${
+                      styles.pinBg
+                    } ${styles.border} border-2 ${
+                      isActive ? "scale-125 ring-4 " + styles.ring : "hover:scale-110"
+                    } ${isAnimating ? "animate-bounce" : ""}`}
                   >
-                    <path
-                      d="M9 0C4.03 0 0 4.03 0 9c0 6.75 9 13.5 9 13.5s9-6.75 9-13.5c0-4.97-4.03-9-9-9z"
-                      fill={color}
-                      stroke={pin.type === "bekanntheit" ? "#0A1C3A" : "#0f172a"}
-                      strokeWidth="1.2"
-                    />
-                    <circle cx="9" cy="8" r="2.8" fill="#0A1C3A" opacity="0.85" />
-                  </g>
+                    {/* Inner Pin Icon */}
+                    <MapPin className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${styles.iconColor} fill-current`} />
 
-                  {/* Pin Tooltip preview on hover */}
-                  <text
-                    x="0"
-                    y="-22"
-                    textAnchor="middle"
-                    className="text-[9px] font-black uppercase fill-[#0A1C3A] pointer-events-none opacity-0 group-hover:opacity-100 transition duration-150"
-                  >
-                    {pin.label}
-                  </text>
-                </g>
+                    {/* Subtle Pulse Animation when selected or clicked */}
+                    {isAnimating && (
+                      <span className="absolute -inset-1.5 rounded-full bg-amber-400/50 animate-ping pointer-events-none" />
+                    )}
+
+                    {/* Tooltip on hover (Desktop) */}
+                    <span className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#0A1C3A] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none">
+                      {pin.label}
+                    </span>
+                  </button>
+                </div>
               );
             })}
-          </svg>
+          </div>
 
-          {/* Clicked Pin Information Bubble Popup Window */}
+          {/* Compact Info Bubble Window when Pin is Clicked */}
           {activePin && (
-            <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-white text-[#0A1C3A] p-4.5 rounded-2xl shadow-2xl border border-slate-200 z-30 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs bg-white text-[#0A1C3A] p-4 sm:p-5 rounded-2xl shadow-2xl border border-slate-200 z-40 animate-in fade-in zoom-in-95 duration-200">
               <div className="flex items-start justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${
+                    getCategoryStyles(activePin.category).badgeBg
+                  }`}
+                >
                   <span
-                    className="w-3.5 h-3.5 rounded-full border border-slate-700 shadow-xs"
-                    style={{ backgroundColor: getPinColor(activePin.type) }}
+                    className="w-2 h-2 rounded-full inline-block"
+                    style={{ backgroundColor: getCategoryStyles(activePin.category).dotColor }}
                   />
-                  <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">
-                    {activePin.type === "standort"
-                      ? "Standort (HQ & Partner)"
-                      : activePin.type === "bekanntheit"
-                      ? "Produktbekanntheit"
-                      : "Zielmarkt"}
-                  </span>
-                </div>
+                  {getCategoryStyles(activePin.category).badgeText}
+                </span>
+
                 <button
                   type="button"
                   onClick={() => setActivePin(null)}
-                  className="p-1 hover:bg-slate-100 rounded-full text-slate-500 cursor-pointer"
-                  aria-label="Info schliessen"
+                  className="p-1 hover:bg-slate-100 rounded-full text-slate-500 transition cursor-pointer"
+                  aria-label="Info schließen"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <h4 className="text-base font-black uppercase text-[#0A1C3A] leading-tight">
-                {activePin.label}
+              <h4 className="text-sm sm:text-base font-black uppercase text-[#0A1C3A] leading-tight">
+                {activePin.locationName || activePin.label}
               </h4>
 
-              {activePin.description && (
+              {activePin.details && (
                 <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">
-                  {activePin.description}
+                  {activePin.details}
                 </p>
               )}
-
-              <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-                <span>Lat: {activePin.lat}</span>
-                <span>Lng: {activePin.lng}</span>
-              </div>
             </div>
           )}
         </div>
 
-        {/* Legende: UNDERNEATH the world map */}
-        <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="text-xs font-black uppercase text-[#0A1C3A] tracking-wider">Legende:</span>
-            
+        {/* Legende: Directly below the map */}
+        <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+          <span className="text-xs font-black uppercase text-[#0A1C3A] tracking-wider block">
+            Legende:
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Gold Pin */}
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
-              <span className="w-3.5 h-3.5 rounded-full bg-amber-500 border border-amber-700 shadow-xs inline-block" />
-              <span>Standorte (Firmensitz &amp; Abfüllung)</span>
+            <div className="flex items-start gap-2.5 text-xs text-[#0A1C3A]">
+              <span className="w-4 h-4 rounded-full bg-amber-400 border-2 border-amber-600 shrink-0 mt-0.5 shadow-xs" />
+              <div>
+                <span className="font-extrabold block">Unternehmens- &amp; Produktionsstandorte</span>
+                <span className="text-[11px] text-slate-500 font-medium">Deutschland (Steinbach im Taunus), Slowakei</span>
+              </div>
             </div>
 
             {/* White Pin */}
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
-              <span className="w-3.5 h-3.5 rounded-full bg-white border border-slate-400 shadow-xs inline-block" />
-              <span>Produktbekanntheit</span>
+            <div className="flex items-start gap-2.5 text-xs text-[#0A1C3A]">
+              <span className="w-4 h-4 rounded-full bg-white border-2 border-slate-300 shrink-0 mt-0.5 shadow-xs" />
+              <div>
+                <span className="font-extrabold block">Produktbekanntheit laut Hersteller</span>
+                <span className="text-[11px] text-slate-500 font-medium">Tschechien (CZ), Polen (PL), Slowakei (SK)</span>
+              </div>
             </div>
 
-            {/* Light Blue Pin */}
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
-              <span className="w-3.5 h-3.5 rounded-full bg-sky-400 border border-sky-600 shadow-xs inline-block" />
-              <span>Zielmärkte</span>
+            {/* Turquoise Pin */}
+            <div className="flex items-start gap-2.5 text-xs text-[#0A1C3A]">
+              <span className="w-4 h-4 rounded-full bg-cyan-400 border-2 border-cyan-600 shrink-0 mt-0.5 shadow-xs" />
+              <div>
+                <span className="font-extrabold block">Zielmärkte von FONTES VITAE</span>
+                <span className="text-[11px] text-slate-500 font-medium">
+                  Deutschland, Niederlande, Österreich, Schweiz, Finnland, Polen
+                </span>
+              </div>
             </div>
-          </div>
-
-          <div className="text-[11px] text-slate-500 italic">
-            Tipp: Karte mit Maus / Finger verschieben &amp; Pins für Details anklicken
           </div>
         </div>
 
-        {/* Editor Drawer (Only rendered when showEditor is active) */}
+        {/* Section: Über Europa hinaus */}
+        <div className="bg-[#0A1C3A] text-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-3 relative overflow-hidden">
+          <div className="flex items-center gap-2 text-sky-400">
+            <Globe className="w-5 h-5 shrink-0" />
+            <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">
+              Internationale Reichweite
+            </span>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">
+            Über Europa hinaus
+          </h3>
+
+          <div className="space-y-2 max-w-3xl">
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
+              Unsere Produkte sind laut Hersteller auch in den USA, Japan und weiteren Ländern bekannt.
+            </p>
+            <p className="text-xs sm:text-sm text-sky-200 leading-relaxed font-semibold">
+              Lieferungen in weitere Länder sind auf individuelle Anfrage möglich.
+            </p>
+          </div>
+        </div>
+
+        {/* Editor Drawer (Only rendered when showEditor is active inside Editor mode) */}
         {showEditor && isEditor && (
-          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-300 space-y-6 animate-in fade-in duration-200">
+          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-300 space-y-6 animate-in fade-in duration-200 mt-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <h3 className="text-lg font-black uppercase text-[#0A1C3A] flex items-center gap-2">
                   <Settings className="w-5 h-5 text-amber-500" />
-                  <span>Website-Editor: Pins verwalten</span>
+                  <span>Website-Editor: Europakarte Pins verwalten</span>
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Fügen Sie neue Standorte, Bekanntheitszonen oder Zielmärkte hinzu oder löschen Sie vorhandene Pins.
+                  Bearbeiten Sie Positionen (Prozent von Oben % und Links %) der Pins auf der Europakarte.
                 </p>
               </div>
 
@@ -510,19 +486,19 @@ export default function WorldMapSection() {
             {/* Pin Form */}
             <div className="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 space-y-4 shadow-sm">
               <h4 className="text-xs font-black uppercase text-[#0A1C3A] tracking-wider">
-                {editingPin ? "Pin bearbeiten" : "Neuen Pin auf der Weltkarte hinzufügen"}
+                {editingPin ? "Pin bearbeiten" : "Neuen Pin auf der Karte hinzufügen"}
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
-                    Name / Stadt / Land
+                    Name / Beschriftung
                   </label>
                   <input
                     type="text"
                     value={formLabel}
                     onChange={(e) => setFormLabel(e.target.value)}
-                    placeholder="z.B. München, Deutschland"
+                    placeholder="z.B. Deutschland (DE)"
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
                   />
                 </div>
@@ -532,51 +508,64 @@ export default function WorldMapSection() {
                     Kategorie (Farbe)
                   </label>
                   <select
-                    value={formType}
-                    onChange={(e) => setFormType(e.target.value as PinType)}
+                    value={formCategory}
+                    onChange={(e) => setFormCategory(e.target.value as PinCategory)}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
                   >
                     <option value="standort">Standort (Gold)</option>
                     <option value="bekanntheit">Produktbekanntheit (Weiß)</option>
-                    <option value="zielmarkt">Zielmarkt (Hellblau)</option>
+                    <option value="zielmarkt">Zielmarkt (Türkis)</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
-                    Breitengrad (Lat)
+                    Position Oben (Top %)
                   </label>
                   <input
                     type="number"
-                    step="0.0001"
-                    value={formLat}
-                    onChange={(e) => setFormLat(e.target.value)}
+                    step="0.5"
+                    value={formTop}
+                    onChange={(e) => setFormTop(e.target.value)}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
-                    Längengrad (Lng)
+                    Position Links (Left %)
                   </label>
                   <input
                     type="number"
-                    step="0.0001"
-                    value={formLng}
-                    onChange={(e) => setFormLng(e.target.value)}
+                    step="0.5"
+                    value={formLeft}
+                    onChange={(e) => setFormLeft(e.target.value)}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
                   />
                 </div>
 
-                <div className="sm:col-span-2">
+                <div>
                   <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
-                    Beschreibung (optional)
+                    Ortsname (für Info-Bubble)
                   </label>
                   <input
                     type="text"
-                    value={formDesc}
-                    onChange={(e) => setFormDesc(e.target.value)}
-                    placeholder="Details oder Partnerrolle"
+                    value={formLocation}
+                    onChange={(e) => setFormLocation(e.target.value)}
+                    placeholder="z.B. Steinbach im Taunus"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
+                    Details / Beschreibung
+                  </label>
+                  <input
+                    type="text"
+                    value={formDetails}
+                    onChange={(e) => setFormDetails(e.target.value)}
+                    placeholder="Beschreibungstext"
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0A1C3A]"
                   />
                 </div>
@@ -586,10 +575,9 @@ export default function WorldMapSection() {
                 <button
                   type="button"
                   onClick={handleSavePin}
-                  className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md transition cursor-pointer"
+                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-white px-5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md transition cursor-pointer"
                 >
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span>{editingPin ? "Änderungen speichern" : "Pin auf Karte setzen"}</span>
+                  {editingPin ? "Änderungen speichern" : "Pin hinzufügen"}
                 </button>
 
                 {editingPin && (
@@ -598,7 +586,7 @@ export default function WorldMapSection() {
                     onClick={() => {
                       setEditingPin(null);
                       setFormLabel("");
-                      setFormDesc("");
+                      setFormDetails("");
                     }}
                     className="text-xs font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer"
                   >
@@ -608,43 +596,35 @@ export default function WorldMapSection() {
               </div>
             </div>
 
-            {/* Pin List Table */}
+            {/* Pins Table */}
             <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-100 text-[#0A1C3A] uppercase text-[10px] tracking-wider border-b border-slate-200">
                     <th className="p-3 font-extrabold">Name</th>
-                    <th className="p-3 font-extrabold">Typ</th>
-                    <th className="p-3 font-extrabold">Koordinaten</th>
-                    <th className="p-3 font-extrabold">Beschreibung</th>
+                    <th className="p-3 font-extrabold">Kategorie</th>
+                    <th className="p-3 font-extrabold">Position (Top / Left %)</th>
+                    <th className="p-3 font-extrabold">Details</th>
                     <th className="p-3 font-extrabold text-right">Aktionen</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {pins.map((pin) => (
-                    <tr key={pin.id} className="hover:bg-slate-50/80 transition">
+                    <tr key={pin.id} className="hover:bg-slate-50 transition">
                       <td className="p-3 font-bold text-[#0A1C3A]">{pin.label}</td>
                       <td className="p-3">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${
-                            pin.type === "standort"
-                              ? "bg-amber-100 text-amber-900 border-amber-300"
-                              : pin.type === "bekanntheit"
-                              ? "bg-slate-100 text-slate-800 border-slate-300"
-                              : "bg-sky-100 text-sky-900 border-sky-300"
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${
+                            getCategoryStyles(pin.category).badgeBg
                           }`}
                         >
-                          <span
-                            className="w-2 h-2 rounded-full inline-block"
-                            style={{ backgroundColor: getPinColor(pin.type) }}
-                          />
-                          {pin.type}
+                          {pin.category}
                         </span>
                       </td>
                       <td className="p-3 text-slate-500 font-mono text-[11px]">
-                        {pin.lat}, {pin.lng}
+                        Top: {pin.top}%, Left: {pin.left}%
                       </td>
-                      <td className="p-3 text-slate-600">{pin.description || "—"}</td>
+                      <td className="p-3 text-slate-600">{pin.details}</td>
                       <td className="p-3 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <button
