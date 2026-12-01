@@ -12,8 +12,6 @@ import {
   FileText,
   User,
   Building2,
-  ChevronLeft,
-  ChevronRight,
   Sparkles,
   Check,
   ExternalLink,
@@ -22,15 +20,8 @@ import {
 import { useCart } from "@/context/CartContext";
 import { motion, AnimatePresence } from "motion/react";
 
-interface DesignExample {
-  id: string;
-  name: string;
-  subtitle: string;
-  tag: string;
-  beforeImage: string; // Original Fontes Vitae Can
-  afterImage: string;  // Custom Branded Can
-  description: string;
-}
+const ORIGINAL_CAN_IMAGE = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png";
+const CUSTOM_CAN_IMAGE = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png";
 
 export default function KontaktPage() {
   const { openLegalModal } = useCart();
@@ -206,48 +197,8 @@ export default function KontaktPage() {
       .finally(() => setIsSubmitting(false));
   };
 
-  // Design Examples for the Before-After Can Comparison Slider
-  const designExamples: DesignExample[] = [
-    {
-      id: "ferrari-sport",
-      name: "Exclusive Sport Edition",
-      subtitle: "Exklusives Performance-Design",
-      tag: "Sport & Luxury",
-      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
-      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png",
-      description: "Edler schwarzer Mattlack mit markanten gelben Farbakzenten und eigenem Markenemblem.",
-    },
-    {
-      id: "360-custom-print",
-      name: "360° Full-Color Edition",
-      subtitle: "Vollflächiger Marken-Rundumdruck",
-      tag: "360° Custom Print",
-      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
-      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
-      description: "Fotorealistisches Design mit Ihrem Logo, Event-Visuals und Corporate Colors.",
-    },
-    {
-      id: "silver-metallic",
-      name: "Silver Metallic Beauty",
-      subtitle: "Puristische Aluminium-Optik",
-      tag: "Metallic Finish",
-      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
-      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png",
-      description: "Gebürstete Metallic-Dose für Spas, Luxushotels, Wellnesszentren und Premium-Fitness.",
-    },
-  ];
-
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50); // 0 to 100 percentage
   const sliderRef = useRef<HTMLDivElement>(null);
-
-  const handlePrevSlide = () => {
-    setCurrentSlideIndex((prev) => (prev - 1 + designExamples.length) % designExamples.length);
-  };
-
-  const handleNextSlide = () => {
-    setCurrentSlideIndex((prev) => (prev + 1) % designExamples.length);
-  };
 
   return (
     <div className="bg-transparent min-h-svh font-sans text-[#0A1C3A] pb-16">
@@ -684,14 +635,14 @@ export default function KontaktPage() {
             <div className="lg:col-span-6 space-y-4">
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner flex flex-col items-center justify-center relative">
                 
-                {/* Header Tag for Active Example */}
+                {/* Header Tag for Can Comparison */}
                 <div className="w-full flex items-center justify-between mb-3 px-2">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A1C3A] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[#E5B842]" />
-                    {designExamples[currentSlideIndex].name}
+                    Vorher / Nachher Vergleich
                   </span>
                   <span className="text-[10px] font-bold text-[#0A1C3A] bg-[#E5B842]/20 border border-[#E5B842]/50 px-2.5 py-0.5 rounded-full">
-                    {designExamples[currentSlideIndex].tag}
+                    Designbeispiel
                   </span>
                 </div>
 
@@ -703,12 +654,12 @@ export default function KontaktPage() {
                   {/* LAYER 1: BEFORE (Original Fontes Vitae Blue Can) - Right Side */}
                   <div className="absolute inset-0 flex items-center justify-center p-4">
                     <img
-                      src={designExamples[currentSlideIndex].beforeImage}
+                      src={ORIGINAL_CAN_IMAGE}
                       alt="Original Fontes Vitae Dose"
                       className="max-h-full max-w-full object-contain drop-shadow-md"
                     />
                     <span className="absolute bottom-3 right-3 bg-[#0A1C3A]/80 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md backdrop-blur-sm pointer-events-none">
-                      Original
+                      Original Dose
                     </span>
                   </div>
 
@@ -719,8 +670,8 @@ export default function KontaktPage() {
                   >
                     <div className="w-full h-full flex items-center justify-center p-4 bg-gradient-to-b from-slate-100 to-slate-200">
                       <img
-                        src={designExamples[currentSlideIndex].afterImage}
-                        alt={designExamples[currentSlideIndex].name}
+                        src={CUSTOM_CAN_IMAGE}
+                        alt="Individualisiertes Designbeispiel"
                         className="max-h-full max-w-full object-contain drop-shadow-xl"
                       />
                       <span className="absolute bottom-3 left-3 bg-[#E5B842] text-[#0A1C3A] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md pointer-events-none">
@@ -755,44 +706,6 @@ export default function KontaktPage() {
                     className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
                     aria-label="Vorher-Nachher Dosen-Vergleich Regler"
                   />
-                </div>
-
-                {/* SLIDER CONTROLS: PREV / NEXT & DOTS */}
-                <div className="w-full flex items-center justify-between pt-4 px-2">
-                  <button
-                    type="button"
-                    onClick={handlePrevSlide}
-                    aria-label="Vorheriges Designbeispiel"
-                    className="w-9 h-9 rounded-full bg-[#0A1C3A] text-white hover:bg-[#E5B842] hover:text-[#0A1C3A] flex items-center justify-center transition shadow-md"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-
-                  {/* PAGINATION DOTS */}
-                  <div className="flex items-center gap-2">
-                    {designExamples.map((ex, idx) => (
-                      <button
-                        key={ex.id}
-                        type="button"
-                        onClick={() => setCurrentSlideIndex(idx)}
-                        aria-label={`Gehe zu Beispiel ${idx + 1}`}
-                        className={`h-2.5 rounded-full transition-all duration-300 ${
-                          idx === currentSlideIndex
-                            ? "w-7 bg-[#E5B842]"
-                            : "w-2.5 bg-slate-300 hover:bg-slate-400"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleNextSlide}
-                    aria-label="Nächstes Designbeispiel"
-                    className="w-9 h-9 rounded-full bg-[#0A1C3A] text-white hover:bg-[#E5B842] hover:text-[#0A1C3A] flex items-center justify-center transition shadow-md"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
                 </div>
               </div>
             </div>
