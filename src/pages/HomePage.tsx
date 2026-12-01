@@ -1,8 +1,7 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
-import ProductCompareTable from "@/components/sections/product/ProductCompareTable";
+import BpaInfoSection from "@/components/sections/info/BpaInfoSection";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import WaterDropIntro from "@/components/loaders/WaterDropIntro";
@@ -11,7 +10,6 @@ import {
   Dumbbell,
   Droplets,
   ShieldCheck,
-  BookOpen,
   Trophy,
   Activity,
   Target,
@@ -32,7 +30,6 @@ import {
 
 const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357853-gezj3j94.png";
 const MIDDLE_SECTION_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357853-gezj3j94.png";
-const COMPARE_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357853-gezj3j94.png";
 
 interface EinsatzbereichCard {
   id: string;
@@ -403,104 +400,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 4) Vergleichskarten-Bereich für BPANI im Vergleich zu herkömmlichen BPA-Beschichtungen */}
-            <div className="space-y-8 pt-4">
-              <div className="flex items-center gap-4 text-center">
-                <div className="h-px bg-slate-300 flex-1" />
-                <h3 className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#0A1C3A] px-2">
-                  BESCHICHTUNGSTECHNOLOGIE IM VERGLEICH
-                </h3>
-                <div className="h-px bg-slate-300 flex-1" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Herkömmliche BPA-Beschichtung */}
-                <div className="bg-orange-50/60 rounded-2xl p-6 sm:p-8 border border-orange-200/90 shadow-sm flex flex-col justify-between space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-md font-black text-xl">
-                      !
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-black uppercase text-amber-900 tracking-tight">
-                        HERKÖMMLICHE BPA-BESCHICHTUNG
-                      </h4>
-                      <p className="text-xs text-amber-800/80 mt-0.5">Herkömmliche Standardbeschichtungen</p>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-3 text-xs sm:text-sm font-semibold text-slate-700">
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-orange-200 text-orange-800 flex items-center justify-center shrink-0 text-xs">✕</span>
-                      <span>BPA-basierte Epoxidharze</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-orange-200 text-orange-800 flex items-center justify-center shrink-0 text-xs">✕</span>
-                      <span>Potenzielle Stoffmigration</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-orange-200 text-orange-800 flex items-center justify-center shrink-0 text-xs">✕</span>
-                      <span>Regulatorische Einschränkungen</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Moderne BPANI-Beschichtung */}
-                <div className="bg-emerald-50/60 rounded-2xl p-6 sm:p-8 border border-emerald-300 shadow-sm flex flex-col justify-between space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                      <ShieldCheck className="w-7 h-7" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-black uppercase text-emerald-950 tracking-tight">
-                        MODERNE BPANI-BESCHICHTUNG
-                      </h4>
-                      <p className="text-xs text-emerald-800/80 mt-0.5">FONTES VITAE Qualitätsverpackung</p>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-3 text-xs sm:text-sm font-semibold text-slate-800">
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                      <span>Ohne absichtlichen BPA-Zusatz</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                      <span>Alternative Polymertechnologie</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                      <span>Funktionale Schutzbarriere</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                      <span>Korrosionsbeständigkeit</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Sie möchten mehr erfahren? Info-Bereich */}
-              <div className="mt-14 pt-10 border-t border-slate-200/80 max-w-3xl mx-auto text-center space-y-5">
-                <div className="inline-flex items-center justify-center size-12 bg-[#0A1C3A] text-white rounded-2xl shadow-sm">
-                  <BookOpen className="w-6 h-6 text-sky-400" />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#0A1C3A]">
-                  Sie möchten mehr erfahren?
-                </h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mx-auto">
-                  Entdecken Sie wissenschaftliche Studien, Forschungsergebnisse, Zertifikate und weiterführende Informationen über molekularen Wasserstoff und unsere Technologie.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to="/wissenschaft"
-                    className="inline-flex items-center justify-center gap-3 bg-[#0A1C3A] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
-                  >
-                    <BookOpen className="w-4 h-4 shrink-0 text-sky-400" />
-                    <span>WISSEN, STUDIEN &amp; ZERTIFIKATE ENTDECKEN →</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
+            {/* BPA Erklärung, BPANI Schutzbarriere & Vorteile im Vergleich */}
+            <BpaInfoSection />
           </div>
         </section>
       </div>
@@ -666,67 +567,7 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* 5. VORTEILE IM VERGLEICH */}
-      <div id="vergleich" data-webild-section="ProductCompareTable" data-webild-section-id="ProductCompareTable-1" data-section="product">
-        <section className="py-6 sm:py-8 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
-          <div className="max-w-7xl mx-auto">
-            <ProductCompareTable
-              media="image"
-              productImageSrc={COMPARE_PRODUCT_IMAGE_URL}
-              productImageAlt="FONTES VITAE H2 Dose"
-              title="IM VERGLEICH"
-              accent="VORTEILE"
-              benefitsLabel="Merkmale"
-              name="FONTES VITAE H2"
-              otherLabel="Herkömmliches Wasser"
-              shopUrl="https://shop.fontes-vitae.com"
-              shopButtonText="Zum Shop"
-              items={[
-                {
-                  title: "Min. 2.8 mg/L molekular gelöster Wasserstoff",
-                  ours: true,
-                  other: false
-                },
-                {
-                  title: "Gezieltes Abfangen schädlicher Radikale",
-                  ours: true,
-                  other: false
-                },
-                {
-                  title: "0 kcal & 0 g Zucker & 0 Zusatzstoffe",
-                  ours: true,
-                  other: false
-                },
-                {
-                  title: "BPA-freie Aluminiumdose",
-                  ours: true,
-                  other: false
-                },
-                {
-                  title: "Laborgeprüfte Reinheit & Qualität",
-                  ours: true,
-                  other: true
-                },
-                {
-                  title: "1 bis 2 Dosen täglich empfohlen",
-                  ours: true,
-                  other: false
-                }
-              ]}
-              model={{
-                ry: 20,
-                rz: 0,
-                scale: 0.5,
-                sm: {
-                  scale: 0.78
-                }
-              }}
-            />
-          </div>
-        </section>
-      </div>
-
-      {/* 6. EINSATZBEREICHE & ANWENDUNGSGEBIETE */}
+      {/* 4. EINSATZBEREICHE & ANWENDUNGSGEBIETE */}
       <div id="einsatzbereiche" data-webild-section="Einsatzbereiche" data-webild-section-id="Einsatzbereiche-1" data-section="einsatzbereiche">
         <section className="py-8 sm:py-10 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
           <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
