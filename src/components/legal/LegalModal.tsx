@@ -68,7 +68,7 @@ export default function LegalModal() {
 
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
                 <h3 className="font-bold text-[#0a192f] text-sm">Kontakt</h3>
-                <p>Telefon: 017660945171</p>
+                <p>Telefon: +4917660945171</p>
                 <p>E-Mail Allgemein: info@fontes-vitae.com</p>
                 <p>E-Mail Bestellungen: bestellung@fontes-vitae.com</p>
               </div>
