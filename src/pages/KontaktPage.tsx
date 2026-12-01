@@ -225,8 +225,8 @@ export default function KontaktPage() {
     },
     {
       id: "black-gold-exclusive",
-      title: "Exclusive Hospitality Edition",
-      subtitle: "Exklusive Veredelung für Gastronomie & Sport",
+      title: "Exclusive SPORT CAR Edition",
+      subtitle: "Exklusive Veredelung für AUTOSPORT",
       description: "Dunkle Matt-Optik mit feinen Farbakzenten. Verleiht Ihrer Marke einen unverwechselbaren High-End-Auftritt beim Endkunden.",
       image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png",
       tag: "High-End Finish",
