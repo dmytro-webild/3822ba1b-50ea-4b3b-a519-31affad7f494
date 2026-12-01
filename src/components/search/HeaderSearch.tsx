@@ -224,7 +224,7 @@ const SEARCH_DATABASE: SearchItem[] = [
       "distributor", "grosshandel", "großhandel", "b2b-vertrieb", "händler", "hotel partner",
       "fitness partner", "reseller", "lieferant", "kooperation", "wiederverkäufer", "b2b anfrage"
     ],
-    href: "/ueber-uns#b2b",
+    href: "/kontakt?tab=b2b",
     icon: Users,
   },
   {
