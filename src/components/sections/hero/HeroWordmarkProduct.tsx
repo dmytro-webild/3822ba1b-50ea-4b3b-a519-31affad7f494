@@ -280,7 +280,7 @@ const HeroWordmarkProduct = ({
             />
           </motion.div>
 
-          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles (mit dezenter Schwebeanimation & Info-Icon) */}
+          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles */}
           <div className="hidden md:block">
             {BUBBLES.map((bubble) => {
               const IconComponent = bubble.icon;
@@ -291,41 +291,47 @@ const HeroWordmarkProduct = ({
                   onClick={() => setActiveBubble(bubble)}
                   initial={reduce ? false : { opacity: 0, scale: 0.9 }}
                   animate={
-                    show(
-                      reduce
-                        ? { opacity: 1, scale: 1, y: 0 }
-                        : { opacity: 1, scale: 1, y: [0, -6, 0, 6, 0] }
-                    )
+                    reduce
+                      ? show({ opacity: 1, scale: 1, y: 0 })
+                      : show({
+                          opacity: 1,
+                          scale: 1,
+                          y: [0, -7, 0],
+                        })
                   }
-                  transition={{
-                    opacity: { duration: slow, ease, delay: 0.3 },
-                    scale: { duration: slow, ease, delay: 0.3 },
-                    y: {
-                      duration: bubble.floatDuration || 4,
-                      repeat: Infinity,
-                      repeatType: "mirror",
-                      ease: "easeInOut",
-                    },
-                  }}
+                  transition={
+                    reduce
+                      ? { opacity: { duration: slow, ease, delay: 0.3 }, scale: { duration: slow, ease, delay: 0.3 } }
+                      : {
+                          opacity: { duration: slow, ease, delay: 0.3 },
+                          scale: { duration: slow, ease, delay: 0.3 },
+                          y: {
+                            duration: bubble.floatDuration,
+                            repeat: Infinity,
+                            repeatType: "mirror",
+                            ease: "easeInOut",
+                          },
+                        }
+                  }
                   className={cn(
-                    "absolute z-20 backdrop-blur-md bg-white/90 border border-white/90 shadow-xl rounded-2xl px-3 md:px-5 lg:px-6 py-2.5 md:py-3.5 lg:py-4 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3.5 min-w-[170px] md:min-w-[210px] lg:min-w-[260px] xl:min-w-[280px] text-left group pr-8 md:pr-10 lg:pr-11",
+                    "absolute z-20 backdrop-blur-md bg-white/95 border border-white/90 shadow-xl rounded-2xl px-4 md:px-5 py-3 md:py-4 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-3 md:gap-4 min-w-[190px] md:min-w-[220px] lg:min-w-[250px] 2xl:min-w-[275px] 2xl:px-6 2xl:py-4.5 text-left group relative",
                     bubble.positionDesktop
                   )}
                 >
-                  <div className="w-8 h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
-                    <IconComponent className="w-4 h-4 md:w-5 md:h-5 lg:w-5 lg:h-5" />
+                  <div className="w-8 h-8 md:w-10 md:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
+                    <IconComponent className="w-4 h-4 md:w-5 md:h-5 2xl:w-5 2xl:h-5" />
                   </div>
-                  <div className="flex flex-col overflow-hidden min-w-0">
-                    <span className="font-extrabold text-xs md:text-sm lg:text-base uppercase tracking-tight text-[#0A1C3A] leading-tight truncate">
+                  <div className="flex flex-col overflow-hidden pr-3">
+                    <span className="font-extrabold text-xs md:text-sm 2xl:text-base uppercase tracking-tight text-[#0A1C3A] leading-tight">
                       {bubble.title}
                     </span>
-                    <span className="text-[10px] md:text-xs lg:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight truncate">
+                    <span className="text-[10px] md:text-xs 2xl:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight mt-0.5">
                       {bubble.subtitle}
                     </span>
                   </div>
-                  {/* Sichtbares Info-Icon (i) oben rechts */}
-                  <div className="absolute top-2 right-2.5 flex items-center justify-center text-sky-500 bg-sky-100/80 rounded-full p-1 shadow-xs group-hover:bg-sky-500 group-hover:text-white transition-colors">
-                    <Info className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+                  {/* Visible Info (i) Icon top right */}
+                  <div className="absolute top-2 right-2 flex items-center justify-center w-4 h-4 rounded-full bg-sky-500/15 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition">
+                    <Info className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                 </motion.button>
               );
@@ -333,8 +339,8 @@ const HeroWordmarkProduct = ({
           </div>
         </div>
 
-        {/* Mobile Smartphone Grid Layout (<768px): Kompakt, Textumbruch, Sichtbares Info-Icon, Dose nicht verdeckt */}
-        <div className="grid grid-cols-2 gap-2.5 w-full md:hidden mt-2">
+        {/* Mobile Smartphone Grid Layout (<768px): Compact, Touch-Friendly, Non-Overlapping */}
+        <div className="grid grid-cols-2 gap-2.5 w-full md:hidden mt-3 relative z-20">
           {BUBBLES.map((bubble) => {
             const IconComponent = bubble.icon;
             return (
@@ -342,22 +348,22 @@ const HeroWordmarkProduct = ({
                 key={`mobile-${bubble.id}`}
                 type="button"
                 onClick={() => setActiveBubble(bubble)}
-                className="relative backdrop-blur-md bg-white/95 border border-white/90 shadow-md rounded-xl p-2.5 pr-7 text-[#0A1C3A] active:bg-white flex items-center gap-2 text-left w-full overflow-hidden"
+                className="backdrop-blur-md bg-white/95 border border-slate-200 shadow-md rounded-xl p-2.5 text-[#0A1C3A] active:bg-white flex items-start gap-2 text-left w-full relative group"
               >
-                <div className="w-7 h-7 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0 mt-0.5">
                   <IconComponent className="w-3.5 h-3.5" />
                 </div>
-                <div className="flex flex-col overflow-hidden min-w-0 pr-1">
+                <div className="flex flex-col min-w-0 pr-4">
                   <span className="font-extrabold text-[11px] uppercase tracking-tight text-[#0A1C3A] leading-tight whitespace-normal break-words">
                     {bubble.title}
                   </span>
-                  <span className="text-[9px] text-slate-500 font-semibold leading-tight whitespace-normal break-words mt-0.5">
+                  <span className="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5 whitespace-normal break-words">
                     {bubble.subtitle}
                   </span>
                 </div>
-                {/* Sichtbares Info-Icon (i) oben rechts */}
-                <div className="absolute top-1.5 right-1.5 flex items-center justify-center text-sky-500 bg-sky-100/90 rounded-full p-0.5">
-                  <Info className="w-3 h-3" />
+                {/* Visible Info (i) Icon top right on mobile */}
+                <div className="absolute top-2 right-2 flex items-center justify-center w-3.5 h-3.5 rounded-full bg-sky-500/15 text-sky-600">
+                  <Info className="w-2.5 h-2.5 stroke-[2.5]" />
                 </div>
               </button>
             );

@@ -65,16 +65,16 @@ export default function UeberUnsPage() {
         <div className="pt-3 flex flex-wrap justify-center gap-3">
           <a
             href="#b2b"
-            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-extrabold uppercase text-xs tracking-wider px-5 py-2.5 rounded-xl shadow-md transition transform hover:scale-105"
+            className="inline-flex items-center gap-2 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase text-xs tracking-wider px-5 py-3 rounded-xl shadow-lg transition transform hover:scale-105"
           >
-            <Users className="w-4 h-4 text-sky-400" />
+            <Users className="w-4 h-4" />
             <span>B2B Partner werden</span>
           </a>
           <a
             href="#zertifikate"
-            className="inline-flex items-center gap-2 bg-white/80 hover:bg-white text-[#0A1C3A] font-bold uppercase text-xs tracking-wider px-5 py-2.5 rounded-xl border border-slate-300 shadow-xs transition"
+            className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-xl border border-white/20 backdrop-blur-md transition"
           >
-            <ShieldCheck className="w-4 h-4 text-sky-600" />
+            <ShieldCheck className="w-4 h-4 text-sky-400" />
             <span>Zertifikate &amp; Laboranalysen</span>
           </a>
         </div>
