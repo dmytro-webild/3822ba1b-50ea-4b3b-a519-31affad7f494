@@ -252,7 +252,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Fruchtig-Würziger Charakter",
     categoryBadge: "96 % Apfel & 4 % Ingwer",
     description:
-      "96 % kaltgepresster Apfelsaft kombiniert mit 4 % frischem, kaltgepresstem Ingwersaft. Ausgeprägt fruchtig-würziger Charakter, der milde Apfelsüße mit belebender Ingwerschärfe harmonisch vereint.",
+      "96 % kaltgepresster Apfelsaft aus den eigenen Obstgärten des Herstellers vereinen sich mit 4 % natürlichem, kaltgepresstem Ingwersaft. Die angenehme Apfelsüße wird durch die charakteristische Schärfe des Ingwers ergänzt. Ohne Wasserzusatz, zugesetzten Zucker, künstliche Aromen oder Konservierungsstoffe. Ein außergewöhnliches Geschmackserlebnis mit einer unverwechselbaren würzigen Note.",
     colorTheme: {
       bg: "bg-orange-900/10 hover:bg-orange-900/15",
       border: "border-orange-300/40",
