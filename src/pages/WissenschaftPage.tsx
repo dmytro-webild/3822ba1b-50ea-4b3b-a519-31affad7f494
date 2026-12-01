@@ -93,15 +93,8 @@ export default function WissenschaftPage() {
       <HeaderBanner
         title="WISSENSCHAFT, STUDIEN & ZERTIFIKATE"
         subtitle="Entdecken Sie verständlich aufbereitete Studien, aktuelle Forschungsergebnisse sowie transparente Prüfberichte und Zertifikate rund um molekularen Wasserstoff."
-        badge="Wissenschaftliche Evidenz & Zertifikate"
       >
         <div className="pt-2 flex flex-wrap justify-center gap-3">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-xs font-bold text-sky-300 hover:text-white transition uppercase tracking-wider bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/20 backdrop-blur-md"
-          >
-            <ArrowLeft className="w-4 h-4" /> Zurück zur Startseite
-          </Link>
           <a
             href="#zertifikate"
             className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-600/40 hover:bg-sky-600/60 px-4 py-2 rounded-full border border-sky-400/40 backdrop-blur-md"

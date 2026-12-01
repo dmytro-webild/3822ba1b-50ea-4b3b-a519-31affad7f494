@@ -77,7 +77,7 @@ function MobileBackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-20 left-4 z-40 bg-[#0A1C3A]/90 backdrop-blur-md text-white p-3 rounded-full shadow-2xl border border-slate-300/40 hover:bg-[#0A1C3A] transition transform active:scale-90 lg:hidden flex items-center justify-center"
+      className="fixed bottom-20 right-4 z-30 bg-[#0A1C3A]/90 backdrop-blur-md text-white p-3 rounded-full shadow-2xl border border-slate-300/40 hover:bg-[#0A1C3A] transition transform active:scale-90 lg:hidden flex items-center justify-center cursor-pointer"
       aria-label="Nach oben scrollen"
     >
       <ArrowUp className="w-5 h-5 text-sky-400" />
@@ -167,7 +167,7 @@ function LayoutContent() {
       <LegalModal />
       <VideoModal />
 
-      <footer data-webild-section="Footer" data-section="footer" className="relative z-10 bg-[#0A1C3A] text-white pt-12 pb-8 border-t border-slate-800 font-sans">
+      <footer data-webild-section="Footer" data-section="footer" className="relative z-10 bg-[#0A1C3A] text-white pt-12 pb-28 lg:pb-10 border-t border-slate-800 font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
           {/* Brand & Logo */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-3">
