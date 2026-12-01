@@ -1,5 +1,3 @@
-import { useState, type FormEvent } from "react";
-import { sendToOwner } from "@/lib/sendToOwner";
 import { Link as RouterLink } from "react-router-dom";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
 import { useCart } from "@/context/CartContext";
@@ -9,8 +7,6 @@ import {
   Sparkles,
   Building2,
   Users,
-  CheckCircle2,
-  Send,
   Building,
   Heart,
   Globe2,
@@ -19,33 +15,6 @@ import {
 
 export default function UeberUnsPage() {
   const { openLegalModal } = useCart();
-  const [b2bSubmitted, setB2bSubmitted] = useState(false);
-  
-  const [b2bFormData, setB2bFormData] = useState({
-    company: "",
-    contactPerson: "",
-    email: "",
-    phone: "",
-    category: "Getränke-Großhandel",
-    message: ""
-  });
-
-  const handleB2bSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    sendToOwner(
-      {
-        firma: b2bFormData.company,
-        ansprechpartner: b2bFormData.contactPerson,
-        email: b2bFormData.email,
-        telefon: b2bFormData.phone,
-        kategorie: b2bFormData.category,
-        message: b2bFormData.message,
-      },
-      "B2B Partnerantrag",
-    )
-      .then(() => setB2bSubmitted(true))
-      .catch(() => window.alert("Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@fontes-vitae.com."));
-  };
 
   return (
     <div className="bg-transparent min-h-screen text-[#0A1C3A] font-sans pb-24">
@@ -56,13 +25,13 @@ export default function UeberUnsPage() {
         badge="Vertriebspartner DACH & Familienunternehmen"
       >
         <div className="pt-3 flex flex-wrap justify-center gap-3">
-          <a
-            href="#b2b"
+          <RouterLink
+            to="/kontakt?tab=b2b#form"
             className="inline-flex items-center gap-2 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase text-xs tracking-wider px-5 py-3 rounded-xl shadow-lg transition transform hover:scale-105"
           >
             <Users className="w-4 h-4" />
-            <span>B2B Partner werden</span>
-          </a>
+            <span>Geschäftspartner werden</span>
+          </RouterLink>
           <RouterLink
             to="/wissenschaft#zertifikate"
             className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-xl border border-white/20 backdrop-blur-md transition"
@@ -229,13 +198,13 @@ export default function UeberUnsPage() {
                 Werden Sie B2B-Vertriebspartner von FONTES VITAE. Als spezialisierter Distributor (kein Eigenhersteller) beliefern wir Getränkehändler, Fitnessstudios, Biohacking-Zentren, Sportvereine, Premium-Hotels, Wellness-Resorts und den gehobenen Einzelhandel in Deutschland, Österreich und der Schweiz mit höchster Verlässlichkeit und erstklassigem Service.
               </p>
             </div>
-            <a
-              href="#b2b-form"
+            <RouterLink
+              to="/kontakt?tab=b2b#form"
               className="shrink-0 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase px-6 py-3.5 rounded-xl text-xs tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform hover:scale-105"
             >
-              <Send className="w-4 h-4 text-[#0A1C3A]" />
+              <Users className="w-4 h-4 text-[#0A1C3A]" />
               <span>Jetzt Partner werden</span>
-            </a>
+            </RouterLink>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -270,13 +239,13 @@ export default function UeberUnsPage() {
               Partner-Netzwerk in der DACH-Region
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <a
-                href="#b2b-form"
+              <RouterLink
+                to="/kontakt?tab=b2b#form"
                 className="bg-white/5 border border-dashed border-sky-400/50 p-6 rounded-2xl text-center space-y-1 hover:bg-white/10 transition block"
               >
                 <span className="text-xs font-black text-sky-400 uppercase block">„Ihr Logo könnte als Erstes hier stehen“</span>
                 <span className="text-[11px] text-slate-400">Erster Partner in Ihrer Region werden →</span>
-              </a>
+              </RouterLink>
               <div className="bg-white/5 border border-white/10 p-6 rounded-2xl text-center space-y-1">
                 <span className="text-xs font-bold text-slate-300 uppercase block">Fitness &amp; Sport Club Partner</span>
                 <span className="text-[11px] text-slate-400">Jetzt anfragen &amp; Exklusivität sichern</span>
@@ -288,128 +257,23 @@ export default function UeberUnsPage() {
             </div>
           </div>
 
-          {/* B2B Contact Form */}
-          <div id="b2b-form" className="bg-white text-[#0A1C3A] rounded-2xl p-6 sm:p-10 space-y-6 shadow-xl scroll-mt-24">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-sky-600" />
-                <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">
-                  Geschäftliche Anfrage senden (B2B-Partner werden)
-                </h3>
-              </div>
-              <p className="text-xs text-slate-600">
-                Füllen Sie das Formular aus. Unser B2B-Vertriebsteam meldet sich innerhalb von 24 Stunden persönlich bei Ihnen.
-              </p>
+          {/* B2B Contact CTA Box */}
+          <div className="bg-white/10 border border-white/20 rounded-2xl p-8 sm:p-10 text-center space-y-4 backdrop-blur-sm">
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white">
+              Geschäftspartner werden
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto font-light leading-relaxed">
+              Stellen Sie Ihre Anfrage als Gewerbekunde, Großhändler oder für individuelles Dosenbranding direkt über unser B2B-Kontaktformular auf der Kontakt-Seite.
+            </p>
+            <div className="pt-2">
+              <RouterLink
+                to="/kontakt?tab=b2b#form"
+                className="inline-flex items-center gap-2 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase text-xs tracking-widest px-8 py-4 rounded-xl shadow-xl transition transform hover:scale-105"
+              >
+                <Users className="w-4 h-4" />
+                <span>Geschäftspartner werden →</span>
+              </RouterLink>
             </div>
-
-            {b2bSubmitted ? (
-              <div className="bg-emerald-50 border border-emerald-300 p-6 rounded-xl space-y-3 text-center">
-                <div className="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center mx-auto shadow-md">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <h4 className="text-lg font-bold text-emerald-900 uppercase">Vielen Dank für Ihre B2B-Anfrage!</h4>
-                <p className="text-xs text-emerald-800 leading-relaxed max-w-md mx-auto">
-                  Ihre Anfrage wurde erfolgreich an unser Vertriebsteam für Deutschland, Österreich und die Schweiz übermittelt. Wir setzen uns in Kürze persönlich mit Ihnen in Verbindung.
-                </p>
-                <button
-                  onClick={() => setB2bSubmitted(false)}
-                  className="text-xs font-bold text-emerald-900 underline pt-2 hover:text-emerald-700"
-                >
-                  Weitere Anfrage senden
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleB2bSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">Firmenname *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="z.B. BioHealth Fitness GmbH"
-                      value={b2bFormData.company}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, company: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">Ansprechpartner *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Max Mustermann"
-                      value={b2bFormData.contactPerson}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, contactPerson: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">E-Mail-Adresse *</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="b2b@unternehmen.de"
-                      value={b2bFormData.email}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, email: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">Telefonnummer *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+49 176 60945171"
-                      value={b2bFormData.phone}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, phone: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">Branche / Bereich</label>
-                    <select
-                      value={b2bFormData.category}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, category: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                    >
-                      <option value="Getränke-Großhandel">Getränke-Großhandel</option>
-                      <option value="Fitnessstudio / Biohacking">Fitnessstudio / Biohacking</option>
-                      <option value="Sportverein / Athleten">Sportverein / Athleten</option>
-                      <option value="Hotel / Spa / Gastronomie">Hotel / Spa / Gastronomie</option>
-                      <option value="Einzelhandel / Reformhaus">Einzelhandel / Reformhaus</option>
-                      <option value="Sonstiges Unternehmen">Sonstiges Unternehmen</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#0A1C3A] uppercase mb-1">Ihre Nachricht oder Produktanfrage</label>
-                  <textarea
-                    rows={3}
-                    placeholder="Beschreiben Sie Ihre gewünschten Mengen oder Fragen..."
-                    value={b2bFormData.message}
-                    onChange={(e) => setB2bFormData({ ...b2bFormData, message: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                  />
-                </div>
-
-                <div className="pt-2 flex flex-wrap justify-between items-center gap-4">
-                  <div className="text-[11px] text-slate-500">
-                    Direkte Anfragen: <span className="font-bold text-[#0A1C3A]">info@fontes-vitae.com</span> | Tel: <span className="font-bold text-[#0A1C3A]">017660945171</span>
-                  </div>
-                  <button
-                    type="submit"
-                    className="bg-[#0A1C3A] hover:bg-[#12284c] text-white font-extrabold uppercase px-8 py-3.5 rounded-xl text-xs tracking-wider flex items-center gap-2 shadow-lg transition transform hover:scale-105"
-                  >
-                    <Send className="w-4 h-4 text-sky-400" />
-                    <span>B2B-Anfrage absenden</span>
-                  </button>
-                </div>
-              </form>
-            )}
           </div>
         </div>
 
