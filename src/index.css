@@ -5,6 +5,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 @theme {
@@ -13,6 +14,7 @@ html {
 
 /* webild:theme-ai */
 :root {
+  color-scheme: light;
   --primary-cta: #0a1c3a;
   --primary-cta-text: #ffffff;
   --secondary-cta: #0a1c3a;
@@ -127,6 +129,7 @@ html {
 
   body {
     margin: 0;
+    color-scheme: light;
     background-color: #ffffff;
     background-image: url("https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795142711130-drighgg1.png");
     background-attachment: fixed;
@@ -145,6 +148,8 @@ html {
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
+    color: #0a1c3a;
+    forced-color-adjust: none;
   }
 }
 

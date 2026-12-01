@@ -235,11 +235,11 @@ const HeroWordmarkProduct = ({
         )}
       </div>
 
-      {/* Main Container with 6 Orbiting Glassmorphism Bubbles & 2D Floating Can */}
+      {/* Main Container with 6 Orbiting Glassmorphism Bubbles & 2D Static Can (floating deactivated) */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 w-full flex flex-col items-center gap-4 mt-2 md:mt-3">
         <div className="relative w-full max-w-4xl flex items-center justify-center py-2 sm:py-4 min-h-[340px] sm:min-h-[380px]">
-          {/* Thin connecting lines SVG overlay */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true">
+          {/* Thin connecting lines SVG overlay (hidden on small screens to prevent overlap) */}
+          <svg className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true">
             {BUBBLES.map((b) => (
               <g key={`line-${b.id}`}>
                 <line
@@ -263,72 +263,83 @@ const HeroWordmarkProduct = ({
             ))}
           </svg>
 
-          {/* Floating Can */}
+          {/* Static Can (Schwebeanimation vollständig deaktiviert) */}
           <motion.div
             initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-            animate={show(
-              reduce
-                ? { opacity: 1, scale: 1 }
-                : {
-                    opacity: 1,
-                    scale: 1,
-                    y: [-8, 8, -8],
-                  }
-            )}
+            animate={show({ opacity: 1, scale: 1, y: 0 })}
             transition={{
               opacity: { duration: slow, ease, delay: 0.2 },
               scale: { duration: slow, ease, delay: 0.2 },
-              y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
             }}
             className="relative z-10 flex items-center justify-center my-4"
           >
             <img
               src={productImageSrc}
               alt={productImageAlt}
-              className="w-auto h-[300px] sm:h-[380px] md:h-[440px] lg:h-[480px] max-w-full object-contain filter drop-shadow-2xl"
+              className="w-auto h-[280px] sm:h-[360px] md:h-[440px] lg:h-[480px] max-w-full object-contain filter drop-shadow-2xl"
             />
           </motion.div>
 
-          {/* 6 Large Glassmorphism Bubbles Orbiting Main Can */}
+          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles */}
+          <div className="hidden md:block">
+            {BUBBLES.map((bubble) => {
+              const IconComponent = bubble.icon;
+              return (
+                <motion.button
+                  key={bubble.id}
+                  type="button"
+                  onClick={() => setActiveBubble(bubble)}
+                  initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                  animate={show({ opacity: 1, scale: 1, y: 0 })}
+                  transition={{
+                    opacity: { duration: slow, ease, delay: 0.3 },
+                    scale: { duration: slow, ease, delay: 0.3 },
+                  }}
+                  className={cn(
+                    "absolute z-20 backdrop-blur-md bg-white/90 border border-white/90 shadow-xl rounded-2xl px-3 md:px-5 py-2.5 md:py-3.5 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3.5 min-w-[170px] md:min-w-[210px] lg:min-w-[240px] text-left group",
+                    bubble.positionDesktop
+                  )}
+                >
+                  <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
+                    <IconComponent className="w-4 h-4 md:w-5 md:h-5" />
+                  </div>
+                  <div className="flex flex-col overflow-hidden">
+                    <span className="font-extrabold text-xs md:text-sm uppercase tracking-tight text-[#0A1C3A] leading-tight">
+                      {bubble.title}
+                    </span>
+                    <span className="text-[10px] md:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight">
+                      {bubble.subtitle}
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile Smartphone Grid Layout (<768px): Clean, Touch-Friendly, Non-Overlapping */}
+        <div className="grid grid-cols-2 gap-2.5 w-full md:hidden mt-2">
           {BUBBLES.map((bubble) => {
             const IconComponent = bubble.icon;
             return (
-              <motion.button
-                key={bubble.id}
+              <button
+                key={`mobile-${bubble.id}`}
                 type="button"
                 onClick={() => setActiveBubble(bubble)}
-                initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-                animate={show(
-                  reduce
-                    ? { opacity: 1, scale: 1 }
-                    : {
-                        opacity: 1,
-                        scale: 1,
-                        y: [-6, 6, -6],
-                      }
-                )}
-                transition={{
-                  opacity: { duration: slow, ease, delay: 0.3 },
-                  scale: { duration: slow, ease, delay: 0.3 },
-                  y: { duration: bubble.floatDuration, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className={cn(
-                  "absolute z-20 backdrop-blur-md bg-white/90 border border-white/90 shadow-xl rounded-2xl px-2.5 sm:px-4 md:px-5 py-2 sm:py-3 md:py-3.5 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-2 sm:gap-3.5 min-w-[130px] sm:min-w-[170px] md:min-w-[210px] lg:min-w-[240px] text-left group",
-                  bubble.positionDesktop
-                )}
+                className="backdrop-blur-md bg-white/90 border border-white/90 shadow-md rounded-xl p-2.5 text-[#0A1C3A] active:bg-white flex items-center gap-2 text-left w-full"
               >
-                <div className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
-                  <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="w-7 h-7 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0">
+                  <IconComponent className="w-3.5 h-3.5" />
                 </div>
-                <div className="flex flex-col overflow-hidden">
-                  <span className="font-extrabold text-[11px] sm:text-xs md:text-sm uppercase tracking-tight text-[#0A1C3A] leading-tight">
+                <div className="flex flex-col overflow-hidden min-w-0">
+                  <span className="font-extrabold text-[11px] uppercase tracking-tight text-[#0A1C3A] truncate leading-tight">
                     {bubble.title}
                   </span>
-                  <span className="text-[9px] sm:text-[10px] md:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight">
+                  <span className="text-[9px] text-slate-500 font-semibold truncate leading-tight">
                     {bubble.subtitle}
                   </span>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>

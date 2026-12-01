@@ -29,7 +29,9 @@ import {
   FlaskConical
 } from "lucide-react";
 
-const CAN_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796065098120-3invr65s.png";
+const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796065098120-3invr65s.png";
+const MIDDLE_SECTION_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796065098120-3invr65s.png";
+const COMPARE_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796065098120-3invr65s.png";
 
 interface EinsatzbereichCard {
   id: string;
@@ -201,7 +203,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroWordmarkProduct" data-webild-section-id="HeroWordmarkProduct-1" data-section="hero">
         <HeroWordmarkProduct
           media="image"
-          productImageSrc={CAN_IMAGE_URL}
+          productImageSrc={HERO_PRODUCT_IMAGE_URL}
           productImageAlt="FONTES VITAE H2 Wasserstoff Dose"
           brand=""
           title="H2 - HYDROGEN WATER"
@@ -348,7 +350,7 @@ export default function HomePage() {
                   <div className="relative flex items-center justify-center max-w-[320px] w-full">
                     <div className="relative z-10 w-36 sm:w-44 shrink-0 transform -rotate-3 hover:rotate-0 transition duration-500">
                       <img
-                        src={CAN_IMAGE_URL}
+                        src={MIDDLE_SECTION_PRODUCT_IMAGE_URL}
                         alt="FONTES VITAE H2 Dose Querschnitt"
                         className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
                       />
@@ -752,7 +754,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto">
             <ProductCompareTable
               media="image"
-              productImageSrc={CAN_IMAGE_URL}
+              productImageSrc={COMPARE_PRODUCT_IMAGE_URL}
               productImageAlt="FONTES VITAE H2 Dose"
               title="IM VERGLEICH"
               accent="VORTEILE"
