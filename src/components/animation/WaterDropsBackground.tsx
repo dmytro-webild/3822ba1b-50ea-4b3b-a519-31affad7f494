@@ -74,44 +74,43 @@ const JUICE_PALETTE: BubbleStyle[] = [
   },
 ];
 
-// Rich, varied bubble configurations for fluid ascending movement across screen width
+// Rich, subtle bubble configurations positioned exclusively in the left and right side margins
 const BUBBLE_CONFIGS: BubbleConfig[] = [
-  { id: 1, left: "3%", size: 14, duration: 8.5, delay: -1.2, sway1: 12, sway2: -16, opacity: 0.85, colorIndex: 0 },
-  { id: 2, left: "7%", size: 28, duration: 13.0, delay: -5.4, sway1: -18, sway2: 20, opacity: 0.9, colorIndex: 1 },
-  { id: 3, left: "11%", size: 42, duration: 17.5, delay: -9.8, sway1: 22, sway2: -15, opacity: 0.8, colorIndex: 2 },
-  { id: 4, left: "15%", size: 12, duration: 7.8, delay: -2.6, sway1: -10, sway2: 14, opacity: 0.85, colorIndex: 0 },
-  { id: 5, left: "19%", size: 22, duration: 11.2, delay: -7.1, sway1: 16, sway2: -22, opacity: 0.95, colorIndex: 1 },
-  { id: 6, left: "23%", size: 34, duration: 15.0, delay: -11.5, sway1: -20, sway2: 18, opacity: 0.85, colorIndex: 2 },
-  { id: 7, left: "27%", size: 16, duration: 9.2, delay: -3.8, sway1: 14, sway2: -12, opacity: 0.9, colorIndex: 0 },
-  { id: 8, left: "31%", size: 48, duration: 18.2, delay: -13.0, sway1: -24, sway2: 22, opacity: 0.8, colorIndex: 1 },
-  { id: 9, left: "35%", size: 10, duration: 7.5, delay: -0.9, sway1: 12, sway2: -14, opacity: 0.85, colorIndex: 2 },
-  { id: 10, left: "39%", size: 26, duration: 12.4, delay: -6.3, sway1: -16, sway2: 19, opacity: 0.9, colorIndex: 0 },
-  { id: 11, left: "43%", size: 18, duration: 10.0, delay: -4.5, sway1: 18, sway2: -15, opacity: 0.95, colorIndex: 1 },
-  { id: 12, left: "47%", size: 38, duration: 16.2, delay: -12.1, sway1: -22, sway2: 24, opacity: 0.85, colorIndex: 2 },
-  { id: 13, left: "51%", size: 14, duration: 8.8, delay: -2.1, sway1: 15, sway2: -18, opacity: 0.85, colorIndex: 0 },
-  { id: 14, left: "55%", size: 30, duration: 14.0, delay: -8.9, sway1: -19, sway2: 16, opacity: 0.9, colorIndex: 1 },
-  { id: 15, left: "59%", size: 20, duration: 10.8, delay: -5.7, sway1: 17, sway2: -20, opacity: 0.85, colorIndex: 2 },
-  { id: 16, left: "63%", size: 52, duration: 19.0, delay: -14.4, sway1: -25, sway2: 21, opacity: 0.8, colorIndex: 0 },
-  { id: 17, left: "67%", size: 12, duration: 7.6, delay: -1.7, sway1: 11, sway2: -13, opacity: 0.85, colorIndex: 1 },
-  { id: 18, left: "71%", size: 24, duration: 12.0, delay: -7.8, sway1: -18, sway2: 17, opacity: 0.95, colorIndex: 2 },
-  { id: 19, left: "75%", size: 16, duration: 9.5, delay: -4.2, sway1: 13, sway2: -16, opacity: 0.9, colorIndex: 0 },
-  { id: 20, left: "79%", size: 36, duration: 15.8, delay: -10.5, sway1: -21, sway2: 23, opacity: 0.85, colorIndex: 1 },
-  { id: 21, left: "83%", size: 10, duration: 7.2, delay: -0.5, sway1: 10, sway2: -12, opacity: 0.85, colorIndex: 2 },
-  { id: 22, left: "87%", size: 28, duration: 13.5, delay: -9.1, sway1: -17, sway2: 19, opacity: 0.9, colorIndex: 0 },
-  { id: 23, left: "91%", size: 44, duration: 17.8, delay: -13.8, sway1: 23, sway2: -20, opacity: 0.8, colorIndex: 1 },
-  { id: 24, left: "95%", size: 18, duration: 10.2, delay: -3.3, sway1: -15, sway2: 14, opacity: 0.85, colorIndex: 2 },
-  { id: 25, left: "5%", size: 20, duration: 11.5, delay: -8.2, sway1: 16, sway2: -17, opacity: 0.9, colorIndex: 0 },
-  { id: 26, left: "17%", size: 32, duration: 14.5, delay: -10.2, sway1: -21, sway2: 18, opacity: 0.85, colorIndex: 1 },
-  { id: 27, left: "29%", size: 14, duration: 8.2, delay: -5.0, sway1: 13, sway2: -15, opacity: 0.85, colorIndex: 2 },
-  { id: 28, left: "41%", size: 22, duration: 11.8, delay: -7.5, sway1: -17, sway2: 20, opacity: 0.95, colorIndex: 0 },
-  { id: 29, left: "53%", size: 40, duration: 16.8, delay: -12.6, sway1: 22, sway2: -24, opacity: 0.8, colorIndex: 1 },
-  { id: 30, left: "65%", size: 16, duration: 9.8, delay: -3.0, sway1: -14, sway2: 15, opacity: 0.9, colorIndex: 2 },
-  { id: 31, left: "77%", size: 26, duration: 12.8, delay: -8.7, sway1: 19, sway2: -18, opacity: 0.9, colorIndex: 0 },
-  { id: 32, left: "89%", size: 12, duration: 7.9, delay: -2.3, sway1: -12, sway2: 13, opacity: 0.85, colorIndex: 1 },
-  { id: 33, left: "13%", size: 24, duration: 12.2, delay: -6.8, sway1: 17, sway2: -19, opacity: 0.95, colorIndex: 2 },
-  { id: 34, left: "37%", size: 16, duration: 9.0, delay: -1.5, sway1: -15, sway2: 16, opacity: 0.85, colorIndex: 0 },
-  { id: 35, left: "61%", size: 34, duration: 15.2, delay: -11.0, sway1: 20, sway2: -22, opacity: 0.85, colorIndex: 1 },
-  { id: 36, left: "85%", size: 20, duration: 10.6, delay: -4.8, sway1: -16, sway2: 17, opacity: 0.9, colorIndex: 2 },
+  // Left Side Margin Bubbles (1.5% - 16.0%)
+  { id: 1, left: "1.5%", size: 8, duration: 11.5, delay: -1.2, sway1: 6, sway2: -8, opacity: 0.75, colorIndex: 0 },
+  { id: 2, left: "3.5%", size: 14, duration: 15.0, delay: -6.4, sway1: -8, sway2: 10, opacity: 0.80, colorIndex: 1 },
+  { id: 3, left: "5.5%", size: 10, duration: 13.2, delay: -3.8, sway1: 7, sway2: -6, opacity: 0.70, colorIndex: 2 },
+  { id: 4, left: "7.5%", size: 18, duration: 18.5, delay: -11.0, sway1: -10, sway2: 8, opacity: 0.75, colorIndex: 0 },
+  { id: 5, left: "9.5%", size: 12, duration: 14.0, delay: -7.5, sway1: 8, sway2: -10, opacity: 0.85, colorIndex: 1 },
+  { id: 6, left: "11.5%", size: 7, duration: 10.5, delay: -2.1, sway1: -6, sway2: 7, opacity: 0.70, colorIndex: 2 },
+  { id: 7, left: "13.5%", size: 16, duration: 17.0, delay: -9.6, sway1: 9, sway2: -9, opacity: 0.80, colorIndex: 0 },
+  { id: 8, left: "15.0%", size: 9, duration: 12.0, delay: -4.5, sway1: -7, sway2: 8, opacity: 0.75, colorIndex: 1 },
+  { id: 9, left: "2.0%", size: 13, duration: 14.5, delay: -8.2, sway1: 8, sway2: -7, opacity: 0.80, colorIndex: 2 },
+  { id: 10, left: "4.5%", size: 9, duration: 11.0, delay: -3.0, sway1: -6, sway2: 9, opacity: 0.70, colorIndex: 0 },
+  { id: 11, left: "6.5%", size: 15, duration: 16.5, delay: -12.4, sway1: 9, sway2: -8, opacity: 0.85, colorIndex: 1 },
+  { id: 12, left: "8.5%", size: 11, duration: 13.8, delay: -5.9, sway1: -8, sway2: 6, opacity: 0.75, colorIndex: 2 },
+  { id: 13, left: "10.5%", size: 20, duration: 20.0, delay: -15.1, sway1: 10, sway2: -10, opacity: 0.75, colorIndex: 0 },
+  { id: 14, left: "12.5%", size: 8, duration: 11.2, delay: -1.8, sway1: -5, sway2: 7, opacity: 0.70, colorIndex: 1 },
+  { id: 15, left: "14.5%", size: 14, duration: 15.8, delay: -10.3, sway1: 7, sway2: -9, opacity: 0.80, colorIndex: 2 },
+  { id: 16, left: "16.0%", size: 10, duration: 12.5, delay: -6.0, sway1: -6, sway2: 8, opacity: 0.75, colorIndex: 0 },
+
+  // Right Side Margin Bubbles (84.0% - 98.5%)
+  { id: 17, left: "84.0%", size: 10, duration: 12.8, delay: -4.2, sway1: 6, sway2: -7, opacity: 0.75, colorIndex: 1 },
+  { id: 18, left: "85.5%", size: 16, duration: 17.2, delay: -11.4, sway1: -9, sway2: 8, opacity: 0.80, colorIndex: 2 },
+  { id: 19, left: "87.0%", size: 8, duration: 11.0, delay: -2.8, sway1: 5, sway2: -6, opacity: 0.70, colorIndex: 0 },
+  { id: 20, left: "88.5%", size: 14, duration: 15.2, delay: -8.7, sway1: -8, sway2: 10, opacity: 0.85, colorIndex: 1 },
+  { id: 21, left: "90.0%", size: 12, duration: 13.5, delay: -5.1, sway1: 7, sway2: -8, opacity: 0.75, colorIndex: 2 },
+  { id: 22, left: "91.5%", size: 18, duration: 19.0, delay: -14.0, sway1: -10, sway2: 9, opacity: 0.80, colorIndex: 0 },
+  { id: 23, left: "93.0%", size: 7, duration: 10.2, delay: -1.5, sway1: 6, sway2: -5, opacity: 0.70, colorIndex: 1 },
+  { id: 24, left: "94.5%", size: 15, duration: 16.0, delay: -9.9, sway1: -8, sway2: 8, opacity: 0.85, colorIndex: 2 },
+  { id: 25, left: "96.0%", size: 9, duration: 12.2, delay: -3.5, sway1: 7, sway2: -7, opacity: 0.75, colorIndex: 0 },
+  { id: 26, left: "97.5%", size: 13, duration: 14.8, delay: -7.8, sway1: -7, sway2: 9, opacity: 0.80, colorIndex: 1 },
+  { id: 27, left: "86.5%", size: 11, duration: 13.0, delay: -6.2, sway1: 8, sway2: -8, opacity: 0.75, colorIndex: 2 },
+  { id: 28, left: "89.5%", size: 19, duration: 19.5, delay: -13.6, sway1: -10, sway2: 10, opacity: 0.80, colorIndex: 0 },
+  { id: 29, left: "92.5%", size: 8, duration: 11.8, delay: -4.0, sway1: 6, sway2: -6, opacity: 0.70, colorIndex: 1 },
+  { id: 30, left: "95.0%", size: 14, duration: 15.5, delay: -10.8, sway1: -8, sway2: 8, opacity: 0.85, colorIndex: 2 },
+  { id: 31, left: "97.0%", size: 10, duration: 12.4, delay: -2.5, sway1: 5, sway2: -7, opacity: 0.75, colorIndex: 0 },
+  { id: 32, left: "98.5%", size: 16, duration: 17.8, delay: -12.1, sway1: -9, sway2: 9, opacity: 0.80, colorIndex: 1 },
 ];
 
 export default function WaterDropsBackground() {
@@ -124,7 +123,7 @@ export default function WaterDropsBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      className="fixed top-[72px] sm:top-[80px] lg:top-[88px] bottom-0 inset-x-0 pointer-events-none z-0 overflow-hidden"
     >
       {BUBBLE_CONFIGS.map((b) => {
         const styleConfig = palette[b.colorIndex];
@@ -138,7 +137,7 @@ export default function WaterDropsBackground() {
                 width: `${b.size}px`,
                 height: `${b.size}px`,
                 left: b.left,
-                bottom: "-60px",
+                bottom: "-25px",
                 background: styleConfig.gradient,
                 boxShadow: styleConfig.boxShadow,
                 animationDuration: `${b.duration}s`,
@@ -152,12 +151,12 @@ export default function WaterDropsBackground() {
             {/* Primary specular highlight spot (Lichtreflexion oben links) */}
             <span
               aria-hidden="true"
-              className="absolute top-[12%] left-[16%] w-[32%] h-[32%] bg-white/95 rounded-full blur-[0.3px] pointer-events-none transform -rotate-45"
+              className="absolute top-[12%] left-[16%] w-[32%] h-[32%] bg-white/95 rounded-full blur-[0.2px] pointer-events-none transform -rotate-45"
             />
             {/* Secondary rim highlight spot (Lichtreflexion unten rechts) */}
             <span
               aria-hidden="true"
-              className="absolute bottom-[14%] right-[16%] w-[20%] h-[20%] bg-white/45 rounded-full blur-[0.3px] pointer-events-none"
+              className="absolute bottom-[14%] right-[16%] w-[20%] h-[20%] bg-white/45 rounded-full blur-[0.2px] pointer-events-none"
             />
           </div>
         );
