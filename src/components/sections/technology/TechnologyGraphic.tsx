@@ -103,7 +103,7 @@ export default function TechnologyGraphic({
           </div>
 
           <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Fahren Sie mit der Maus über die Grafik oder tippen Sie darauf, um das Verhalten der H₂-Moleküle an der Schutzschicht zu beobachten.
+            Fahren Sie mit der Maus über die Grafik, wie sich die H2 Moleküle innerhalb der Polymer-Schutzschicht bewegen. Jeder Button enthält zusätzliche Informationen über den Aufbau unserer Dose. 
           </p>
 
           {/* Layer Selection Buttons */}
