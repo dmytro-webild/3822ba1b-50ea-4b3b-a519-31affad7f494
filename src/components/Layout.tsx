@@ -134,10 +134,6 @@ function LayoutContent() {
               href: "/feedback-faq"
             },
             {
-              name: "SHOP",
-              href: "https://shop.fontes-vitae.com"
-            },
-            {
               name: "Kontakt",
               href: "/kontakt"
             }
