@@ -125,7 +125,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Intensiv & Belebend",
     categoryBadge: "30 % Himbeersaft & 70 % Quellwasser",
     description:
-      "30 % natürlicher Himbeersaft, harmonisch kombiniert mit 70 % reinem Quellwasser und leicht kohlensäurehaltig. Leicht, erfrischend und voll von unverfälschtem Sommerbeeren-Aroma.",
+      "Eine erfrischende Kombination aus 30 % natürlichem Himbeersaft und 70 % Quellwasser. Die feinperlige Kohlensäure unterstreicht das intensive Himbeeraroma und sorgt für einen angenehm spritzigen Genuss. Ohne Zuckerzusatz, künstliche Aromen, Farbstoffe oder Konservierungsstoffe. Besonders erfrischend, wenn es gekühlt serviert wird.",
     colorTheme: {
       bg: "bg-rose-900/10 hover:bg-rose-900/15",
       border: "border-rose-300/40",
