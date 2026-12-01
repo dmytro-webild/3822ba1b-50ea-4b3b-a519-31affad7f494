@@ -179,10 +179,10 @@ const HeroWordmarkProduct = ({
         }
         transition={
           reduce
-            ? { opacity: { duration: slow, ease, delay: 0.3 }, scale: { duration: slow, ease, delay: 0.3 } }
+            ? { opacity: { duration: slow, ease, delay: 0 }, scale: { duration: slow, ease, delay: 0 } }
             : {
-                opacity: { duration: slow, ease, delay: 0.3 },
-                scale: { duration: slow, ease, delay: 0.3 },
+                opacity: { duration: slow, ease, delay: 0 },
+                scale: { duration: slow, ease, delay: 0 },
                 y: {
                   duration: bubble.floatDuration,
                   repeat: Infinity,
@@ -336,8 +336,8 @@ const HeroWordmarkProduct = ({
               initial={reduce ? false : { opacity: 0, scale: 0.95 }}
               animate={show({ opacity: 1, scale: 1, y: 0 })}
               transition={{
-                opacity: { duration: slow, ease, delay: 0.2 },
-                scale: { duration: slow, ease, delay: 0.2 },
+                opacity: { duration: slow, ease, delay: 0 },
+                scale: { duration: slow, ease, delay: 0 },
               }}
               className="relative z-10 flex items-center justify-center px-1 sm:px-2 shrink-0"
             >

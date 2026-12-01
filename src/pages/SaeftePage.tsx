@@ -672,8 +672,8 @@ export default function SaeftePage() {
           y: [0, -4, 0],
         }}
         transition={{
-          opacity: { duration: 0.5, delay: 0.3 },
-          scale: { duration: 0.5, delay: 0.3 },
+          opacity: { duration: 0.5, delay: 0 },
+          scale: { duration: 0.5, delay: 0 },
           y: {
             duration: bubble.floatDuration,
             repeat: Infinity,
@@ -682,17 +682,17 @@ export default function SaeftePage() {
           },
         }}
         className={cn(
-          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3 lg:p-4 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3 lg:gap-4 w-full h-auto min-w-[115px] min-[360px]:min-w-[130px] xs:min-w-[155px] sm:min-w-[210px] max-w-[140px] min-[360px]:max-w-[155px] xs:max-w-[185px] sm:max-w-[240px] md:max-w-[285px] lg:max-w-[320px] group",
+          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3.5 md:p-4 lg:p-5 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3.5 lg:gap-4.5 w-full h-auto min-w-[125px] min-[360px]:min-w-[140px] xs:min-w-[160px] sm:min-w-[210px] max-w-[145px] min-[360px]:max-w-[160px] xs:max-w-[190px] sm:max-w-[260px] md:max-w-[310px] lg:max-w-[360px] xl:max-w-[390px] group z-20 pointer-events-auto",
           alignment === "left" ? "text-right flex-row-reverse self-end" : "text-left flex-row self-start"
         )}
       >
-        <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors shadow-xs">
-          <IconComponent className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4.5 sm:h-4.5 lg:w-5.5 lg:h-5.5" />
+        <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors shadow-xs">
+          <IconComponent className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 lg:w-6 lg:h-6" />
         </div>
         <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
           <span
             className={cn(
-              "font-extrabold text-[8.5px] min-[360px]:text-[9.5px] xs:text-[11px] sm:text-xs lg:text-sm uppercase tracking-tight text-[#0A1C3A] leading-[1.2] whitespace-normal break-normal hyphens-none",
+              "font-black text-[9px] min-[360px]:text-[10px] xs:text-[11px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight text-[#0A1C3A] leading-snug whitespace-normal break-words",
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
@@ -700,7 +700,7 @@ export default function SaeftePage() {
           </span>
           <span
             className={cn(
-              "text-[7px] min-[360px]:text-[8px] xs:text-[9px] sm:text-[10px] lg:text-xs text-amber-950/70 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-[1.2] mt-0.5 whitespace-normal break-normal hyphens-none",
+              "text-[7.5px] min-[360px]:text-[8.5px] xs:text-[9.5px] sm:text-[11px] md:text-xs lg:text-sm text-slate-700 font-medium group-hover:text-[#0A1C3A] transition-colors leading-snug mt-0.5 whitespace-normal break-words",
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
@@ -710,11 +710,11 @@ export default function SaeftePage() {
         {/* Visible Info (i) Icon top corner */}
         <div
           className={cn(
-            "absolute -top-1 flex items-center justify-center w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/50 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500 transition-all shadow-xs",
-            alignment === "left" ? "-left-1 xs:-left-1.5 sm:-left-2" : "-right-1 xs:-right-1.5 sm:-right-2"
+            "absolute -top-1.5 flex items-center justify-center w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-5.5 sm:h-5.5 lg:w-6.5 lg:h-6.5 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/60 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500 transition-all shadow-xs z-30 cursor-pointer pointer-events-auto",
+            alignment === "left" ? "-left-1.5 xs:-left-2 sm:-left-2.5" : "-right-1.5 xs:-right-2 sm:-right-2.5"
           )}
         >
-          <Info className="w-2 h-2 xs:w-2.5 xs:h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 stroke-[2.5]" />
+          <Info className="w-2.5 h-2.5 xs:w-3 xs:h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4 stroke-[2.5]" />
         </div>
       </motion.button>
     );
@@ -797,9 +797,9 @@ export default function SaeftePage() {
               </svg>
 
               {/* Symmetrical 3-Column Layout: Left Bubbles | Product Cans Center | Right Bubbles */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 xs:gap-2 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-0.5 sm:px-2">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0.5 min-[360px]:gap-1 xs:gap-1.5 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-0.5 sm:px-2">
                 {/* 3 Left Bubbles */}
-                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-2 xs:-mr-3.5 sm:mr-0 z-20">
+                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-5 min-[360px]:-mr-7 xs:-mr-10 sm:mr-0 z-20">
                   {LEFT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "left"))}
                 </div>
 
@@ -807,8 +807,8 @@ export default function SaeftePage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                  className="relative z-10 flex items-center justify-center px-0.5 sm:px-2 shrink-0"
+                  transition={{ duration: 0.5, delay: 0 }}
+                  className="relative z-10 flex items-center justify-center px-0.5 sm:px-2 shrink-0 pointer-events-none"
                 >
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
@@ -818,7 +818,7 @@ export default function SaeftePage() {
                 </motion.div>
 
                 {/* 3 Right Bubbles */}
-                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-2 xs:-ml-3.5 sm:ml-0 z-20">
+                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-5 min-[360px]:-ml-7 xs:-ml-10 sm:ml-0 z-20">
                   {RIGHT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "right"))}
                 </div>
               </div>
