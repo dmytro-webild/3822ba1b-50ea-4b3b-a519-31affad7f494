@@ -860,9 +860,9 @@ export default function SaeftePage() {
       <section id="saefte-detail" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
         
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
+          <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
             Unsere Premium-Säfte im Detail
-          </h2>
+          </h3>
           <p className="text-slate-800 text-sm sm:text-base font-medium mt-2">
             Entdecke unsere sechs Premium-Säfte – natürlich, fruchtig und voller erstklassigem Geschmack.
           </p>
