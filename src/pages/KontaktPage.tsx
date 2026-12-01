@@ -783,7 +783,7 @@ Wir sind erreichbar von Montag bis Freitag:
 
               <div className="text-xs sm:text-sm font-semibold text-slate-700 leading-snug space-y-0.5">
                 <p className="font-extrabold text-[#0A1C3A] text-base">FONTES VITAE</p>
-                <p>Industriestr. 25 A</p>
+                <p>Industriestr. 23 A</p>
                 <p>61449 Steinbach Taunus</p>
                 <p>Deutschland</p>
               </div>
