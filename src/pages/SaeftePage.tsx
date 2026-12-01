@@ -853,40 +853,13 @@ export default function SaeftePage() {
             })}
           </motion.div>
 
-          {/* Quick Jump & Shop Buttons (Unmittelbar unter den 4 Qualitätskarten) */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-4"
-          >
-            <a
-              href="#saefte-detail"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition transform active:scale-95"
-            >
-              <span>Unsere Säfte entdecken</span>
-              <ChevronDown className="w-4 h-4" />
-            </a>
-            <a
-              href={SAFTE_SHOP_URL}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0A1C3A] hover:bg-[#061226] text-amber-300 font-bold text-sm uppercase tracking-wider border border-amber-400/40 shadow-lg transition transform active:scale-95"
-            >
-              <ShoppingBag className="w-4 h-4 text-amber-300" />
-              <span>Direkt zum Shop</span>
-            </a>
-          </motion.div>
-
-        </div>
+          </div>
       </section>
 
       {/* ─── 2. SECHS PREMIUM-SÄFTE IM DETAIL ───────────────────────────────── */}
       <section id="saefte-detail" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
         
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-950 border border-amber-400/30 text-xs font-bold uppercase tracking-wider mb-2 backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            Sortiments-Übersicht
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
             Unsere Premium-Säfte im Detail
           </h2>
