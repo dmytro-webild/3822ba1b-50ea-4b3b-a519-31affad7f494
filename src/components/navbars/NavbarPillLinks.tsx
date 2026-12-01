@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube, Menu, X, type LucideIcon } from "lucide-react";
+import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube, Menu, X, ShoppingCart, type LucideIcon } from "lucide-react";
 import { socialName, type SocialPlatform } from "@/components/shared/socialPlatforms";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import HeaderSearch from "@/components/search/HeaderSearch";
@@ -220,22 +220,26 @@ export default function NavbarPillLinks({
             {/* Language Selector (DE / EN / PL) */}
             <LanguageSelector />
 
-            {/* ZUM SHOP Button */}
+            {/* Shop Cart Icon Button */}
             {primaryButton && (
               <div className="hidden sm:block">
                 {primaryButton.href.startsWith("http") ? (
                   <a
                     href={primaryButton.href}
-                    className="flex h-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 px-4 font-black text-xs uppercase tracking-wider border border-amber-400/50 shadow-xs transition"
+                    title="Shop"
+                    aria-label="Shop"
+                    className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
-                    {primaryButton.text}
+                    <ShoppingCart className="w-4 h-4 text-amber-300" />
                   </a>
                 ) : (
                   <Link
                     to={primaryButton.href}
-                    className="flex h-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 px-4 font-black text-xs uppercase tracking-wider border border-amber-400/50 shadow-xs transition"
+                    title="Shop"
+                    aria-label="Shop"
+                    className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
-                    {primaryButton.text}
+                    <ShoppingCart className="w-4 h-4 text-amber-300" />
                   </Link>
                 )}
               </div>
