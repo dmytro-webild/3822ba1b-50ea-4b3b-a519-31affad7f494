@@ -62,7 +62,7 @@ export default function LegalModal() {
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
                 <h3 className="font-bold text-[#0a192f] text-sm">Vertreten durch die Geschäftsführung</h3>
                 <p>Iwona Török</p>
-                <p>Sebastian Behlke</p>
+                <p></p>
                 <p>Miroslav Török</p>
               </div>
 
