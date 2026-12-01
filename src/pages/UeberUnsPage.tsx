@@ -14,21 +14,12 @@ import {
   Building,
   Heart,
   Globe2,
-  FileCheck2,
-  ExternalLink,
-  X,
-  Award,
-  Flame,
   FileText
 } from "lucide-react";
-
-const CERT_WATER_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795130857695-2otnb1rt.webp";
-const CERT_H2_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795130857695-m3v1128k.webp";
 
 export default function UeberUnsPage() {
   const { openLegalModal } = useCart();
   const [b2bSubmitted, setB2bSubmitted] = useState(false);
-  const [activeCertModal, setActiveCertModal] = useState<{ title: string; imageSrc: string } | null>(null);
   
   const [b2bFormData, setB2bFormData] = useState({
     company: "",
@@ -72,13 +63,13 @@ export default function UeberUnsPage() {
             <Users className="w-4 h-4" />
             <span>B2B Partner werden</span>
           </a>
-          <a
-            href="#zertifikate"
+          <RouterLink
+            to="/wissenschaft#zertifikate"
             className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-xl border border-white/20 backdrop-blur-md transition"
           >
             <ShieldCheck className="w-4 h-4 text-sky-400" />
             <span>Zertifikate &amp; Laboranalysen</span>
-          </a>
+          </RouterLink>
         </div>
       </HeaderBanner>
 
@@ -133,158 +124,28 @@ export default function UeberUnsPage() {
           </div>
         </div>
 
-        {/* INTEGRATED CERTIFICATES & COMPLIANCE SECTION */}
-        <div id="zertifikate" className="space-y-8">
-          <div className="text-center space-y-3">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100/80 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
-              Prüfprotokolle &amp; Dokumentation
+        {/* CERTIFICATES TEASER BANNER (Moved to /wissenschaft#zertifikate) */}
+        <div id="zertifikate" className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl text-center sm:text-left">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100/80 text-sky-900 px-3.5 py-1 rounded-full inline-block border border-sky-300">
+              Unabhängige Prüfprotokolle &amp; Standards
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
+            <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">
               ZERTIFIKATE &amp; COMPLIANCE
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
-              Unabhängig geprüft — Produktsicherheit, Wasserqualität und Wasserstoffversorgung sind vollständig in akkreditierten europäischen Prüflaboren dokumentiert.
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sämtliche Produktzertifizierungen (HACCP, EU Food Legislation, SISPO, Traceability), unabhängige Laboranalysen der Wasserqualität (Prüfprotokoll Nr. 1406/1/2024), Linde Gas 4.0 Reinheitszertifikate sowie die H₂-Konzentrationsmessung der UCT Prague (Protokoll A1/2026) sind vollständig im Bereich <strong>Wissenschaft &amp; Studien</strong> dokumentiert.
             </p>
           </div>
 
-          {/* Compliance Cards Accordion Style Grid */}
-          <div className="space-y-6">
-            {/* Category 1: Produktzertifizierung */}
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <Award className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Produktzertifizierung &amp; Standards</h3>
-                  <span className="text-xs text-slate-500 font-bold">4 bestätigte Qualitätsnachweis-Einträge</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <ShieldCheck className="w-4 h-4" /> HACCP
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    Gefahrenanalyse und kritische Kontrollpunkte — Lebensmittelsicherheits-Managementsystem im Abfüllbetrieb.
-                  </p>
-                </div>
-
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <Building className="w-4 h-4" /> EU Food Legislation
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    EG 178/2002, EG 852/2004, EU 1169/2011 — Lebensmittelsicherheit, Hygiene &amp; Kennzeichnung.
-                  </p>
-                </div>
-
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <FileCheck2 className="w-4 h-4" /> SISPO
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    Slowakisches System zur Registrierung der Verpackungs- und Abfallkonformität.
-                  </p>
-                </div>
-
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <FileText className="w-4 h-4" /> Traceability
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    Lückenlose Chargendokumentation, Musterarchivierung und wiederkehrende Laboranalysen.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Category 2: Wasserqualität & Prüfung */}
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Wasserqualität &amp; Laborprüfung</h3>
-                  <span className="text-xs text-slate-500 font-bold">Akkreditiertes Prüflabor Středočeské vodárny, a.s.</span>
-                </div>
-              </div>
-
-              <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-[#0A1C3A] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
-                      Protokoll Nr. 1406/1/2024
-                    </span>
-                    <span className="text-xs font-bold text-slate-700">Akkreditiertes Prüflabor (ČIA L1429)</span>
-                  </div>
-                  <h4 className="text-base font-black text-[#0A1C3A] uppercase">Trinkwasseranalyse — Alle Parameter konform</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Vollständige Prüfung mikrobiologischer und chemischer Parameter (pH 7,3, Calcium 109 mg/L, Natrium 7.5 mg/L, Nitrat 12.7 mg/L, Eisen 0.04 mg/L). Alle Grenzwerte gemäß EU-Richtlinien unterschritten.
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setActiveCertModal({ title: "Wasserqualitätsprotokoll Nr. 1406/1/2024 (Středočeské vodárny, a.s.)", imageSrc: CERT_WATER_SCAN_URL })}
-                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl tracking-wider shrink-0 flex items-center gap-2 shadow-md transition transform hover:scale-105"
-                >
-                  <ExternalLink className="w-4 h-4 text-sky-400" />
-                  <span>Prüfprotokoll</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Category 3: Wasserstoffversorgung & -konzentration */}
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <Flame className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Wasserstoffversorgung &amp; H₂-Konzentration</h3>
-                  <span className="text-xs text-slate-500 font-bold">Linde Gas &amp; Technopark Kralupy UCT Prague</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Linde Gas */}
-                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
-                  <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
-                    Linde Gas — Hydrogen 4.0
-                  </span>
-                  <h4 className="text-base font-extrabold text-[#0A1C3A]">Höchste Gas-Reinheit</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Reinheitszertifizierung ≥ 99,99 % H₂ für die physikalische Anreicherung des Wassers ohne chemische Zusätze.
-                  </p>
-                </div>
-
-                {/* Technopark Kralupy UCT Prague */}
-                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
-                        University of Chemistry and Technology, Prague
-                      </span>
-                    </div>
-                    <h4 className="text-base font-extrabold text-[#0A1C3A]">Analyse: 2,91 ± 0,10 mg/L H₂ gelöst</h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      Technopark Kralupy — Protokoll Nr. A1/2026. Bestimmung mittels Silberionen-Reduktion &amp; ICP-OES in versiegelten 250-ml-Aluminiumdosen.
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => setActiveCertModal({ title: "Technopark Kralupy UCT Prague — Protokoll Nr. A1/2026", imageSrc: CERT_H2_SCAN_URL })}
-                    className="mt-4 bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-5 py-2.5 rounded-xl tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
-                  >
-                    <ExternalLink className="w-4 h-4 text-sky-400" />
-                    <span>Zertifikat A1/2026 Scan öffnen</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <RouterLink
+            to="/wissenschaft#zertifikate"
+            className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-6 py-3.5 rounded-xl tracking-wider shrink-0 flex items-center gap-2 shadow-md transition transform hover:scale-105"
+          >
+            <ShieldCheck className="w-4 h-4 text-sky-400" />
+            <span>Zertifikate auf /wissenschaft ansehen</span>
+            <ArrowRight className="w-4 h-4" />
+          </RouterLink>
         </div>
 
         {/* Dedicated Founder & Family Photo Impressions */}
@@ -584,42 +445,6 @@ export default function UeberUnsPage() {
           </button>
         </div>
       </section>
-
-      {/* Certificate Viewer Modal */}
-      {activeCertModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto font-sans flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md" onClick={() => setActiveCertModal(null)} />
-          <div className="relative bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-300 overflow-hidden text-[#081427]">
-            <div className="bg-[#0A1C3A] text-white p-4 sm:p-6 flex items-center justify-between">
-              <div>
-                <span className="text-sky-400 text-xs font-extrabold uppercase tracking-widest block">Akkreditiertes Prüfprotokoll</span>
-                <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight">{activeCertModal.title}</h3>
-              </div>
-              <button
-                onClick={() => setActiveCertModal(null)}
-                className="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-            <div className="p-4 sm:p-6 bg-slate-100 flex justify-center max-h-[75vh] overflow-y-auto">
-              <img
-                src={activeCertModal.imageSrc}
-                alt={activeCertModal.title}
-                className="w-full max-w-2xl h-auto object-contain shadow-md rounded-lg border border-slate-300"
-              />
-            </div>
-            <div className="p-4 bg-white border-t border-slate-200 flex justify-end">
-              <button
-                onClick={() => setActiveCertModal(null)}
-                className="bg-[#0A1C3A] text-white px-6 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider"
-              >
-                Schließen
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -211,7 +211,7 @@ const SEARCH_DATABASE: SearchItem[] = [
       "bpa-frei", "prüfsiegel", "akkreditiert", "wasserqualität", "reinheit", "haccp",
       "labore", "gutachten", "prüfbericht"
     ],
-    href: "/ueber-uns#zertifikate",
+    href: "/wissenschaft#zertifikate",
     icon: ShieldCheck,
   },
   {

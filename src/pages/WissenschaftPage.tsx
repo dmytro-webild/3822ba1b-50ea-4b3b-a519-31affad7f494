@@ -12,16 +12,19 @@ import {
   BookOpen,
   FileText,
   Award,
-  ChevronDown,
-  Zap,
-  HelpCircle,
   ExternalLink,
   Search,
   X,
-  Calendar
+  Calendar,
+  Building,
+  FileCheck2,
+  Flame
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { STUDY_ARTICLES, STUDY_CATEGORIES, type StudyCategory } from "@/utils/studiesData";
+
+const CERT_WATER_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795130857695-2otnb1rt.webp";
+const CERT_H2_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795130857695-m3v1128k.webp";
 
 interface VideoItem {
   id: string;
@@ -39,11 +42,11 @@ const SCIENTIFIC_VIDEOS: VideoItem[] = [
     youtubeId: "SDZtVonFPXM",
     embedUrl: "https://www.youtube-nocookie.com/embed/SDZtVonFPXM",
     category: "Wissenschaft & Forschung",
-    description: "Vortrag von Molekularbiologe und MHI-Gründer Tyler LeBaron über die molekulare Wirkungsweise von H2 im menschlichen Organismus."
+    description: "Vortrag von Molekularbiologe und MHI-Gründer Tyler LeBaron über die molekulare Wirkungsweise von H₂ im menschlichen Organismus."
   },
   {
     id: "japan",
-    title: "Erfahrungsbericht zu Demenz und Alzheimer: H2-Wasserstoff aus Japan",
+    title: "Erfahrungsbericht zu Demenz und Alzheimer: H₂-Wasserstoff aus Japan",
     youtubeId: "uvZgOupWwzg",
     embedUrl: "https://www.youtube-nocookie.com/embed/uvZgOupWwzg",
     category: "Zellschutz & Medizin",
@@ -59,51 +62,11 @@ const SCIENTIFIC_VIDEOS: VideoItem[] = [
   }
 ];
 
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: "Was ist molekularer Wasserstoff (H₂) und wie wirkt er im Körper?",
-    answer: "Molekularer Wasserstoff (H₂) ist das kleinste und leichteste Molekül im Universum. Durch seine winzige Molekülgröße kann er Zellmembranen sowie die Blut-Hirn-Schranke mühelos durchdringen und direkt in Zellkerne und Mitochondrien gelangen. Dort wirkt H₂ als selektives Antioxidans: Es neutralisiert gezielt hochreaktive, schädliche Hydroxyl-Radikale (•OH), ohne nützliche Signalmoleküle wie Stickstoffmonoxid zu beeinträchtigen."
-  },
-  {
-    question: "Sind die FONTES VITAE Aluminiumdosen 100 % BPA-frei?",
-    answer: "Ja, absolut. Sämtliche FONTES VITAE 250-ml-Aluminiumdosen besitzen eine modernste, lebensmittelechte Innenbeschichtung, die zu 100 % frei von Bisphenol A (BPA), Phthalaten und Weichmachern ist. Dadurch wird garantiert, dass keinerlei hormonell wirksame Stoffe oder schädliche Chemikalien an das Wasserstoff-Wasser abgegeben werden."
-  },
-  {
-    question: "Werden für FONTES VITAE Produkte oder Inhaltsstoffe Tierversuche durchgeführt?",
-    answer: "Nein, garantiert nicht! FONTES VITAE steht für strikten Tierschutz und ethische Verantwortung. Für keines unserer Produkte, Abfüllverfahren oder Inhaltsstoffe werden Tierversuche durchgeführt oder in Auftrag gegeben. Unsere Produkte sind zu 100 % tierversuchsfrei und vegan."
-  },
-  {
-    question: "Wie stabil ist das gelöste H₂-Gas in der Aluminiumdose?",
-    answer: "Die Aluminiumdose bietet die weltweit undurchlässigste Verpackungsbarriere gegen das Entweichen von Wasserstoffgas. In der verschlossenen Dose bleibt die H₂-Konzentration von mindestens 2,8 mg/L über viele Monate stabil. Nach dem Öffnen der Dose bleibt das gelöste H₂-Gas durch unser spezielles Anreicherungsverfahren 6 Stunden lang hochwirksam (ca. 99 % nach 2 Std., ca. 80 % nach 6 Std.)."
-  },
-  {
-    question: "Wie lautet die tägliche Verzehrempfehlung?",
-    answer: "Wir empfehlen die Einnahme von 1 bis 2 Dosen (250 ml) FONTES VITAE H₂ Wasserstoff-Wasser täglich. Ideal ist das Trinken direkt nach dem Aufstehen für den optimalen Start in den Tag, vor oder nach dem Sport zur Förderung der Regeneration, bei intensiver geistiger Arbeit im Büro oder auf Reisen."
-  },
-  {
-    question: "Wie funktioniert das Dosenpfand und die Rückgabe?",
-    answer: "Im Kaufpreis jeder Dose ist ein gesetzliches Dosenpfand von 0,25 € enthalten, das transparent ausgewiesen wird (z. B. 3,00 € Pfand bei einem 12er-Pack). Die leeren Aluminiumdosen können an jedem üblichen Leergutautomaten in Supermärkten und Getränkemärkten zurückgegeben werden. Aluminium ist zu 100 % unendlich oft ohne Qualitätsverlust recycelbar."
-  },
-  {
-    question: "In welche Länder liefert FONTES VITAE?",
-    answer: "FONTES VITAE beliefert Privatkunden und Geschäftspartner in der gesamten DACH-Region: Deutschland, Österreich und die Schweiz. Die Lieferung erfolgt schnell, zuverlässig und sicher verpackt über unsere Logistikpartner."
-  }
-];
-
 export default function WissenschaftPage() {
   const { openVideoModal } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<StudyCategory>("Alle Beiträge");
   const [searchQuery, setSearchQuery] = useState("");
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
+  const [activeCertModal, setActiveCertModal] = useState<{ title: string; imageSrc: string } | null>(null);
 
   // Filter study articles by selected category and search query
   const filteredArticles = useMemo(() => {
@@ -128,22 +91,28 @@ export default function WissenschaftPage() {
     <div className="bg-transparent min-h-screen text-[#0A1C3A] font-sans pb-12">
       {/* Hero Header Banner */}
       <HeaderBanner
-        title="NEWS & STUDIENBIBLIOTHEK"
-        subtitle="Entdecken Sie wissenschaftliche Studien, aktuelle Forschungsergebnisse und Fachbeiträge rund um molekularen Wasserstoff."
-        badge="Wissenschaftliche Evidenz & Studien"
+        title="WISSENSCHAFT, STUDIEN & ZERTIFIKATE"
+        subtitle="Entdecken Sie verständlich aufbereitete Studien, aktuelle Forschungsergebnisse sowie transparente Prüfberichte und Zertifikate rund um molekularen Wasserstoff."
+        badge="Wissenschaftliche Evidenz & Zertifikate"
       >
-        <div className="pt-2 flex justify-center">
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-xs font-bold text-sky-300 hover:text-white transition uppercase tracking-wider bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/20 backdrop-blur-md"
           >
             <ArrowLeft className="w-4 h-4" /> Zurück zur Startseite
           </Link>
+          <a
+            href="#zertifikate"
+            className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-600/40 hover:bg-sky-600/60 px-4 py-2 rounded-full border border-sky-400/40 backdrop-blur-md"
+          >
+            <ShieldCheck className="w-4 h-4 text-sky-300" /> Zu Zertifikate &amp; Compliance
+          </a>
         </div>
       </HeaderBanner>
 
       {/* Main Container */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10 sm:space-y-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 sm:space-y-16">
         
         {/* ─── NEWS & STUDIENBIBLIOTHEK SECTION ─── */}
         <div id="news-bibliothek" className="space-y-6 sm:space-y-8">
@@ -213,7 +182,7 @@ export default function WissenschaftPage() {
             </div>
           </div>
 
-          {/* Article Grid: Desktop 3 cols, Tablet 2 cols, Phone 1 col */}
+          {/* Article Grid */}
           {filteredArticles.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredArticles.map((article) => (
@@ -288,20 +257,20 @@ export default function WissenschaftPage() {
           )}
         </div>
 
-        {/* 3 Pillars Category Overview (Preserved) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6">
+        {/* ─── 3 PILLARS CATEGORY OVERVIEW (KUNDENFREUNDLICH & ERKLÄREND) ─── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
           {/* Category 1: Sport & Performance */}
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-lg space-y-6 flex flex-col justify-between hover:shadow-xl transition">
             <div className="space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-md">
-                <Activity className="w-7 h-7" />
+                <Activity className="w-7 h-7 text-sky-400" />
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-sky-600">Säule 01</span>
                 <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">Sport &amp; Performance</h3>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Molekularer Wasserstoff reduziert nachweislich die Ansammlung von Laktat im Blut während intensiver sportlicher Belastung und schützt vor Mikrotraumata.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Molekularer Wasserstoff schützt die Muskeln bei körperlicher Beanspruchung: Er bremst das Verpochen der Muskeln (Laktatbildung), beugt Mikrotraumata vor und hält deine Ausdauer auf hohem Niveau.
               </p>
 
               <ul className="space-y-2.5 pt-2 text-xs text-slate-700">
@@ -311,17 +280,17 @@ export default function WissenschaftPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Förderung der mitochondrialen ATP-Produktion</span>
+                  <span>Unterstützung der zellulären Energieproduktion (ATP)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Verhinderung von Mikrotraumata in den Muskeln</span>
+                  <span>Vorbeugung von Mikroverletzungen in den Muskeln</span>
                 </li>
               </ul>
             </div>
 
             <div className="pt-4 border-t border-slate-100">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Steigerung der Spitzenleistung</span>
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Ausdauer &amp; spürbar schnellere Erholung</span>
             </div>
           </div>
 
@@ -329,34 +298,34 @@ export default function WissenschaftPage() {
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-lg space-y-6 flex flex-col justify-between hover:shadow-xl transition">
             <div className="space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-md">
-                <ShieldCheck className="w-7 h-7" />
+                <ShieldCheck className="w-7 h-7 text-sky-400" />
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-sky-600">Säule 02</span>
-                <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">Zellschutz</h3>
+                <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">Selektiver Zellschutz</h3>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                H₂ fungiert als selektives Antioxidans. Es neutralisiert gezielt zellschädigende Hydroxyl-Radikale (•OH), ohne physiologisch wichtige Sauerstoffspezies zu beeinträchtigen.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Wasserstoff wirkt wie ein intelligenter Schutzschild: Er entlarvt und neutralisiert zellschädigende Hydroxyl-Radikale (•OH), lässt aber nützliche Signalmoleküle im Körper völlig unberührt.
               </p>
 
               <ul className="space-y-2.5 pt-2 text-xs text-slate-700">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Gezielte Neutralisation von ROS (Oxidativer Stress)</span>
+                  <span>Gezieltes Abfangen aggressiver freier Radikale</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Schutz biologischer Membranen und der DNA</span>
+                  <span>Schutz biologischer Zellmembranen und der DNA</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Unterstützung des körpereigenen Enzymsystems</span>
+                  <span>Stärkung des körpereigenen Antioxidationssystems</span>
                 </li>
               </ul>
             </div>
 
             <div className="pt-4 border-t border-slate-100">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Zellulärer Schutz &amp; Langlebigkeit</span>
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Intelligenter Zellschutz &amp; Vitalität</span>
             </div>
           </div>
 
@@ -364,20 +333,20 @@ export default function WissenschaftPage() {
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-lg space-y-6 flex flex-col justify-between hover:shadow-xl transition">
             <div className="space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-md">
-                <RefreshCw className="w-7 h-7" />
+                <RefreshCw className="w-7 h-7 text-sky-400" />
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-sky-600">Säule 03</span>
-                <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">Regeneration</h3>
+                <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">Tiefen-Regeneration</h3>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Durch seine winzige Molekülgröße durchdringt H₂ mühelos Biomembranen und gelangt direkt in Zellkerne sowie Mitochondrien für rasche Hydration und Erholung.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Weil H₂ das kleinste Molekül des Universums ist, überwindet es spielend Zellmembranen und gelangt direkt in Mitochondrien und Zellkerne für eine spürbare Tiefen-Hydratation.
               </p>
 
               <ul className="space-y-2.5 pt-2 text-xs text-slate-700">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Tiefen-Hydration auf zellulärer Ebene</span>
+                  <span>Zelluläre Hydratation auf molekularer Ebene</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
@@ -385,71 +354,255 @@ export default function WissenschaftPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#0A1C3A] shrink-0 mt-0.5" />
-                  <span>Unterstützung des Haut- und Bindegewebes</span>
+                  <span>Unterstützung des natürlichen Zellstoffwechsels</span>
                 </li>
               </ul>
             </div>
 
             <div className="pt-4 border-t border-slate-100">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Optimale Erholung &amp; Wohlbefinden</span>
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Ergebnis: Schnelle Erholung im Alltag &amp; Sport</span>
             </div>
           </div>
         </div>
 
-        {/* Scientific Publications & PubMed References (Preserved) */}
+        {/* ─── INTERNATIONALE FORSCHUNG & PUBMED REFERENZEN (TRANSPARENT VERLINKT) ─── */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-8">
           <div className="space-y-3">
             <span className="text-xs font-extrabold uppercase tracking-widest text-sky-600 bg-sky-50 px-3 py-1 rounded-md border border-sky-100 inline-block">
-              Internationale Fachliteratur &amp; PubMed
+              Wissenschaftliche Basis &amp; Originalquellen
             </span>
             <h2 className="text-3xl font-black uppercase text-[#0A1C3A]">
-              Internationale Forschung &amp; Publikationen
+              Internationale Forschung &amp; Original-Publikationen
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed">
-              Seit der Pionierstudie in <em>Nature Medicine (2007)</em> von Prof. Shigeo Ohta haben Forscher weltweit in über 1.000 wissenschaftlichen Arbeiten die therapeutische Wirkung von molekularem Wasserstoff nachgewiesen.
+              Seit der Pionierstudie in <em>Nature Medicine (2007)</em> von Prof. Shigeo Ohta haben Forscher weltweit in über 1.000 Peer-Reviewed Studien die Wirkungen von molekularem Wasserstoff erforscht. Hier finden Sie direkte Verlinkungen zu den Originalarbeiten auf PubMed:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
-                <FileText className="w-4 h-4 text-sky-600" />
-                <span>Nature Medicine (2007) – Ohsawa et al.</span>
+            <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-4 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
+                  <FileText className="w-4 h-4 text-sky-600" />
+                  <span>Nature Medicine (2007) – Ohsawa, Ohta et al.</span>
+                </div>
+                <h3 className="text-sm font-bold text-[#0A1C3A] leading-snug">
+                  „Hydrogen acts as a therapeutic antioxidant by selectively reducing cytotoxic oxygen radicals“
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Der Meilenstein der Wasserstoffforschung: Zeigt anschaulich, wie gelöster molekularer Wasserstoff gezielt die schädlichsten freien Radikale (•OH) neutralisiert und gleichzeitig gesunde Zellfunktionen wahrt.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-[#0A1C3A]">
-                „Hydrogen acts as a therapeutic antioxidant by selectively reducing cytotoxic oxygen radicals“
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Der wissenschaftliche Durchbruch: Molekularer Wasserstoff neutralisiert gezielt Hydroxylradikale (•OH), ohne physiologische Signalmoleküle zu schädigen.
-              </p>
+
+              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 font-mono">PMID: 17486089</span>
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/17486089/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-700 hover:text-sky-900 hover:underline"
+                >
+                  <span>Originalstudie auf PubMed</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
 
-            <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
-                <FileText className="w-4 h-4 text-sky-600" />
-                <span>Medical Gas Research (2012) – LeBaron et al.</span>
+            <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-4 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0A1C3A]">
+                  <FileText className="w-4 h-4 text-sky-600" />
+                  <span>Medical Gas Research (2012) – LeBaron et al.</span>
+                </div>
+                <h3 className="text-sm font-bold text-[#0A1C3A] leading-snug">
+                  „Molecular hydrogen as an emerging therapeutic medical gas for sports medicine“
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Untersuchung im Sportbereich: Nachweis der verringerten Laktatbildung im Blut und der verminderten Muskelermüdung bei Sportlern nach Einnahme von wasserstoffreichem Wasser.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-[#0A1C3A]">
-                „Molecular hydrogen as an emerging therapeutic medical gas for sports medicine“
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Untersuchung von gelöstem Wasserstoff bei Leistungssportlern: Signifikante Senkung von Blut-Laktatwerten und Muskelkater.
-              </p>
+
+              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 font-mono">PMID: 22817834</span>
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/22817834/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-700 hover:text-sky-900 hover:underline"
+                >
+                  <span>Originalstudie auf PubMed</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Video Studies Showcase Section (Preserved) */}
+        {/* ─── COMPLIANCE & ZERTIFIKATE SECTION (VON ÜBER UNS VERSCHOBEN) ─── */}
+        <div id="zertifikate" className="space-y-8 scroll-mt-24">
+          <div className="text-center space-y-3">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
+              Akkreditierte Prüfprotokolle &amp; Dokumentation
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
+              ZERTIFIKATE &amp; COMPLIANCE
+            </h2>
+            <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+              Vollständig unabhängig geprüft — Produktsicherheit, Wasserqualität und Wasserstoffkonzentration sind in akkreditierten europäischen Prüflaboren transparent dokumentiert.
+            </p>
+          </div>
+
+          {/* Compliance Cards Grid */}
+          <div className="space-y-6">
+            {/* Category 1: Produktzertifizierung & Standards */}
+            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Produktzertifizierung &amp; Standards</h3>
+                  <span className="text-xs text-slate-500 font-bold">4 bestätigte Qualitätsnachweis-Einträge</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
+                    <ShieldCheck className="w-4 h-4" /> HACCP
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-snug">
+                    Gefahrenanalyse und kritische Kontrollpunkte — Lebensmittelsicherheits-Managementsystem im Abfüllbetrieb.
+                  </p>
+                </div>
+
+                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
+                    <Building className="w-4 h-4" /> EU Food Legislation
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-snug">
+                    EG 178/2002, EG 852/2004, EU 1169/2011 — Lebensmittelsicherheit, Hygiene &amp; Kennzeichnung.
+                  </p>
+                </div>
+
+                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
+                    <FileCheck2 className="w-4 h-4" /> SISPO
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-snug">
+                    Slowakisches System zur Registrierung der Verpackungs- und Abfallkonformität.
+                  </p>
+                </div>
+
+                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
+                    <FileText className="w-4 h-4" /> Traceability
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-snug">
+                    Lückenlose Chargendokumentation, Musterarchivierung und wiederkehrende Laboranalysen.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Category 2: Wasserqualität & Laborprüfung */}
+            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Wasserqualität &amp; Laborprüfung</h3>
+                  <span className="text-xs text-slate-500 font-bold">Akkreditiertes Prüflabor Středočeské vodárny, a.s.</span>
+                </div>
+              </div>
+
+              <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="bg-[#0A1C3A] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                      Protokoll Nr. 1406/1/2024
+                    </span>
+                    <span className="text-xs font-bold text-slate-700">Akkreditiertes Prüflabor (ČIA L1429)</span>
+                  </div>
+                  <h4 className="text-base font-black text-[#0A1C3A] uppercase">Trinkwasseranalyse — Alle Parameter konform</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Vollständige Prüfung mikrobiologischer und chemischer Parameter (pH 7,3, Calcium 109 mg/L, Natrium 7.5 mg/L, Nitrat 12.7 mg/L, Eisen 0.04 mg/L). Alle Grenzwerte gemäß EU-Richtlinien unterschritten.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setActiveCertModal({ title: "Wasserqualitätsprotokoll Nr. 1406/1/2024 (Středočeské vodárny, a.s.)", imageSrc: CERT_WATER_SCAN_URL })}
+                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl tracking-wider shrink-0 flex items-center gap-2 shadow-md transition transform hover:scale-105"
+                >
+                  <ExternalLink className="w-4 h-4 text-sky-400" />
+                  <span>Prüfprotokoll</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Category 3: Wasserstoffversorgung & H₂-Konzentration */}
+            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
+                  <Flame className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">Wasserstoffversorgung &amp; H₂-Konzentration</h3>
+                  <span className="text-xs text-slate-500 font-bold">Linde Gas &amp; Technopark Kralupy UCT Prague</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Linde Gas */}
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                  <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
+                    Linde Gas — Hydrogen 4.0
+                  </span>
+                  <h4 className="text-base font-extrabold text-[#0A1C3A]">Höchste Gas-Reinheit</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Reinheitszertifizierung ≥ 99,99 % H₂ für die physikalische Anreicherung des Wassers ohne chemische Zusätze.
+                  </p>
+                </div>
+
+                {/* Technopark Kralupy UCT Prague */}
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
+                        University of Chemistry and Technology, Prague
+                      </span>
+                    </div>
+                    <h4 className="text-base font-extrabold text-[#0A1C3A]">Analyse: 2,91 ± 0,10 mg/L H₂ gelöst</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Technopark Kralupy — Protokoll Nr. A1/2026. Bestimmung mittels Silberionen-Reduktion &amp; ICP-OES in versiegelten 250-ml-Aluminiumdosen.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => setActiveCertModal({ title: "Technopark Kralupy UCT Prague — Protokoll Nr. A1/2026", imageSrc: CERT_H2_SCAN_URL })}
+                    className="mt-4 bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-5 py-2.5 rounded-xl tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                  >
+                    <ExternalLink className="w-4 h-4 text-sky-400" />
+                    <span>Zertifikat A1/2026 Scan öffnen</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ─── VIDEO SHOWCASE ─── */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-10">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
-              Experten-Vorträge &amp; Studien
+              Experten-Vorträge &amp; Analysen
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] uppercase tracking-tight">
-              Wissenschaftliche Videos &amp; Analysen
+              Wissenschaftliche Videos &amp; Vorträge
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm">
-              Sieh dir hochkarätige Vorträge und Berichte renommierter Forscher über die Wirkungsweise von H₂-Wasserstoff an.
+              Erfahren Sie in anschaulichen Vorträgen renommierter Wissenschaftler mehr über die Wirkungsweise von H₂-Wasserstoff.
             </p>
           </div>
 
@@ -502,53 +655,8 @@ export default function WissenschaftPage() {
           </div>
         </div>
 
-        {/* Zertifizierung & Prüfsiegel Section (Preserved) */}
-        <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-lg space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center font-bold">
-                <Award className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-sky-600 block">Zertifizierung &amp; Reinheit</span>
-                <h3 className="text-xl font-black text-[#0A1C3A] uppercase">Quellen &amp; Prüfsiegel</h3>
-              </div>
-            </div>
-            <p className="text-xs text-slate-500 font-semibold max-w-md">
-              Jede Abfüllung von FONTES VITAE wird strengsten unabhängigen Laborkontrollen in Deutschland unterzogen.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div>
-                <span className="text-xs font-bold text-[#0A1C3A] block">100 % BPA-Frei Zertifikat</span>
-                <span className="text-[11px] text-slate-500">Innenbeschichtung ohne Weichmacher</span>
-              </div>
-            </div>
-
-            <div className="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 flex items-center gap-3">
-              <Zap className="w-5 h-5 text-sky-600 shrink-0" />
-              <div>
-                <span className="text-xs font-bold text-[#0A1C3A] block">Mind. 2.8 mg/L H₂-Gaskonzentration</span>
-                <span className="text-[11px] text-slate-500">Laborgeprüfte Gaslöslichkeit</span>
-              </div>
-            </div>
-
-            <div className="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 flex items-center gap-3">
-              <Award className="w-5 h-5 text-amber-600 shrink-0" />
-              <div>
-                <span className="text-xs font-bold text-[#0A1C3A] block">ISO 9001 Abfüllstandard</span>
-                <span className="text-[11px] text-slate-500">Garantierte Hygiene &amp; Reinheit</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Dedicated Section: Weiterführende Literatur (Book Recommendation with Original Image) */}
+        {/* ─── BUCHEMPFOHLEN / LITERATUR ─── */}
         <div id="weiterfuehrende-literatur" className="bg-[#0A1C3A] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl space-y-8 relative overflow-hidden">
-          {/* Subtle Background Glow */}
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-3 relative z-10 text-center sm:text-left">
@@ -564,7 +672,6 @@ export default function WissenschaftPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Book Cover Visual with Original Image */}
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/30 to-blue-600/30 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition duration-500" />
@@ -576,7 +683,6 @@ export default function WissenschaftPage() {
               </div>
             </div>
 
-            {/* Information & Details */}
             <div className="lg:col-span-8 space-y-6">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-400">
@@ -634,58 +740,8 @@ export default function WissenschaftPage() {
           </div>
         </div>
 
-        {/* Structured Expandable FAQ Section (Preserved) */}
-        <div id="faq" className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-10">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
-              Häufige Fragen &amp; Antworten
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] uppercase tracking-tight">
-              FACHLICHER FAQ-BEREICH
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-sm">
-              Präzise und transparente Antworten zu molekularem Wasserstoff, BPA-Freiheit, Tierversuchsfreiheit, Verzehrempfehlung und Dosenpfand.
-            </p>
-          </div>
-
-          <div className="space-y-4 max-w-4xl mx-auto">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-                    isOpen ? "bg-[#f8fafc] border-[#0A1C3A] shadow-md" : "bg-white border-slate-200 hover:border-slate-300"
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0A1C3A] focus:outline-none"
-                  >
-                    <span className="flex items-center gap-3">
-                      <HelpCircle className={`w-5 h-5 shrink-0 ${isOpen ? "text-sky-600" : "text-slate-400"}`} />
-                      <span>{item.question}</span>
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#0A1C3A] shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-sky-600" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-200/80">
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Back to Shop CTA */}
-        <div className="text-center pt-6">
+        <div className="text-center pt-4">
           <a
             href="https://shop.fontes-vitae.com"
             className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-8 py-4 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition"
@@ -694,6 +750,38 @@ export default function WissenschaftPage() {
           </a>
         </div>
       </section>
+
+      {/* CERTIFICATE SCAN MODAL OVERLAY */}
+      {activeCertModal && (
+        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto relative shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <h3 className="text-lg font-bold text-[#0A1C3A]">{activeCertModal.title}</h3>
+              <button
+                onClick={() => setActiveCertModal(null)}
+                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="bg-slate-900 rounded-2xl p-2 flex justify-center">
+              <img
+                src={activeCertModal.imageSrc}
+                alt={activeCertModal.title}
+                className="max-h-[70vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+            <div className="flex justify-end pt-2">
+              <button
+                onClick={() => setActiveCertModal(null)}
+                className="bg-[#0A1C3A] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#12284c] transition"
+              >
+                Schließen
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
