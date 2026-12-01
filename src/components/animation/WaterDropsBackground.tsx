@@ -74,27 +74,27 @@ const JUICE_PALETTE: BubbleStyle[] = [
   },
 ];
 
-// Dezent versetzte, rein senkrecht aufsteigende Blasen an den seitlichen Rändern
+// Dezent versetzte, rein senkrecht aufsteigende Blasen an den seitlichen Rändern (leicht erhöhte Größe)
 const BUBBLE_CONFIGS: BubbleConfig[] = [
   // Linker Randbereich - vereinzelt & asynchron versetzt
-  { id: 1, left: "2.2%", size: 8, duration: 14.5, delay: -2.4, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 0 },
-  { id: 2, left: "7.8%", size: 12, duration: 18.0, delay: -9.1, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 1 },
-  { id: 3, left: "13.4%", size: 7, duration: 13.0, delay: -5.6, sway1: 0, sway2: 0, opacity: 0.35, colorIndex: 2 },
-  { id: 4, left: "4.5%", size: 14, duration: 21.0, delay: -15.2, sway1: 0, sway2: 0, opacity: 0.22, colorIndex: 0 },
-  { id: 5, left: "10.2%", size: 9, duration: 16.2, delay: -8.0, sway1: 0, sway2: 0, opacity: 0.28, colorIndex: 1 },
-  { id: 6, left: "15.8%", size: 11, duration: 19.5, delay: -12.8, sway1: 0, sway2: 0, opacity: 0.20, colorIndex: 2 },
-  { id: 7, left: "1.2%", size: 13, duration: 17.4, delay: -4.1, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 0 },
-  { id: 8, left: "6.0%", size: 8, duration: 15.0, delay: -10.5, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 1 },
+  { id: 1, left: "2.2%", size: 16, duration: 14.5, delay: -2.4, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 0 },
+  { id: 2, left: "7.8%", size: 22, duration: 18.0, delay: -9.1, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 1 },
+  { id: 3, left: "13.4%", size: 15, duration: 13.0, delay: -5.6, sway1: 0, sway2: 0, opacity: 0.35, colorIndex: 2 },
+  { id: 4, left: "4.5%", size: 26, duration: 21.0, delay: -15.2, sway1: 0, sway2: 0, opacity: 0.22, colorIndex: 0 },
+  { id: 5, left: "10.2%", size: 18, duration: 16.2, delay: -8.0, sway1: 0, sway2: 0, opacity: 0.28, colorIndex: 1 },
+  { id: 6, left: "15.8%", size: 21, duration: 19.5, delay: -12.8, sway1: 0, sway2: 0, opacity: 0.20, colorIndex: 2 },
+  { id: 7, left: "1.2%", size: 24, duration: 17.4, delay: -4.1, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 0 },
+  { id: 8, left: "6.0%", size: 16, duration: 15.0, delay: -10.5, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 1 },
 
   // Rechter Randbereich - vereinzelt & asynchron versetzt
-  { id: 9, left: "84.2%", size: 10, duration: 15.8, delay: -6.3, sway1: 0, sway2: 0, opacity: 0.28, colorIndex: 1 },
-  { id: 10, left: "89.6%", size: 7, duration: 12.6, delay: -1.8, sway1: 0, sway2: 0, opacity: 0.35, colorIndex: 2 },
-  { id: 11, left: "95.4%", size: 13, duration: 19.0, delay: -14.0, sway1: 0, sway2: 0, opacity: 0.22, colorIndex: 0 },
-  { id: 12, left: "86.8%", size: 11, duration: 17.2, delay: -8.9, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 1 },
-  { id: 13, left: "92.1%", size: 8, duration: 14.0, delay: -11.4, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 2 },
-  { id: 14, left: "97.8%", size: 12, duration: 20.5, delay: -16.7, sway1: 0, sway2: 0, opacity: 0.20, colorIndex: 0 },
-  { id: 15, left: "88.3%", size: 9, duration: 16.0, delay: -4.7, sway1: 0, sway2: 0, opacity: 0.26, colorIndex: 1 },
-  { id: 16, left: "93.9%", size: 14, duration: 22.0, delay: -18.3, sway1: 0, sway2: 0, opacity: 0.24, colorIndex: 2 },
+  { id: 9, left: "84.2%", size: 20, duration: 15.8, delay: -6.3, sway1: 0, sway2: 0, opacity: 0.28, colorIndex: 1 },
+  { id: 10, left: "89.6%", size: 15, duration: 12.6, delay: -1.8, sway1: 0, sway2: 0, opacity: 0.35, colorIndex: 2 },
+  { id: 11, left: "95.4%", size: 25, duration: 19.0, delay: -14.0, sway1: 0, sway2: 0, opacity: 0.22, colorIndex: 0 },
+  { id: 12, left: "86.8%", size: 22, duration: 17.2, delay: -8.9, sway1: 0, sway2: 0, opacity: 0.25, colorIndex: 1 },
+  { id: 13, left: "92.1%", size: 16, duration: 14.0, delay: -11.4, sway1: 0, sway2: 0, opacity: 0.30, colorIndex: 2 },
+  { id: 14, left: "97.8%", size: 24, duration: 20.5, delay: -16.7, sway1: 0, sway2: 0, opacity: 0.20, colorIndex: 0 },
+  { id: 15, left: "88.3%", size: 18, duration: 16.0, delay: -4.7, sway1: 0, sway2: 0, opacity: 0.26, colorIndex: 1 },
+  { id: 16, left: "93.9%", size: 27, duration: 22.0, delay: -18.3, sway1: 0, sway2: 0, opacity: 0.24, colorIndex: 2 },
 ];
 
 export default function WaterDropsBackground() {
