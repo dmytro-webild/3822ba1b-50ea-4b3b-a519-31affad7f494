@@ -228,7 +228,7 @@ export default function KontaktPage() {
       title: "Exclusive Hospitality Edition",
       subtitle: "Exklusive Veredelung für Gastronomie & Sport",
       description: "Dunkle Matt-Optik mit feinen Farbakzenten. Verleiht Ihrer Marke einen unverwechselbaren High-End-Auftritt beim Endkunden.",
-      image: "photo://custom branded beverage can packaging mockup",
+      image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png",
       tag: "High-End Finish",
     },
   ];
