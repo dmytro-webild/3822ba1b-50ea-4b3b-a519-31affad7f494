@@ -98,7 +98,7 @@ const RIGHT_JUICE_BUBBLES: JuiceBubbleItem[] = [
   },
   {
     id: "bpani-beschichtung",
-    title: "BPANI-Schutzbeschichtung",
+    title: "BPANI-INNOVATION",
     subtitle: "Ohne absichtlichen BPA-Zusatz",
     popupContent:
       "Modernste Innenbeschichtung (BPANI) ohne absichtlichen BPA-Zusatz schützt den Saft und garantiert unverfälschten Fruchtgeschmack.",
