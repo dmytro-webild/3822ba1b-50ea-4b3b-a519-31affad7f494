@@ -730,6 +730,9 @@ export default function KontaktPage() {
 
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 Haben Sie Fragen oder benötigen Sie persönliche Unterstützung? Wir antworten werktags innerhalb von 24 Stunden.
+
+Wir sind erreichbar von Montag bis Freitag:
+09:00 bis 12:00 und 13:00 bis 18 Uhr
               </p>
             </div>
 
