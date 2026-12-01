@@ -682,7 +682,7 @@ export default function SaeftePage() {
           },
         }}
         className={cn(
-          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3 lg:p-4 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3 lg:gap-4 w-full max-w-[105px] min-[360px]:max-w-[120px] xs:max-w-[150px] sm:max-w-[220px] md:max-w-[280px] lg:max-w-[320px] group",
+          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3 lg:p-4 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3 lg:gap-4 w-full h-auto min-w-[115px] min-[360px]:min-w-[130px] xs:min-w-[155px] sm:min-w-[210px] max-w-[140px] min-[360px]:max-w-[155px] xs:max-w-[185px] sm:max-w-[240px] md:max-w-[285px] lg:max-w-[320px] group",
           alignment === "left" ? "text-right flex-row-reverse self-end" : "text-left flex-row self-start"
         )}
       >
@@ -692,7 +692,7 @@ export default function SaeftePage() {
         <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
           <span
             className={cn(
-              "font-extrabold text-[8px] min-[360px]:text-[9px] xs:text-[10.5px] sm:text-xs lg:text-sm uppercase tracking-tight text-[#0A1C3A] leading-[1.15] whitespace-normal break-words",
+              "font-extrabold text-[8.5px] min-[360px]:text-[9.5px] xs:text-[11px] sm:text-xs lg:text-sm uppercase tracking-tight text-[#0A1C3A] leading-[1.2] whitespace-normal break-normal hyphens-none",
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
@@ -700,7 +700,7 @@ export default function SaeftePage() {
           </span>
           <span
             className={cn(
-              "text-[7px] min-[360px]:text-[7.5px] xs:text-[8.5px] sm:text-[10px] lg:text-xs text-amber-950/70 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-[1.15] mt-0.5 whitespace-normal break-words",
+              "text-[7px] min-[360px]:text-[8px] xs:text-[9px] sm:text-[10px] lg:text-xs text-amber-950/70 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-[1.2] mt-0.5 whitespace-normal break-normal hyphens-none",
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
@@ -776,30 +776,30 @@ export default function SaeftePage() {
                 aria-hidden="true"
               >
                 {/* Left Connecting Lines */}
-                <line x1="26%" y1="18%" x2="43%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="43%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="26%" y1="18%" x2="41%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="41%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
 
-                <line x1="26%" y1="50%" x2="42%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="42%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="26%" y1="50%" x2="40%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="40%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
 
-                <line x1="26%" y1="82%" x2="43%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="43%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="26%" y1="82%" x2="41%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="41%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
 
                 {/* Right Connecting Lines */}
-                <line x1="74%" y1="18%" x2="57%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="57%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="74%" y1="18%" x2="59%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="59%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" />
 
-                <line x1="74%" y1="50%" x2="58%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="58%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="74%" y1="50%" x2="60%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="60%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" />
 
-                <line x1="74%" y1="82%" x2="57%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="57%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
+                <line x1="74%" y1="82%" x2="59%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" />
+                <circle cx="59%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" />
               </svg>
 
               {/* Symmetrical 3-Column Layout: Left Bubbles | Product Cans Center | Right Bubbles */}
               <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 xs:gap-2 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-0.5 sm:px-2">
                 {/* 3 Left Bubbles */}
-                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2">
+                <div className="flex flex-col justify-between items-end gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-2 xs:-mr-3.5 sm:mr-0 z-20">
                   {LEFT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "left"))}
                 </div>
 
@@ -808,29 +808,57 @@ export default function SaeftePage() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.7, delay: 0.2 }}
-                  className="relative z-10 flex items-center justify-center px-1 sm:px-2 shrink-0"
+                  className="relative z-10 flex items-center justify-center px-0.5 sm:px-2 shrink-0"
                 >
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
                     alt="FONTES VITAE Premium Säfte 3 Dosen - Blueberry, Raspberry, Grape"
-                    className="w-auto h-[190px] xs:h-[230px] sm:h-[340px] md:h-[440px] lg:h-[500px] max-w-full object-contain filter drop-shadow-2xl"
+                    className="w-auto h-[180px] xs:h-[220px] sm:h-[330px] md:h-[430px] lg:h-[490px] max-w-full object-contain filter drop-shadow-2xl"
                   />
                 </motion.div>
 
                 {/* 3 Right Bubbles */}
-                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2">
+                <div className="flex flex-col justify-between items-start gap-2.5 xs:gap-3.5 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-2 xs:-ml-3.5 sm:ml-0 z-20">
                   {RIGHT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "right"))}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Quick Jump & Shop Buttons */}
+          {/* 4 Kompakte Qualitätskarten: 4 Desktop / 2 Mobile & Tablet (Direkt unter den Produktdosen) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto w-full mt-6 sm:mt-8 px-2"
+          >
+            {QUALITY_CARDS_4.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white/85 hover:bg-white backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-amber-300/60 shadow-md hover:shadow-lg transition text-center flex flex-col items-center justify-center group"
+                >
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-500/15 text-[#0A1C3A] flex items-center justify-center mb-2 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
+                    <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-tight uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-700 font-medium mt-1 leading-snug">
+                    {item.sub}
+                  </p>
+                </div>
+              );
+            })}
+          </motion.div>
+
+          {/* Quick Jump & Shop Buttons (Unmittelbar unter den 4 Qualitätskarten) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+            className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-4"
           >
             <a
               href="#saefte-detail"
@@ -1215,55 +1243,7 @@ export default function SaeftePage() {
 
       </section>
 
-      {/* ─── 3. QUALITÄT BIS INS DETAIL (KOMPAKTE QUALITÄTSKARTEN) ─── */}
-      <section className="py-6 sm:py-8 bg-white/60 backdrop-blur-md border-y border-amber-300/40 my-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center max-w-3xl mx-auto mb-6">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight uppercase">
-              QUALITÄT BIS INS DETAIL
-            </h2>
-          </div>
-
-          {/* 4 Kompakte Qualitätskarten: 4 Desktop / 2 Mobile & Tablet */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {QUALITY_CARDS_4.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="bg-white/85 hover:bg-white backdrop-blur-sm rounded-2xl p-4 border border-amber-300/60 shadow-xs hover:shadow-md transition text-center flex flex-col items-center justify-center group"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-amber-500/15 text-[#0A1C3A] flex items-center justify-center mb-2.5 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
-                    <Icon className="w-5.5 h-5.5" />
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-tight uppercase">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] text-slate-700 font-medium mt-1 leading-snug">
-                    {item.sub}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Zentrale Qualitätsinformationen: Kaltabfüllung & Tunnelpasteurisierung */}
-          <div className="mt-4 sm:mt-5 text-center">
-            <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs sm:text-sm font-semibold text-[#0A1C3A] shadow-2xs">
-              <Thermometer className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>Allgemeine Qualitätsprozesse: Schonende Kaltabfüllung und Tunnelpasteurisierung</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ─── 4. EINSATZBEREICHE & ANWENDUNGSGEBIETE ─────────────────────────── */}
+      {/* ─── 3. EINSATZBEREICHE & ANWENDUNGSGEBIETE ─────────────────────────── */}
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
         
         <div className="text-center max-w-3xl mx-auto mb-10">
