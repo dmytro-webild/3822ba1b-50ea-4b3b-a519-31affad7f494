@@ -17,12 +17,10 @@ import {
   Dumbbell,
   GraduationCap,
   PartyPopper,
-  Shield,
   Recycle,
   X,
   Award,
   Zap,
-  Flame,
   Heart,
   Mountain,
   Droplets,
@@ -32,8 +30,7 @@ import {
   Thermometer,
   Sprout,
   Layers,
-  type LucideIcon,
-  type LucideProps
+  type LucideIcon
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 
@@ -221,7 +218,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     highlights: [
       { title: "30 % Natürlicher Himbeersaft", desc: "Aromatischer Fruchtgenuss", icon: Zap },
-      { title: "70 % Quellwasser", desc: "Reines Wasser für leichte Frische", icon: ShieldCheck },
+      { title: "70 % Natürliches Quellwasser", desc: "Reines Quellwasser für leichte Frische", icon: Droplets },
       { title: "Leicht Kohlensäurehaltig", desc: "Spritzig & erfrischend lecker", icon: Sparkles }
     ],
     ingredients: "70 % Quellwasser, 30 % natürlicher Himbeersaft, Kohlensäure. Ohne Zuckerzusatz.",
@@ -305,7 +302,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 5
     },
     highlights: [
-      { title: "Kräutermazeration", desc: "In isländischem Gletscherwasser", icon: Mountain },
+      { title: "Isländisches Gletscherwasser", desc: "Kräutermazeration in Gletscherwasser", icon: Mountain },
       { title: "Je 4 % Apfel & Limette", desc: "Fruchtig balanciertes Aroma", icon: Sparkles },
       { title: "Pur oder als Mixer", desc: "Mit Chinin & Invertzuckersirup", icon: CheckCircle2 }
     ],
@@ -347,7 +344,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       intensity: 4
     },
     highlights: [
-      { title: "96 % Apfelsaft", desc: "Kaltgepresst aus heimischen Äpfeln", icon: Flame },
+      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
       { title: "4 % Ingwersaft", desc: "Kaltgepresste, feurige Schärfe", icon: Leaf },
       { title: "Fruchtig-Würzig", desc: "Belebender Naturgenuss", icon: Heart }
     ],
@@ -390,7 +387,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     },
     highlights: [
       { title: "100 % Fruchtsaft", desc: "Schonend kaltgepresster Genuss", icon: Zap },
-      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: ShieldCheck },
+      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
       { title: "Natürliche Limette", desc: "Spritzige Frische im Abgang", icon: Sparkles }
     ],
     ingredients: "100 % Fruchtsaft (kaltgepresster Apfelsaft aus eigenen Obstgärten des Herstellers, Limettensaft).",
@@ -406,55 +403,28 @@ const PREMIUM_JUICES: JuiceProduct[] = [
   }
 ];
 
-const FEATURES_10 = [
-  { label: "100 % natürlich", sub: "Schonend gepresst", icon: Leaf },
-  { label: "Vegan", sub: "Rein pflanzlich", icon: CheckCircle2 },
-  { label: "Ohne Zuckerzusatz", sub: "Nur Fruchteigene Süße", icon: Sparkles },
-  { label: "Ohne Aspartam", sub: "Keine Süßstoffe", icon: ShieldCheck },
-  { label: "Ohne künstliche Süßstoffe", sub: "100% Unverfälscht", icon: Heart },
-  { label: "Ohne Konservierungsstoffe", sub: "Frische durch Sterilabfüllung", icon: Shield },
-  { label: "Ohne Stabilisatoren", sub: "Reine Natur", icon: Award },
-  { label: "Ohne Emulgatoren", sub: "Keine Chemie", icon: Info },
-  { label: "BPANI-Schutzbeschichtung", sub: "100% BPA-Frei", icon: LockIcon },
-  { label: "Recycelbare Dose", sub: "Nachhaltiges Aluminium", icon: Recycle }
-];
-
-const PREMIUM_FEATURES_6 = [
+const QUALITY_CARDS_4 = [
   {
-    title: "Isländisches Gletscherwasser",
-    desc: "zur Mazeration der Kräuter beim Botanical Tonic.",
-    icon: Mountain
+    title: "Ohne Aspartam",
+    sub: "Keine künstlichen Süßstoffe",
+    icon: ShieldCheck
   },
   {
-    title: "Natürliches Quellwasser",
-    desc: "70 % Quellwasser im Himbeergetränk.",
-    icon: Droplets
+    title: "Ohne künstliche Süßstoffe",
+    sub: "Ausschließlich fruchteigene Süße",
+    icon: Sparkles
   },
   {
-    title: "Eigene Obstgärten",
-    desc: "ausgewählte Äpfel aus dem Anbau des Herstellers.",
-    icon: Trees
+    title: "Ohne Stabilisatoren & Emulgatoren",
+    sub: "100 % natürliche Inhaltsstoffe",
+    icon: Leaf
   },
   {
-    title: "Schonende Kaltpressung",
-    desc: "direkte Verarbeitung ausgewählter Früchte.",
-    icon: Citrus
-  },
-  {
-    title: "Maximal 60 Minuten",
-    desc: "zwischen Pressung und Abfüllung.",
-    icon: Timer
-  },
-  {
-    title: "Modernes Abfüllverfahren",
-    desc: "Kaltabfüllung und Tunnelpasteurisierung.",
-    icon: Thermometer
+    title: "Recycelbare Aluminiumdose",
+    sub: "Nachhaltig & umweltfreundlich",
+    icon: Recycle
   }
 ];
-
-function LockIcon(props: LucideProps) {
-  return <ShieldCheck {...props} />;
-}
 
 const USE_CASES = [
   {
@@ -1245,78 +1215,49 @@ export default function SaeftePage() {
 
       </section>
 
-      {/* ─── 3. BESONDERHEITEN UNSERER SÄFTE (PREMIUM KACHELN + 10 ICON-GRID) ─── */}
-      <section className="py-12 sm:py-16 bg-white/60 backdrop-blur-md border-y border-amber-300/40 my-8">
+      {/* ─── 3. QUALITÄT BIS INS DETAIL (KOMPAKTE QUALITÄTSKARTEN) ─── */}
+      <section className="py-6 sm:py-8 bg-white/60 backdrop-blur-md border-y border-amber-300/40 my-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="px-3.5 py-1 rounded-full bg-[#0A1C3A] text-amber-300 text-xs font-extrabold uppercase tracking-wider inline-block mb-2 shadow-xs">
-              Warum unsere Säfte so besonders sind?
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-              100 % Natur & Höchste Qualitätsstandards
+          <div className="text-center max-w-3xl mx-auto mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight uppercase">
+              QUALITÄT BIS INS DETAIL
             </h2>
-            <p className="text-slate-800 font-medium text-sm sm:text-base mt-2">
-              Unverfälschter Fruchtgenuss in einer nachhaltigen Premium-Verpackung.
-            </p>
           </div>
 
-          {/* 6 Premium-Kacheln: Premium beginnt beim Ursprung */}
-          <div className="mb-10">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] text-center mb-6 tracking-tight">
-              Premium beginnt beim Ursprung
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-              {PREMIUM_FEATURES_6.map((feat, idx) => {
-                const Icon = feat.icon;
-                return (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
-                    className="bg-amber-50/70 hover:bg-amber-50 backdrop-blur-sm rounded-2xl p-5 border border-amber-300/80 shadow-sm hover:shadow-md transition text-left flex items-start space-x-4 group"
-                  >
-                    <div className="w-12 h-12 rounded-2xl bg-amber-400/20 text-[#0A1C3A] flex items-center justify-center shrink-0 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h4 className="text-base font-extrabold text-[#0A1C3A] leading-tight">
-                        {feat.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-[#0A1C3A]/85 font-medium mt-1 leading-snug">
-                        {feat.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {FEATURES_10.map((feat, idx) => {
-              const Icon = feat.icon;
+          {/* 4 Kompakte Qualitätskarten: 4 Desktop / 2 Mobile & Tablet */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {QUALITY_CARDS_4.map((item, idx) => {
+              const Icon = item.icon;
               return (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.04 }}
-                  className="bg-white/85 hover:bg-white backdrop-blur-sm rounded-2xl p-4 border border-amber-300/60 shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-center group"
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  className="bg-white/85 hover:bg-white backdrop-blur-sm rounded-2xl p-4 border border-amber-300/60 shadow-xs hover:shadow-md transition text-center flex flex-col items-center justify-center group"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-[#0A1C3A] flex items-center justify-center mb-3 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
-                    <Icon className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-2xl bg-amber-500/15 text-[#0A1C3A] flex items-center justify-center mb-2.5 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
+                    <Icon className="w-5.5 h-5.5" />
                   </div>
-                  <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-tight">
-                    {feat.label}
-                  </h4>
-                  <p className="text-[11px] text-slate-700 font-medium mt-1">{feat.sub}</p>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-tight uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-700 font-medium mt-1 leading-snug">
+                    {item.sub}
+                  </p>
                 </motion.div>
               );
             })}
+          </div>
+
+          {/* Zentrale Qualitätsinformationen: Kaltabfüllung & Tunnelpasteurisierung */}
+          <div className="mt-4 sm:mt-5 text-center">
+            <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs sm:text-sm font-semibold text-[#0A1C3A] shadow-2xs">
+              <Thermometer className="w-4 h-4 text-blue-600 shrink-0" />
+              <span>Allgemeine Qualitätsprozesse: Schonende Kaltabfüllung und Tunnelpasteurisierung</span>
+            </div>
           </div>
 
         </div>
