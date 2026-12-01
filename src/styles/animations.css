@@ -172,3 +172,35 @@
 .animate-side-bubble {
   animation: floatUpSide linear infinite;
 }
+
+@keyframes floatUpBubble {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(0.65);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--bubble-max-opacity, 0.85);
+  }
+  25% {
+    transform: translate3d(var(--sway-1, 14px), 78vh, 0) scale(0.82);
+  }
+  50% {
+    transform: translate3d(var(--sway-2, -18px), 48vh, 0) scale(1);
+    opacity: var(--bubble-max-opacity, 0.95);
+  }
+  75% {
+    transform: translate3d(var(--sway-1, 10px), 18vh, 0) scale(1.08);
+  }
+  92% {
+    opacity: var(--bubble-max-opacity, 0.8);
+  }
+  100% {
+    transform: translate3d(0, -12vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-rising-bubble {
+  animation: floatUpBubble linear infinite;
+  will-change: transform, opacity;
+}
