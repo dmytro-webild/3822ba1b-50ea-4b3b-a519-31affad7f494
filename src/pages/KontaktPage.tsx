@@ -20,7 +20,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { motion, AnimatePresence } from "motion/react";
 
-const ORIGINAL_CAN_IMAGE = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357847-i3kuusnx.png";
+const ORIGINAL_CAN_IMAGE = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png";
 const CUSTOM_CAN_IMAGE = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png";
 
 export default function KontaktPage() {
