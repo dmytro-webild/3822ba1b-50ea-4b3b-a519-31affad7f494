@@ -82,7 +82,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Die Kraft der Beere",
     categoryBadge: "100 % Kaltgepresster Saft",
     description:
-      "100 % kaltgepresster Heidelbeersaft, ohne Wasserzusatz hergestellt. Vollmundig, fruchtig-herb und von Natur aus reich an wertvollen Pflanzenstoffen und Antioxidantien sonnengereifter Heidelbeeren.",
+      "Aus ausgewählten Heidelbeeren durch schonende Kaltpressung gewonnen. Der 100-prozentige Direktsaft überzeugt durch seinen vollmundigen, fruchtig-herben Geschmack. Ohne Wasserzusatz, Farbstoffe, Aromen oder Konservierungsstoffe. Enthält ausschließlich von Natur aus vorkommenden Zucker. Ein authentischer Fruchtgenuss für alle, die besonderen Wert auf Natürlichkeit legen.",
     colorTheme: {
       bg: "bg-purple-900/10 hover:bg-purple-900/15",
       border: "border-purple-300/40",
