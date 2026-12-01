@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { sendToOwner } from "@/lib/sendToOwner";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
-import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, Send, FileText } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export default function KontaktPage() {
@@ -342,6 +342,22 @@ export default function KontaktPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+        </div>
+
+        {/* Impressum Button Section (Ganz unten) */}
+        <div className="pt-8 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-200">
+          <div>
+            <h3 className="text-sm font-black uppercase text-[#0A1C3A] tracking-tight">Rechtliche Angaben &amp; Impressum</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Anbieterkennzeichnung &amp; Rechtliches gemäß § 5 DDG für FONTES VITAE.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openLegalModal("impressum")}
+            className="inline-flex items-center gap-2.5 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-7 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition transform active:scale-95 shrink-0"
+          >
+            <FileText className="w-4 h-4 text-sky-400" />
+            <span>Impressum öffnen</span>
+          </button>
         </div>
 
       </div>
