@@ -7,6 +7,7 @@ import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, 
 import { socialName, type SocialPlatform } from "@/components/shared/socialPlatforms";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import HeaderSearch from "@/components/search/HeaderSearch";
+import LanguageSelector from "@/components/navbars/LanguageSelector";
 import Media from "@/components/kit/Media";
 
 type NavItem = { name: string; href: string };
@@ -211,10 +212,13 @@ export default function NavbarPillLinks({
             </ul>
           )}
 
-          {/* Right: Search, Shop Button & Mobile Menu Button */}
+          {/* Right: Search, Language Switcher, Shop Button & Mobile Menu Button */}
           <div className="flex shrink-0 items-center justify-end gap-[0.4rem]">
             {/* Header Search */}
             <HeaderSearch />
+
+            {/* Language Selector (DE / EN / PL) */}
+            <LanguageSelector />
 
             {/* ZUM SHOP Button */}
             {primaryButton && (

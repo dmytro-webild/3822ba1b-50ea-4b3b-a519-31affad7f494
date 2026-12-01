@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { sendToOwner } from "@/lib/sendToOwner";
 import { Link as RouterLink } from "react-router-dom";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
+import { useCart } from "@/context/CartContext";
 import {
   ArrowRight,
   ShieldCheck,
@@ -25,6 +26,7 @@ const CERT_WATER_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3M
 const CERT_H2_SCAN_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795130857695-m3v1128k.webp";
 
 export default function UeberUnsPage() {
+  const { openLegalModal } = useCart();
   const [b2bSubmitted, setB2bSubmitted] = useState(false);
   const [activeCertModal, setActiveCertModal] = useState<{ title: string; imageSrc: string } | null>(null);
   
@@ -564,6 +566,22 @@ export default function UeberUnsPage() {
           >
             Wissenschaft &amp; Studien ansehen <ArrowRight className="w-4 h-4" />
           </RouterLink>
+        </div>
+
+        {/* Impressum Button Section (Ganz unten) */}
+        <div className="pt-8 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-200">
+          <div>
+            <h3 className="text-sm font-black uppercase text-[#0A1C3A] tracking-tight">Rechtliche Angaben &amp; Impressum</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Anbieterkennzeichnung &amp; Rechtliches gemäß § 5 DDG für FONTES VITAE.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openLegalModal("impressum")}
+            className="inline-flex items-center gap-2.5 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-7 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition transform active:scale-95 shrink-0"
+          >
+            <FileText className="w-4 h-4 text-sky-400" />
+            <span>Impressum öffnen</span>
+          </button>
         </div>
       </section>
 

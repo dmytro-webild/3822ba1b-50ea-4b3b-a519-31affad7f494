@@ -31,6 +31,10 @@ const SYNONYMS_MAP: Record<string, string[]> = {
   heidelbeere: ["blueberry", "blaubeere", "heidelbeeren", "blueberries", "beere"],
   heidelbeeren: ["blueberry", "blaubeere", "heidelbeere", "blueberries", "beere"],
 
+  impressum: ["impressum", "anbieterkennzeichnung", "rechtliches", "kontakt", "firma", "anschrift", "steinbach", "datenschutz", "agb"],
+  anbieterkennzeichnung: ["impressum", "rechtliches", "anschrift", "steinbach"],
+  rechtliches: ["impressum", "datenschutz", "agb", "widerruf"],
+
   zertifikat: ["zertifikate", "laboranalyse", "laboranalysen", "labor", "iso", "qualitätsnachweis", "bpa-frei", "akkreditiert"],
   zertifikate: ["zertifikat", "laboranalyse", "laboranalysen", "labor", "iso", "qualitätsnachweis", "bpa-frei", "akkreditiert"],
   laboranalyse: ["laboranalysen", "zertifikat", "zertifikate", "labor", "prüflabor", "analyse", "iso 17025"],
@@ -42,9 +46,9 @@ const SYNONYMS_MAP: Record<string, string[]> = {
   b2b: ["partner", "partnernetzwerk", "partner werden", "vertriebspartner", "distributor", "großhandel", "b2b-partner"],
   "partner werden": ["partner", "partnernetzwerk", "b2b", "vertriebspartner", "distributor", "großhandel"],
 
-  saft: ["fruchtsaft", "direktsaft", "juice"],
-  fruchtsaft: ["saft", "direktsaft", "juice"],
-  juice: ["saft", "fruchtsaft", "direktsaft"],
+  saft: ["fruchtsaft", "direktsaft", "juice", "säfte", "saefte"],
+  fruchtsaft: ["saft", "direktsaft", "juice", "säfte", "saefte"],
+  juice: ["saft", "fruchtsaft", "direktsaft", "säfte"],
 
   ingwer: ["ginger", "ginger tonic"],
   ginger: ["ingwer", "ginger tonic"],
@@ -474,6 +478,18 @@ export default function HeaderSearch() {
       setSelectedIndex(-1);
     }
   }, [isOpen]);
+
+  // Global Keyboard listener (Cmd+K / Ctrl+K)
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   // Click outside listener
   useEffect(() => {
