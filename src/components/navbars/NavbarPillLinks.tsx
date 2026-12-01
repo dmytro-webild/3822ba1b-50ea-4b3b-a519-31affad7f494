@@ -42,7 +42,6 @@ export default function NavbarPillLinks({
     { name: "News & Studien", href: "/wissenschaft" },
     { name: "Über uns", href: "/ueber-uns" },
     { name: "Feedback & FAQ", href: "/feedback-faq" },
-    { name: "SHOP", href: "https://shop.fontes-vitae.com" },
     { name: "Kontakt", href: "/kontakt" },
   ],
   primaryButton = { text: "Zum Shop", href: "https://shop.fontes-vitae.com" },
@@ -190,7 +189,7 @@ export default function NavbarPillLinks({
 
           {/* Center: Main Navigation Pills */}
           {navItems.length > 0 && (
-            <ul className="hidden items-center gap-[0.4rem] sm:gap-[0.5rem] lg:flex">
+            <ul className="hidden items-center justify-center mx-auto gap-[0.4rem] sm:gap-[0.5rem] lg:flex">
               {navItems.map((item, i) => (
                 <motion.li
                   key={`${i}-${item.href}`}
