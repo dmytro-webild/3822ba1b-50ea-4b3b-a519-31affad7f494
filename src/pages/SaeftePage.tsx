@@ -83,7 +83,7 @@ const RIGHT_JUICE_BUBBLES: JuiceBubbleItem[] = [
     title: "Vegan",
     subtitle: "Rein pflanzlich",
     popupContent:
-      "Unsere Direktsäfte und Fruchtgetränke sind 100 % vegan und frei von jeglichen tierischen Inhaltsstoffen oder Hilfsstoffen.",
+      "Unsere fünf Fruchtprodukte sind laut Hersteller für Veganer geeignet sowie laktose- und glutenfrei. Die Angaben zum Botanical Tonic werden separat geprüft.",
     icon: Sprout,
     floatDuration: 3.6,
   },
