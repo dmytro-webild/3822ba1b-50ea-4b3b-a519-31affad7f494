@@ -103,7 +103,7 @@ export default function TechnologyGraphic({
           </div>
 
           <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Fahren Sie mit der Maus über die Grafik oder tippen Sie darauf, um das Verhalten der H₂-Partikel an der Schutzschicht zu beobachten.
+            Fahren Sie mit der Maus über die Grafik oder tippen Sie darauf, um das Verhalten der H₂-Moleküle an der Schutzschicht zu beobachten.
           </p>
 
           {/* Layer Selection Buttons */}
