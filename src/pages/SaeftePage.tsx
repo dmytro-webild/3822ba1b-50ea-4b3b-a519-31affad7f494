@@ -89,7 +89,7 @@ const RIGHT_JUICE_BUBBLES: JuiceBubbleItem[] = [
   },
   {
     id: "ohne-konservierungsstoffe",
-    title: "Ohne Konservierungsstoffe",
+    title: "Ohne zusätzliche stoffe",
     subtitle: "Schonend pasteurisiert",
     popupContent:
       "Wir verzichten komplett auf künstliche Konservierungsstoffe. Die Haltbarkeit wird durch schonende Pasteurisierung erzielt.",
