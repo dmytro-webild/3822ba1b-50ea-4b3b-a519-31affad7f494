@@ -61,7 +61,7 @@ export default function TechnologyGraphic({
     polymer: {
       title: "2. Polymer-Schutzschicht (BPANI-Innenbeschichtung)",
       tag: "SCHUTZBARRIERE",
-      desc: "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂-Partikel prallen sicher ab.",
+      desc: "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂ Wasser und Säfte sind somit sicher vor Migrationsstoffen.",
       icon: Shield,
       color: "text-sky-400",
     },
