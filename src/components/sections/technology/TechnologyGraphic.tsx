@@ -149,7 +149,7 @@ export default function TechnologyGraphic({
                 </div>
                 <span className="text-xs sm:text-sm font-bold">Polymer-Schutzschicht (BPANI)</span>
               </div>
-              <span className="text-[10px] uppercase tracking-wider text-sky-400 font-extrabold">Leuchtet blau</span>
+              <span className="text-[10px] uppercase tracking-wider text-sky-400 font-extrabold">DIE INNERE SCHUTZSCHICHT</span>
             </button>
 
             <button
@@ -169,9 +169,9 @@ export default function TechnologyGraphic({
                 <div className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-xs">
                   3
                 </div>
-                <span className="text-xs sm:text-sm font-bold">H₂-Wasserstoff Partikel</span>
+                <span className="text-xs sm:text-sm font-bold">Angereicherte Wasserstoff entweicht nicht! </span>
               </div>
-              <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Prallt ab</span>
+              <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Bestens geschützt!</span>
             </button>
           </div>
         </div>
