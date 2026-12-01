@@ -49,7 +49,7 @@ function MobileBottomBar() {
             aria-label={item.label}
             className={`flex items-center justify-center p-2 rounded-xl active:scale-90 transition ${
               isActive
-                ? "text-sky-400 bg-sky-950/60 border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.4)]"
+                ? "text-white bg-[#0A1C3A] border-2 border-sky-400 shadow-sm"
                 : "text-slate-300 hover:text-white"
             }`}
           >

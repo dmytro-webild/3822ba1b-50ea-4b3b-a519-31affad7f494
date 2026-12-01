@@ -120,24 +120,24 @@ export default function NavbarPillLinks({
 
     if (isSaeftePage) {
       if (active) {
-        return "bg-[#C2410C] text-white border-2 border-amber-300 shadow-md font-black scale-[1.03]";
+        return "bg-[#C2410C] text-white border-2 border-amber-300 shadow-md font-black scale-[1.02]";
       }
       return "bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold border border-orange-400/30 shadow-xs";
     }
 
     // Blue Navigation states:
     if (active) {
-      // Beim Anklicken / Aktiv (Neonhellblaue Umrandung + Schrift)
-      return "bg-[#06152d] text-[#00d2ff] border-2 border-[#00d2ff] shadow-[0_0_15px_rgba(0,210,255,0.8)] font-black scale-[1.02]";
+      // Aktiv / Ausgewählt: Dunkelblau mit hellblauer Umrandung und weißer Schrift (ohne Neon-Leuchteffekt)
+      return "bg-[#0A1C3A] text-white border-2 border-sky-400 font-black shadow-sm scale-[1.02]";
     }
 
     if (isScrolled) {
-      // Beim Scrollen (dunkelblau, weiße Schrift)
-      return "bg-[#0A1C3A] text-white border border-slate-700/80 font-bold hover:bg-[#12284c] shadow-xs";
+      // Beim Scrollen: Dunkelblau, weiße Schrift, bei Hover hellblaue Umrandung
+      return "bg-[#0A1C3A] text-white border border-slate-700 font-bold hover:border-sky-400 hover:border-2 transition-all shadow-xs";
     }
 
-    // Standard (Seitenanfang) hell, freundlich, offen on light background
-    return "bg-white/80 backdrop-blur-md text-[#0A1C3A] border border-[#0099ff]/30 font-bold hover:bg-white hover:border-[#00d2ff] shadow-xs";
+    // Standard (Seitenanfang): Heller Button mit dunkelblauer Schrift, bei Hover Farbwechsel zu Dunkelblau mit hellblauer Umrandung und weißer Schrift
+    return "bg-white/90 backdrop-blur-md text-[#0A1C3A] border border-slate-200/90 font-bold hover:bg-[#0A1C3A] hover:text-white hover:border-sky-400 hover:border-2 transition-all shadow-xs";
   };
 
   return (
@@ -290,7 +290,7 @@ export default function NavbarPillLinks({
                             ? "bg-[#C2410C] text-white border-2 border-amber-300 shadow-md font-black"
                             : "bg-gradient-to-r from-orange-500 to-amber-500 text-white border border-orange-400/30"
                           : active
-                          ? "bg-[#06152d] text-[#00d2ff] border-2 border-[#00d2ff] shadow-[0_0_15px_rgba(0,210,255,0.8)] font-black"
+                          ? "bg-[#0A1C3A] text-white border-2 border-sky-400 font-black shadow-sm"
                           : "bg-[#0A1C3A] text-white border border-slate-700 hover:bg-[#12284c]"
                       }`}
                     >

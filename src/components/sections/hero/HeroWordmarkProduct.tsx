@@ -38,12 +38,10 @@ type BubbleItem = {
   subtitle: string;
   popupContent: string;
   icon: typeof ShieldCheck;
-  positionDesktop: string;
-  svgLine: { x2: string; y2: string };
   floatDuration: number;
 };
 
-const BUBBLES: BubbleItem[] = [
+const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "h2-konzentration",
     title: "2,8 mg/L H₂",
@@ -51,8 +49,6 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Reines Quellwasser angereichert mit 2,8 mg/L molekularem Wasserstoff. Hochstabil und in jeder Charge messbar.",
     icon: Droplets,
-    positionDesktop: "top-[2%] left-1 sm:left-2 md:-left-12 lg:-left-28",
-    svgLine: { x2: "16%", y2: "15%" },
     floatDuration: 3.8,
   },
   {
@@ -62,8 +58,6 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Gefiltert durch tiefe Gesteinsschichten. Reinste Quellwasserqualität, unverfälscht und natürlich rein.",
     icon: Mountain,
-    positionDesktop: "top-[36%] left-1 sm:left-2 md:-left-16 lg:-left-32",
-    svgLine: { x2: "12%", y2: "45%" },
     floatDuration: 4.4,
   },
   {
@@ -73,10 +67,11 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Der extrem kleine kinetische Durchmesser von 0,289 nm ermöglicht es dem Wasserstoffmolekül, zelluläre Strukturen optimal zu erreichen.",
     icon: Sparkles,
-    positionDesktop: "bottom-[4%] left-1 sm:left-2 md:-left-12 lg:-left-28",
-    svgLine: { x2: "16%", y2: "78%" },
     floatDuration: 4.0,
   },
+];
+
+const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "bpani",
     title: "BPANI-Schutzbeschichtung",
@@ -84,8 +79,6 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Modernste Innenbeschichtung ohne absichtlichen BPA-Zusatz garantiert maximale Reinheit und unbeeinträchtigten Geschmack.",
     icon: ShieldCheck,
-    positionDesktop: "top-[2%] right-1 sm:right-2 md:-right-12 lg:-right-28",
-    svgLine: { x2: "84%", y2: "15%" },
     floatDuration: 3.6,
   },
   {
@@ -95,8 +88,6 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
     icon: CheckCircle2,
-    positionDesktop: "top-[36%] right-1 sm:right-2 md:-right-16 lg:-right-32",
-    svgLine: { x2: "88%", y2: "45%" },
     floatDuration: 4.2,
   },
   {
@@ -106,11 +97,11 @@ const BUBBLES: BubbleItem[] = [
     popupContent:
       "Erfrischung pur – 100 % frei von Zucker, Kalorien, Koffein und synthetischen Stimulanzien.",
     icon: Flame,
-    positionDesktop: "bottom-[4%] right-1 sm:right-2 md:-right-12 lg:-right-28",
-    svgLine: { x2: "84%", y2: "78%" },
     floatDuration: 4.6,
   },
 ];
+
+const ALL_BUBBLES = [...LEFT_BUBBLES, ...RIGHT_BUBBLES];
 
 const HeroWordmarkProduct = ({
   title = "H2 - HYDROGEN WATER",
@@ -170,6 +161,66 @@ const HeroWordmarkProduct = ({
   const rawTitle = title || "H2 - HYDROGEN WATER";
   const formattedTitle = renderTitle(rawTitle);
   const sectionAriaLabel = ariaLabel ?? (typeof rawTitle === "string" ? rawTitle : "H2 - HYDROGEN WATER");
+
+  const renderBubbleButton = (bubble: BubbleItem, alignment: "left" | "right") => {
+    const IconComponent = bubble.icon;
+    return (
+      <motion.button
+        key={bubble.id}
+        type="button"
+        onClick={() => setActiveBubble(bubble)}
+        initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+        animate={
+          reduce
+            ? show({ opacity: 1, scale: 1, y: 0 })
+            : show({
+                opacity: 1,
+                scale: 1,
+                y: [0, -6, 0],
+              })
+        }
+        transition={
+          reduce
+            ? { opacity: { duration: slow, ease, delay: 0.3 }, scale: { duration: slow, ease, delay: 0.3 } }
+            : {
+                opacity: { duration: slow, ease, delay: 0.3 },
+                scale: { duration: slow, ease, delay: 0.3 },
+                y: {
+                  duration: bubble.floatDuration,
+                  repeat: Infinity,
+                  repeatType: "mirror",
+                  ease: "easeInOut",
+                },
+              }
+        }
+        className={cn(
+          "relative backdrop-blur-md bg-white/95 border border-white/95 shadow-xl rounded-2xl p-4 lg:p-5 text-[#0A1C3A] hover:bg-white hover:border-sky-400 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-4 w-full max-w-[280px] lg:max-w-[320px] group",
+          alignment === "left" ? "text-right flex-row-reverse" : "text-left flex-row"
+        )}
+      >
+        <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
+          <IconComponent className="w-5 h-5 lg:w-6 lg:h-6" />
+        </div>
+        <div className="flex flex-col overflow-hidden flex-1">
+          <span className="font-extrabold text-xs lg:text-sm uppercase tracking-tight text-[#0A1C3A] leading-tight whitespace-normal break-words">
+            {bubble.title}
+          </span>
+          <span className="text-[11px] lg:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight mt-1 whitespace-normal break-words">
+            {bubble.subtitle}
+          </span>
+        </div>
+        {/* Visible Info (i) Icon top corner */}
+        <div
+          className={cn(
+            "absolute -top-2 flex items-center justify-center w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-sky-500/20 text-sky-600 border border-sky-400/40 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-500 transition-all shadow-xs",
+            alignment === "left" ? "-left-2" : "-right-2"
+          )}
+        >
+          <Info className="w-3 h-3 lg:w-3.5 lg:h-3.5 stroke-[2.5]" />
+        </div>
+      </motion.button>
+    );
+  };
 
   return (
     <section
@@ -235,139 +286,108 @@ const HeroWordmarkProduct = ({
         )}
       </div>
 
-      {/* Main Container with 6 Orbiting Glassmorphism Bubbles & 2D Static Can (floating deactivated) */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 w-full flex flex-col items-center gap-4 mt-2 md:mt-3">
-        <div className="relative w-full max-w-4xl flex items-center justify-center py-2 sm:py-4 min-h-[340px] sm:min-h-[380px]">
-          {/* Thin connecting lines SVG overlay (hidden on small screens to prevent overlap) */}
-          <svg className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true">
-            {BUBBLES.map((b) => (
-              <g key={`line-${b.id}`}>
-                <line
-                  x1="50%"
-                  y1="50%"
-                  x2={b.svgLine.x2}
-                  y2={b.svgLine.y2}
-                  stroke="#0A1C3A"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.25"
-                  strokeDasharray="4 4"
-                />
-                <circle
-                  cx={b.svgLine.x2}
-                  cy={b.svgLine.y2}
-                  r="4"
-                  fill="#0A1C3A"
-                  fillOpacity="0.6"
-                />
-              </g>
-            ))}
+      {/* Main Container: Center Can + 6 Orbiting Glassmorphism Bubbles */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 w-full flex flex-col items-center gap-4 mt-2 md:mt-4">
+        {/* Desktop & Tablet Container with Symmetrical Grid Layout */}
+        <div className="relative w-full max-w-5xl flex items-center justify-center py-4 min-h-[460px] md:min-h-[520px]">
+          {/* Dashed Connecting Lines SVG Overlay */}
+          <svg
+            className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
+            aria-hidden="true"
+          >
+            {/* Left Connecting Lines */}
+            <line x1="28%" y1="18%" x2="43%" y2="28%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="43%" cy="28%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
+
+            <line x1="28%" y1="50%" x2="42%" y2="50%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="42%" cy="50%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
+
+            <line x1="28%" y1="82%" x2="43%" y2="72%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="43%" cy="72%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
+
+            {/* Right Connecting Lines */}
+            <line x1="72%" y1="18%" x2="57%" y2="28%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="57%" cy="28%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
+
+            <line x1="72%" y1="50%" x2="58%" y2="50%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="58%" cy="50%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
+
+            <line x1="72%" y1="82%" x2="57%" y2="72%" stroke="#0A1C3A" strokeWidth="1.5" strokeOpacity="0.3" strokeDasharray="4 4" />
+            <circle cx="57%" cy="72%" r="4" fill="#0A1C3A" fillOpacity="0.6" />
           </svg>
 
-          {/* Static Can (Schwebeanimation vollständig deaktiviert) */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-            animate={show({ opacity: 1, scale: 1, y: 0 })}
-            transition={{
-              opacity: { duration: slow, ease, delay: 0.2 },
-              scale: { duration: slow, ease, delay: 0.2 },
-            }}
-            className="relative z-10 flex items-center justify-center my-4"
-          >
-            <img
-              src={productImageSrc}
-              alt={productImageAlt}
-              className="w-auto h-[280px] sm:h-[360px] md:h-[440px] lg:h-[480px] max-w-full object-contain filter drop-shadow-2xl"
-            />
-          </motion.div>
+          {/* Symmetrical 3-Column Layout: Left Bubbles | Product Can Center | Right Bubbles */}
+          <div className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10">
+            {/* 3 Left Bubbles */}
+            <div className="flex flex-col justify-between items-end gap-6 lg:gap-8 h-full py-2">
+              {LEFT_BUBBLES.map((bubble) => renderBubbleButton(bubble, "left"))}
+            </div>
 
-          {/* Desktop/Tablet Floating Orbit Glassmorphism Bubbles */}
-          <div className="hidden md:block">
-            {BUBBLES.map((bubble) => {
-              const IconComponent = bubble.icon;
-              return (
-                <motion.button
-                  key={bubble.id}
-                  type="button"
-                  onClick={() => setActiveBubble(bubble)}
-                  initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-                  animate={
-                    reduce
-                      ? show({ opacity: 1, scale: 1, y: 0 })
-                      : show({
-                          opacity: 1,
-                          scale: 1,
-                          y: [0, -7, 0],
-                        })
-                  }
-                  transition={
-                    reduce
-                      ? { opacity: { duration: slow, ease, delay: 0.3 }, scale: { duration: slow, ease, delay: 0.3 } }
-                      : {
-                          opacity: { duration: slow, ease, delay: 0.3 },
-                          scale: { duration: slow, ease, delay: 0.3 },
-                          y: {
-                            duration: bubble.floatDuration,
-                            repeat: Infinity,
-                            repeatType: "mirror",
-                            ease: "easeInOut",
-                          },
-                        }
-                  }
-                  className={cn(
-                    "absolute z-20 backdrop-blur-md bg-white/95 border border-white/90 shadow-xl rounded-2xl px-4 md:px-5 py-3 md:py-4 text-[#0A1C3A] hover:bg-white hover:border-[#0A1C3A] hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-3 md:gap-4 min-w-[190px] md:min-w-[220px] lg:min-w-[250px] 2xl:min-w-[275px] 2xl:px-6 2xl:py-4.5 text-left group relative",
-                    bubble.positionDesktop
-                  )}
-                >
-                  <div className="w-8 h-8 md:w-10 md:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-[#0A1C3A]/10 text-[#0A1C3A] group-hover:bg-[#0A1C3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-xs">
-                    <IconComponent className="w-4 h-4 md:w-5 md:h-5 2xl:w-5 2xl:h-5" />
-                  </div>
-                  <div className="flex flex-col overflow-hidden pr-3">
-                    <span className="font-extrabold text-xs md:text-sm 2xl:text-base uppercase tracking-tight text-[#0A1C3A] leading-tight">
-                      {bubble.title}
-                    </span>
-                    <span className="text-[10px] md:text-xs 2xl:text-xs text-slate-500 font-semibold group-hover:text-[#0A1C3A] transition-colors leading-tight mt-0.5">
-                      {bubble.subtitle}
-                    </span>
-                  </div>
-                  {/* Visible Info (i) Icon top right */}
-                  <div className="absolute top-2 right-2 flex items-center justify-center w-4 h-4 rounded-full bg-sky-500/15 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition">
-                    <Info className="w-2.5 h-2.5 stroke-[2.5]" />
-                  </div>
-                </motion.button>
-              );
-            })}
+            {/* Product Can Center (Exakt mittig) */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+              animate={show({ opacity: 1, scale: 1, y: 0 })}
+              transition={{
+                opacity: { duration: slow, ease, delay: 0.2 },
+                scale: { duration: slow, ease, delay: 0.2 },
+              }}
+              className="relative z-10 flex items-center justify-center px-2"
+            >
+              <img
+                src={productImageSrc}
+                alt={productImageAlt}
+                className="w-auto h-[380px] md:h-[440px] lg:h-[500px] max-w-full object-contain filter drop-shadow-2xl"
+              />
+            </motion.div>
+
+            {/* 3 Right Bubbles */}
+            <div className="flex flex-col justify-between items-start gap-6 lg:gap-8 h-full py-2">
+              {RIGHT_BUBBLES.map((bubble) => renderBubbleButton(bubble, "right"))}
+            </div>
           </div>
-        </div>
 
-        {/* Mobile Smartphone Grid Layout (<768px): Compact, Touch-Friendly, Non-Overlapping */}
-        <div className="grid grid-cols-2 gap-2.5 w-full md:hidden mt-3 relative z-20">
-          {BUBBLES.map((bubble) => {
-            const IconComponent = bubble.icon;
-            return (
-              <button
-                key={`mobile-${bubble.id}`}
-                type="button"
-                onClick={() => setActiveBubble(bubble)}
-                className="backdrop-blur-md bg-white/95 border border-slate-200 shadow-md rounded-xl p-2.5 text-[#0A1C3A] active:bg-white flex items-start gap-2 text-left w-full relative group"
-              >
-                <div className="w-6 h-6 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0 mt-0.5">
-                  <IconComponent className="w-3.5 h-3.5" />
-                </div>
-                <div className="flex flex-col min-w-0 pr-4">
-                  <span className="font-extrabold text-[11px] uppercase tracking-tight text-[#0A1C3A] leading-tight whitespace-normal break-words">
-                    {bubble.title}
-                  </span>
-                  <span className="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5 whitespace-normal break-words">
-                    {bubble.subtitle}
-                  </span>
-                </div>
-                {/* Visible Info (i) Icon top right on mobile */}
-                <div className="absolute top-2 right-2 flex items-center justify-center w-3.5 h-3.5 rounded-full bg-sky-500/15 text-sky-600">
-                  <Info className="w-2.5 h-2.5 stroke-[2.5]" />
-                </div>
-              </button>
-            );
-          })}
+          {/* Mobile Smartphone View (<768px): Can Centered Top + Compact Non-Overlapping Bubbles below */}
+          <div className="flex flex-col items-center gap-4 w-full md:hidden mt-1 relative z-20">
+            {/* Centered Can on Mobile */}
+            <div className="relative flex items-center justify-center py-2">
+              <img
+                src={productImageSrc}
+                alt={productImageAlt}
+                className="w-auto h-[260px] sm:h-[320px] object-contain filter drop-shadow-xl"
+              />
+            </div>
+
+            {/* Compact 2-Column Grid for Mobile Info Bubbles */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 w-full">
+              {ALL_BUBBLES.map((bubble) => {
+                const IconComponent = bubble.icon;
+                return (
+                  <button
+                    key={`mobile-${bubble.id}`}
+                    type="button"
+                    onClick={() => setActiveBubble(bubble)}
+                    className="backdrop-blur-md bg-white/95 border border-slate-200/90 shadow-sm rounded-xl p-2 sm:p-2.5 text-[#0A1C3A] active:bg-white flex items-start gap-2 text-left w-full relative group hover:border-[#0A1C3A] transition"
+                  >
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center shrink-0 mt-0.5">
+                      <IconComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                    </div>
+                    <div className="flex flex-col min-w-0 pr-4">
+                      <span className="font-extrabold text-[11px] sm:text-xs uppercase tracking-tight text-[#0A1C3A] leading-tight whitespace-normal break-words">
+                        {bubble.title}
+                      </span>
+                      <span className="text-[9px] sm:text-[10px] text-slate-500 font-semibold leading-tight mt-0.5 whitespace-normal break-words">
+                        {bubble.subtitle}
+                      </span>
+                    </div>
+                    {/* Visible Info (i) Icon top right on mobile */}
+                    <div className="absolute top-1.5 right-1.5 flex items-center justify-center w-4 h-4 rounded-full bg-sky-500/20 text-sky-600 border border-sky-400/30">
+                      <Info className="w-2.5 h-2.5 stroke-[2.5]" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
