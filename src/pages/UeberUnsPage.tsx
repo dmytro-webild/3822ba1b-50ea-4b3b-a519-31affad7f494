@@ -1,5 +1,6 @@
 import { Link as RouterLink } from "react-router-dom";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
+import WorldMapSection from "@/components/sections/info/WorldMapSection";
 import { useCart } from "@/context/CartContext";
 import {
   ArrowRight,
@@ -10,7 +11,10 @@ import {
   Building,
   Heart,
   Globe2,
-  FileText
+  FileText,
+  Droplets,
+  Citrus,
+  GlassWater
 } from "lucide-react";
 
 export default function UeberUnsPage() {
@@ -20,9 +24,9 @@ export default function UeberUnsPage() {
     <div className="bg-transparent min-h-screen text-[#0A1C3A] font-sans pb-24">
       {/* Hero Header Banner */}
       <HeaderBanner
-        title="ÜBER UNS – FONTES VITAE"
-        subtitle="Die Quelle des Lebens. Als familiengeführtes Unternehmen und exklusiver Vertriebspartner (Distributor) von WRC SR s.r.o. bringen wir reinstes molekulares H₂-Wasserstoffwasser und Premium-Fruchtsäfte zu unseren Kunden in Deutschland, Österreich und der Schweiz."
-        badge="Vertriebspartner DACH & Familienunternehmen"
+        title="ÜBER UNS – FONTES VITAE & PURE NATURE DRINKS"
+        subtitle="Die Quelle des Lebens. PURE NATURE DRINKS präsentiert sich als übergeordnete Getränkekollektion von FONTES VITAE – bestehend aus molekularem H₂ Performance Water, Premium-Fruchtsäften und natürlichen Erfrischungsgetränken für Kunden in Deutschland, Österreich und der Schweiz."
+        badge="PURE NATURE DRINKS – Übergeordnete Getränkekollektion"
       >
         <div className="pt-3 flex flex-wrap justify-center gap-3">
           <RouterLink
@@ -34,9 +38,9 @@ export default function UeberUnsPage() {
           </RouterLink>
           <RouterLink
             to="/wissenschaft#zertifikate"
-            className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-xl border border-white/20 backdrop-blur-md transition"
+            className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#0A1C3A] font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-xl border border-slate-300 shadow-xs transition"
           >
-            <ShieldCheck className="w-4 h-4 text-sky-400" />
+            <ShieldCheck className="w-4 h-4 text-sky-600" />
             <span>Zertifikate &amp; Laboranalysen</span>
           </RouterLink>
         </div>
@@ -92,6 +96,65 @@ export default function UeberUnsPage() {
             </div>
           </div>
         </div>
+
+        {/* ─── PURE NATURE DRINKS – UBERGEORDNETE GETRÄNKEKOLLEKTION ─── */}
+        <div id="pure-nature-drinks" className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl space-y-8">
+          <div className="space-y-3">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 px-4 py-1.5 rounded-full inline-block border border-sky-300">
+              Übergeordnete Getränkekollektion
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
+              PURE NATURE DRINKS – DIE GETRÄNKEKOLLEKTION VON FONTES VITAE
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed max-w-3xl">
+              <strong>PURE NATURE DRINKS</strong> ist die übergeordnete Getränkekollektion von FONTES VITAE. Unter diesem Qualitätsversprechen vereinen wir ein vielseitiges Sortiment natürlicher Erfrischungen, das auf drei starken Säulen basiert:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Pillar 1: H2 Performance Water */}
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4 hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-700 flex items-center justify-center">
+                <Droplets className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
+                1. H₂ Performance Water
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                Molekular angereichertes Wasserstoffwasser aus zertifizierten Tiefenquellen. Mit mindestens 2,8 mg/L gelöstem H₂-Gas für optimale Hydratation, Leistungsfähigkeit und Zellschutz – 100% BPA-frei in der geschützten BPANI-Aluminiumdose.
+              </p>
+            </div>
+
+            {/* Pillar 2: Premium-Fruchtsäfte */}
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4 hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-800 flex items-center justify-center">
+                <Citrus className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
+                2. Premium-Fruchtsäfte
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                Naturbelassene Direktsäfte aus schonend gepressten Früchten – wie Himbeere, Heidelbeere, Traube, knackiger Apfel, feiner Ingwer und spritzige Limette. Maximal 60 Minuten von der Pressung bis zur Pasteurisierung für vollen Fruchtgeschmack.
+              </p>
+            </div>
+
+            {/* Pillar 3: Natürliche Erfrischungsgetränke */}
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4 hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-800 flex items-center justify-center">
+                <GlassWater className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
+                3. Natürliche Erfrischungsgetränke
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                Erfrischende Botanical Tonics, natürliche Kräuterblends und spritzige Quellwasser-Kreationen. Vollkommen frei von künstlichen Konservierungsstoffen, ideal für bewusste Genießer und moderne Gastronomie.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* INTERAKTIVE WELTKARTE – INTERNATIONALE PRÄSENZ */}
+        <WorldMapSection />
 
         {/* CERTIFICATES TEASER BANNER (Moved to /wissenschaft#zertifikate) */}
         <div id="zertifikate" className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -185,51 +248,51 @@ export default function UeberUnsPage() {
         </div>
 
         {/* Dedicated B2B Area: PARTNER WERDEN */}
-        <div id="b2b" className="bg-[#0A1C3A] text-white rounded-3xl p-8 sm:p-14 space-y-12 shadow-2xl relative overflow-hidden">
+        <div id="b2b" className="bg-white text-[#0A1C3A] border border-slate-200 rounded-3xl p-8 sm:p-14 space-y-12 shadow-xl relative overflow-hidden">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-5xl">
             <div className="space-y-4 max-w-3xl">
-              <span className="text-sky-400 text-xs font-extrabold tracking-widest uppercase bg-sky-950 px-4 py-1.5 rounded-full inline-block border border-sky-800">
+              <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 px-4 py-1.5 rounded-full inline-block border border-sky-300">
                 B2B-Distributor &amp; Partnernetzwerk DACH
               </span>
-              <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight">
+              <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
                 PARTNER WERDEN (B2B)
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
                 Werden Sie B2B-Vertriebspartner von FONTES VITAE. Als spezialisierter Distributor (kein Eigenhersteller) beliefern wir Getränkehändler, Fitnessstudios, Biohacking-Zentren, Sportvereine, Premium-Hotels, Wellness-Resorts und den gehobenen Einzelhandel in Deutschland, Österreich und der Schweiz mit höchster Verlässlichkeit und erstklassigem Service.
               </p>
             </div>
             <RouterLink
               to="/kontakt?tab=b2b#form"
-              className="shrink-0 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase px-6 py-3.5 rounded-xl text-xs tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform hover:scale-105"
+              className="shrink-0 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black uppercase px-6 py-3.5 rounded-xl text-xs tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform hover:scale-105"
             >
-              <Users className="w-4 h-4 text-[#0A1C3A]" />
+              <Users className="w-4 h-4 text-sky-400" />
               <span>Jetzt Partner werden</span>
             </RouterLink>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white/10 p-6 rounded-2xl border border-white/10 space-y-2">
-              <Building className="w-7 h-7 text-sky-400" />
-              <h3 className="text-base font-bold text-white uppercase">Attraktive Margen</h3>
-              <p className="text-xs text-slate-300">Staffelpreise für Groß- &amp; Einzelhändler mit hoher Rendite.</p>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
+              <Building className="w-7 h-7 text-[#0A1C3A]" />
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Attraktive Margen</h3>
+              <p className="text-xs text-slate-600">Staffelpreise für Groß- &amp; Einzelhändler mit hoher Rendite.</p>
             </div>
 
-            <div className="bg-white/10 p-6 rounded-2xl border border-white/10 space-y-2">
-              <Globe2 className="w-7 h-7 text-sky-400" />
-              <h3 className="text-base font-bold text-white uppercase">DACH-Logistik</h3>
-              <p className="text-xs text-slate-300">Schnelle Palette- und Kartonlieferungen in DE, AT &amp; CH.</p>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
+              <Globe2 className="w-7 h-7 text-[#0A1C3A]" />
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">DACH-Logistik</h3>
+              <p className="text-xs text-slate-600">Schnelle Palette- und Kartonlieferungen in DE, AT &amp; CH.</p>
             </div>
 
-            <div className="bg-white/10 p-6 rounded-2xl border border-white/10 space-y-2">
-              <Sparkles className="w-7 h-7 text-sky-400" />
-              <h3 className="text-base font-bold text-white uppercase">Marketing-Support</h3>
-              <p className="text-xs text-slate-300">Werbematerialien, POS-Displays und digitale Assets.</p>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
+              <Sparkles className="w-7 h-7 text-[#0A1C3A]" />
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Marketing-Support</h3>
+              <p className="text-xs text-slate-600">Werbematerialien, POS-Displays und digitale Assets.</p>
             </div>
 
-            <div className="bg-white/10 p-6 rounded-2xl border border-white/10 space-y-2">
-              <ShieldCheck className="w-7 h-7 text-sky-400" />
-              <h3 className="text-base font-bold text-white uppercase">Laborzertifiziert</h3>
-              <p className="text-xs text-slate-300">100% BPA-frei, laborgeprüft und verlässlich nach ISO-Standard.</p>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
+              <ShieldCheck className="w-7 h-7 text-[#0A1C3A]" />
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Laborzertifiziert</h3>
+              <p className="text-xs text-slate-600">100% BPA-frei, laborgeprüft und verlässlich nach ISO-Standard.</p>
             </div>
           </div>
 
@@ -258,19 +321,19 @@ export default function UeberUnsPage() {
           </div>
 
           {/* B2B Contact CTA Box */}
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-8 sm:p-10 text-center space-y-4 backdrop-blur-sm">
-            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 sm:p-10 text-center space-y-4">
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#0A1C3A]">
               Geschäftspartner werden
             </h3>
-            <p className="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto font-normal leading-relaxed">
               Stellen Sie Ihre Anfrage als Gewerbekunde, Großhändler oder für individuelles Dosenbranding direkt über unser B2B-Kontaktformular auf der Kontakt-Seite.
             </p>
             <div className="pt-2">
               <RouterLink
                 to="/kontakt?tab=b2b#form"
-                className="inline-flex items-center gap-2 bg-sky-400 hover:bg-sky-300 text-[#0A1C3A] font-black uppercase text-xs tracking-widest px-8 py-4 rounded-xl shadow-xl transition transform hover:scale-105"
+                className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black uppercase text-xs tracking-widest px-8 py-4 rounded-xl shadow-lg transition transform hover:scale-105"
               >
-                <Users className="w-4 h-4" />
+                <Users className="w-4 h-4 text-sky-400" />
                 <span>Geschäftspartner werden →</span>
               </RouterLink>
             </div>

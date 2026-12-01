@@ -716,19 +716,19 @@ export default function KontaktPage() {
         {/* 3. KONTAKT-DATEN & GOOGLE MAPS (IM UNTEREN BEREICH) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           
-          {/* DIREKTER KONTAKT CARD (DARK BLUE) */}
-          <div className="bg-[#0A1C3A] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between border border-slate-800 space-y-6">
+          {/* DIREKTER KONTAKT CARD (LIGHT THEME) */}
+          <div className="bg-white text-[#0A1C3A] p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between border border-slate-200 space-y-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#E5B842]/20 border border-[#E5B842]/40 text-[#E5B842] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-700 flex items-center justify-center shrink-0">
                   <Headphones className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1C3A]">
                   Direkter Kontakt
                 </h3>
               </div>
 
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
                 Haben Sie Fragen oder benötigen Sie persönliche Unterstützung? Wir antworten werktags innerhalb von 24 Stunden.
 
 Wir sind erreichbar von Montag bis Freitag:
@@ -736,17 +736,17 @@ Wir sind erreichbar von Montag bis Freitag:
               </p>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-slate-700/80">
+            <div className="space-y-4 pt-4 border-t border-slate-200">
               <a
                 href="tel:+4917660945771"
-                className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group"
+                className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition group"
               >
-                <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">Telefon</span>
-                  <span className="text-sm font-extrabold text-white group-hover:text-[#E5B842] transition">
+                  <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block">Telefon</span>
+                  <span className="text-sm font-extrabold text-[#0A1C3A] group-hover:text-amber-600 transition">
                     +49 176 60945771
                   </span>
                 </div>
@@ -754,14 +754,14 @@ Wir sind erreichbar von Montag bis Freitag:
 
               <a
                 href="mailto:info@fontes-vitae.com"
-                className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group"
+                className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition group"
               >
-                <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">E-Mail</span>
-                  <span className="text-sm font-extrabold text-white group-hover:text-[#E5B842] transition">
+                  <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block">E-Mail</span>
+                  <span className="text-sm font-extrabold text-[#0A1C3A] group-hover:text-amber-600 transition">
                     info@fontes-vitae.com
                   </span>
                 </div>

@@ -97,9 +97,9 @@ export default function WissenschaftPage() {
         <div className="pt-2 flex flex-wrap justify-center gap-3">
           <a
             href="#zertifikate"
-            className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-600/40 hover:bg-sky-600/60 px-4 py-2 rounded-full border border-sky-400/40 backdrop-blur-md"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1C3A] hover:text-sky-700 transition uppercase tracking-wider bg-sky-100 hover:bg-sky-200 px-4 py-2 rounded-full border border-sky-300 shadow-xs"
           >
-            <ShieldCheck className="w-4 h-4 text-sky-300" /> Zu Zertifikate &amp; Compliance
+            <ShieldCheck className="w-4 h-4 text-sky-600" /> Zu Zertifikate &amp; Compliance
           </a>
         </div>
       </HeaderBanner>
@@ -649,17 +649,15 @@ export default function WissenschaftPage() {
         </div>
 
         {/* ─── BUCHEMPFOHLEN / LITERATUR ─── */}
-        <div id="weiterfuehrende-literatur" className="bg-[#0A1C3A] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl space-y-8 relative overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div id="weiterfuehrende-literatur" className="bg-white text-[#0A1C3A] rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-8 relative overflow-hidden">
           <div className="space-y-3 relative z-10 text-center sm:text-left">
-            <span className="text-sky-400 text-xs font-extrabold tracking-widest uppercase bg-sky-950/80 px-4 py-1.5 rounded-full border border-sky-800/60 inline-block">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 px-4 py-1.5 rounded-full border border-sky-300 inline-block">
               Buchempfehlung
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
               WEITERFÜHRENDE LITERATUR
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-700 max-w-2xl">
               Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.
             </p>
           </div>
