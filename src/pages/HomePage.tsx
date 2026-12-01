@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
+import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import ProductCompareTable from "@/components/sections/product/ProductCompareTable";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -324,93 +325,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 2) Großes Hauptbild - Innovative Schutzbarriere (3D Querschnittsdarstellung) */}
+            {/* 2) Großes Hauptbild - Innovative Schutzbarriere (Interaktive 3D Schutzschicht & H2 Abprall-Animation) */}
             <div className="bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl relative overflow-hidden">
               <div className="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                {/* Left column */}
-                <div className="lg:col-span-4 space-y-4 text-left">
-                  <div>
-                    <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-none">
-                      INNOVATIVE
-                      <br />
-                      <span className="text-sky-400 border-b-4 border-sky-400 inline-block pb-1 mt-1">
-                        SCHUTZBARRIERE
-                      </span>
-                    </h3>
-                  </div>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed pt-2">
-                    Eine spezielle Innenbeschichtung trennt das Getränk von der Aluminiumoberfläche und unterstützt den Erhalt von Geschmack und Qualität.
-                  </p>
-                </div>
-
-                {/* Center column: 3D Cross-section Graphic */}
-                <div className="lg:col-span-4 flex items-center justify-center relative py-4 lg:py-0">
-                  <div className="relative flex items-center justify-center max-w-[320px] w-full">
-                    <div className="relative z-10 w-36 sm:w-44 shrink-0 transform -rotate-3 hover:rotate-0 transition duration-500">
-                      <img
-                        src={MIDDLE_SECTION_PRODUCT_IMAGE_URL}
-                        alt="FONTES VITAE H2 Dose Querschnitt"
-                        className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
-                      />
-                    </div>
-
-                    <div className="relative z-20 -ml-8 w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 border-slate-300 shadow-2xl overflow-hidden bg-slate-900 shrink-0">
-                      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#061224] to-slate-900 flex items-center justify-center">
-                        {/* Layer 1: Aluminium ring */}
-                        <div className="absolute inset-2 rounded-full border-[10px] border-slate-400/90 shadow-inner flex items-center justify-center">
-                          {/* Layer 2: Inner polymer coating */}
-                          <div className="absolute inset-1 rounded-full border-4 border-sky-400/90 shadow-[0_0_15px_rgba(56,189,248,0.5)] flex items-center justify-center">
-                            {/* Layer 3: Liquid inside with H2 bubbles */}
-                            <div className="w-full h-full rounded-full bg-gradient-to-tr from-amber-600/70 via-sky-900/80 to-amber-500/50 flex items-center justify-center relative overflow-hidden">
-                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.4)_0%,transparent_70%)] animate-pulse" />
-                              <span className="w-2 h-2 rounded-full bg-sky-200/80 absolute top-4 left-6 animate-bounce" />
-                              <span className="w-3 h-3 rounded-full bg-amber-200/90 absolute bottom-6 right-8 animate-pulse" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-white absolute top-10 right-5" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-sky-300/80 absolute bottom-10 left-8" />
-                            </div>
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right column: 3 Callouts */}
-                <div className="lg:col-span-4 space-y-4">
-                  <div className="flex items-center gap-4 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/80 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-slate-200 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md">
-                      1
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Aluminiumlegierung</h4>
-                      <p className="text-xs text-slate-300">Stabilität und Schutz</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 bg-sky-950/60 p-3.5 rounded-2xl border border-sky-500/40 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-sky-400 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md shadow-sky-500/20">
-                      2
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Polymerbeschichtung (Innenbeschichtung)</h4>
-                      <p className="text-xs text-sky-200">Funktionale Schutzbarriere</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/80 backdrop-blur-sm">
-                    <div className="w-9 h-9 rounded-full bg-slate-200 text-[#0A1C3A] font-black flex items-center justify-center text-base shrink-0 shadow-md">
-                      3
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-extrabold text-white">Getränk</h4>
-                      <p className="text-xs text-slate-300">Kein direkter Metallkontakt bei intakter Beschichtung</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <TechnologyGraphic productImageSrc={MIDDLE_SECTION_PRODUCT_IMAGE_URL} />
             </div>
 
             {/* 3) Unteres Raster - 3 Bildkarten */}
