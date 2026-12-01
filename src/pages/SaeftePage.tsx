@@ -71,7 +71,7 @@ const LEFT_JUICE_BUBBLES: JuiceBubbleItem[] = [
     title: "Maximal 60 Minuten",
     subtitle: "Von Pressung bis Abfüllung",
     popupContent:
-      "Zwischen der Pressung der Früchte und der Abfüllung vergehen maximal 60 Minuten. So bleiben Frische, Geschmack und wertvolle Inhaltsstoffe optimal erhalten.",
+      "Zwischen der Pressung und der Abfüllung liegen laut Hersteller maximal 60 Minuten. Der gekühlte Transport dauert dabei ungefähr 20 Minuten.",
     icon: Timer,
     floatDuration: 4.0,
   },
