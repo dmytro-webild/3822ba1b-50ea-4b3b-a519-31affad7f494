@@ -210,7 +210,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Exklusive Kräuterrezeptur",
     categoryBadge: "Kräuter- & Fruchtspezialität",
     description:
-      "Individuelle Rezeptur aus Früchten und Kräutern mit schonender Kräutermazeration in isländischem Gletscherwasser. Enthält jeweils 4 % Apfel- und Limettensaft sowie feines Chinin und Invertzuckersirup. Ideal pur gekühlt oder als anspruchsvolles Mixgetränk.",
+      "Ein außergewöhnliches alkoholfreies Tonic nach einer individuellen Rezeptur aus natürlichen Zutaten, Früchten und Kräutern. Die Kräuter werden vor der Verarbeitung in isländischem Gletscherwasser mazeriert, um ihre charakteristischen Aromen zu gewinnen. Abgerundet mit 4 % Apfelsaft und 4 % Limettensaft. Ideal pur auf Eis oder als Basis für kreative Mixgetränke.",
     colorTheme: {
       bg: "bg-amber-900/10 hover:bg-amber-900/15",
       border: "border-amber-300/40",
