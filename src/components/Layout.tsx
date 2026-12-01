@@ -139,7 +139,7 @@ function LayoutContent() {
             }
           ]}
           primaryButton={{
-            text: "Zum Shop",
+            text: "SHOP",
             href: "https://shop.fontes-vitae.com"
           }}
           socials={[
