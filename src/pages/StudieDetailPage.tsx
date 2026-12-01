@@ -170,7 +170,7 @@ export default function StudieDetailPage() {
             to="/wissenschaft"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1C3A] hover:text-sky-700 transition uppercase tracking-wider bg-sky-100 hover:bg-sky-200 px-4 py-2 rounded-full border border-sky-300 shadow-xs"
           >
-            <ArrowLeft className="w-4 h-4" /> ← Zurück zu News &amp; Studien
+            <ArrowLeft className="w-4 h-4" /> Zurück zu News &amp; Studien
           </Link>
           <span className="text-slate-700 text-xs font-medium flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
             <Calendar className="w-3.5 h-3.5 text-sky-600" />
@@ -182,16 +182,8 @@ export default function StudieDetailPage() {
       {/* Main Article Body */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 space-y-8 sm:space-y-10">
         
-        {/* Oberhalb des Artikelinhalts: Zusätzlicher prominenter Back Button */}
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            to="/wissenschaft"
-            className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0A1C3A] px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider border border-slate-200 shadow-md transition"
-          >
-            <ArrowLeft className="w-4 h-4 text-sky-600" /> ← Zurück zu News &amp; Studien
-          </Link>
-
-          {/* Quick keyboard & swipe tip indicator */}
+        {/* Quick keyboard & swipe tip indicator */}
+        <div className="flex items-center justify-end gap-4">
           <span className="hidden sm:inline-block text-[11px] text-slate-500 font-medium italic">
             Tipp: Nutzen Sie Pfeiltasten (← →) oder Wischgesten
           </span>
@@ -319,7 +311,7 @@ export default function StudieDetailPage() {
             to="/wissenschaft"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#0A1C3A] px-6 py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-wider border border-slate-300 shadow-md transition"
           >
-            <ArrowLeft className="w-4 h-4 text-sky-600" /> ← Zurück zu News &amp; Studien
+            <ArrowLeft className="w-4 h-4 text-sky-600" /> Zurück zu News &amp; Studien
           </Link>
 
           <a
