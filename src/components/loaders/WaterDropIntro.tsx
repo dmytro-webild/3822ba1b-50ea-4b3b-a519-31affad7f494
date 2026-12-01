@@ -6,17 +6,39 @@ interface WaterDropIntroProps {
   onComplete?: () => void;
 }
 
+const INTRO_SESSION_KEY = "fontes_vitae_has_seen_intro";
+
 export default function WaterDropIntro({ onComplete }: WaterDropIntroProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [isComplete, setIsComplete] = useState(false);
+  const [isComplete, setIsComplete] = useState(() => {
+    if (typeof window !== "undefined") {
+      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === "true";
+    }
+    return false;
+  });
 
   useEffect(() => {
+    // If already complete or seen in this session, trigger callback & exit
+    if (isComplete) {
+      onComplete?.();
+      return;
+    }
+
+    if (typeof window !== "undefined" && window.sessionStorage.getItem(INTRO_SESSION_KEY) === "true") {
+      setIsComplete(true);
+      onComplete?.();
+      return;
+    }
+
     // Respect user's reduced motion setting
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (prefersReducedMotion) {
+      if (typeof window !== "undefined") {
+        window.sessionStorage.setItem(INTRO_SESSION_KEY, "true");
+      }
       setIsComplete(true);
       onComplete?.();
       return;
@@ -311,6 +333,9 @@ export default function WaterDropIntro({ onComplete }: WaterDropIntroProps) {
         // ==========================================
         // COMPLETE (>= 3.0s): Animation Finished
         // ==========================================
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem(INTRO_SESSION_KEY, "true");
+        }
         setIsComplete(true);
         onComplete?.();
         ctx.restore();
@@ -327,7 +352,7 @@ export default function WaterDropIntro({ onComplete }: WaterDropIntroProps) {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", updateCanvasSize);
     };
-  }, [onComplete]);
+  }, [onComplete, isComplete]);
 
   if (isComplete) return null;
 
