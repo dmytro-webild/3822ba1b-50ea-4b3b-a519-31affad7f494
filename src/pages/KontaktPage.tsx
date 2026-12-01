@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useLocation } from "react-router-dom";
 import { sendToOwner } from "@/lib/sendToOwner";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
@@ -15,36 +15,37 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
-  ShieldCheck,
-  Check
+  Check,
+  ExternalLink,
+  Headphones
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { motion, AnimatePresence } from "motion/react";
 
 interface DesignExample {
   id: string;
-  title: string;
+  name: string;
   subtitle: string;
-  description: string;
-  image: string;
   tag: string;
+  beforeImage: string; // Original Fontes Vitae Can
+  afterImage: string;  // Custom Branded Can
+  description: string;
 }
 
 export default function KontaktPage() {
   const { openLegalModal } = useCart();
   const location = useLocation();
 
-  // Tab State: B2C vs B2B
-  const [activeTab, setActiveTab] = useState<"b2c" | "b2b">("b2c");
+  // Tab State: B2B default, toggleable to B2C
+  const [activeTab, setActiveTab] = useState<"b2b" | "b2c">("b2b");
 
-  // Detect URL search query or hash on mount/location change (e.g., /kontakt?tab=b2b or /kontakt#b2b)
+  // Detect URL search query or hash on mount/location change (e.g., /kontakt?tab=b2c or /kontakt#b2c)
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
-    if (
-      searchParams.get("tab") === "b2b" ||
-      searchParams.get("type") === "b2b" ||
-      location.hash === "#b2b"
-    ) {
+    const tabParam = searchParams.get("tab") || searchParams.get("type");
+    if (tabParam === "b2c" || location.hash === "#b2c") {
+      setActiveTab("b2c");
+    } else if (tabParam === "b2b" || location.hash === "#b2b") {
       setActiveTab("b2b");
     }
   }, [location]);
@@ -205,45 +206,40 @@ export default function KontaktPage() {
       .finally(() => setIsSubmitting(false));
   };
 
-  // B2B Design Examples Slider Data (Flexibly manageable)
+  // Design Examples for the Before-After Can Comparison Slider
   const designExamples: DesignExample[] = [
     {
-      id: "silver-h2-classic",
-      title: "Clean & Pure H₂ Classic",
-      subtitle: "Edles Metallic-Aluminium-Design",
-      description: "Puristisches Design in gebürsteter Aluminium-Optik. Perfekt geeignet für Premium-Fitnessstudios, Biohacking-Zentren, Spas und Luxushotels.",
-      image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png",
-      tag: "Metallic-Optik",
+      id: "ferrari-sport",
+      name: "Exclusive Sport Edition",
+      subtitle: "Exklusives Performance-Design",
+      tag: "Sport & Luxury",
+      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357847-i3kuusnx.png",
+      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png",
+      description: "Edler schwarzer Mattlack mit markanten gelben Farbakzenten und eigenem Markenemblem.",
     },
     {
-      id: "full-color-brand-edit",
-      title: "360° Full-Color Brand Edition",
-      subtitle: "Fotorealistischer Premium-Rundumdruck",
-      description: "Vollflächiges Custom-Design mit Ihrem Markenlogo, Slogan und Event-Visuals. Ideal für Firmenfeiern, Messen, Sponsoring und Merchandising.",
-      image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
+      id: "360-custom-print",
+      name: "360° Full-Color Edition",
+      subtitle: "Vollflächiger Marken-Rundumdruck",
       tag: "360° Custom Print",
+      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357847-i3kuusnx.png",
+      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404958-3la25is3.png",
+      description: "Fotorealistisches Design mit Ihrem Logo, Event-Visuals und Corporate Colors.",
     },
     {
-      id: "black-gold-exclusive",
-      title: "Exclusive SPORT CAR Edition",
-      subtitle: "Exklusive Veredelung für AUTOSPORT",
-      description: "Dunkle Matt-Optik mit feinen Farbakzenten. Verleiht Ihrer Marke einen unverwechselbaren High-End-Auftritt beim Endkunden.",
-      image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158723387-4w020p97.png",
-      tag: "High-End Finish",
+      id: "silver-metallic",
+      name: "Silver Metallic Beauty",
+      subtitle: "Puristische Aluminium-Optik",
+      tag: "Metallic Finish",
+      beforeImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796126357847-i3kuusnx.png",
+      afterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png",
+      description: "Gebürstete Metallic-Dose für Spas, Luxushotels, Wellnesszentren und Premium-Fitness.",
     },
   ];
 
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Auto slide effect
-  useEffect(() => {
-    if (activeTab !== "b2b" || isPaused) return;
-    const timer = setInterval(() => {
-      setCurrentSlideIndex((prev) => (prev + 1) % designExamples.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [activeTab, isPaused, designExamples.length]);
+  const [sliderPosition, setSliderPosition] = useState(50); // 0 to 100 percentage
+  const sliderRef = useRef<HTMLDivElement>(null);
 
   const handlePrevSlide = () => {
     setCurrentSlideIndex((prev) => (prev - 1 + designExamples.length) % designExamples.length);
@@ -251,15 +247,6 @@ export default function KontaktPage() {
 
   const handleNextSlide = () => {
     setCurrentSlideIndex((prev) => (prev + 1) % designExamples.length);
-  };
-
-  const handleSelectBrandingInForm = () => {
-    setActiveTab("b2b");
-    setB2bFormData((prev) => ({ ...prev, customBranding: true }));
-    const formElement = document.getElementById("form-card");
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   return (
@@ -271,611 +258,648 @@ export default function KontaktPage() {
         badge="Kundenservice & B2B Anfragen"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 sm:space-y-12">
-        {/* Form and Direct Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+        
+        {/* 1. B2B / B2C KONTAKTFORMULAR (VOLLE INHALTSBREITE) */}
+        <div id="form-card" className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-xl space-y-8">
           
-          {/* Direct Info Card */}
-          <div className="lg:col-span-5 bg-[#0A1C3A] text-white p-8 sm:p-10 rounded-3xl shadow-xl space-y-8 border border-slate-700">
-            <div>
-              <span className="text-sky-400 text-xs font-extrabold tracking-widest uppercase block mb-1">
-                Direkter Kontakt
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-                FONTES VITAE TEAM
+          {/* B2B / B2C UMSCHALTER OVER FULL WIDTH */}
+          <div className="space-y-6">
+            <div className="flex bg-slate-100 p-1.5 rounded-full border border-slate-200 shadow-inner max-w-2xl mx-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("b2b");
+                  setSubmitStatus("idle");
+                }}
+                className={`flex-1 py-3 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2.5 ${
+                  activeTab === "b2b"
+                    ? "bg-[#0A1C3A] text-white shadow-md"
+                    : "text-slate-600 hover:text-[#0A1C3A]"
+                }`}
+              >
+                <Building2 className={`w-4 h-4 ${activeTab === "b2b" ? "text-[#E5B842]" : "text-slate-400"}`} />
+                <span>B2B – Gewerbekunden &amp; Geschäftspartner</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("b2c");
+                  setSubmitStatus("idle");
+                }}
+                className={`flex-1 py-3 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2.5 ${
+                  activeTab === "b2c"
+                    ? "bg-[#0A1C3A] text-white shadow-md"
+                    : "text-slate-600 hover:text-[#0A1C3A]"
+                }`}
+              >
+                <User className={`w-4 h-4 ${activeTab === "b2c" ? "text-sky-400" : "text-slate-400"}`} />
+                <span>B2C – Privatkunden</span>
+              </button>
+            </div>
+
+            {/* Form Title & Subtitle */}
+            <div className="text-center space-y-1.5">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#0A1C3A] tracking-tight">
+                {activeTab === "b2b" ? "B2B & Geschäftspartner Anfrage" : "Privatkunden Anfrage"}
               </h2>
-              <p className="text-slate-300 text-xs leading-relaxed mt-2">
-                Sie erreichen uns telefonisch oder per E-Mail. Wir freuen uns auf Ihre Anfrage!
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+                {activeTab === "b2b"
+                  ? "Firmenverpflegung, Großhandel, Fitnessstudios, Hotels oder individuelle Dosenbranding."
+                  : "Fragen zu Wasserstoffwasser, Bestellungen oder Lieferung? Schreiben Sie uns."}
               </p>
-            </div>
-
-            <div className="space-y-6 text-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 text-sky-400 flex items-center justify-center shrink-0 border border-white/10">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-slate-400 text-xs font-bold block uppercase tracking-wider">Telefon</span>
-                  <a href="tel:017660945171" className="font-extrabold text-white hover:text-sky-300 transition text-base">
-                    017660945171
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 text-sky-400 flex items-center justify-center shrink-0 border border-white/10">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-slate-400 text-xs font-bold block uppercase tracking-wider">E-Mail (Allgemein)</span>
-                  <a href="mailto:info@fontes-vitae.com" className="font-extrabold text-white hover:text-sky-300 transition block text-sm sm:text-base">
-                    info@fontes-vitae.com
-                  </a>
-                  <span className="text-slate-400 text-xs font-bold block uppercase tracking-wider mt-2">E-Mail (Bestellungen)</span>
-                  <a href="mailto:bestellung@fontes-vitae.com" className="font-extrabold text-white hover:text-sky-300 transition block text-sm">
-                    bestellung@fontes-vitae.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 text-sky-400 flex items-center justify-center shrink-0 border border-white/10">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-slate-400 text-xs font-bold block uppercase tracking-wider">Unternehmenssitz</span>
-                  <p className="font-semibold text-slate-200 text-sm leading-snug">
-                    FONTES VITAE<br />
-                    Industriestr. 23 A<br />
-                    61449 Steinbach Ts.<br />
-                    Deutschland
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-700/80 text-xs text-slate-300 space-y-1">
-              <p className="font-bold text-white">Schnelle Reaktionszeit</p>
-              <p>Anfragen werden innerhalb von 24h persönlich beantwortet.</p>
             </div>
           </div>
 
-          {/* Contact Form Card with B2B / B2C Toggle */}
-          <div id="form-card" className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-slate-300 shadow-xl space-y-6">
-            
-            {/* MODERN TAB SWITCHER (B2B vs B2C) */}
-            <div className="space-y-4">
-              <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200 shadow-inner">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("b2c");
-                    setSubmitStatus("idle");
-                  }}
-                  className={`flex-1 py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 ${
-                    activeTab === "b2c"
-                      ? "bg-[#0A1C3A] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#0A1C3A]"
-                  }`}
-                >
-                  <User className="w-4 h-4 text-sky-400" />
-                  <span>B2C – Privatkunden</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("b2b");
-                    setSubmitStatus("idle");
-                  }}
-                  className={`flex-1 py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 ${
-                    activeTab === "b2b"
-                      ? "bg-[#0A1C3A] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#0A1C3A]"
-                  }`}
-                >
-                  <Building2 className="w-4 h-4 text-sky-400" />
-                  <span>B2B – Gewerbekunden</span>
-                </button>
-              </div>
-
+          {/* Success Message */}
+          {submitStatus === "success" && (
+            <div className="bg-emerald-50 border border-emerald-300 p-5 rounded-2xl flex items-start gap-3.5 text-emerald-900 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div>
-                <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#0A1C3A] tracking-tight">
-                  {activeTab === "b2c" ? "Privatkunden Anfrage" : "B2B & Geschäftspartner Anfrage"}
-                </h2>
-                <p className="text-xs text-slate-600 mt-1">
-                  {activeTab === "b2c"
-                    ? "Fragen zu Wasserstoffwasser, Bestellungen oder Lieferung? Schreiben Sie uns."
-                    : "Wiederverkäufer, Großhandel, Fitnessstudios, Hotels oder individuelles Dosenbranding."}
+                <p className="font-bold text-sm text-emerald-950 mb-1">
+                  {activeTab === "b2b" ? "Vielen Dank für Ihre B2B-Anfrage!" : "Vielen Dank für Ihre Nachricht!"}
+                </p>
+                <p>
+                  Ihre Nachricht wurde erfolgreich an <strong className="font-bold">info@fontes-vitae.com</strong> übermittelt. Unser Team meldet sich umgehend bei Ihnen.
                 </p>
               </div>
             </div>
+          )}
 
-            {/* Success Message */}
-            {submitStatus === "success" && (
-              <div className="bg-emerald-50 border border-emerald-300 p-5 rounded-2xl flex items-start gap-3.5 text-emerald-900 text-xs leading-relaxed">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-sm text-emerald-950 mb-1">
-                    {activeTab === "b2c" ? "Vielen Dank für Ihre Anfrage!" : "Vielen Dank für Ihre B2B-Anfrage!"}
-                  </p>
-                  <p>
-                    Ihre Nachricht wurde erfolgreich an <strong className="font-bold">info@fontes-vitae.com</strong> gesendet. Unser Vertriebsteam antwortet Ihnen schnellstmöglich.
-                  </p>
-                </div>
-              </div>
-            )}
+          {/* Error Message */}
+          {submitStatus === "error" && errorMessage && (
+            <div className="bg-rose-50 border border-rose-300 p-4 rounded-2xl flex items-center gap-3 text-rose-900 text-xs sm:text-sm max-w-2xl mx-auto">
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+              <span className="font-semibold">{errorMessage}</span>
+            </div>
+          )}
 
-            {/* Error Message */}
-            {submitStatus === "error" && errorMessage && (
-              <div className="bg-rose-50 border border-rose-300 p-4 rounded-2xl flex items-center gap-3 text-rose-900 text-xs">
-                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
-                <span className="font-semibold">{errorMessage}</span>
-              </div>
-            )}
-
-            {/* ANIMATED FORM CONTAINER */}
-            <AnimatePresence mode="wait">
-              {activeTab === "b2c" ? (
-                /* B2C FORM */
-                <motion.form
-                  key="b2c-form"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  onSubmit={handleB2cSubmit}
-                  className="space-y-4"
-                  noValidate
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="vorname" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Vorname <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="vorname"
-                        value={b2cFormData.vorname}
-                        onChange={(e) => setB2cFormData({ ...b2cFormData, vorname: e.target.value })}
-                        placeholder="Max"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="nachname" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Nachname <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="nachname"
-                        value={b2cFormData.nachname}
-                        onChange={(e) => setB2cFormData({ ...b2cFormData, nachname: e.target.value })}
-                        placeholder="Mustermann"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        E-Mail-Adresse <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        value={b2cFormData.email}
-                        onChange={(e) => setB2cFormData({ ...b2cFormData, email: e.target.value })}
-                        placeholder="max.mustermann@beispiel.de"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Telefonnummer (optional)
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        value={b2cFormData.phone}
-                        onChange={(e) => setB2cFormData({ ...b2cFormData, phone: e.target.value })}
-                        placeholder="+49 176 12345678"
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                  </div>
-
+          {/* ANIMATED FORM CONTAINER */}
+          <AnimatePresence mode="wait">
+            {activeTab === "b2b" ? (
+              /* B2B FORM */
+              <motion.form
+                key="b2b-form"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                onSubmit={handleB2bSubmit}
+                className="space-y-5"
+                noValidate
+              >
+                {/* Row 1: Firmenname | Ansprechpartner */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div>
-                    <label htmlFor="anfrage" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                      Ihre Nachricht <span className="text-rose-600">*</span>
+                    <label htmlFor="b2bCompany" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Firmenname <span className="text-rose-600">*</span>
                     </label>
-                    <textarea
-                      id="anfrage"
-                      rows={4}
-                      value={b2cFormData.anfrage}
-                      onChange={(e) => setB2cFormData({ ...b2cFormData, anfrage: e.target.value })}
-                      placeholder="Wie können wir Ihnen weiterhelfen?"
-                      required
-                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-medium focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] resize-y"
-                    />
-                  </div>
-
-                  <div className="flex items-start gap-3 bg-[#f4f6f8] p-3.5 rounded-xl border border-slate-200">
                     <input
-                      type="checkbox"
-                      id="privacyAcceptedB2c"
-                      checked={b2cFormData.privacyAccepted}
-                      onChange={(e) => setB2cFormData({ ...b2cFormData, privacyAccepted: e.target.checked })}
+                      type="text"
+                      id="b2bCompany"
+                      value={b2bFormData.company}
+                      onChange={(e) => setB2bFormData({ ...b2bFormData, company: e.target.value })}
+                      placeholder="z. B. BioHealth Fitness GmbH"
                       required
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer"
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
                     />
-                    <label htmlFor="privacyAcceptedB2c" className="text-xs text-slate-700 leading-snug cursor-pointer">
-                      Ich stimme zu, dass meine Angaben zur Kontaktaufnahme gespeichert werden. Mehr unter{" "}
-                      <button
-                        type="button"
-                        onClick={() => openLegalModal("datenschutz")}
-                        className="font-bold text-[#0A1C3A] underline"
-                      >
-                        Datenschutz
-                      </button>
-                      . <span className="text-rose-600">*</span>
+                  </div>
+                  <div>
+                    <label htmlFor="b2bContact" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Ansprechpartner <span className="text-rose-600">*</span>
                     </label>
+                    <input
+                      type="text"
+                      id="b2bContact"
+                      value={b2bFormData.contactPerson}
+                      onChange={(e) => setB2bFormData({ ...b2bFormData, contactPerson: e.target.value })}
+                      placeholder="Max Mustermann"
+                      required
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
                   </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-4 rounded-xl font-black uppercase text-xs tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform active:scale-98 disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>WIRD GESENDET...</span>
-                    ) : (
-                      <>
-                        <span>ANFRAGE SENDEN →</span>
-                        <Send className="w-4 h-4 ml-1 text-sky-400" />
-                      </>
-                    )}
-                  </button>
-                </motion.form>
-              ) : (
-                /* B2B FORM */
-                <motion.form
-                  key="b2b-form"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  onSubmit={handleB2bSubmit}
-                  className="space-y-4"
-                  noValidate
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="b2bCompany" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Firmenname <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="b2bCompany"
-                        value={b2bFormData.company}
-                        onChange={(e) => setB2bFormData({ ...b2bFormData, company: e.target.value })}
-                        placeholder="z.B. BioHealth Fitness GmbH"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="b2bContact" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Ansprechpartner <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="b2bContact"
-                        value={b2bFormData.contactPerson}
-                        onChange={(e) => setB2bFormData({ ...b2bFormData, contactPerson: e.target.value })}
-                        placeholder="Max Mustermann"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
+                {/* Row 2: E-Mail | Telefon | Branche */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                  <div>
+                    <label htmlFor="b2bEmail" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      E-Mail-Adresse <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="b2bEmail"
+                      value={b2bFormData.email}
+                      onChange={(e) => setB2bFormData({ ...b2bFormData, email: e.target.value })}
+                      placeholder="b2b@firma.de"
+                      required
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
                   </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label htmlFor="b2bEmail" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        E-Mail-Adresse <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        id="b2bEmail"
-                        value={b2bFormData.email}
-                        onChange={(e) => setB2bFormData({ ...b2bFormData, email: e.target.value })}
-                        placeholder="b2b@firma.de"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="b2bPhone" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Telefonnummer <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        type="tel"
-                        id="b2bPhone"
-                        value={b2bFormData.phone}
-                        onChange={(e) => setB2bFormData({ ...b2bFormData, phone: e.target.value })}
-                        placeholder="+49 176 60945171"
-                        required
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="b2bCategory" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                        Branche / Bereich
-                      </label>
-                      <select
-                        id="b2bCategory"
-                        value={b2bFormData.category}
-                        onChange={(e) => setB2bFormData({ ...b2bFormData, category: e.target.value })}
-                        className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-3 py-3 text-xs text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A]"
-                      >
-                        <option value="Getränke-Großhandel">Getränke-Großhandel</option>
-                        <option value="Fitnessstudio / Biohacking">Fitnessstudio / Biohacking</option>
-                        <option value="Sportverein / Athleten">Sportverein / Athleten</option>
-                        <option value="Hotel / Spa / Gastronomie">Hotel / Spa / Gastronomie</option>
-                        <option value="Einzelhandel / Reformhaus">Einzelhandel / Reformhaus</option>
-                        <option value="Sonstiges Unternehmen">Sonstiges Unternehmen</option>
-                      </select>
-                    </div>
+                  <div>
+                    <label htmlFor="b2bPhone" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Telefonnummer <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="b2bPhone"
+                      value={b2bFormData.phone}
+                      onChange={(e) => setB2bFormData({ ...b2bFormData, phone: e.target.value })}
+                      placeholder="+49 176 60945771"
+                      required
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
                   </div>
+                  <div>
+                    <label htmlFor="b2bCategory" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Branche / Bereich <span className="text-rose-600">*</span>
+                    </label>
+                    <select
+                      id="b2bCategory"
+                      value={b2bFormData.category}
+                      onChange={(e) => setB2bFormData({ ...b2bFormData, category: e.target.value })}
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    >
+                      <option value="Getränke-Großhandel">Getränke-Großhandel</option>
+                      <option value="Fitnessstudio / Biohacking">Fitnessstudio / Biohacking</option>
+                      <option value="Sportverein / Athleten">Sportverein / Athleten</option>
+                      <option value="Hotel / Spa / Gastronomie">Hotel / Spa / Gastronomie</option>
+                      <option value="Einzelhandel / Reformhaus">Einzelhandel / Reformhaus</option>
+                      <option value="Sonstiges Unternehmen">Sonstiges Unternehmen</option>
+                    </select>
+                  </div>
+                </div>
 
-                  {/* CUSTOM CAN BRANDING CHECKBOX (INTEGRIERT) */}
-                  <div className="bg-sky-50/80 p-4 rounded-xl border border-sky-300 space-y-1.5 transition">
-                    <label htmlFor="customBranding" className="flex items-start gap-3 cursor-pointer">
+                {/* INDIVIDUELLES DOSENBRANDING CHECKBOX */}
+                <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200 transition">
+                  <label htmlFor="customBranding" className="flex items-center gap-3 cursor-pointer">
+                    <div className="relative flex items-center">
                       <input
                         type="checkbox"
                         id="customBranding"
                         name="customBranding"
                         checked={b2bFormData.customBranding}
                         onChange={(e) => setB2bFormData({ ...b2bFormData, customBranding: e.target.checked })}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer"
+                        className="peer h-5 w-5 rounded border-amber-400 text-[#0A1C3A] focus:ring-[#E5B842] cursor-pointer accent-[#E5B842]"
                       />
-                      <span className="text-xs font-extrabold text-[#0A1C3A] leading-snug">
-                        Ich interessiere mich für individuell gestaltete Getränkedosen mit meinem eigenen Markenlogo.
-                      </span>
-                    </label>
-                    <p className="text-[11px] text-slate-600 pl-7">
-                      Ein direkter Logo-Upload ist nicht erforderlich. Die individuelle Gestaltung wird anschließend persönlich abgestimmt.
-                    </p>
-                  </div>
+                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
+                      Ich interessiere mich für individuell gestaltete Getränkedosen mit meinem eigenen Markenlogo.
+                    </span>
+                  </label>
+                </div>
 
+                {/* Textarea: Nachricht */}
+                <div>
+                  <label htmlFor="b2bMessage" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                    Ihre Nachricht oder Produktanfrage
+                  </label>
+                  <textarea
+                    id="b2bMessage"
+                    rows={4}
+                    value={b2bFormData.message}
+                    onChange={(e) => setB2bFormData({ ...b2bFormData, message: e.target.value })}
+                    placeholder="Beschreiben Sie Ihre gewünschten Mengen, Termine oder Fragen ..."
+                    className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-medium focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] resize-y"
+                  />
+                </div>
+
+                {/* Privacy checkbox */}
+                <div className="flex items-start gap-3 bg-[#f4f6f8] p-3.5 rounded-xl border border-slate-200">
+                  <input
+                    type="checkbox"
+                    id="privacyAcceptedB2b"
+                    checked={b2bFormData.privacyAccepted}
+                    onChange={(e) => setB2bFormData({ ...b2bFormData, privacyAccepted: e.target.checked })}
+                    required
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer accent-[#0A1C3A]"
+                  />
+                  <label htmlFor="privacyAcceptedB2b" className="text-xs text-slate-700 leading-snug cursor-pointer">
+                    Ich stimme zu, dass meine Daten zur B2B-Kontaktaufnahme gespeichert werden. Mehr unter{" "}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal("datenschutz")}
+                      className="font-bold text-[#0A1C3A] underline"
+                    >
+                      Datenschutz
+                    </button>
+                    . <span className="text-rose-600">*</span>
+                  </label>
+                </div>
+
+                {/* Submit button */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-4 rounded-full font-black uppercase text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2.5 shadow-lg transition transform active:scale-98 disabled:opacity-50"
+                >
+                  {isSubmitting ? (
+                    <span>WIRD GESENDET...</span>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 text-sky-400" />
+                      <span>B2B-Anfrage absenden</span>
+                    </>
+                  )}
+                </button>
+              </motion.form>
+            ) : (
+              /* B2C FORM */
+              <motion.form
+                key="b2c-form"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                onSubmit={handleB2cSubmit}
+                className="space-y-5"
+                noValidate
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div>
-                    <label htmlFor="b2bMessage" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1">
-                      Ihre Nachricht oder Produktanfrage
+                    <label htmlFor="vorname" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Vorname <span className="text-rose-600">*</span>
                     </label>
-                    <textarea
-                      id="b2bMessage"
-                      rows={3}
-                      value={b2bFormData.message}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, message: e.target.value })}
-                      placeholder="Beschreiben Sie Ihre gewünschten Mengen, Termine oder Fragen..."
-                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-medium focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] resize-y"
-                    />
-                  </div>
-
-                  <div className="flex items-start gap-3 bg-[#f4f6f8] p-3.5 rounded-xl border border-slate-200">
                     <input
-                      type="checkbox"
-                      id="privacyAcceptedB2b"
-                      checked={b2bFormData.privacyAccepted}
-                      onChange={(e) => setB2bFormData({ ...b2bFormData, privacyAccepted: e.target.checked })}
+                      type="text"
+                      id="vorname"
+                      value={b2cFormData.vorname}
+                      onChange={(e) => setB2cFormData({ ...b2cFormData, vorname: e.target.value })}
+                      placeholder="Max"
                       required
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer"
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
                     />
-                    <label htmlFor="privacyAcceptedB2b" className="text-xs text-slate-700 leading-snug cursor-pointer">
-                      Ich stimme zu, dass meine Daten zur B2B-Kontaktaufnahme gespeichert werden. Mehr unter{" "}
-                      <button
-                        type="button"
-                        onClick={() => openLegalModal("datenschutz")}
-                        className="font-bold text-[#0A1C3A] underline"
-                      >
-                        Datenschutz
-                      </button>
-                      . <span className="text-rose-600">*</span>
-                    </label>
                   </div>
+                  <div>
+                    <label htmlFor="nachname" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Nachname <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="nachname"
+                      value={b2cFormData.nachname}
+                      onChange={(e) => setB2cFormData({ ...b2cFormData, nachname: e.target.value })}
+                      placeholder="Mustermann"
+                      required
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
+                  </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-4 rounded-xl font-black uppercase text-xs tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform active:scale-98 disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>WIRD GESENDET...</span>
-                    ) : (
-                      <>
-                        <span>B2B-ANFRAGE ABSENDEN →</span>
-                        <Send className="w-4 h-4 ml-1 text-sky-400" />
-                      </>
-                    )}
-                  </button>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                  <div>
+                    <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      E-Mail-Adresse <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      value={b2cFormData.email}
+                      onChange={(e) => setB2cFormData({ ...b2cFormData, email: e.target.value })}
+                      placeholder="max.mustermann@beispiel.de"
+                      required
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                      Telefonnummer (optional)
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={b2cFormData.phone}
+                      onChange={(e) => setB2cFormData({ ...b2cFormData, phone: e.target.value })}
+                      placeholder="+49 176 12345678"
+                      className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] transition"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="anfrage" className="block text-xs font-bold uppercase tracking-wider text-[#0A1C3A] mb-1.5">
+                    Ihre Nachricht <span className="text-rose-600">*</span>
+                  </label>
+                  <textarea
+                    id="anfrage"
+                    rows={4}
+                    value={b2cFormData.anfrage}
+                    onChange={(e) => setB2cFormData({ ...b2cFormData, anfrage: e.target.value })}
+                    placeholder="Wie können wir Ihnen weiterhelfen?"
+                    required
+                    className="w-full bg-[#f4f6f8] border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#0A1C3A] font-medium focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] resize-y"
+                  />
+                </div>
+
+                <div className="flex items-start gap-3 bg-[#f4f6f8] p-3.5 rounded-xl border border-slate-200">
+                  <input
+                    type="checkbox"
+                    id="privacyAcceptedB2c"
+                    checked={b2cFormData.privacyAccepted}
+                    onChange={(e) => setB2cFormData({ ...b2cFormData, privacyAccepted: e.target.checked })}
+                    required
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer accent-[#0A1C3A]"
+                  />
+                  <label htmlFor="privacyAcceptedB2c" className="text-xs text-slate-700 leading-snug cursor-pointer">
+                    Ich stimme zu, dass meine Angaben zur Kontaktaufnahme gespeichert werden. Mehr unter{" "}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal("datenschutz")}
+                      className="font-bold text-[#0A1C3A] underline"
+                    >
+                      Datenschutz
+                    </button>
+                    . <span className="text-rose-600">*</span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-4 rounded-full font-black uppercase text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2.5 shadow-lg transition transform active:scale-98 disabled:opacity-50"
+                >
+                  {isSubmitting ? (
+                    <span>WIRD GESENDET...</span>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 text-sky-400" />
+                      <span>Anfrage absenden</span>
+                    </>
+                  )}
+                </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* PROMOTION-SLIDER UNTERHALB DES B2B-KONTAKTFORMULARS */}
-        {activeTab === "b2b" && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-8 pt-8 border-t border-slate-300"
-          >
-            {/* Slider Section Title & Header */}
-            <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
-                Designbeispiele &amp; Custom Branding
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-                Ihre Marke. Unsere Qualität.
-              </h2>
-              <p className="text-sm font-bold text-sky-700 uppercase tracking-wide">
-                Individuelles Dosenbranding – exklusiv für unsere Geschäftspartner.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                Ob für Firmenveranstaltungen, Messen, Sport-Events, Gastronomie oder als exklusives Werbegeschenk – gestalten Sie reinstes H₂-Wasserstoffwasser in Dosen mit Ihrem eigenen Logo und Corporate Design.
-              </p>
+        {/* 2. BEREICH "IHRE MARKE. UNSERE QUALITÄT." (BEIDE B2B & B2C SICHTBAR) */}
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            {/* Left Content Column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100/80 px-3.5 py-1.5 rounded-full inline-block border border-sky-300/60 mb-3">
+                  INDIVIDUELLES DOSENBRANDING
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                  Ihre Marke. <span className="text-[#E5B842]">Unsere Qualität.</span>
+                </h2>
+                <p className="text-sm sm:text-base font-bold text-slate-700 mt-2">
+                  Individuelles Dosenbranding für unsere Geschäftspartner.
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                  Ob für Firmenveranstaltungen, Messen, Sportevents und exklusive Promotion-Aktionen – verleihen Sie reinstem Wasserstoff-Wasser Ihren eigenen Markenauftritt.
+                </p>
+              </div>
 
-              <div className="pt-2 flex flex-wrap justify-center gap-3 text-xs font-semibold text-slate-700">
-                <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-300 shadow-sm">
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  Unverbindliche Anfrage &amp; Erstberatung
+              {/* Vorteils-Punkte */}
+              <div className="space-y-3 pt-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A] block mb-2">
+                  Vorteile auf einen Blick:
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-300 shadow-sm">
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  Kostenlose Vorab-Visualisierung
-                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-bold text-slate-800">
+                  <div className="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <Check className="w-4 h-4 text-[#E5B842] shrink-0" />
+                    <span>Ihr eigenes Markenlogo</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <Check className="w-4 h-4 text-[#E5B842] shrink-0" />
+                    <span>Individuelles Dosendesign</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <Check className="w-4 h-4 text-[#E5B842] shrink-0" />
+                    <span>Gleiche Premium-Qualität</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <Check className="w-4 h-4 text-[#E5B842] shrink-0" />
+                    <span>Ideal für Events &amp; Promotion</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Slider Card */}
-            <div
-              className="bg-white rounded-3xl border border-slate-300 shadow-xl overflow-hidden p-6 sm:p-10 relative"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                {/* Image Container */}
-                <div className="md:col-span-5 flex justify-center items-center bg-slate-50 p-6 rounded-2xl border border-slate-200 h-80 sm:h-96 relative">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={designExamples[currentSlideIndex].id}
-                      src={designExamples[currentSlideIndex].image}
-                      alt={designExamples[currentSlideIndex].title}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.3 }}
-                      className="max-h-full max-w-full object-contain drop-shadow-xl"
-                    />
-                  </AnimatePresence>
-
-                  <span className="absolute top-4 left-4 bg-[#0A1C3A] text-sky-400 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+            {/* Right Column: INTERAKTIVER VORHER-NACHHER-SLIDER */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner flex flex-col items-center justify-center relative">
+                
+                {/* Header Tag for Active Example */}
+                <div className="w-full flex items-center justify-between mb-3 px-2">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A1C3A] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#E5B842]" />
+                    {designExamples[currentSlideIndex].name}
+                  </span>
+                  <span className="text-[10px] font-bold text-[#0A1C3A] bg-[#E5B842]/20 border border-[#E5B842]/50 px-2.5 py-0.5 rounded-full">
                     {designExamples[currentSlideIndex].tag}
                   </span>
                 </div>
 
-                {/* Details & Controls */}
-                <div className="md:col-span-7 space-y-6 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-sky-600" />
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-                        Designbeispiel {currentSlideIndex + 1} von {designExamples.length}
+                {/* BEFORE-AFTER CAN COMPARE SLIDER CONTAINER */}
+                <div
+                  ref={sliderRef}
+                  className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200 flex items-center justify-center select-none shadow-sm"
+                >
+                  {/* LAYER 1: BEFORE (Original Fontes Vitae Blue Can) - Right Side */}
+                  <div className="absolute inset-0 flex items-center justify-center p-4">
+                    <img
+                      src={designExamples[currentSlideIndex].beforeImage}
+                      alt="Original Fontes Vitae Dose"
+                      className="max-h-full max-w-full object-contain drop-shadow-md"
+                    />
+                    <span className="absolute bottom-3 right-3 bg-[#0A1C3A]/80 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md backdrop-blur-sm pointer-events-none">
+                      Original
+                    </span>
+                  </div>
+
+                  {/* LAYER 2: AFTER (Custom Design Can) - Left Side clipped by sliderPosition */}
+                  <div
+                    className="absolute inset-0 overflow-hidden"
+                    style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
+                  >
+                    <div className="w-full h-full flex items-center justify-center p-4 bg-gradient-to-b from-slate-100 to-slate-200">
+                      <img
+                        src={designExamples[currentSlideIndex].afterImage}
+                        alt={designExamples[currentSlideIndex].name}
+                        className="max-h-full max-w-full object-contain drop-shadow-xl"
+                      />
+                      <span className="absolute bottom-3 left-3 bg-[#E5B842] text-[#0A1C3A] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md pointer-events-none">
+                        Custom Design
                       </span>
                     </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                      {designExamples[currentSlideIndex].title}
-                    </h3>
-                    
-                    <p className="text-sm font-bold text-sky-700">
-                      {designExamples[currentSlideIndex].subtitle}
-                    </p>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {designExamples[currentSlideIndex].description}
-                    </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                    {/* Navigation Buttons & Dots */}
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={handlePrevSlide}
-                        aria-label="Vorheriges Designbeispiel"
-                        className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-[#0A1C3A] text-[#0A1C3A] hover:text-white flex items-center justify-center transition border border-slate-300"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
+                  {/* VERTICAL SLIDER DIVIDER LINE */}
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-[#E5B842] shadow-[0_0_8px_rgba(229,184,66,0.8)] pointer-events-none z-10"
+                    style={{ left: `${sliderPosition}%` }}
+                  />
 
-                      {/* Dots */}
-                      <div className="flex items-center gap-1.5 px-2">
-                        {designExamples.map((item, idx) => (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => setCurrentSlideIndex(idx)}
-                            aria-label={`Gehe zu Beispiel ${idx + 1}`}
-                            className={`h-2.5 rounded-full transition-all duration-300 ${
-                              idx === currentSlideIndex
-                                ? "w-7 bg-[#0A1C3A]"
-                                : "w-2.5 bg-slate-300 hover:bg-slate-400"
-                            }`}
-                          />
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={handleNextSlide}
-                        aria-label="Nächstes Designbeispiel"
-                        className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-[#0A1C3A] text-[#0A1C3A] hover:text-white flex items-center justify-center transition border border-slate-300"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
+                  {/* VERTICAL SLIDER HANDLE / KNOB (< | >) */}
+                  <div
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#E5B842] text-[#0A1C3A] flex items-center justify-center shadow-lg border-2 border-white z-20 pointer-events-none transition-transform"
+                    style={{ left: `${sliderPosition}%` }}
+                  >
+                    <div className="flex items-center text-[10px] font-black">
+                      ‹›
                     </div>
-
-                    {/* CTA to activate branding checkbox in form */}
-                    <button
-                      type="button"
-                      onClick={handleSelectBrandingInForm}
-                      className="bg-[#0A1C3A] hover:bg-[#12284c] text-white px-5 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 shadow-md transition transform hover:scale-105 shrink-0"
-                    >
-                      <ShieldCheck className="w-4 h-4 text-sky-400" />
-                      <span>Eigenes Dosenbranding anfragen →</span>
-                    </button>
                   </div>
+
+                  {/* INVISIBLE RANGE INPUT OVERLAY FOR MOUSE & TOUCH DRAGGING */}
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={sliderPosition}
+                    onChange={(e) => setSliderPosition(Number(e.target.value))}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+                    aria-label="Vorher-Nachher Dosen-Vergleich Regler"
+                  />
+                </div>
+
+                {/* SLIDER CONTROLS: PREV / NEXT & DOTS */}
+                <div className="w-full flex items-center justify-between pt-4 px-2">
+                  <button
+                    type="button"
+                    onClick={handlePrevSlide}
+                    aria-label="Vorheriges Designbeispiel"
+                    className="w-9 h-9 rounded-full bg-[#0A1C3A] text-white hover:bg-[#E5B842] hover:text-[#0A1C3A] flex items-center justify-center transition shadow-md"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+
+                  {/* PAGINATION DOTS */}
+                  <div className="flex items-center gap-2">
+                    {designExamples.map((ex, idx) => (
+                      <button
+                        key={ex.id}
+                        type="button"
+                        onClick={() => setCurrentSlideIndex(idx)}
+                        aria-label={`Gehe zu Beispiel ${idx + 1}`}
+                        className={`h-2.5 rounded-full transition-all duration-300 ${
+                          idx === currentSlideIndex
+                            ? "w-7 bg-[#E5B842]"
+                            : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleNextSlide}
+                    aria-label="Nächstes Designbeispiel"
+                    className="w-9 h-9 rounded-full bg-[#0A1C3A] text-white hover:bg-[#E5B842] hover:text-[#0A1C3A] flex items-center justify-center transition shadow-md"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
 
-        {/* Responsive Google Maps Section */}
-        <div className="space-y-6 pt-6 border-t border-slate-300">
-          <div className="text-center space-y-2">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300">
-              Standort &amp; Anfahrt
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-              UNSER STANDORT
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-              FONTES VITAE • Industriestr. 23 A, 61449 Steinbach Ts., Deutschland
-            </p>
-          </div>
-
-          <div className="w-full h-[400px] sm:h-[480px] rounded-3xl overflow-hidden border border-slate-300 shadow-xl relative bg-slate-200">
-            <iframe
-              title="FONTES VITAE Unternehmensstandort - Industriestr. 23 A, 61449 Steinbach Ts."
-              src="https://maps.google.com/maps?q=Industriestr.%2023%20A,%2061449%20Steinbach%20Ts.&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
         </div>
 
-        {/* Impressum Button Section (Ganz unten) */}
-        <div className="pt-8 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-200">
+        {/* 3. KONTAKT-DATEN & GOOGLE MAPS (IM UNTEREN BEREICH) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          
+          {/* DIREKTER KONTAKT CARD (DARK BLUE) */}
+          <div className="bg-[#0A1C3A] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between border border-slate-800 space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#E5B842]/20 border border-[#E5B842]/40 text-[#E5B842] flex items-center justify-center shrink-0">
+                  <Headphones className="w-5 h-5" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                  Direkter Kontakt
+                </h3>
+              </div>
+
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Haben Sie Fragen oder benötigen Sie persönliche Unterstützung? Wir antworten werktags innerhalb von 24 Stunden.
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-slate-700/80">
+              <a
+                href="tel:+4917660945771"
+                className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">Telefon</span>
+                  <span className="text-sm font-extrabold text-white group-hover:text-[#E5B842] transition">
+                    +49 176 60945771
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="mailto:info@fontes-vitae.com"
+                className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">E-Mail</span>
+                  <span className="text-sm font-extrabold text-white group-hover:text-[#E5B842] transition">
+                    info@fontes-vitae.com
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          {/* UNSER STANDORT CARD (WITH INTERACTIVE GOOGLE MAP) */}
+          <div className="bg-white text-[#0A1C3A] p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#0A1C3A]/10 border border-[#0A1C3A]/20 text-[#0A1C3A] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-rose-600" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                  Unser Standort
+                </h3>
+              </div>
+
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 leading-snug space-y-0.5">
+                <p className="font-extrabold text-[#0A1C3A] text-base">FONTES VITAE</p>
+                <p>Industriestr. 25 A</p>
+                <p>69469 Weinheim</p>
+                <p>Deutschland</p>
+              </div>
+            </div>
+
+            {/* EMBEDDED INTERACTIVE GOOGLE MAP BOX */}
+            <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100 shadow-inner group">
+              <iframe
+                title="FONTES VITAE Standort - Industriestr. 25 A, 69469 Weinheim"
+                src="https://maps.google.com/maps?q=Industriestr.%2025%20A,%2069469%20Weinheim&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+
+              {/* OVERLAY BADGE WITH EXTERNAL LINK */}
+              <a
+                href="https://maps.google.com/?q=Industriestr.+25+A,+69469+Weinheim"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-2.5 right-2.5 bg-[#0A1C3A] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md hover:bg-[#12284c] transition"
+              >
+                <span>Google Maps</span>
+                <ExternalLink className="w-3 h-3 text-[#E5B842]" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* IMPRESSUM & RECHTLICHES FOOTER BAR */}
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-md border border-slate-100">
           <div>
             <h3 className="text-sm font-black uppercase text-[#0A1C3A] tracking-tight">Rechtliche Angaben &amp; Impressum</h3>
             <p className="text-xs text-slate-600 mt-0.5">Anbieterkennzeichnung &amp; Rechtliches gemäß § 5 DDG für FONTES VITAE.</p>
@@ -883,7 +907,7 @@ export default function KontaktPage() {
           <button
             type="button"
             onClick={() => openLegalModal("impressum")}
-            className="inline-flex items-center gap-2.5 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-7 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition transform active:scale-95 shrink-0"
+            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider shadow-md transition transform active:scale-95 shrink-0"
           >
             <FileText className="w-4 h-4 text-sky-400" />
             <span>Impressum öffnen</span>
