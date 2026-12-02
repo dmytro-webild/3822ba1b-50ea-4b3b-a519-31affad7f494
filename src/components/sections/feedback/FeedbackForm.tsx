@@ -345,7 +345,7 @@ export default function FeedbackForm() {
         <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
           Deine Meinung zählt!
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+        <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto">
           Teile deine Erfahrungen mit FONTES VITAE® – deine ehrliche Produktbewertung unterstützt unsere Community und hilft anderen Kunden.
         </p>
       </div>

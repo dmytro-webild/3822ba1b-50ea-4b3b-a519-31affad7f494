@@ -293,7 +293,7 @@ export default function WorldMapSection() {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#0A1C3A] tracking-tight">
               INTERNATIONALE PRÄSENZ
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed font-medium">
               Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und primären Zielmärkte in Europa.
             </p>
           </div>
@@ -392,7 +392,7 @@ export default function WorldMapSection() {
               </h4>
 
               {activePin.details && (
-                <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">
+                <p className="text-xs text-[#0A1C3A] mt-1 font-medium leading-relaxed">
                   {activePin.details}
                 </p>
               )}
@@ -411,7 +411,7 @@ export default function WorldMapSection() {
               <span className="w-4 h-4 rounded-full bg-amber-400 border-2 border-amber-600 shrink-0 mt-0.5 shadow-xs" />
               <div>
                 <span className="font-extrabold block">Unternehmens- &amp; Produktionsstandorte</span>
-                <span className="text-[11px] text-slate-500 font-medium">Deutschland (Steinbach im Taunus), Slowakei</span>
+                <span className="text-[11px] text-[#0A1C3A] font-medium">Deutschland (Steinbach im Taunus), Slowakei</span>
               </div>
             </div>
 
@@ -420,7 +420,7 @@ export default function WorldMapSection() {
               <span className="w-4 h-4 rounded-full bg-white border-2 border-slate-300 shrink-0 mt-0.5 shadow-xs" />
               <div>
                 <span className="font-extrabold block">Produktbekanntheit laut Hersteller</span>
-                <span className="text-[11px] text-slate-500 font-medium">Tschechien (CZ), Polen (PL), Slowakei (SK)</span>
+                <span className="text-[11px] text-[#0A1C3A] font-medium">Tschechien (CZ), Polen (PL), Slowakei (SK)</span>
               </div>
             </div>
 
@@ -429,7 +429,7 @@ export default function WorldMapSection() {
               <span className="w-4 h-4 rounded-full bg-cyan-400 border-2 border-cyan-600 shrink-0 mt-0.5 shadow-xs" />
               <div>
                 <span className="font-extrabold block">Zielmärkte von FONTES VITAE</span>
-                <span className="text-[11px] text-slate-500 font-medium">
+                <span className="text-[11px] text-[#0A1C3A] font-medium">
                   Deutschland, Niederlande, Österreich, Schweiz, Finnland, Polen
                 </span>
               </div>
