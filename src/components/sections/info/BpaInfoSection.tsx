@@ -51,7 +51,7 @@ export default function BpaInfoSection() {
             </div>
 
             {/* Paragraph Text */}
-            <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal">
+            <p className="text-[#0A1C3A] text-xs sm:text-sm leading-relaxed font-normal">
               Bisphenol A (BPA) wird u. a. in Epoxidharzen für Dosenbeschichtungen eingesetzt.
               Wissenschaftliche Studien zeigen, dass BPA hormonell wirksam sein kann (endokriner
               Disruptor) und mit möglichen Gesundheitsrisiken wie Störungen des Hormonhaushalts,
@@ -62,7 +62,7 @@ export default function BpaInfoSection() {
             {/* Collapsible Details */}
             {showBpaDetails && (
               <div className="pt-3 border-t border-amber-200/80 space-y-3 animate-fadeIn">
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#0A1C3A] leading-relaxed">
                   Die Europäische Behörde für Lebensmittelsicherheit (EFSA) und die ECHA stufen BPA
                   aufgrund kontinuierlicher Risikobewertungen kritisch ein. Bei herkömmlichen
                   Doseninnenlacken kann es unter Wärme oder Lagerung zur Stoffmigration kommen.
@@ -136,7 +136,7 @@ export default function BpaInfoSection() {
             </div>
 
             {/* Paragraph Text */}
-            <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal">
+            <p className="text-[#0A1C3A] text-xs sm:text-sm leading-relaxed font-normal">
               Unsere moderne BPANI-Beschichtung ist eine fortschrittliche Polymertechnologie, bei
               der BPA nicht absichtlich zugesetzt wird (BPA Non-Intent). Sie bildet eine
               zuverlässige Schutzbarriere zwischen Getränk und Aluminium, bewahrt die Qualität des
@@ -146,7 +146,7 @@ export default function BpaInfoSection() {
             {/* Collapsible Details */}
             {showBpaniDetails && (
               <div className="pt-3 border-t border-emerald-200/80 space-y-2 animate-fadeIn">
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#0A1C3A] leading-relaxed">
                   Die mikrofeine Polymerschicht verhindert direkten Kontakt des Quellwassers mit der
                   Aluminiumwand der Dose. Dadurch bleibt der frische, rein mineralische Geschmack
                   erhalten und gelöstes Molekular-Wasserstoff (H₂) bleibt maximal stabil hinter der

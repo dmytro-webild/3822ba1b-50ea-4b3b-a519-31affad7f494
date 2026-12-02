@@ -63,10 +63,10 @@ export default function UeberUnsPage() {
             <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] uppercase tracking-tight">
               Engagierter Vertriebspartner – Für Deine maximale Lebensqualität
             </h2>
-            <p className="text-base sm:text-lg font-medium leading-relaxed text-slate-700">
+            <p className="text-base sm:text-lg font-medium leading-relaxed text-[#0A1C3A]">
               FONTES VITAE steht für leidenschaftlichen Vertrieb und höchsten Kundenservice. Als unabhängiger Vertriebspartner konzentrieren wir uns vollkommen darauf, erstklassige H₂-Wasserstoffgetränke und naturbelassene Fruchtsäfte in der gesamten DACH-Region (Deutschland, Österreich und Schweiz) verfügbar zu machen. Die Herstellung erfolgt durch hochspezialisierte, ISO-zertifizierte externe Produktionspartner an der Tiefenquelle.
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-base leading-relaxed text-[#0A1C3A]">
               Wir betreiben keine eigene Wasserquelle oder Abfüllanlage, sondern wählen unsere Produktionspartner nach strengsten internationalen Qualitätskriterien (HACCP, EU-Lebensmittelrecht, ISO 17025 Laboranalysen) aus. So stellen wir sicher, dass jede gelieferte Dose mindestens 2,8 mg/L gelösten Wasserstoff enthält und 100 % BPA-frei ist. Wir stehen mit unserem Familiennamen für kompromisslose Transparenz und verlässliche Logistik.
             </p>
           </div>
@@ -77,21 +77,21 @@ export default function UeberUnsPage() {
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
                 <span className="text-xs font-black uppercase text-[#0A1C3A] block">Deutschland 🇩🇪</span>
-                <span className="text-[11px] text-slate-500">Zentraler Vertrieb &amp; Service</span>
+                <span className="text-[11px] text-[#0A1C3A]">Zentraler Vertrieb &amp; Service</span>
               </div>
             </div>
             <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
                 <span className="text-xs font-black uppercase text-[#0A1C3A] block">Österreich 🇦🇹</span>
-                <span className="text-[11px] text-slate-500">Direkter Kundenversand</span>
+                <span className="text-[11px] text-[#0A1C3A]">Direkter Kundenversand</span>
               </div>
             </div>
             <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
                 <span className="text-xs font-black uppercase text-[#0A1C3A] block">Schweiz 🇨🇭</span>
-                <span className="text-[11px] text-slate-500">Express-Belieferung DACH</span>
+                <span className="text-[11px] text-[#0A1C3A]">Express-Belieferung DACH</span>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function UeberUnsPage() {
             <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
               PURE NATURE DRINKS – DIE GETRÄNKEKOLLEKTION VON FONTES VITAE
             </h2>
-            <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-base text-[#0A1C3A] font-medium leading-relaxed max-w-3xl">
               <strong>PURE NATURE DRINKS</strong> ist die übergeordnete Getränkekollektion von FONTES VITAE. Unter diesem Qualitätsversprechen vereinen wir ein vielseitiges Sortiment natürlicher Erfrischungen, das auf drei starken Säulen basiert:
             </p>
           </div>
@@ -120,7 +120,7 @@ export default function UeberUnsPage() {
               <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
                 1. H₂ Performance Water
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs text-[#0A1C3A] leading-relaxed font-normal">
                 Molekular angereichertes Wasserstoffwasser aus zertifizierten Tiefenquellen. Mit mindestens 2,8 mg/L gelöstem H₂-Gas für optimale Hydratation, Leistungsfähigkeit und Zellschutz – 100% BPA-frei in der geschützten BPANI-Aluminiumdose.
               </p>
             </div>
@@ -133,7 +133,7 @@ export default function UeberUnsPage() {
               <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
                 2. Premium-Fruchtsäfte
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs text-[#0A1C3A] leading-relaxed font-normal">
                 Naturbelassene Direktsäfte aus schonend gepressten Früchten – wie Himbeere, Heidelbeere, Traube, knackiger Apfel, feiner Ingwer und spritzige Limette. Maximal 60 Minuten von der Pressung bis zur Pasteurisierung für vollen Fruchtgeschmack.
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function UeberUnsPage() {
               <h3 className="text-lg font-black uppercase text-[#0A1C3A]">
                 3. Natürliche Erfrischungsgetränke
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs text-[#0A1C3A] leading-relaxed font-normal">
                 Erfrischende Botanical Tonics, natürliche Kräuterblends und spritzige Quellwasser-Kreationen. Vollkommen frei von künstlichen Konservierungsstoffen, ideal für bewusste Genießer und moderne Gastronomie.
               </p>
             </div>
@@ -165,7 +165,7 @@ export default function UeberUnsPage() {
             <h3 className="text-2xl font-black uppercase text-[#0A1C3A]">
               ZERTIFIKATE &amp; COMPLIANCE
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed">
               Sämtliche Produktzertifizierungen (HACCP, EU Food Legislation, SISPO, Traceability), unabhängige Laboranalysen der Wasserqualität (Prüfprotokoll Nr. 1406/1/2024), Linde Gas 4.0 Reinheitszertifikate sowie die H₂-Konzentrationsmessung der UCT Prague (Protokoll A1/2026) sind vollständig im Bereich <strong>Wissenschaft &amp; Studien</strong> dokumentiert.
             </p>
           </div>
@@ -189,7 +189,7 @@ export default function UeberUnsPage() {
             <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
               Unsere Gründer &amp; Philosophie
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto">
+            <p className="text-[#0A1C3A] text-xs sm:text-sm max-w-xl mx-auto">
               Persönlicher Kontakt, ehrlicher Austausch und gelebte Familienwerte stehen bei uns an erster Stelle.
             </p>
           </div>
@@ -203,18 +203,18 @@ export default function UeberUnsPage() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#0A1C3A]">Familienführung &amp; Kundenservice</h3>
-                    <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                    <p className="text-xs text-[#0A1C3A] max-w-xs mx-auto">
                       Familie FONTES VITAE – Qualität und Herzlichkeit in zweiter Generation
                     </p>
                   </div>
                 </div>
                 <h3 className="text-xl font-bold text-[#0A1C3A]">Persönliche Betreuung in der DACH-Region</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#0A1C3A] leading-relaxed">
                   Jede Anfrage und Bestellung wird von unserem eigenen Team bearbeitet. Wir legen größten Wert auf langjährige Kundenbeziehungen und ein vertrauensvolles Miteinander.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-bold">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#0A1C3A] font-bold">
                 <span>📍 Hauptsitz &amp; Kundenservice Deutschland</span>
                 <span className="text-sky-600">Familiengeführt</span>
               </div>
@@ -228,18 +228,18 @@ export default function UeberUnsPage() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#0A1C3A]">Sorgfältige Partnerauswahl</h3>
-                    <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                    <p className="text-xs text-[#0A1C3A] max-w-xs mx-auto">
                       Zusammenarbeit mit ISO-zertifizierten Abfüllbetrieben
                     </p>
                   </div>
                 </div>
                 <h3 className="text-xl font-bold text-[#0A1C3A]">Laborgeprüfte Sicherheit</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#0A1C3A] leading-relaxed">
                   Jede Charge wird in unabhängigen europäischen Laboratorien auf Reinheit, H₂-Gaskonzentration und Haltbarkeit geprüft. So gewährleisten wir gleichbleibende Höchstqualität.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-bold">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#0A1C3A] font-bold">
                 <span>🛡️ ISO 17025 Laboranalysen</span>
                 <span className="text-sky-600">100% Geprüft</span>
               </div>
@@ -257,7 +257,7 @@ export default function UeberUnsPage() {
               <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
                 PARTNER WERDEN (B2B)
               </h2>
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
+              <p className="text-[#0A1C3A] text-sm sm:text-base leading-relaxed font-normal">
                 Werden Sie B2B-Vertriebspartner von FONTES VITAE. Als spezialisierter Distributor (kein Eigenhersteller) beliefern wir Getränkehändler, Fitnessstudios, Biohacking-Zentren, Sportvereine, Premium-Hotels, Wellness-Resorts und den gehobenen Einzelhandel in Deutschland, Österreich und der Schweiz mit höchster Verlässlichkeit und erstklassigem Service.
               </p>
             </div>
@@ -274,48 +274,48 @@ export default function UeberUnsPage() {
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Building className="w-7 h-7 text-[#0A1C3A]" />
               <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Attraktive Margen</h3>
-              <p className="text-xs text-slate-600">Staffelpreise für Groß- &amp; Einzelhändler mit hoher Rendite.</p>
+              <p className="text-xs text-[#0A1C3A]">Staffelpreise für Groß- &amp; Einzelhändler mit hoher Rendite.</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Globe2 className="w-7 h-7 text-[#0A1C3A]" />
               <h3 className="text-base font-bold text-[#0A1C3A] uppercase">DACH-Logistik</h3>
-              <p className="text-xs text-slate-600">Schnelle Palette- und Kartonlieferungen in DE, AT &amp; CH.</p>
+              <p className="text-xs text-[#0A1C3A]">Schnelle Palette- und Kartonlieferungen in DE, AT &amp; CH.</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Sparkles className="w-7 h-7 text-[#0A1C3A]" />
               <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Marketing-Support</h3>
-              <p className="text-xs text-slate-600">Werbematerialien, POS-Displays und digitale Assets.</p>
+              <p className="text-xs text-[#0A1C3A]">Werbematerialien, POS-Displays und digitale Assets.</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <ShieldCheck className="w-7 h-7 text-[#0A1C3A]" />
               <h3 className="text-base font-bold text-[#0A1C3A] uppercase">Laborzertifiziert</h3>
-              <p className="text-xs text-slate-600">100% BPA-frei, laborgeprüft und verlässlich nach ISO-Standard.</p>
+              <p className="text-xs text-[#0A1C3A]">100% BPA-frei, laborgeprüft und verlässlich nach ISO-Standard.</p>
             </div>
           </div>
 
           {/* Partner Logos Row */}
           <div className="space-y-4 pt-4 border-t border-slate-700">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block text-center">
+            <span className="text-xs font-bold text-[#0A1C3A] uppercase tracking-wider block text-center">
               Partner-Netzwerk in der DACH-Region
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <RouterLink
                 to="/kontakt?tab=b2b#form"
-                className="bg-white/5 border border-dashed border-sky-400/50 p-6 rounded-2xl text-center space-y-1 hover:bg-white/10 transition block"
+                className="bg-white/5 border border-dashed border-[#0A1C3A]/40 p-6 rounded-2xl text-center space-y-1 hover:bg-slate-100/50 transition block"
               >
-                <span className="text-xs font-black text-sky-400 uppercase block">„Ihr Logo könnte als Erstes hier stehen“</span>
-                <span className="text-[11px] text-slate-400">Erster Partner in Ihrer Region werden →</span>
+                <span className="text-xs font-black text-[#0A1C3A] uppercase block">„Ihr Logo könnte als Erstes hier stehen“</span>
+                <span className="text-[11px] text-[#0A1C3A]">Erster Partner in Ihrer Region werden →</span>
               </RouterLink>
-              <div className="bg-white/5 border border-white/10 p-6 rounded-2xl text-center space-y-1">
-                <span className="text-xs font-bold text-slate-300 uppercase block">Fitness &amp; Sport Club Partner</span>
-                <span className="text-[11px] text-slate-400">Jetzt anfragen &amp; Exklusivität sichern</span>
+              <div className="bg-white/5 border border-slate-200 p-6 rounded-2xl text-center space-y-1">
+                <span className="text-xs font-bold text-[#0A1C3A] uppercase block">Fitness &amp; Sport Club Partner</span>
+                <span className="text-[11px] text-[#0A1C3A]">Jetzt anfragen &amp; Exklusivität sichern</span>
               </div>
-              <div className="bg-white/5 border border-white/10 p-6 rounded-2xl text-center space-y-1">
-                <span className="text-xs font-bold text-slate-300 uppercase block">Hotel &amp; Spa Partner</span>
-                <span className="text-[11px] text-slate-400">Premium Hydration für Ihre Gäste</span>
+              <div className="bg-white/5 border border-slate-200 p-6 rounded-2xl text-center space-y-1">
+                <span className="text-xs font-bold text-[#0A1C3A] uppercase block">Hotel &amp; Spa Partner</span>
+                <span className="text-[11px] text-[#0A1C3A]">Premium Hydration für Ihre Gäste</span>
               </div>
             </div>
           </div>
@@ -325,7 +325,7 @@ export default function UeberUnsPage() {
             <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#0A1C3A]">
               Geschäftspartner werden
             </h3>
-            <p className="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto font-normal leading-relaxed">
               Stellen Sie Ihre Anfrage als Gewerbekunde, Großhändler oder für individuelles Dosenbranding direkt über unser B2B-Kontaktformular auf der Kontakt-Seite.
             </p>
             <div className="pt-2">
@@ -360,7 +360,7 @@ export default function UeberUnsPage() {
         <div className="pt-8 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-200">
           <div>
             <h3 className="text-sm font-black uppercase text-[#0A1C3A] tracking-tight">Rechtliche Angaben &amp; Impressum</h3>
-            <p className="text-xs text-slate-600 mt-0.5">Anbieterkennzeichnung &amp; Rechtliches gemäß § 5 DDG für FONTES VITAE.</p>
+            <p className="text-xs text-[#0A1C3A] mt-0.5">Anbieterkennzeichnung &amp; Rechtliches gemäß § 5 DDG für FONTES VITAE.</p>
           </div>
           <button
             type="button"

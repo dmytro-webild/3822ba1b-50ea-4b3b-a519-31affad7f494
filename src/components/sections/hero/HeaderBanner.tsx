@@ -28,7 +28,7 @@ export default function HeaderBanner({
         </h1>
 
         {subtitle && (
-          <p className="text-slate-700 text-xs sm:text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
+          <p className="text-[#0A1C3A] text-xs sm:text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
             {subtitle}
           </p>
         )}

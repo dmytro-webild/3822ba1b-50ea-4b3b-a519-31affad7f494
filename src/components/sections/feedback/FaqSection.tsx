@@ -50,7 +50,7 @@ export default function FaqSection() {
         <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
           Integrierte FAQ-Sektion
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+        <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto">
           Alles, was Sie über FONTES VITAE®, Produktbewertungen, Verpackungen und den Versand wissen müssen.
         </p>
       </div>
@@ -77,7 +77,7 @@ export default function FaqSection() {
                 </div>
               </button>
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 bg-white">
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#0A1C3A] leading-relaxed border-t border-slate-200/60 bg-white">
                   {faq.answer}
                 </div>
               )}

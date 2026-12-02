@@ -57,7 +57,7 @@ export default function CustomerReviewsSection({
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -87,8 +87,8 @@ export default function CustomerReviewsSection({
         {/* Horizontal Reviews Carousel Container (Scrollbar hidden) */}
         {reviews.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
-            <p className="text-sm font-semibold text-slate-600">Noch keine freigegebenen Kundenbewertungen vorhanden.</p>
-            <p className="text-xs text-slate-400 mt-1">Seien Sie der Erste und reichen Sie Ihre Bewertung ein!</p>
+            <p className="text-sm font-semibold text-[#0A1C3A]">Noch keine freigegebenen Kundenbewertungen vorhanden.</p>
+            <p className="text-xs text-[#0A1C3A] mt-1">Seien Sie der Erste und reichen Sie Ihre Bewertung ein!</p>
           </div>
         ) : (
           <div
@@ -206,14 +206,14 @@ export default function CustomerReviewsSection({
                     </div>
 
                     {/* Written Comment */}
-                    <p className="text-xs text-slate-700 leading-relaxed italic line-clamp-4">
+                    <p className="text-xs text-[#0A1C3A] leading-relaxed italic line-clamp-4">
                       "{rev.comment}"
                     </p>
                   </div>
                 </div>
 
                 {/* Footer metadata */}
-                <div className="px-5 pb-4 text-[10px] text-slate-400 font-mono flex items-center justify-between border-t border-slate-100 pt-3">
+                <div className="px-5 pb-4 text-[10px] text-[#0A1C3A] font-mono flex items-center justify-between border-t border-slate-100 pt-3">
                   <span>Verifizierte Bewertung</span>
                   <span>{new Date(rev.submittedAt).toLocaleDateString("de-DE")}</span>
                 </div>
