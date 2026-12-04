@@ -15,7 +15,7 @@ const ALL_PRODUCTS: ProductChoice[] = [
   {
     id: "h2-water",
     name: "FONTES VITAE H2 (250 ml)",
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png",
+    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796399485418-9nypr7m1.png",
     category: "h2",
   },
   {
