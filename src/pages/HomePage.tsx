@@ -28,8 +28,8 @@ import {
   FlaskConical
 } from "lucide-react";
 
-const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png";
-const MIDDLE_SECTION_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796158404957-owiwk54k.png";
+const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796399466404-diotc7u1.png";
+const MIDDLE_SECTION_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796399466404-diotc7u1.png";
 
 interface EinsatzbereichCard {
   id: string;
