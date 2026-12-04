@@ -28,7 +28,7 @@ const INITIAL_REVIEWS: Review[] = [
     id: 'rev-1',
     firstName: 'Maximilian S.',
     product: 'FONTES VITAE H2 (250 ml)',
-    productImage: 'https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png',
+    productImage: 'https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796399485418-9nypr7m1.png',
     rating: 5,
     tasteRatings: { sweetness: 1, acidity: 1, tartness: 1, intensity: 5 },
     comment: 'Unglaublich erfrischend und spürbarer Unterschied beim Ausdauersport! Man merkt die Reinheit des Quellwassers sofort. Trinke es jeden Tag vor meinem Lauf.',
@@ -83,7 +83,12 @@ export function getStoredReviews(): Review[] {
       return INITIAL_REVIEWS;
     }
     const parsed: Review[] = JSON.parse(data);
-    return parsed;
+    const updated = parsed.map((r) =>
+      r.productImage === 'https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png'
+        ? { ...r, productImage: 'https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796399485418-9nypr7m1.png' }
+        : r
+    );
+    return updated;
   } catch {
     return INITIAL_REVIEWS;
   }
