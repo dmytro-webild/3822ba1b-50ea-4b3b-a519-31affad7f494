@@ -246,7 +246,8 @@ export default function HomePage() {
                 TECHNOLOGIE &amp; INNOVATION
               </h2>
               <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed font-medium">
-                Moderne Wasserstoff-Technologie und innovative Dosenbeschichtung für höchste Qualität.
+                Was uns von anderen unterscheidet
+Moderne Wasserstoff-Technologie und innovative Dosenbeschichtung für höchste Qualität.
               </p>
             </div>
 
