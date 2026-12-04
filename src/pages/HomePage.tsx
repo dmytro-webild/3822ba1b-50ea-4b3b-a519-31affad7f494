@@ -267,9 +267,9 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">H₂-KONZENTRATION</h3>
+                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">H₂-KONZentration </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      2,8 mg/L gelöster molekularer Wasserstoff laut Herstellerangabe. Eine spezielle Anreicherungstechnologie ermöglicht diese hohe Konzentration.
+                      Kein anderes Produkt auf der Welt bietet diese Form der nachweisbaren Transparenz: Jede Dose verfügt über eine eigene „Geburtsurkunde“ – abrufbar über den QR-Code auf der Dose. Mit einem Scan gelangen Sie direkt zum unabhängigen Laborprüfbericht Ihrer Dose mit dem Messdatum und der exakt gemessenen Konzentration des molekularen Wasserstoffs 
                     </p>
                   </div>
                 </div>
@@ -290,7 +290,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">ALUMINIUMDOSEN-TECHNOLOGIE</h3>
+                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]"></h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                       Eine hochfeste Aluminiumlegierung sorgt für Stabilität und Lichtschutz. Die Verpackung schützt das Getränk vor äußeren Einflüssen.
                     </p>
