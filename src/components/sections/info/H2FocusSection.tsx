@@ -152,10 +152,10 @@ export default function H2FocusSection() {
 
   // DNA strand points computation for 11 nodes
   const totalNodes = 11;
-  const svgWidth = 260;
+  const svgWidth = 460;
   const svgHeight = 440;
-  const centerX = 130;
-  const radius = 46;
+  const centerX = 230;
+  const radius = 42;
   const startY = 32;
   const endY = 408;
   const stepY = (endY - startY) / (totalNodes - 1);
@@ -227,7 +227,7 @@ export default function H2FocusSection() {
             <div className="flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[440px] select-none">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full max-w-[280px] sm:max-w-[320px] h-auto overflow-visible"
+                className="w-full max-w-[340px] sm:max-w-[420px] h-auto overflow-visible"
               >
                 <defs>
                   {/* Golden gradient for DNA strands */}
@@ -235,6 +235,13 @@ export default function H2FocusSection() {
                     <stop offset="0%" stopColor="#F5D77F" />
                     <stop offset="50%" stopColor="#E5C158" />
                     <stop offset="100%" stopColor="#C89B2B" />
+                  </linearGradient>
+
+                  {/* Intense glowing gold gradient for active base pair */}
+                  <linearGradient id="dnaGoldActive" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#FFF2B2" />
+                    <stop offset="50%" stopColor="#FFE875" />
+                    <stop offset="100%" stopColor="#F5D77F" />
                   </linearGradient>
 
                   {/* Radial gradient for glowing H2 Orb */}
@@ -252,38 +259,58 @@ export default function H2FocusSection() {
                   </filter>
                 </defs>
 
-                {/* Base Pair Rungs */}
-                {nodePositions.map((node) => (
-                  <line
-                    key={`rung-${node.index}`}
-                    x1={node.x1}
-                    y1={node.y}
-                    x2={node.x2}
-                    y2={node.y}
-                    stroke="url(#dnaGold)"
-                    strokeWidth="2.5"
-                    strokeOpacity={node.index === activeIndex ? "1" : "0.55"}
-                  />
-                ))}
-
-                {/* Additional dense rungs between nodes for full DNA effect */}
-                {Array.from({ length: 30 }).map((_, k) => {
-                  const y = startY + (k / 29) * (endY - startY);
+                {/* Additional dense horizontal base pair rungs across the helix */}
+                {Array.from({ length: 36 }).map((_, k) => {
+                  const y = startY + (k / 35) * (endY - startY);
                   const progress = (y - startY) / stepY;
                   const angle = progress * Math.PI * 0.45;
                   const x1 = centerX - radius * Math.cos(angle);
                   const x2 = centerX + radius * Math.cos(angle);
                   return (
                     <line
-                      key={`subrung-${k}`}
+                      key={`bg-rung-${k}`}
                       x1={x1}
                       y1={y}
                       x2={x2}
                       y2={y}
                       stroke="url(#dnaGold)"
-                      strokeWidth="1.2"
-                      strokeOpacity="0.4"
+                      strokeWidth="1.5"
+                      strokeOpacity="0.35"
                     />
+                  );
+                })}
+
+                {/* Key Base Pair Rungs at 11 Topic Positions */}
+                {nodePositions.map((node) => {
+                  const isActive = node.index === activeIndex;
+                  return (
+                    <g key={`rung-group-${node.index}`}>
+                      {/* Intense Glow backdrop when active */}
+                      {isActive && (
+                        <line
+                          x1={node.x1}
+                          y1={node.y}
+                          x2={node.x2}
+                          y2={node.y}
+                          stroke="#FFF2B2"
+                          strokeWidth="7"
+                          strokeOpacity="0.8"
+                          filter="url(#glowEffect)"
+                        />
+                      )}
+                      {/* Base Pair Line connecting strands */}
+                      <line
+                        x1={node.x1}
+                        y1={node.y}
+                        x2={node.x2}
+                        y2={node.y}
+                        stroke={isActive ? "url(#dnaGoldActive)" : "url(#dnaGold)"}
+                        strokeWidth={isActive ? "4.5" : "2"}
+                        strokeOpacity={isActive ? "1" : "0.5"}
+                        strokeLinecap="round"
+                        className="transition-all duration-300"
+                      />
+                    </g>
                   );
                 })}
 
@@ -291,12 +318,18 @@ export default function H2FocusSection() {
                 <path d={dStrand1} fill="none" stroke="url(#dnaGold)" strokeWidth="4.5" strokeLinecap="round" />
                 <path d={dStrand2} fill="none" stroke="url(#dnaGold)" strokeWidth="4.5" strokeLinecap="round" />
 
-                {/* 11 Clickable Topic Markers + Dotted Connecting Lines */}
+                {/* 11 Clickable Topic Markers + Dotted Connecting Lines + Topic Titles (replacing 01-11) */}
                 {nodePositions.map((node) => {
                   const isActive = node.index === activeIndex;
                   const topic = H2_TOPICS[node.index];
-                  const lineXEnd = node.isLeft ? 22 : svgWidth - 22;
-                  const lineXStart = node.isLeft ? Math.min(node.x1, node.x2) : Math.max(node.x1, node.x2);
+                  const minStrandX = Math.min(node.x1, node.x2);
+                  const maxStrandX = Math.max(node.x1, node.x2);
+                  const lineXStart = node.isLeft ? minStrandX : maxStrandX;
+                  const lineXEnd = node.isLeft ? 120 : svgWidth - 120;
+
+                  const textX = node.isLeft ? lineXEnd - 8 : lineXEnd + 8;
+                  const textAnchor = node.isLeft ? "end" : "start";
+                  const hitX = node.isLeft ? lineXEnd - 110 : lineXEnd;
 
                   return (
                     <g
@@ -304,6 +337,15 @@ export default function H2FocusSection() {
                       onClick={() => handleSelectTopic(node.index)}
                       className="cursor-pointer group"
                     >
+                      {/* Transparent Hit Area for easy selection */}
+                      <rect
+                        x={hitX}
+                        y={node.y - 14}
+                        width="110"
+                        height="28"
+                        fill="transparent"
+                      />
+
                       {/* Dotted Connection Line */}
                       <line
                         x1={lineXStart}
@@ -320,37 +362,34 @@ export default function H2FocusSection() {
                       <circle
                         cx={lineXStart}
                         cy={node.y}
-                        r={isActive ? "4.5" : "3"}
+                        r={isActive ? "5" : "3.5"}
                         fill={isActive ? "#E5C158" : "#94A3B8"}
+                        stroke={isActive ? "#FFF" : "none"}
+                        strokeWidth={isActive ? "1" : "0"}
                       />
 
-                      {/* Clickable Topic Number Label (01, 02, ...) */}
-                      <g transform={`translate(${node.isLeft ? 10 : svgWidth - 10}, ${node.y})`}>
-                        {/* Hit Area */}
-                        <circle cx="0" cy="0" r="16" fill="transparent" />
-
-                        <text
-                          x="0"
-                          y="4"
-                          textAnchor="middle"
-                          fill={isActive ? "#E5C158" : "#94A3B8"}
-                          fontSize={isActive ? "14" : "12"}
-                          fontWeight={isActive ? "900" : "600"}
-                          fontFamily="sans-serif"
-                          className="transition-all duration-200 group-hover:fill-white"
-                        >
-                          {topic.number}
-                        </text>
-                      </g>
+                      {/* Scientific Topic Title (Replaces numbers 01-11) */}
+                      <text
+                        x={textX}
+                        y={node.y + 4}
+                        textAnchor={textAnchor}
+                        fill={isActive ? "#E5C158" : "#94A3B8"}
+                        fontSize={isActive ? "12" : "11"}
+                        fontWeight={isActive ? "800" : "600"}
+                        fontFamily="sans-serif"
+                        className="transition-colors duration-200 group-hover:fill-white"
+                      >
+                        {topic.title}
+                      </text>
                     </g>
                   );
                 })}
 
-                {/* Glowing H2 Sphere (Moving smoothly on Y position) */}
+                {/* Glowing H2 Sphere (Moving smoothly on Y position over 350ms) */}
                 <g
                   style={{
                     transform: `translate(${centerX}px, ${activeY}px)`,
-                    transition: "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    transition: "transform 350ms cubic-bezier(0.25, 1, 0.5, 1)",
                   }}
                   filter="url(#glowEffect)"
                 >
