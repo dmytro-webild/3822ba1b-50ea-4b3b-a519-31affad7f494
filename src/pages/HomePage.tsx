@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
+import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import BpaInfoSection from "@/components/sections/info/BpaInfoSection";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
@@ -231,6 +232,11 @@ export default function HomePage() {
           ]}
           introDelay={1.4}
         />
+      </div>
+
+      {/* H2 IM FOKUS DER WISSENSCHAFT */}
+      <div id="h2-fokus" data-webild-section="H2FocusSection" data-webild-section-id="H2FocusSection-1" data-section="h2-fokus">
+        <H2FocusSection />
       </div>
 
       {/* 2. TECHNOLOGIE & INNOVATION */}
