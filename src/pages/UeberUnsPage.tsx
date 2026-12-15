@@ -91,7 +91,7 @@ export default function UeberUnsPage() {
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
                 <span className="text-xs font-black uppercase text-[#0A1C3A] block">Schweiz 🇨🇭</span>
-                <span className="text-[11px] text-[#0A1C3A]">Express-Belieferung DACH</span>
+                <span className="text-[11px] text-[#0A1C3A]"></span>
               </div>
             </div>
           </div>
