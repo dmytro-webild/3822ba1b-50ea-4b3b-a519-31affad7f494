@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   Search,
   X,
@@ -415,6 +416,7 @@ function SearchResultsList({
 }
 
 export default function HeaderSearch() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -619,7 +621,7 @@ export default function HeaderSearch() {
                     setSelectedIndex(-1);
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Was suchen Sie?"
+                  placeholder={t("search.placeholder", "Was suchen Sie?")}
                   className="w-full bg-transparent text-[#0A1C3A] placeholder:text-slate-400 text-sm font-semibold focus:outline-none py-1.5"
                   autoComplete="off"
                 />
@@ -684,7 +686,7 @@ export default function HeaderSearch() {
                     setSelectedIndex(-1);
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Was suchen Sie?"
+                  placeholder={t("search.placeholder", "Was suchen Sie?")}
                   className="w-full bg-transparent text-[#0A1C3A] placeholder:text-slate-400 text-sm font-semibold focus:outline-none py-1.5"
                   autoComplete="off"
                 />

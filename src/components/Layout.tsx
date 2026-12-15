@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import NavbarPillLinks from "@/components/navbars/NavbarPillLinks";
 import { CartProvider, useCart } from "@/context/CartContext";
+import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import LegalModal from "@/components/legal/LegalModal";
 import VideoModal from "@/components/video/VideoModal";
 import WaterDropsBackground from "@/components/animation/WaterDropsBackground";
@@ -9,15 +10,16 @@ import { Home, Citrus, Atom, Users, ThumbsUp, Mail, ShoppingCart, ArrowUp } from
 
 function MobileBottomBar() {
   const location = useLocation();
+  const { t } = useLanguage();
 
   const navItems = [
-    { label: "Startseite", href: "/", icon: Home },
-    { label: "Säfte", href: "/saefte", icon: Citrus },
-    { label: "News & Studien", href: "/wissenschaft", icon: Atom },
-    { label: "Über uns", href: "/ueber-uns", icon: Users },
-    { label: "Feedback & FAQ", href: "/feedback-faq", icon: ThumbsUp },
-    { label: "Kontakt", href: "/kontakt", icon: Mail },
-    { label: "Shop", href: "https://shop.fontes-vitae.com", icon: ShoppingCart },
+    { label: t("nav.home", "Startseite"), href: "/", icon: Home },
+    { label: t("nav.juices", "Säfte"), href: "/saefte", icon: Citrus },
+    { label: t("nav.news", "News & Studien"), href: "/wissenschaft", icon: Atom },
+    { label: t("nav.about", "Über uns"), href: "/ueber-uns", icon: Users },
+    { label: t("nav.faq", "Feedback & FAQ"), href: "/feedback-faq", icon: ThumbsUp },
+    { label: t("nav.contact", "Kontakt"), href: "/kontakt", icon: Mail },
+    { label: t("nav.shop", "Shop"), href: "https://shop.fontes-vitae.com", icon: ShoppingCart },
   ];
 
   return (
@@ -92,6 +94,7 @@ function MobileBackToTop() {
 
 function LayoutContent() {
   const { openLegalModal } = useCart();
+  const { t } = useLanguage();
 
   const bgImageUrl = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795142711130-drighgg1.png";
 
@@ -119,32 +122,32 @@ function LayoutContent() {
           brand="FONTES VITAE"
           navItems={[
             {
-              name: "H2 Wasser",
+              name: t("nav.h2", "H2 Wasser"),
               href: "/#top"
             },
             {
-              name: "Säfte",
+              name: t("nav.juices", "Säfte"),
               href: "/saefte"
             },
             {
-              name: "News & Studien",
+              name: t("nav.news", "News & Studien"),
               href: "/wissenschaft"
             },
             {
-              name: "Über uns",
+              name: t("nav.about", "Über uns"),
               href: "/ueber-uns"
             },
             {
-              name: "Feedback & FAQ",
+              name: t("nav.faq", "Feedback & FAQ"),
               href: "/feedback-faq"
             },
             {
-              name: "Kontakt",
+              name: t("nav.contact", "Kontakt"),
               href: "/kontakt"
             }
           ]}
           primaryButton={{
-            text: "SHOP",
+            text: t("nav.shop", "SHOP"),
             href: "https://shop.fontes-vitae.com"
           }}
           socials={[
@@ -186,48 +189,48 @@ function LayoutContent() {
             <div>
               <p className="font-extrabold text-sm tracking-wider uppercase"></p>
               <p className="text-xs text-slate-400 mt-1 max-w-xs">
-                Exklusiver Vertriebspartner für molekulares H2 Wasserstoff-Wasser &amp; edle Fruchtsaft-Kreationen in der DACH-Region.
+                {t("footer.description", "Exklusiver Vertriebspartner für molekulares H2 Wasserstoff-Wasser & edle Fruchtsaft-Kreationen in der DACH-Region.")}
               </p>
             </div>
           </div>
 
           {/* Quick Navigation Links */}
           <div className="flex flex-col items-center md:items-start space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">Navigation</h4>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">{t("nav.home", "Navigation")}</h4>
             <div className="flex flex-col space-y-1.5 text-xs text-slate-300">
-              <Link to="/#top" onClick={() => { if (window.location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-white transition">H2 Wasser</Link>
-              <Link to="/saefte" className="hover:text-white transition font-medium text-amber-300">Säfte</Link>
-              <Link to="/wissenschaft" className="hover:text-white transition">News &amp; Studien</Link>
-              <Link to="/ueber-uns" className="hover:text-white transition">Über uns</Link>
-              <Link to="/feedback-faq" className="hover:text-white transition">Feedback &amp; FAQ</Link>
-              <a href="https://shop.fontes-vitae.com" className="hover:text-white transition">SHOP</a>
-              <Link to="/kontakt" className="hover:text-white transition">Kontakt</Link>
+              <Link to="/#top" onClick={() => { if (window.location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-white transition">{t("nav.h2", "H2 Wasser")}</Link>
+              <Link to="/saefte" className="hover:text-white transition font-medium text-amber-300">{t("nav.juices", "Säfte")}</Link>
+              <Link to="/wissenschaft" className="hover:text-white transition">{t("nav.news", "News & Studien")}</Link>
+              <Link to="/ueber-uns" className="hover:text-white transition">{t("nav.about", "Über uns")}</Link>
+              <Link to="/feedback-faq" className="hover:text-white transition">{t("nav.faq", "Feedback & FAQ")}</Link>
+              <a href="https://shop.fontes-vitae.com" className="hover:text-white transition">{t("nav.shop", "SHOP")}</a>
+              <Link to="/kontakt" className="hover:text-white transition">{t("nav.contact", "Kontakt")}</Link>
             </div>
           </div>
 
           {/* Contact & Customer Info */}
           <div className="flex flex-col items-center md:items-start space-y-2 text-center md:text-left">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">Kontakt & Service</h4>
-            <p className="text-xs text-slate-300">Kundenservice &amp; Beratung:</p>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">{t("footer.contactService", "Kontakt & Service")}</h4>
+            <p className="text-xs text-slate-300">{t("footer.customerSupport", "Kundenservice & Beratung:")}</p>
             <p className="text-xs font-semibold text-white">Tel: +4917660945171</p>
             <p className="text-xs text-slate-300">E-Mail: info@fontes-vitae.com</p>
-            <p className="text-xs text-slate-400 pt-1">Bestellungen: bestellung@fontes-vitae.com</p>
+            <p className="text-xs text-slate-400 pt-1">{t("footer.orders", "Bestellungen:")} bestellung@fontes-vitae.com</p>
           </div>
         </div>
 
         {/* Legal Links & Copyright */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center md:text-left">
-          <p>© {new Date().getFullYear()} FONTES VITAE. Alle Rechte vorbehalten.</p>
+          <p>© {new Date().getFullYear()} FONTES VITAE. {t("footer.rights", "Alle Rechte vorbehalten.")}</p>
           <div className="flex flex-wrap justify-center items-center gap-4 text-slate-300">
-            <Link to="/impressum" className="hover:text-white transition">Impressum</Link>
+            <Link to="/impressum" className="hover:text-white transition">{t("footer.impressum", "Impressum")}</Link>
             <span>•</span>
-            <Link to="/kontakt" className="hover:text-white transition">Kontakt</Link>
+            <Link to="/kontakt" className="hover:text-white transition">{t("nav.contact", "Kontakt")}</Link>
             <span>•</span>
-            <button onClick={() => openLegalModal("datenschutz")} className="hover:text-white transition">Datenschutz</button>
+            <button onClick={() => openLegalModal("datenschutz")} className="hover:text-white transition">{t("footer.privacy", "Datenschutz")}</button>
             <span>•</span>
-            <button onClick={() => openLegalModal("agb")} className="hover:text-white transition">AGB</button>
+            <button onClick={() => openLegalModal("agb")} className="hover:text-white transition">{t("footer.terms", "AGB")}</button>
             <span>•</span>
-            <button onClick={() => openLegalModal("widerruf")} className="hover:text-white transition">Widerrufsbelehrung</button>
+            <button onClick={() => openLegalModal("widerruf")} className="hover:text-white transition">{t("footer.cancellation", "Widerrufsbelehrung")}</button>
           </div>
         </div>
       </footer>
@@ -237,8 +240,10 @@ function LayoutContent() {
 
 export default function Layout() {
   return (
-    <CartProvider>
-      <LayoutContent />
-    </CartProvider>
+    <LanguageProvider>
+      <CartProvider>
+        <LayoutContent />
+      </CartProvider>
+    </LanguageProvider>
   );
 }

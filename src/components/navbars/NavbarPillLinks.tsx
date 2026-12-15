@@ -209,16 +209,27 @@ export default function NavbarPillLinks({
                   </a>
                 </motion.li>
               ))}
+              <motion.li
+                key="lang-selector-desktop-nav"
+                initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.3 + navItems.length * 0.08 }}
+                className="ml-1"
+              >
+                <LanguageSelector />
+              </motion.li>
             </ul>
           )}
 
-          {/* Right: Search, Language Switcher, Shop Button & Mobile Menu Button */}
+          {/* Right: Search, Shop Button & Mobile Menu Button */}
           <div className="flex shrink-0 items-center justify-end gap-[0.4rem]">
             {/* Header Search */}
             <HeaderSearch />
 
-            {/* Language Selector (DE / EN / PL) */}
-            <LanguageSelector />
+            {/* Language Selector for mobile/tablet bar header */}
+            <div className="hidden sm:block lg:hidden">
+              <LanguageSelector />
+            </div>
 
             {/* Shop Cart Icon Button */}
             {primaryButton && (
@@ -307,6 +318,11 @@ export default function NavbarPillLinks({
                 );
               })}
             </ul>
+
+            <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase text-sky-400">Sprache / Language</span>
+              <LanguageSelector compact />
+            </div>
 
             {socials.length > 0 && (
               <div className="mt-auto flex items-center gap-[0.4rem] pt-6">
