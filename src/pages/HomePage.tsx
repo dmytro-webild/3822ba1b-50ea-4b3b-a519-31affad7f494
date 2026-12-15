@@ -2,6 +2,7 @@ import { useRef } from "react";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
 import H2MoleculeScaleSection from "@/components/sections/info/H2MoleculeScaleSection";
 import H2FocusSection from "@/components/sections/info/H2FocusSection";
+import LifestylePurchaseSection from "@/components/sections/lifestyle/LifestylePurchaseSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -239,6 +240,11 @@ export default function HomePage() {
       {/* H2 IM FOKUS DER WISSENSCHAFT */}
       <div id="h2-fokus" data-webild-section="H2FocusSection" data-webild-section-id="H2FocusSection-1" data-section="h2-fokus">
         <H2FocusSection />
+      </div>
+
+      {/* DEIN TAG. DEIN WASSER. (LIFESTYLE, FAQ & PURCHASE OPTIONS) */}
+      <div id="dein-tag-dein-wasser" data-webild-section="LifestylePurchaseSection" data-webild-section-id="LifestylePurchaseSection-1" data-section="lifestyle-purchase">
+        <LifestylePurchaseSection />
       </div>
 
       {/* 2. TECHNOLOGIE & INNOVATION */}
