@@ -90,7 +90,7 @@ export default function UeberUnsPage() {
             <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
-                <span className="text-xs font-black uppercase text-[#0A1C3A] block">Schweiz 🇨🇭</span>
+                <span className="text-xs font-black uppercase text-[#0A1C3A] block"></span>
                 <span className="text-[11px] text-[#0A1C3A]"></span>
               </div>
             </div>
