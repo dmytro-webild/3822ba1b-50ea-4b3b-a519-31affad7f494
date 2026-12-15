@@ -63,7 +63,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "durchmesser",
     title: "36 MOnate *",
-    subtitle: "Kinetischer Durchmesser des H₂-Moleküls",
+    subtitle: "Stabilität in der geschlossene Dose",
     popupContent:
       "Der extrem kleine kinetische Durchmesser von 0,289 nm ermöglicht es dem Wasserstoffmolekül, zelluläre Strukturen optimal zu erreichen.",
     icon: Sparkles,
