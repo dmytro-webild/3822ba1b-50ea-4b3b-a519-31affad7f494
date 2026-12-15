@@ -51,26 +51,37 @@ export default function LegalModal() {
         <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-xs text-slate-700 leading-relaxed">
           {activeLegalModal === "impressum" && (
             <div className="space-y-4">
-              <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
-                <h3 className="font-bold text-[#0a192f] text-sm">Angaben gemäß § 5 TMG</h3>
-                <p className="font-semibold text-slate-800">FONTES VITAE</p>
-                <p>Industriestr. 23 A</p>
-                <p>61449 Steinbach Ts.</p>
-                <p>Deutschland</p>
+              <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1.5">
+                <h3 className="font-bold text-[#0a192f] text-sm">Angaben gemäß § 5 DDG</h3>
+                <p className="font-black text-[#0A1C3A] text-base">FONTES VITAE</p>
+                <p className="text-xs font-semibold text-slate-600">Vertrieb funktioneller Getränke</p>
+                <p className="font-bold text-[#0A1C3A] pt-1">Inhaberin: Iwona Török</p>
+                <div className="text-slate-700 space-y-0.5 pt-1">
+                  <p>Industriestraße 23 A</p>
+                  <p>61449 Steinbach (Taunus)</p>
+                  <p>Deutschland</p>
+                </div>
               </div>
 
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
-                <h3 className="font-bold text-[#0a192f] text-sm">Vertreten durch die Geschäftsführung</h3>
-                <p>Iwona Török</p>
-                <p></p>
-                <p>Miroslav Török</p>
+                <h3 className="font-bold text-[#0a192f] text-sm">Kontakt &amp; Steuerdaten</h3>
+                <p><span className="font-bold text-slate-600">E-Mail:</span> <a href="mailto:toeroek.i@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline">toeroek.i@fontes-vitae.com</a></p>
+                <p><span className="font-bold text-slate-600">USt-IdNr.:</span> DE336985717</p>
+                <p><span className="font-bold text-slate-600">Steuernummer:</span> 0387532247</p>
               </div>
 
-              <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
-                <h3 className="font-bold text-[#0a192f] text-sm">Kontakt</h3>
-                <p>Telefon: +4917660945171</p>
-                <p>E-Mail Allgemein: info@fontes-vitae.com</p>
-                <p>E-Mail Bestellungen: bestellung@fontes-vitae.com</p>
+              <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                <h3 className="font-bold text-[#0a192f] text-sm">Ansprechpartner</h3>
+                <div className="space-y-2">
+                  <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <p className="font-bold text-[#0A1C3A]">Sebastian Behlke – Website &amp; Media Gestaltung</p>
+                    <p className="pt-0.5"><span className="font-medium text-slate-600">E-Mail:</span> <a href="mailto:behlke@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline">behlke@fontes-vitae.com</a></p>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <p className="font-bold text-[#0A1C3A]">Miroslav Török – Operativer Bereich/Logistik</p>
+                    <p className="pt-0.5"><span className="font-medium text-slate-600">E-Mail:</span> <a href="mailto:toeroek.m@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline">toeroek.m@fontes-vitae.com</a></p>
+                  </div>
+                </div>
               </div>
 
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">

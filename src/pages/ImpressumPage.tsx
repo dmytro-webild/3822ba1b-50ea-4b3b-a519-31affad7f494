@@ -1,4 +1,4 @@
-import { Scale, Building2, Phone, ShieldCheck } from "lucide-react";
+import { Building2, Mail, Users, ShieldCheck } from "lucide-react";
 
 export default function ImpressumPage() {
   return (
@@ -8,82 +8,104 @@ export default function ImpressumPage() {
         {/* Header Section */}
         <div className="text-center space-y-2.5 max-w-2xl mx-auto">
           <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-sm">
-            Rechtliche Informationen
+            Rechtliche Angaben
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#0A1C3A]">
             Impressum
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-            Angaben gemäß § 5 TMG und rechtliche Hinweise zur FONTES VITAE Website.
+            Angaben gemäß § 5 DDG (vormals TMG) und Ansprechpartner der FONTES VITAE Website.
           </p>
         </div>
 
-        {/* Legal Details Grid */}
+        {/* Legal Details Container */}
         <div className="space-y-6">
           
-          {/* Company Identification */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
+          {/* Company Identification & Owner */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
             <div className="flex items-center gap-3 text-[#0A1C3A]">
               <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <h2 className="text-xl font-black uppercase tracking-tight">
-                Angaben gemäß § 5 TMG
+                Angaben gemäß § 5 DDG
               </h2>
             </div>
-            <div className="text-sm text-slate-700 leading-relaxed space-y-1 border-t border-slate-200 pt-4 font-semibold">
-              <p className="text-base text-[#0A1C3A] font-black">FONTES VITAE</p>
-              <p>Industriestr. 23 A</p>
-              <p>61449 Steinbach Ts.</p>
-              <p>Deutschland</p>
+            <div className="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5 border-t border-slate-200 pt-4 font-semibold">
+              <p className="text-lg text-[#0A1C3A] font-black tracking-wide">FONTES VITAE</p>
+              <p className="text-slate-600 font-medium">Vertrieb funktioneller Getränke</p>
+              <p className="pt-2 text-[#0A1C3A] font-extrabold">Inhaberin: Iwona Török</p>
+              <div className="pt-1 text-slate-700 font-medium space-y-0.5">
+                <p>Industriestraße 23 A</p>
+                <p>61449 Steinbach (Taunus)</p>
+                <p>Deutschland</p>
+              </div>
             </div>
           </div>
 
-          {/* Management Board */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
+          {/* Direct Contact & Tax Numbers */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
             <div className="flex items-center gap-3 text-[#0A1C3A]">
               <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
-                <Scale className="w-5 h-5" />
+                <Mail className="w-5 h-5" />
               </div>
               <h2 className="text-xl font-black uppercase tracking-tight">
-                Vertreten durch die Geschäftsführung
+                Kontakt &amp; Steuerdaten
               </h2>
             </div>
-            <div className="text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-1 font-semibold">
-              <p>Iwona Török</p>
-              <p>Sebastian Behlke</p>
-              <p>Miroslav Török</p>
+            <div className="text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-2.5 font-semibold">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-32 shrink-0">E-Mail:</span>
+                <a href="mailto:toeroek.i@fontes-vitae.com" className="text-[#0A1C3A] hover:underline font-extrabold break-all sm:break-normal">
+                  toeroek.i@fontes-vitae.com
+                </a>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-32 shrink-0">USt-IdNr.:</span>
+                <span className="text-[#0A1C3A] font-bold">DE336985717</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-32 shrink-0">Steuernummer:</span>
+                <span className="text-[#0A1C3A] font-bold">0387532247</span>
+              </div>
             </div>
           </div>
 
-          {/* Contact Details */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
+          {/* Ansprechpartner */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
             <div className="flex items-center gap-3 text-[#0A1C3A]">
               <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
-                <Phone className="w-5 h-5" />
+                <Users className="w-5 h-5" />
               </div>
               <h2 className="text-xl font-black uppercase tracking-tight">
-                Kontakt
+                Ansprechpartner
               </h2>
             </div>
-            <div className="text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-2 font-semibold">
-              <p className="flex items-center gap-2">
-                <span className="text-slate-500 uppercase text-xs font-bold w-32">Telefon:</span>
-                <a href="tel:017660945171" className="text-[#0A1C3A] hover:underline font-extrabold">017660945171</a>
-              </p>
-              <p className="flex items-center gap-2">
-                <span className="text-slate-500 uppercase text-xs font-bold w-32">E-Mail (Allgemein):</span>
-                <a href="mailto:info@fontes-vitae.com" className="text-[#0A1C3A] hover:underline font-extrabold">info@fontes-vitae.com</a>
-              </p>
-              <p className="flex items-center gap-2">
-                <span className="text-slate-500 uppercase text-xs font-bold w-32">E-Mail (Bestellung):</span>
-                <a href="mailto:bestellung@fontes-vitae.com" className="text-[#0A1C3A] hover:underline font-extrabold">bestellung@fontes-vitae.com</a>
-              </p>
+            <div className="border-t border-slate-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+                <p className="font-extrabold text-[#0A1C3A] text-base">Sebastian Behlke – Website &amp; Media Gestaltung</p>
+                <p className="text-xs sm:text-sm pt-1">
+                  <span className="text-slate-500 font-semibold">E-Mail: </span>
+                  <a href="mailto:behlke@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline break-all">
+                    behlke@fontes-vitae.com
+                  </a>
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+                <p className="font-extrabold text-[#0A1C3A] text-base">Miroslav Török – Operativer Bereich/Logistik</p>
+                <p className="text-xs sm:text-sm pt-1">
+                  <span className="text-slate-500 font-semibold">E-Mail: </span>
+                  <a href="mailto:toeroek.m@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline break-all">
+                    toeroek.m@fontes-vitae.com
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Dispute Resolution */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
             <div className="flex items-center gap-3 text-[#0A1C3A]">
               <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
@@ -112,11 +134,11 @@ export default function ImpressumPage() {
           </div>
 
           {/* Legal Liability & Copyright Disclaimer */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-300 shadow-md space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
             <div>
               <h3 className="text-base font-black uppercase text-[#0A1C3A] mb-2">Haftung für Inhalte</h3>
               <p>
-                Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG / § 5 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
               </p>
             </div>
 
