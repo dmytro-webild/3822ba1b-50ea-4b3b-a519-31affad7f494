@@ -48,7 +48,7 @@ const LOCATIONS: GlobeLocationItem[] = [
     label: "Deutschland (Hauptsitz)",
     title: "Deutschland (Steinbach im Taunus)",
     lines: [
-      "FONTES VITAE Hauptsitz, Unternehmensführung & Kundenservice DACH.",
+      "FONTES VITAE Hauptsitz, Unternehmensführung & Kundenservice Deutschland.",
       "Zentraler Ansprechpartner für Kunden, B2B-Vertriebspartner & den gehobenen Fachhandel."
     ],
     rows: [
