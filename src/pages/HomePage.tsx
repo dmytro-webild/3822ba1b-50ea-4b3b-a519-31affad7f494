@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
+import H2MoleculeScaleSection from "@/components/sections/info/H2MoleculeScaleSection";
 import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import BpaInfoSection from "@/components/sections/info/BpaInfoSection";
@@ -232,6 +233,11 @@ export default function HomePage() {
           ]}
           introDelay={1.4}
         />
+      </div>
+
+      {/* MOLEKULARER WASSERSTOFF - GROSSES WISSENSCHAFTLICHES RÄTSEL */}
+      <div id="h2-molekuel" data-webild-section="H2MoleculeScaleSection" data-webild-section-id="H2MoleculeScaleSection-1" data-section="h2-molekuel">
+        <H2MoleculeScaleSection />
       </div>
 
       {/* H2 IM FOKUS DER WISSENSCHAFT */}
