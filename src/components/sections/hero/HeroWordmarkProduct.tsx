@@ -65,7 +65,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
     title: "36 MOnate *",
     subtitle: "Stabilität in der geschlossene Dose",
     popupContent:
-      "Der extrem kleine kinetische Durchmesser von 0,289 nm ermöglicht es dem Wasserstoffmolekül, zelluläre Strukturen optimal zu erreichen.",
+      "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
     icon: Sparkles,
     floatDuration: 4.0,
   },
