@@ -71,27 +71,13 @@ export default function UeberUnsPage() {
             </p>
           </div>
 
-          {/* DACH Distribution Badges */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+          {/* Distribution Badges */}
+          <div className="grid grid-cols-1 max-w-md gap-4 pt-4 border-t border-slate-100">
             <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
               <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
               <div>
                 <span className="text-xs font-black uppercase text-[#0A1C3A] block">Deutschland 🇩🇪</span>
                 <span className="text-[11px] text-[#0A1C3A]">Zentraler Vertrieb &amp; Service</span>
-              </div>
-            </div>
-            <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
-              <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
-              <div>
-                <span className="text-xs font-black uppercase text-[#0A1C3A] block">Österreich 🇦🇹</span>
-                <span className="text-[11px] text-[#0A1C3A]">Direkter Kundenversand</span>
-              </div>
-            </div>
-            <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
-              <Globe2 className="w-6 h-6 text-[#0A1C3A] shrink-0" />
-              <div>
-                <span className="text-xs font-black uppercase text-[#0A1C3A] block"></span>
-                <span className="text-[11px] text-[#0A1C3A]"></span>
               </div>
             </div>
           </div>
