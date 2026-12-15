@@ -54,7 +54,7 @@ export default function LegalModal() {
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1.5">
                 <h3 className="font-bold text-[#0a192f] text-sm">Angaben gemäß § 5 DDG</h3>
                 <p className="font-black text-[#0A1C3A] text-base">FONTES VITAE</p>
-                <p className="text-xs font-semibold text-slate-600">Vertrieb funktioneller Getränke</p>
+                <p className="text-xs font-semibold text-slate-600">Division H2 Wasser</p>
                 <p className="font-bold text-[#0A1C3A] pt-1">Inhaberin: Iwona Török</p>
                 <div className="text-slate-700 space-y-0.5 pt-1">
                   <p>Industriestraße 23 A</p>
@@ -82,6 +82,13 @@ export default function LegalModal() {
                     <p className="pt-0.5"><span className="font-medium text-slate-600">E-Mail:</span> <a href="mailto:toeroek.m@fontes-vitae.com" className="text-[#0A1C3A] font-bold hover:underline">toeroek.m@fontes-vitae.com</a></p>
                   </div>
                 </div>
+              </div>
+
+              <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                <h3 className="font-bold text-[#0a192f] text-sm">Bankverbindung</h3>
+                <p><span className="font-bold text-slate-600">Kontoinhaberin:</span> <span className="font-bold text-[#0A1C3A]">Iwona Anna Török</span></p>
+                <p><span className="font-bold text-slate-600">IBAN:</span> <span className="font-bold font-mono text-[#0A1C3A] select-all">DE38 5087 0393 0520 6750 10</span></p>
+                <p><span className="font-bold text-slate-600">BIC:</span> <span className="font-bold font-mono text-[#0A1C3A] select-all">DEUTDEFFS26</span></p>
               </div>
 
               <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-2">

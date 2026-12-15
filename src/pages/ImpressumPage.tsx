@@ -1,4 +1,4 @@
-import { Building2, Mail, Users, ShieldCheck } from "lucide-react";
+import { Building2, Mail, Users, ShieldCheck, Landmark } from "lucide-react";
 
 export default function ImpressumPage() {
   return (
@@ -33,7 +33,7 @@ export default function ImpressumPage() {
             </div>
             <div className="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5 border-t border-slate-200 pt-4 font-semibold">
               <p className="text-lg text-[#0A1C3A] font-black tracking-wide">FONTES VITAE</p>
-              <p className="text-slate-600 font-medium">Vertrieb funktioneller Getränke</p>
+              <p className="text-slate-600 font-medium">Division H2 Wasser</p>
               <p className="pt-2 text-[#0A1C3A] font-extrabold">Inhaberin: Iwona Török</p>
               <div className="pt-1 text-slate-700 font-medium space-y-0.5">
                 <p>Industriestraße 23 A</p>
@@ -100,6 +100,32 @@ export default function ImpressumPage() {
                     toeroek.m@fontes-vitae.com
                   </a>
                 </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Bankverbindung */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md space-y-4">
+            <div className="flex items-center gap-3 text-[#0A1C3A]">
+              <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <h2 className="text-xl font-black uppercase tracking-tight">
+                Bankverbindung
+              </h2>
+            </div>
+            <div className="text-sm sm:text-base text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-2.5 font-semibold">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-36 shrink-0">Kontoinhaberin:</span>
+                <span className="text-[#0A1C3A] font-bold">Iwona Anna Török</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-36 shrink-0">IBAN:</span>
+                <span className="text-[#0A1C3A] font-bold font-mono text-base tracking-wide select-all">DE38 5087 0393 0520 6750 10</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-slate-500 uppercase text-xs font-extrabold w-36 shrink-0">BIC:</span>
+                <span className="text-[#0A1C3A] font-bold font-mono tracking-wide select-all">DEUTDEFFS26</span>
               </div>
             </div>
           </div>
