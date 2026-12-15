@@ -5,16 +5,17 @@ import { CartProvider, useCart } from "@/context/CartContext";
 import LegalModal from "@/components/legal/LegalModal";
 import VideoModal from "@/components/video/VideoModal";
 import WaterDropsBackground from "@/components/animation/WaterDropsBackground";
-import { Home, Citrus, Atom, ThumbsUp, Mail, ShoppingCart, ArrowUp } from "lucide-react";
+import { Home, Citrus, Atom, Users, ThumbsUp, Mail, ShoppingCart, ArrowUp } from "lucide-react";
 
 function MobileBottomBar() {
   const location = useLocation();
 
   const navItems = [
-    { label: "Home", href: "/", icon: Home },
+    { label: "Startseite", href: "/", icon: Home },
     { label: "Säfte", href: "/saefte", icon: Citrus },
-    { label: "Wissenschaft", href: "/wissenschaft", icon: Atom },
-    { label: "Feedback", href: "/feedback-faq", icon: ThumbsUp },
+    { label: "News & Studien", href: "/wissenschaft", icon: Atom },
+    { label: "Über uns", href: "/ueber-uns", icon: Users },
+    { label: "Feedback & FAQ", href: "/feedback-faq", icon: ThumbsUp },
     { label: "Kontakt", href: "/kontakt", icon: Mail },
     { label: "Shop", href: "https://shop.fontes-vitae.com", icon: ShoppingCart },
   ];
@@ -22,12 +23,16 @@ function MobileBottomBar() {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 bg-[#0A1C3A] text-white border-t border-slate-700/80 shadow-2xl py-2.5 px-4 flex items-center justify-between lg:hidden font-sans"
+      className="fixed bottom-0 inset-x-0 z-40 bg-[#0A1C3A] text-white border-t border-slate-700/80 shadow-2xl py-2 px-2 sm:px-4 flex items-center justify-around sm:justify-between lg:hidden font-sans"
     >
       {navItems.map((item) => {
         const Icon = item.icon;
         const isExternal = item.href.startsWith("http");
-        const isActive = !isExternal && location.pathname === item.href;
+        const isActive =
+          !isExternal &&
+          (item.href === "/"
+            ? location.pathname === "/"
+            : location.pathname.startsWith(item.href));
 
         if (isExternal) {
           return (
@@ -35,9 +40,9 @@ function MobileBottomBar() {
               key={item.href}
               href={item.href}
               aria-label={item.label}
-              className="flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-sky-400 active:scale-90 transition"
+              className="flex items-center justify-center p-1.5 sm:p-2 rounded-xl text-slate-300 hover:text-sky-400 active:scale-90 transition"
             >
-              <Icon className="w-6 h-6" />
+              <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
             </a>
           );
         }
@@ -47,13 +52,13 @@ function MobileBottomBar() {
             key={item.href}
             to={item.href}
             aria-label={item.label}
-            className={`flex items-center justify-center p-2 rounded-xl active:scale-90 transition ${
+            className={`flex items-center justify-center p-1.5 sm:p-2 rounded-xl active:scale-90 transition ${
               isActive
                 ? "text-white bg-[#0A1C3A] border-2 border-sky-400 shadow-sm"
                 : "text-slate-300 hover:text-white"
             }`}
           >
-            <Icon className="w-6 h-6" />
+            <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
           </Link>
         );
       })}
