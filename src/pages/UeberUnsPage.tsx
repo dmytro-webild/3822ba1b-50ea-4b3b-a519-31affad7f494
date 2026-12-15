@@ -208,7 +208,7 @@ export default function UeberUnsPage() {
                     </p>
                   </div>
                 </div>
-                <h3 className="text-xl font-bold text-[#0A1C3A]">Persönliche Betreuung in der DACH-Region</h3>
+                <h3 className="text-xl font-bold text-[#0A1C3A]">Persönliche Betreuung in Deutschland</h3>
                 <p className="text-xs text-[#0A1C3A] leading-relaxed">
                   Jede Anfrage und Bestellung wird von unserem eigenen Team bearbeitet. Wir legen größten Wert auf langjährige Kundenbeziehungen und ein vertrauensvolles Miteinander.
                 </p>
