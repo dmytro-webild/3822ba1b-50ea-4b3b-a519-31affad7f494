@@ -3,7 +3,6 @@ import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct"
 import H2MoleculeScaleSection from "@/components/sections/info/H2MoleculeScaleSection";
 import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
-import BpaInfoSection from "@/components/sections/info/BpaInfoSection";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import WaterDropIntro from "@/components/loaders/WaterDropIntro";
@@ -26,12 +25,9 @@ import {
   GraduationCap,
   Shield,
   Siren,
-  Layers,
-  FlaskConical
 } from "lucide-react";
 
 const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796400334508-ectq7xri.png";
-const MIDDLE_SECTION_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796400334508-ectq7xri.png";
 
 interface EinsatzbereichCard {
   id: string;
@@ -252,169 +248,15 @@ export default function HomePage() {
             {/* Header */}
             <div className="text-center space-y-2">
               <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
-                FORTSCHRITTLICHE VERPACKUNGSTECHNOLOGIE
-              </span>
-              <h2 className="text-4xl lg:text-5xl font-black text-[#0A1C3A] uppercase tracking-tight">
                 TECHNOLOGIE &amp; INNOVATION
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
+                Was unser Wasser besonders macht.
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed font-medium">
-                Was uns von anderen unterscheidet
-Moderne Wasserstoff-Technologie und innovative Dosenbeschichtung für höchste Qualität.
-              </p>
             </div>
 
-            {/* 1) Oberes Raster - 3 Bildkarten */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {/* Card 1 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795654411022-9o7v5ozx.png"
-                      alt="H2-Konzentration"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <Droplets className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">H₂-KONZentration </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      2,8 mg/L gelöster molekularer Wasserstoff laut Herstellerangabe. Eine spezielle Anreicherungstechnologie ermöglicht diese hohe Konzentration. 
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795653130858-6zykqvgj.png"
-                      alt="Aluminiumdosen-Technologie"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <Layers className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]"></h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Kein anderes Produkt auf der Welt bietet diese Form der nachweisbaren Transparenz: Jede Dose verfügt über eine eigene „Geburtsurkunde“ – abrufbar über den QR-Code auf der Dose. Mit einem Scan gelangen Sie direkt zum unabhängigen Laborprüfbericht Ihrer Dose mit dem Messdatum und der exakt gemessenen Konzentration des molekularen Wasserstoffs. 
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795654372979-h1aq82jr.png"
-                      alt="BPANI-Technologie"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <ShieldCheck className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">BPANI-TECHNOLOGIE</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Moderne Innenbeschichtung ohne absichtlichen Zusatz von Bisphenol A (BPA). Eine innovative Alternative zu herkömmlichen BPA-basierten Epoxidbeschichtungen.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 2) Großes Hauptbild - Innovative Schutzbarriere (Interaktive 3D Schutzschicht & H2 Abprall-Animation) */}
-            <div className="bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl relative overflow-hidden">
-              <div className="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-              <TechnologyGraphic productImageSrc={MIDDLE_SECTION_PRODUCT_IMAGE_URL} />
-            </div>
-
-            {/* 3) Unteres Raster - 3 Bildkarten */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {/* Card 1 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795654811669-5n7rmz1a.png"
-                      alt="Innere Polymerbeschichtung"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <Layers className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">INNERE POLYMERBESCHICHTUNG</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Eine ultradünne, durchgehende Polymerschicht bildet eine funktionale Barriere zwischen Getränk und Aluminium.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795654905969-uzt13zda.png"
-                      alt="Geschmacks- und Qualitätsschutz"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <FlaskConical className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">GESCHMACKS- UND QUALITÄTSSCHUTZ</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Die Innenbeschichtung schützt vor Korrosion und reduziert das Risiko metallischer Geschmacksnoten. Der ursprüngliche Getränkegeschmack bleibt geschützt.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3 */}
-              <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-300 shadow-md hover:border-[#0A1C3A] hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-200">
-                    <img
-                      src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=compress&w=800&q=80"
-                      alt="Lebensmittelsicherheit"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shadow-lg border border-slate-700">
-                      <ShieldCheck className="w-5 h-5 text-sky-400" />
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-5 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A]">LEBENSMITTELSICHERHEIT</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Für den Lebensmittelkontakt vorgesehene Materialien und moderne Beschichtungstechnologien unterstützen die Produktsicherheit.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* BPA Erklärung, BPANI Schutzbarriere & Vorteile im Vergleich */}
-            <BpaInfoSection />
+            {/* Combined Stability Chart & Can Animation Section */}
+            <TechnologyGraphic />
           </div>
         </section>
       </div>

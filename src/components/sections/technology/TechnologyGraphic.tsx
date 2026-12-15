@@ -1,357 +1,735 @@
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Shield, Sparkles, Layers, Info } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { motion } from "motion/react";
+import { Link } from "react-router-dom";
+import {
+  Play,
+  Pause,
+  Plus,
+  Minus,
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  ArrowRight,
+} from "lucide-react";
 
-type LayerType = "aluminium" | "polymer" | "h2" | null;
+// Measurement points according to request
+const MEASUREMENT_POINTS = [
+  { t: 0, val: 2.8, label: "Beim Öffnen" },
+  { t: 1, val: 2.8, label: "1 h" },
+  { t: 2, val: 2.8, label: "2 h" },
+  { t: 3, val: 2.6, label: "3 h" },
+  { t: 4, val: 2.6, label: "4 h" },
+  { t: 5, val: 2.4, label: "5 h" },
+  { t: 6, val: 2.24, label: "6 h" },
+];
 
-interface TechnologyGraphicProps {
-  productImageSrc?: string;
+// Helper to interpolate concentration at continuous time t (0 to 6 hours)
+function getInterpolatedData(t: number) {
+  const clampedT = Math.max(0, Math.min(6, t));
+  if (clampedT <= 0) return { concentration: 2.8, percentage: 100 };
+  if (clampedT >= 6) return { concentration: 2.24, percentage: 80 };
+
+  let p1 = MEASUREMENT_POINTS[0];
+  let p2 = MEASUREMENT_POINTS[1];
+
+  for (let i = 0; i < MEASUREMENT_POINTS.length - 1; i++) {
+    if (clampedT >= MEASUREMENT_POINTS[i].t && clampedT <= MEASUREMENT_POINTS[i + 1].t) {
+      p1 = MEASUREMENT_POINTS[i];
+      p2 = MEASUREMENT_POINTS[i + 1];
+      break;
+    }
+  }
+
+  const ratio = (clampedT - p1.t) / (p2.t - p1.t);
+  const concentration = p1.val + ratio * (p2.val - p1.val);
+  const percentage = (concentration / 2.8) * 100;
+  return { concentration, percentage };
 }
 
-export default function TechnologyGraphic({
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png",
-}: TechnologyGraphicProps) {
-  const [isActive, setIsActive] = useState(false);
-  const [activeLayer, setActiveLayer] = useState<LayerType>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+// Format number in German format (e.g., 2,8 or 2,24 or 80)
+function formatGermanNumber(num: number, decimals: number = 2): string {
+  return num.toLocaleString("de-DE", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
 
-  // Stop animation immediately when clicking outside
+function formatTimeHeading(t: number): string {
+  const roundedT = Math.round(t * 100) / 100;
+  if (roundedT === 0) return "Beim Öffnen";
+  if (Math.abs(roundedT - 1) < 0.05) return "Nach 1 Stunde";
+  if (Math.abs(roundedT - 6) < 0.05) return "Nach 6 Stunden";
+  const formattedT = roundedT.toLocaleString("de-DE", {
+    maximumFractionDigits: 1,
+  });
+  return `Nach ${formattedT} Stunden`;
+}
+
+// 20 fixed H2 particle positions inside inner circle (radius 85px)
+const H2_PARTICLES = [
+  { x: 0, y: -45, offset: 0 },
+  { x: -30, y: -30, offset: 0.3 },
+  { x: 30, y: -30, offset: 0.6 },
+  { x: -50, y: -10, offset: 0.2 },
+  { x: 0, y: -15, offset: 0.5 },
+  { x: 50, y: -10, offset: 0.8 },
+  { x: -25, y: 10, offset: 0.1 },
+  { x: 25, y: 10, offset: 0.7 },
+  { x: -55, y: 20, offset: 0.4 },
+  { x: 55, y: 20, offset: 0.9 },
+  { x: 0, y: 35, offset: 0.2 },
+  { x: -35, y: 45, offset: 0.6 },
+  { x: 35, y: 45, offset: 0.3 },
+  { x: 0, y: 60, offset: 0.5 },
+  { x: -20, y: -55, offset: 0.7 },
+  { x: 20, y: -55, offset: 0.1 },
+  // These 4 particles (indices 16..19) gradually fade out between 100% and 80% concentration
+  { x: -45, y: -40, fadeThreshold: 95 },
+  { x: 45, y: -40, fadeThreshold: 90 },
+  { x: -10, y: 15, fadeThreshold: 85 },
+  { x: 10, y: -35, fadeThreshold: 80 },
+];
+
+export default function TechnologyGraphic() {
+  // Shared time variable (0 to 6 hours)
+  const [currentTime, setCurrentTime] = useState(6.0);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Active layer selection on right side (1 = Aluminium, 2 = BPANI, 3 = Wasserstoffwasser)
+  const [activeLayer, setActiveLayer] = useState<1 | 2 | 3>(3);
+
+  // Accordion state
+  const [openBpaniAccordion, setOpenBpaniAccordion] = useState(false);
+  const [openBpaAccordion, setOpenBpaAccordion] = useState(false);
+
+  const animFrameRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  // requestAnimationFrame loop for continuous smooth playback (~8 seconds for 0 to 6h)
   useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsActive(false);
-        setActiveLayer(null);
+    if (isPlaying) {
+      lastTimeRef.current = performance.now();
+      const animate = (now: number) => {
+        if (lastTimeRef.current !== null) {
+          const deltaSec = (now - lastTimeRef.current) / 1000;
+          // 6 hours over 8 seconds = 0.75 hours/sec
+          setCurrentTime((prev) => {
+            let next = prev + deltaSec * 0.75;
+            if (next >= 6.0) {
+              next = 0.0;
+            }
+            return next;
+          });
+        }
+        lastTimeRef.current = now;
+        animFrameRef.current = requestAnimationFrame(animate);
+      };
+      animFrameRef.current = requestAnimationFrame(animate);
+    } else {
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
+      lastTimeRef.current = null;
+    }
+
+    return () => {
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
       }
     };
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("touchstart", handleOutsideClick);
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("touchstart", handleOutsideClick);
-    };
+  }, [isPlaying]);
+
+  const { concentration, percentage } = getInterpolatedData(currentTime);
+
+  // Chart interactivity (Mouse + Touch)
+  const handleChartPointer = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
+    if (!svgRef.current) return;
+    const rect = svgRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    // Padding left = 45, chart width = 380 in SVG viewBox 0 0 450 200
+    const svgX = (x / rect.width) * 450;
+    const clampedSvgX = Math.max(45, Math.min(425, svgX));
+    const newT = ((clampedSvgX - 45) / 380) * 6;
+    setCurrentTime(Math.round(newT * 100) / 100);
   }, []);
 
-  const handleMouseEnter = () => {
-    setIsActive(true);
-    if (!activeLayer) setActiveLayer("polymer");
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (e.buttons === 1) {
+      handleChartPointer(e);
+    }
   };
 
-  const handleMouseLeave = () => {
-    setIsActive(false);
-    setActiveLayer(null);
+  // Control handlers
+  const handleTogglePlay = () => setIsPlaying((prev) => !prev);
+  const handleMinus = () => {
+    setIsPlaying(false);
+    setCurrentTime((prev) => Math.max(0, Math.round((prev - 0.5) * 10) / 10));
+  };
+  const handlePlus = () => {
+    setIsPlaying(false);
+    setCurrentTime((prev) => Math.min(6, Math.round((prev + 0.5) * 10) / 10));
+  };
+  const handleReset = () => {
+    setIsPlaying(false);
+    setCurrentTime(0);
   };
 
-  const handleToggle = () => {
-    setIsActive((prev) => {
-      const next = !prev;
-      if (next && !activeLayer) setActiveLayer("polymer");
-      if (!next) setActiveLayer(null);
-      return next;
-    });
-  };
+  // Calculate SVG curve path & data points
+  // viewBox: 0 0 450 200
+  // Left: 45, Right: 425 (Width: 380)
+  // Top: 25 (val=3), Bottom: 160 (val=0) (Height: 135)
+  const getSvgY = (val: number) => 25 + ((3 - val) / 3) * 135;
+  const getSvgX = (t: number) => 45 + (t / 6) * 380;
 
-  const layerExplanations = {
-    aluminium: {
-      title: "1. Aluminiumlegierung (Außenhülle)",
-      tag: "ALUMINIUMSCHICHT",
+  const pointsSvgStr = MEASUREMENT_POINTS.map(
+    (pt) => `${getSvgX(pt.t)},${getSvgY(pt.val)}`
+  ).join(" L ");
+
+  const currentSvgX = getSvgX(currentTime);
+  const currentSvgY = getSvgY(concentration);
+
+  // Layer explanations
+  const layerData = {
+    1: {
+      number: "01",
+      title: "Aluminiumlegierung",
       desc: "Hochfeste Legierung für Stabilität und 100 % Lichtschutz. Schützt das Getränk vor äußeren Einflüssen.",
-      icon: Layers,
-      color: "text-slate-200",
     },
-    polymer: {
-      title: "2. Polymer-Schutzschicht (BPANI-Innenbeschichtung)",
-      tag: "SCHUTZBARRIERE",
-      desc: "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂ Wasser und Säfte sind somit sicher vor Migrationsstoffen.",
-      icon: Shield,
-      color: "text-sky-400",
+    2: {
+      number: "02",
+      title: "BPANI-Innenbeschichtung",
+      desc: "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂-Wasser und Säfte sind somit sicher vor Migrationsstoffen.",
     },
-    h2: {
-      title: "3. Molekularer Wasserstoff (H₂-Getränk)",
-      tag: "H₂-FLÜSSIGKEIT",
-      desc: "2,8 mg/L gelöster molekularer Wasserstoff in reinem Quellwasser. Bleibt durch die Barriere vollständig in der Dosis gelöst.",
-      icon: Sparkles,
-      color: "text-amber-300",
+    3: {
+      number: "03",
+      title: "Wasserstoffwasser",
+      desc: "Im Inneren befindet sich unser Quellwasser mit gelöstem H₂. Die sichtbaren Moleküle verändern sich mit der ausgewählten Konzentration.",
     },
   };
-
-  const currentExplanation = activeLayer ? layerExplanations[activeLayer] : null;
 
   return (
-    <div
-      ref={containerRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onClick={handleToggle}
-      className="relative w-full select-none cursor-pointer group"
-      aria-label="Interaktive 3D Schutzbarriere Grafik"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center z-10 relative">
-        {/* Left Column: Title & Layer Selector */}
-        <div className="lg:col-span-5 space-y-4 text-left">
+    <div className="w-full space-y-6 select-none font-sans">
+      {/* 2-COLUMN MAIN RESPONSIVE GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+        {/* ================= LEFT SIDE – Qualität, die bleibt ================= */}
+        <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-7 shadow-sm text-[#0A1C3A] space-y-5 flex flex-col justify-between h-full">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-extrabold uppercase tracking-widest border border-sky-400/30">
-              <Sparkles className="w-3.5 h-3.5" />
-              INNOVATIVE SCHUTZBARRIERE
-            </span>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-white leading-tight mt-2">
-              Dosen-Querschnitt &amp;
-              <br />
-              <span className="text-sky-400 underline decoration-sky-400 decoration-4 underline-offset-4">
-                H₂-Schutzschicht
+            {/* Header */}
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1C3A]">
+                Qualität, die bleibt.
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+                H₂-Konzentration nach dem Öffnen – interaktiv entdecken.
+              </p>
+            </div>
+
+            {/* Two compact stat cards */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 my-5">
+              <div className="bg-[#f4f8fc] border border-slate-200/80 rounded-2xl p-3.5 text-center">
+                <div className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+                  36 Monate*
+                </div>
+                <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-tight">
+                  Messzeitraum der geschlossenen Dose
+                </div>
+              </div>
+
+              <div className="bg-[#f4f8fc] border border-slate-200/80 rounded-2xl p-3.5 text-center">
+                <div className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+                  80 %*
+                </div>
+                <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-tight">
+                  H₂-Gehalt nach sechs Stunden im Test
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Stability Chart Container */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+              <h4 className="text-sm sm:text-base font-black text-[#0A1C3A]">
+                H₂-Konzentration nach dem Öffnen
+              </h4>
+
+              {/* SVG Stability Chart */}
+              <div className="relative w-full overflow-hidden touch-none">
+                <svg
+                  ref={svgRef}
+                  viewBox="0 0 450 200"
+                  className="w-full h-auto cursor-pointer select-none"
+                  onPointerDown={(e) => {
+                    svgRef.current?.setPointerCapture(e.pointerId);
+                    handleChartPointer(e);
+                  }}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={(e) => svgRef.current?.releasePointerCapture(e.pointerId)}
+                >
+                  {/* Grid Lines */}
+                  {[3, 2, 1, 0].map((val) => {
+                    const y = getSvgY(val);
+                    return (
+                      <g key={val}>
+                        <line
+                          x1="45"
+                          y1={y}
+                          x2="425"
+                          y2={y}
+                          stroke="#e2e8f0"
+                          strokeDasharray={val === 0 ? "none" : "3 3"}
+                          strokeWidth="1"
+                        />
+                        <text
+                          x="32"
+                          y={y + 4}
+                          className="text-[11px] fill-slate-400 font-semibold text-right"
+                          textAnchor="end"
+                        >
+                          {val}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {/* X Axis Labels */}
+                  {MEASUREMENT_POINTS.map((pt) => {
+                    const x = getSvgX(pt.t);
+                    return (
+                      <text
+                        key={pt.t}
+                        x={x}
+                        y="185"
+                        className="text-[11px] fill-slate-500 font-medium"
+                        textAnchor="middle"
+                      >
+                        {pt.label}
+                      </text>
+                    );
+                  })}
+
+                  {/* Measurement Curve Line */}
+                  <path
+                    d={`M ${pointsSvgStr}`}
+                    fill="none"
+                    stroke="#0284c7"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* Fixed Data Point Dots */}
+                  {MEASUREMENT_POINTS.map((pt) => (
+                    <circle
+                      key={pt.t}
+                      cx={getSvgX(pt.t)}
+                      cy={getSvgY(pt.val)}
+                      r="4"
+                      fill="#0284c7"
+                    />
+                  ))}
+
+                  {/* Dynamic Vertical Dashed Line for Selected Time */}
+                  <line
+                    x1={currentSvgX}
+                    y1="25"
+                    x2={currentSvgX}
+                    y2="160"
+                    stroke="#eab308"
+                    strokeDasharray="4 4"
+                    strokeWidth="2"
+                  />
+
+                  {/* Highlighted Gold Circle Marker on Curve */}
+                  <circle
+                    cx={currentSvgX}
+                    cy={currentSvgY}
+                    r="7.5"
+                    fill="#eab308"
+                    stroke="#ffffff"
+                    strokeWidth="2.5"
+                    className="drop-shadow-md"
+                  />
+                </svg>
+
+                <p className="text-[10px] sm:text-[11px] text-slate-400 text-center mt-1 font-medium">
+                  Diese Animation dient ausschließlich der Veranschaulichung.
+                </p>
+              </div>
+
+              {/* Controls Bar */}
+              <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                {/* Play/Pause Button */}
+                <button
+                  type="button"
+                  onClick={handleTogglePlay}
+                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-black px-4 py-2 rounded-full flex items-center gap-1.5 shrink-0 transition shadow-xs cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                      <span>Pause</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Play</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Minus Button */}
+                <button
+                  type="button"
+                  onClick={handleMinus}
+                  title="Zeit verringern"
+                  className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+
+                {/* Slider */}
+                <input
+                  type="range"
+                  min="0"
+                  max="6"
+                  step="0.01"
+                  value={currentTime}
+                  onChange={(e) => {
+                    setIsPlaying(false);
+                    setCurrentTime(parseFloat(e.target.value));
+                  }}
+                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0284c7]"
+                />
+
+                {/* Plus Button */}
+                <button
+                  type="button"
+                  onClick={handlePlus}
+                  title="Zeit erhöhen"
+                  className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+
+                {/* Reset Button */}
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  title="Zurücksetzen"
+                  className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Display Selected Value Details */}
+            <div className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-4 sm:p-5 mt-4 space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                H₂-KONZENTRATION
               </span>
-            </h3>
+              <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
+                {formatTimeHeading(currentTime)}
+              </h4>
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl sm:text-3xl font-black text-[#0284c7]">
+                  {formatGermanNumber(concentration, concentration % 1 === 0 ? 1 : concentration * 10 % 1 === 0 ? 1 : 2)} mg/L
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 font-semibold">
+                {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} % des Ausgangswerts
+              </p>
+              <p className="text-xs text-slate-500 leading-relaxed font-normal pt-1">
+                Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.\*
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  to="/wissenschaft"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#0A1C3A] font-extrabold text-xs px-4 py-2 rounded-full border border-slate-300 shadow-2xs transition"
+                >
+                  <span>Messdaten &amp; Nachweise</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Fahren Sie mit der Maus über die Grafik, wie sich die H2 Moleküle innerhalb der Polymer-Schutzschicht bewegen. Jeder Button enthält zusätzliche Informationen über den Aufbau unserer Dose. 
+          <p className="text-[11px] text-slate-400 font-normal pt-2">
+            \* Angaben gemäß Hersteller und veröffentlichten Analysen.
           </p>
-
-          {/* Layer Selection Buttons */}
-          <div className="space-y-2 pt-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsActive(true);
-                setActiveLayer("aluminium");
-              }}
-              className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
-                activeLayer === "aluminium"
-                  ? "bg-slate-700/80 border-slate-300 text-white shadow-lg"
-                  : "bg-slate-800/40 border-slate-700/80 text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-lg bg-slate-300 text-slate-900 font-extrabold flex items-center justify-center text-xs">
-                  1
-                </div>
-                <span className="text-xs sm:text-sm font-bold">Aluminiumlegierung</span>
-              </div>
-              <span className="text-[10px] uppercase tracking-wider text-slate-400">Außenschicht</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsActive(true);
-                setActiveLayer("polymer");
-              }}
-              className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
-                activeLayer === "polymer" || (isActive && !activeLayer)
-                  ? "bg-sky-950/90 border-sky-400 text-sky-200 shadow-lg shadow-sky-500/20"
-                  : "bg-slate-800/40 border-slate-700/80 text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-lg bg-sky-400 text-slate-950 font-extrabold flex items-center justify-center text-xs">
-                  2
-                </div>
-                <span className="text-xs sm:text-sm font-bold">Polymer-Schutzschicht (BPANI)</span>
-              </div>
-              <span className="text-[10px] uppercase tracking-wider text-sky-400 font-extrabold">DIE INNERE SCHUTZSCHICHT</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsActive(true);
-                setActiveLayer("h2");
-              }}
-              className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
-                activeLayer === "h2"
-                  ? "bg-amber-950/80 border-amber-400 text-amber-200 shadow-lg"
-                  : "bg-slate-800/40 border-slate-700/80 text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-xs">
-                  3
-                </div>
-                <span className="text-xs sm:text-sm font-bold">Angereicherte Wasserstoff entweicht nicht! </span>
-              </div>
-              <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Bestens geschützt!</span>
-            </button>
-          </div>
         </div>
 
-        {/* Center/Right Column: Interactive Graphic */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center relative py-4">
-          <div className="relative flex items-center justify-center max-w-[380px] w-full">
-            {/* Can Image (Left side) */}
-            <div className="relative z-10 w-32 sm:w-40 shrink-0 transform -rotate-3 transition duration-500">
-              <img
-                src={productImageSrc}
-                alt="FONTES VITAE H2 Dose"
-                className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)]"
-              />
+        {/* ================= RIGHT SIDE – Innovative Schutzbarriere ================= */}
+        <div className="bg-[#0A1C3A] border border-slate-800 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-col justify-between h-full relative overflow-hidden">
+          <div className="space-y-5">
+            {/* Header */}
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                Innovative Schutzbarriere
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                Entdecke die drei Schichten unserer Dose.
+              </p>
             </div>
 
-            {/* Circular Cross-Section Layer Graphic */}
-            <div className="relative z-20 -ml-10 w-52 h-52 sm:w-60 sm:h-60 rounded-full border-4 border-slate-400 shadow-2xl overflow-hidden bg-slate-950 shrink-0 transition-transform duration-300">
-              {/* Outer Ring: Aluminium */}
-              <div
-                className={`absolute inset-0 rounded-full border-[12px] transition-all duration-300 flex items-center justify-center ${
-                  isActive && activeLayer === "aluminium"
-                    ? "border-slate-100 shadow-[0_0_25px_rgba(255,255,255,0.9)] scale-102"
-                    : "border-slate-400/90 shadow-inner"
-                }`}
-              >
-                {/* Middle Ring: Polymer Protective Layer */}
-                <div
-                  className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
-                    isActive
-                      ? "border-[#00d2ff] shadow-[0_0_25px_rgba(0,210,255,0.9)] bg-sky-500/20"
-                      : "border-sky-400/70 shadow-[0_0_10px_rgba(56,189,248,0.4)]"
-                  }`}
-                >
-                  {/* Inner Liquid Center with H2 particles */}
-                  <div className="w-full h-full rounded-full bg-gradient-to-tr from-slate-950 via-[#061838] to-slate-900 flex items-center justify-center relative overflow-hidden">
-                    {/* Glowing center indicator */}
+            {/* Can Animation & Circular Cross-Section */}
+            <div className="flex flex-col items-center justify-center py-2 relative">
+              <div className="relative flex items-center justify-center max-w-[340px] w-full py-3">
+
+                {/* Circular Layer Graphic */}
+                <div className="relative z-20 w-56 h-56 sm:w-64 sm:h-64 rounded-full border-4 border-slate-400 shadow-2xl overflow-hidden bg-slate-950 shrink-0 flex items-center justify-center">
+
+                  {/* Outer Layer 1: Aluminium Ring */}
+                  <div
+                    className={`absolute inset-0 rounded-full border-[14px] transition-all duration-300 flex items-center justify-center ${
+                      activeLayer === 1
+                        ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)]"
+                        : "border-slate-400/90"
+                    }`}
+                  >
+                    {/* Layer 2: BPANI Protective Coating Ring */}
                     <div
-                      className={`absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.35)_0%,transparent_75%)] transition-opacity duration-300 ${
-                        isActive ? "opacity-100" : "opacity-40"
+                      className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
+                        activeLayer === 2
+                          ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)] bg-sky-500/20"
+                          : "border-sky-400/70"
                       }`}
-                    />
-
-                    {/* H2 Particles schematic bounce animation */}
-                    {/* Particle 1 */}
-                    <motion.div
-                      animate={
-                        isActive
-                          ? {
-                              x: [-20, -52, -22, -48, -20],
-                              y: [-15, -45, -18, -42, -15],
-                              scale: [1, 1.25, 0.9, 1.2, 1],
-                            }
-                          : { x: 0, y: 0, scale: 1 }
-                      }
-                      transition={
-                        isActive
-                          ? { repeat: Infinity, duration: 2.2, ease: "easeInOut" }
-                          : { duration: 0.1 }
-                      }
-                      className="absolute top-1/2 left-1/2 -ml-3 -mt-3 w-6 h-6 rounded-full bg-sky-400 text-[#0A1C3A] font-black text-[9px] flex items-center justify-center shadow-[0_0_12px_#00d2ff] border border-white"
                     >
-                      H₂
-                    </motion.div>
+                      {/* Layer 3: Inner Water Container */}
+                      <div
+                        className={`w-full h-full rounded-full bg-gradient-to-tr from-slate-950 via-[#061838] to-slate-900 flex items-center justify-center relative overflow-hidden transition-all duration-300 ${
+                          activeLayer === 3 ? "ring-2 ring-amber-400/80" : ""
+                        }`}
+                      >
+                        {/* Glow effect */}
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.3)_0%,transparent_75%)]" />
 
-                    {/* Particle 2 */}
-                    <motion.div
-                      animate={
-                        isActive
-                          ? {
-                              x: [25, 52, 24, 48, 25],
-                              y: [15, 38, 12, 35, 15],
-                              scale: [1, 1.3, 0.95, 1.2, 1],
+                        {/* Floating H2 Particles (Synchronized with currentTime / concentration) */}
+                        {H2_PARTICLES.map((particle, idx) => {
+                          // Fade logic for the last 4 particles
+                          let opacity = 1;
+                          if (particle.fadeThreshold !== undefined) {
+                            if (percentage <= 80) {
+                              opacity = 0;
+                            } else if (percentage >= particle.fadeThreshold) {
+                              opacity = 1;
+                            } else {
+                              opacity = (percentage - 80) / (particle.fadeThreshold - 80);
                             }
-                          : { x: 0, y: 0, scale: 1 }
-                      }
-                      transition={
-                        isActive
-                          ? { repeat: Infinity, duration: 2.5, ease: "easeInOut", delay: 0.3 }
-                          : { duration: 0.1 }
-                      }
-                      className="absolute top-1/2 left-1/2 -ml-3 -mt-3 w-6 h-6 rounded-full bg-sky-300 text-[#0A1C3A] font-black text-[9px] flex items-center justify-center shadow-[0_0_12px_#00d2ff] border border-white"
-                    >
-                      H₂
-                    </motion.div>
+                          }
 
-                    {/* Particle 3 */}
-                    <motion.div
-                      animate={
-                        isActive
-                          ? {
-                              x: [-15, -42, -12, -46, -15],
-                              y: [20, 48, 16, 44, 20],
-                              scale: [1, 1.2, 0.9, 1.15, 1],
-                            }
-                          : { x: 0, y: 0, scale: 1 }
-                      }
-                      transition={
-                        isActive
-                          ? { repeat: Infinity, duration: 2.0, ease: "easeInOut", delay: 0.5 }
-                          : { duration: 0.1 }
-                      }
-                      className="absolute top-1/2 left-1/2 -ml-2.5 -mt-2.5 w-5 h-5 rounded-full bg-white text-[#0A1C3A] font-black text-[8px] flex items-center justify-center shadow-[0_0_10px_#ffffff]"
-                    >
-                      H₂
-                    </motion.div>
+                          if (opacity <= 0) return null;
 
-                    {/* Particle 4 */}
-                    <motion.div
-                      animate={
-                        isActive
-                          ? {
-                              x: [18, 45, 14, 42, 18],
-                              y: [-25, -50, -20, -45, -25],
-                              scale: [1, 1.25, 0.9, 1.2, 1],
-                            }
-                          : { x: 0, y: 0, scale: 1 }
-                      }
-                      transition={
-                        isActive
-                          ? { repeat: Infinity, duration: 2.4, ease: "easeInOut", delay: 0.2 }
-                          : { duration: 0.1 }
-                      }
-                      className="absolute top-1/2 left-1/2 -ml-2.5 -mt-2.5 w-5 h-5 rounded-full bg-sky-400 text-[#0A1C3A] font-black text-[8px] flex items-center justify-center shadow-[0_0_10px_#00d2ff]"
-                    >
-                      H₂
-                    </motion.div>
-
-                    {/* Bounce shockwave rings when particles hit polymer layer */}
-                    {isActive && (
-                      <motion.div
-                        animate={{ scale: [0.8, 1.05, 0.8], opacity: [0.3, 0.8, 0.3] }}
-                        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-                        className="absolute inset-1 rounded-full border-2 border-[#00d2ff] pointer-events-none"
-                      />
-                    )}
-
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none" />
+                          return (
+                            <motion.div
+                              key={idx}
+                              style={{ opacity }}
+                              animate={{
+                                x: [particle.x - 3, particle.x + 3, particle.x - 3],
+                                y: [particle.y - 3, particle.y + 3, particle.y - 3],
+                              }}
+                              transition={{
+                                repeat: Infinity,
+                                duration: 2.2 + (particle.offset || 0),
+                                ease: "easeInOut",
+                              }}
+                              className="absolute top-1/2 left-1/2 -ml-3 -mt-3 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-400 text-[#0A1C3A] font-black text-[9px] sm:text-[10px] flex items-center justify-center shadow-[0_0_8px_#00d2ff] border border-white/80"
+                            >
+                              H₂
+                            </motion.div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Marker 1 (Aluminium - Top Left) */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveLayer(1)}
+                    className={`absolute top-2 left-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
+                      activeLayer === 1
+                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
+                    }`}
+                  >
+                    1
+                  </button>
+
+                  {/* Marker 2 (BPANI - Top Right) */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveLayer(2)}
+                    className={`absolute top-2 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
+                      activeLayer === 2
+                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
+                    }`}
+                  >
+                    2
+                  </button>
+
+                  {/* Marker 3 (Wasserstoffwasser - Bottom Center) */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveLayer(3)}
+                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
+                      activeLayer === 3
+                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
+                    }`}
+                  >
+                    3
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-300 text-center mt-1">
+                Tippe auf 1, 2 oder 3, um die Schicht zu entdecken.
+              </p>
+            </div>
+
+            {/* Stat Row beneath can */}
+            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <div className="text-[11px] text-slate-400 font-medium">
+                  {formatTimeHeading(currentTime)}
+                </div>
+                <div className="text-xl sm:text-2xl font-black text-white mt-0.5">
+                  {formatGermanNumber(concentration, concentration % 1 === 0 ? 1 : concentration * 10 % 1 === 0 ? 1 : 2)} mg/L
+                </div>
+              </div>
+
+              <div className="text-right">
+                <div className="text-[11px] text-slate-400 font-medium">
+                  H₂-Gehalt
+                </div>
+                <div className="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">
+                  {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} %
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Explanation Box under graphic */}
-          <div className="w-full mt-4 max-w-md">
-            <AnimatePresence mode="wait">
-              {currentExplanation ? (
-                <motion.div
-                  key={activeLayer ?? "active"}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="bg-slate-900/90 border border-sky-400/60 rounded-2xl p-4 shadow-xl text-left backdrop-blur-md"
+            <p className="text-[10px] text-slate-400 text-center font-normal">
+              Diese Animation dient ausschließlich der Veranschaulichung. Die H₂-Molekülsymbole zeigen den relativen Gehalt.
+            </p>
+
+            {/* 3 Interactive Layer Tabs */}
+            <div className="grid grid-cols-3 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setActiveLayer(1)}
+                className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
+                  activeLayer === 1
+                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
+                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <span className="block text-[10px] text-amber-400 font-black">01</span>
+                Aluminium
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveLayer(2)}
+                className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
+                  activeLayer === 2
+                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
+                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <span className="block text-[10px] text-amber-400 font-black">02</span>
+                BPANI-Beschichtung
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveLayer(3)}
+                className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
+                  activeLayer === 3
+                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
+                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <span className="block text-[10px] text-amber-400 font-black">03</span>
+                H₂-Wasser
+              </button>
+            </div>
+
+            {/* Active Layer Description Box */}
+            <div className="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-1">
+              <h4 className="text-sm font-black text-amber-300">
+                {layerData[activeLayer].title}
+              </h4>
+              <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                {layerData[activeLayer].desc}
+              </p>
+            </div>
+
+            {/* 2 Accordion Dropdowns */}
+            <div className="space-y-2 pt-1">
+              {/* Accordion 1: BPANI-Beschichtung */}
+              <div className="border border-slate-700/80 rounded-xl overflow-hidden bg-slate-900/40">
+                <button
+                  type="button"
+                  onClick={() => setOpenBpaniAccordion((prev) => !prev)}
+                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:bg-slate-800/50 transition cursor-pointer"
                 >
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <currentExplanation.icon className={`w-4 h-4 ${currentExplanation.color}`} />
-                    <span className={`text-xs font-black uppercase tracking-wider ${currentExplanation.color}`}>
-                      {currentExplanation.tag}
-                    </span>
-                    <span className="ml-auto text-[10px] text-sky-400 font-extrabold uppercase bg-sky-950 px-2 py-0.5 rounded-md border border-sky-500/30">
-                      Aktiv
-                    </span>
+                  <span>BPANI-Beschichtung – was bedeutet das?</span>
+                  {openBpaniAccordion ? (
+                    <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                  )}
+                </button>
+                {openBpaniAccordion && (
+                  <div className="p-3.5 pt-0 text-xs text-slate-300 leading-relaxed border-t border-slate-800 font-normal">
+                    Unsere moderne BPANI-Beschichtung ist eine fortschrittliche Polymertechnologie, bei der BPA nicht absichtlich zugesetzt wird (BPANI = BPA Non-Intent). BPANI bedeutet keinen absichtlich zugesetzten BPA-Zusatz, garantiert jedoch keine absolute BPA-Freiheit. Sie bildet eine zuverlässige Schutzbarriere zwischen Getränk und Aluminium und bewahrt die Qualität des Quellwassers.
                   </div>
-                  <h4 className="text-sm font-extrabold text-white mb-1">{currentExplanation.title}</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                    {currentExplanation.desc}
-                  </p>
-                </motion.div>
-              ) : (
-                <div className="bg-slate-900/50 border border-slate-700/60 rounded-2xl p-3.5 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                  <Info className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Drüberfahren oder Antippen, um Schutzschicht &amp; H₂-Abpralleffekt zu aktivieren.</span>
-                </div>
-              )}
-            </AnimatePresence>
+                )}
+              </div>
+
+              {/* Accordion 2: BPA */}
+              <div className="border border-slate-700/80 rounded-xl overflow-hidden bg-slate-900/40">
+                <button
+                  type="button"
+                  onClick={() => setOpenBpaAccordion((prev) => !prev)}
+                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                >
+                  <span>BPA – was ist das?</span>
+                  {openBpaAccordion ? (
+                    <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                  )}
+                </button>
+                {openBpaAccordion && (
+                  <div className="p-3.5 pt-0 text-xs text-slate-300 leading-relaxed border-t border-slate-800 font-normal">
+                    BPA steht für Bisphenol A. Der Stoff wurde unter anderem zur Herstellung bestimmter Doseninnenbeschichtungen verwendet. Rückstände können aus dem Material in Lebensmittel oder Getränke übergehen. Deshalb setzt unsere Beschichtung laut Hersteller auf eine Rezeptur ohne bewusst eingesetztes BPA.{" "}
+                    <a
+                      href="https://www.bfr.bund.de/de/fragen_und_antworten_zu_bisphenol_a_in_papier_und_karton_sowie_in_konservendosen-194098.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1"
+                    >
+                      Mehr über BPA beim BfR
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* SECTION BOTTOM DISCLAIMER */}
+      <p className="text-center text-xs text-slate-400 font-normal pt-2">
+        Diese Animation dient ausschließlich der Veranschaulichung.
+      </p>
     </div>
   );
 }
