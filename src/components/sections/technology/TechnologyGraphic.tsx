@@ -84,12 +84,51 @@ const H2_PARTICLES = [
   { x: 0, y: 60, offset: 0.5 },
   { x: -20, y: -55, offset: 0.7 },
   { x: 20, y: -55, offset: 0.1 },
-  // These 4 particles (indices 16..19) gradually fade out between 100% and 80% concentration
-  { x: -45, y: -40, fadeThreshold: 95 },
-  { x: 45, y: -40, fadeThreshold: 90 },
-  { x: -10, y: 15, fadeThreshold: 85 },
-  { x: 10, y: -35, fadeThreshold: 80 },
+  { x: -45, y: -40, offset: 0.4 },
+  { x: 45, y: -40, offset: 0.2 },
+  { x: -10, y: 15, offset: 0.5 },
+  { x: 10, y: -35, offset: 0.8 },
 ];
+
+// Helper to compute individual particle opacity based on concentration percentage
+function getParticleOpacity(particleIdx: number, percentage: number): number {
+  // 16 particles (indices 0..15) remain fully visible throughout (16 of 20 = 80%)
+  if (particleIdx < 16) return 1;
+
+  // 4 particles (indices 16..19) fade out progressively synchronized with concentration
+  // Particle 16: fades immediately as concentration drops after 2h (from 100% down to 96.0%, t = 2.0h to ~2.55h)
+  // At t = 2.5h (percentage = 96.43%), opacity is ~0.11, making disappearance clearly visible by 2.5h
+  if (particleIdx === 16) {
+    if (percentage >= 100) return 1;
+    if (percentage <= 96.0) return 0;
+    return (percentage - 96.0) / (100.0 - 96.0);
+  }
+
+  // Particle 17: fades from percentage = 96.5% down to 92.86% (t = ~2.5h to 3.0h)
+  if (particleIdx === 17) {
+    if (percentage >= 96.5) return 1;
+    if (percentage <= 92.86) return 0;
+    return (percentage - 92.86) / (96.5 - 92.86);
+  }
+
+  // Particle 18: fades from percentage = 92.86% down to 86.43% (t = 4.0h to ~4.9h)
+  // Between t = 3.0h and 4.0h, concentration is constant at 92.86%, so particle 18 remains at opacity 1.0 (molecule count stable).
+  if (particleIdx === 18) {
+    if (percentage >= 92.86) return 1;
+    if (percentage <= 86.43) return 0;
+    return (percentage - 86.43) / (92.86 - 86.43);
+  }
+
+  // Particle 19: fades from percentage = 86.43% down to 80.0% (t = ~4.9h to 6.0h)
+  // At t = 6.0h (percentage = 80.0%), opacity is 0. Exactly 16 of 20 molecules (80%) remain!
+  if (particleIdx === 19) {
+    if (percentage >= 86.43) return 1;
+    if (percentage <= 80.0) return 0;
+    return (percentage - 80.0) / (86.43 - 80.0);
+  }
+
+  return 1;
+}
 
 export default function TechnologyGraphic() {
   // Shared time variable (0 to 6 hours)
@@ -479,111 +518,109 @@ export default function TechnologyGraphic() {
             <div className="flex flex-col items-center justify-center py-2 relative">
               <div className="relative flex items-center justify-center max-w-[340px] w-full py-3">
 
-                {/* Circular Layer Graphic */}
-                <div className="relative z-20 w-56 h-56 sm:w-64 sm:h-64 rounded-full border-4 border-slate-400 shadow-2xl overflow-hidden bg-slate-950 shrink-0 flex items-center justify-center">
+                {/* Circular Layer Graphic & Markers Container */}
+                <div className="relative z-20 w-56 h-56 sm:w-64 sm:h-64 shrink-0 flex items-center justify-center">
 
-                  {/* Outer Layer 1: Aluminium Ring */}
-                  <div
-                    className={`absolute inset-0 rounded-full border-[14px] transition-all duration-300 flex items-center justify-center ${
-                      activeLayer === 1
-                        ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)]"
-                        : "border-slate-400/90"
-                    }`}
-                  >
-                    {/* Layer 2: BPANI Protective Coating Ring */}
+                  {/* Circular Layer Graphic (overflow-hidden for internal rings and water) */}
+                  <div className="absolute inset-0 rounded-full border-4 border-slate-400 shadow-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                    {/* Outer Layer 1: Aluminium Ring */}
                     <div
-                      className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
-                        activeLayer === 2
-                          ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)] bg-sky-500/20"
-                          : "border-sky-400/70"
+                      className={`absolute inset-0 rounded-full border-[14px] transition-all duration-300 flex items-center justify-center ${
+                        activeLayer === 1
+                          ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)]"
+                          : "border-slate-400/90"
                       }`}
                     >
-                      {/* Layer 3: Inner Water Container */}
+                      {/* Layer 2: BPANI Protective Coating Ring */}
                       <div
-                        className={`w-full h-full rounded-full bg-gradient-to-tr from-slate-950 via-[#061838] to-slate-900 flex items-center justify-center relative overflow-hidden transition-all duration-300 ${
-                          activeLayer === 3 ? "ring-2 ring-amber-400/80" : ""
+                        className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
+                          activeLayer === 2
+                            ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)] bg-sky-500/20"
+                            : "border-sky-400/70"
                         }`}
                       >
-                        {/* Glow effect */}
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.3)_0%,transparent_75%)]" />
+                        {/* Layer 3: Inner Water Container */}
+                        <div
+                          className={`w-full h-full rounded-full bg-gradient-to-tr from-slate-950 via-[#061838] to-slate-900 flex items-center justify-center relative overflow-hidden transition-all duration-300 ${
+                            activeLayer === 3 ? "ring-2 ring-amber-400/80" : ""
+                          }`}
+                        >
+                          {/* Glow effect */}
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.3)_0%,transparent_75%)]" />
 
-                        {/* Floating H2 Particles (Synchronized with currentTime / concentration) */}
-                        {H2_PARTICLES.map((particle, idx) => {
-                          // Fade logic for the last 4 particles
-                          let opacity = 1;
-                          if (particle.fadeThreshold !== undefined) {
-                            if (percentage <= 80) {
-                              opacity = 0;
-                            } else if (percentage >= particle.fadeThreshold) {
-                              opacity = 1;
-                            } else {
-                              opacity = (percentage - 80) / (particle.fadeThreshold - 80);
-                            }
-                          }
+                          {/* Floating H2 Particles (Synchronized with currentTime / concentration) */}
+                          {H2_PARTICLES.map((particle, idx) => {
+                            const opacity = getParticleOpacity(idx, percentage);
+                            if (opacity <= 0) return null;
 
-                          if (opacity <= 0) return null;
-
-                          return (
-                            <motion.div
-                              key={idx}
-                              style={{ opacity }}
-                              animate={{
-                                x: [particle.x - 3, particle.x + 3, particle.x - 3],
-                                y: [particle.y - 3, particle.y + 3, particle.y - 3],
-                              }}
-                              transition={{
-                                repeat: Infinity,
-                                duration: 2.2 + (particle.offset || 0),
-                                ease: "easeInOut",
-                              }}
-                              className="absolute top-1/2 left-1/2 -ml-3 -mt-3 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-400 text-[#0A1C3A] font-black text-[9px] sm:text-[10px] flex items-center justify-center shadow-[0_0_8px_#00d2ff] border border-white/80"
-                            >
-                              H₂
-                            </motion.div>
-                          );
-                        })}
+                            return (
+                              <motion.div
+                                key={idx}
+                                style={{ opacity, scale: 0.3 + 0.7 * opacity }}
+                                animate={{
+                                  x: [particle.x - 3, particle.x + 3, particle.x - 3],
+                                  y: [particle.y - 3, particle.y + 3, particle.y - 3],
+                                }}
+                                transition={{
+                                  repeat: Infinity,
+                                  duration: 2.2 + (particle.offset || 0),
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute top-1/2 left-1/2 -ml-3 -mt-3 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-400 text-[#0A1C3A] font-black text-[9px] sm:text-[10px] flex items-center justify-center shadow-[0_0_8px_#00d2ff] border border-white/80"
+                              >
+                                H₂
+                              </motion.div>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Marker 1 (Aluminium - Top Left) */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveLayer(1)}
-                    className={`absolute top-2 left-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
-                      activeLayer === 1
-                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
-                    }`}
-                  >
-                    1
-                  </button>
+                  {/* Overlay for Markers 1, 2, 3: Permanently visible and clickable */}
+                  <div className="absolute inset-0 z-30 pointer-events-none">
+                    {/* Marker 1 (Aluminium - Top Left) */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveLayer(1)}
+                      title="Schicht 1: Aluminiumlegierung"
+                      className={`absolute top-2 left-4 sm:top-3 sm:left-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
+                        activeLayer === 1
+                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                      }`}
+                    >
+                      1
+                    </button>
 
-                  {/* Marker 2 (BPANI - Top Right) */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveLayer(2)}
-                    className={`absolute top-2 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
-                      activeLayer === 2
-                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
-                    }`}
-                  >
-                    2
-                  </button>
+                    {/* Marker 2 (BPANI - Top Right) */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveLayer(2)}
+                      title="Schicht 2: BPANI-Innenbeschichtung"
+                      className={`absolute top-2 right-4 sm:top-3 sm:right-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
+                        activeLayer === 2
+                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                      }`}
+                    >
+                      2
+                    </button>
 
-                  {/* Marker 3 (Wasserstoffwasser - Bottom Center) */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveLayer(3)}
-                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full font-black text-xs flex items-center justify-center transition cursor-pointer shadow-lg z-30 ${
-                      activeLayer === 3
-                        ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                        : "bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700"
-                    }`}
-                  >
-                    3
-                  </button>
+                    {/* Marker 3 (Wasserstoffwasser - Bottom Center) */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveLayer(3)}
+                      title="Schicht 3: Wasserstoffwasser"
+                      className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
+                        activeLayer === 3
+                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
+                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                      }`}
+                    >
+                      3
+                    </button>
+                  </div>
                 </div>
               </div>
 
