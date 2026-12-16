@@ -438,7 +438,7 @@ export default function H2FocusSection() {
               Biologische Mechanismen aus H₂-Studien
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
-              Wählen Sie eine der 11 Basenpaar-Stationen der DNA-Helix aus, um den dokumentierten zellulären Wirkmechanismus anzuzeigen.
+              Elf miteinander verbundene Themen der molekularen Wasserstoffforschung. Entdecke die Mechanismen, beobachteten Reaktionen und die zugehörigen Publikationen.
             </p>
           </div>
 
