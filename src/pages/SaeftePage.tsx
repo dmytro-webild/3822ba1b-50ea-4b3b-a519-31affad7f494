@@ -480,7 +480,6 @@ export default function SaeftePage() {
   const [openQualityCards, setOpenQualityCards] = useState<Record<string, boolean>>({});
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeTeamMember, setActiveTeamMember] = useState<TeamMember | null>(null);
-  const [activeJuiceBubble, setActiveJuiceBubble] = useState<JuiceBubbleItem | null>(null);
   const [beverageProducts, setBeverageProducts] = useState<BeverageProduct[]>(getStoredBeverages());
 
   const toggleQualityCard = (id: string) => {
@@ -588,32 +587,30 @@ export default function SaeftePage() {
                 />
               </div>
 
-              {/* 3 Interactive Information Bubbles (Reduced height & spacing, functionality intact) */}
-              <div className="w-full flex flex-col gap-2 mt-3">
+              {/* 3 Information Bubbles (Static text boxes, no popup behavior) */}
+              <div className="w-full flex flex-col gap-2.5 mt-3">
                 {THREE_PREMIUM_BUBBLES.map((card) => (
-                  <button
+                  <div
                     key={card.id}
-                    type="button"
-                    onClick={() => setActiveJuiceBubble(card)}
-                    className="bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-amber-300/80 shadow-xs hover:shadow-md hover:border-amber-400 transition-all text-left flex items-center justify-between group cursor-pointer w-full"
+                    className="bg-white/95 backdrop-blur-md rounded-xl p-3 border border-amber-300/80 shadow-xs flex items-start gap-2.5 w-full"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition border border-emerald-300/60">
-                        <card.icon className="w-3.5 h-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <h4 className="text-xs font-extrabold text-[#0A1C3A] leading-tight truncate">
+                    <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/60">
+                      <card.icon className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1 flex-wrap">
+                        <h4 className="text-xs font-extrabold text-[#0A1C3A] leading-tight">
                           {t(`saefte.bubble.${card.id}.title`, card.title)}
                         </h4>
-                        <p className="text-[10px] text-slate-600 font-medium leading-tight mt-0.5 truncate">
+                        <span className="text-[10px] font-semibold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md">
                           {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
-                        </p>
+                        </span>
                       </div>
+                      <p className="text-[11px] text-slate-600 font-medium leading-normal mt-1">
+                        {t(`saefte.bubble.${card.id}.popup`, card.popupContent)}
+                      </p>
                     </div>
-                    <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-sm px-1 shrink-0">
-                      +
-                    </span>
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
@@ -1566,61 +1563,6 @@ export default function SaeftePage() {
                   </div>
                 </div>
 
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* ─── JUICE INFO POPUP MODAL ────────────────────────────────────────── */}
-      <AnimatePresence>
-        {activeJuiceBubble && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C3A]/60 backdrop-blur-md"
-            onClick={() => setActiveJuiceBubble(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 10 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-amber-300 text-[#0A1C3A]"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveJuiceBubble(null)}
-                className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
-                aria-label={t("saefte.close", "Schließen")}
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center gap-3.5 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
-                  <activeJuiceBubble.icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block">
-                    {t("saefte.bubbleModal.eyebrow", "FONTES VITAE Qualitätsversprechen")}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                    {t(`saefte.bubble.${activeJuiceBubble.id}.title`, activeJuiceBubble.title)}
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed pt-3 border-t border-slate-200">
-                {t(`saefte.bubble.${activeJuiceBubble.id}.popup`, activeJuiceBubble.popupContent)}
-              </p>
-
-              <div className="mt-5 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setActiveJuiceBubble(null)}
-                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-amber-300 text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
-                >
-                  {t("saefte.close", "Schließen")}
-                </button>
               </div>
             </motion.div>
           </div>
