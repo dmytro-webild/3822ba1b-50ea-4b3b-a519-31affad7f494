@@ -219,7 +219,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     id: "sec-b2b-partner",
     title: "B2B-Partnernetzwerk & Partner werden (Vertriebspartner DACH)",
     category: "Über uns",
-    description: "Werden Sie B2B-Vertriebspartner von FONTES VITAE für Getränkehändler, Fitnessstudios, Hotels, Spas & Einzelhandel. Attraktive Margen & DACH-Logistik.",
+    description: "Werden Sie B2B-Vertriebspartner von FONTES VITAE für Getränkehändler, Fitnessstudios, Hotels, Spas & Einzelhandel. Attraktive Margen & DE-Logistik.",
     keywords: [
       "partner", "partnernetzwerk", "b2b", "b2b-partner", "partner werden", "vertriebspartner",
       "distributor", "grosshandel", "großhandel", "b2b-vertrieb", "händler", "hotel partner",
