@@ -63,7 +63,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "durchmesser",
-    title: "36 MOnate *",
+    title: "3 jahre ",
     subtitle: "Stabilität in der geschlossene Dose",
     popupContent:
       "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
