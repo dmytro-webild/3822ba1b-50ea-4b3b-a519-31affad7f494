@@ -75,7 +75,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
 const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "bpani",
-    title: "BPA-NI-INNENBESCHICHTUNG",
+    title: "BPA-NI-INNEN-BESCHICHTUNG",
     subtitle: "Ohne absichtlichen BPA-Zusatz",
     popupContent:
       "Modernste Innenbeschichtung ohne absichtlichen BPA-Zusatz garantiert maximale Reinheit und unbeeinträchtigten Geschmack.",
