@@ -55,7 +55,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "quelle",
     title: "Natürliches Quellwasser",
-    subtitle: "Natürlich gefiltert",
+    subtitle: "Aus 136 Metern Tiefe",
     popupContent:
       "Gefiltert durch tiefe Gesteinsschichten. Reinste Quellwasserqualität, unverfälscht und natürlich rein.",
     icon: Mountain,
@@ -75,7 +75,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
 const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "bpani",
-    title: "BPANI-Schutzbeschichtung",
+    title: "BPA-NI-INNENBESCHICHTUNG",
     subtitle: "Ohne absichtlichen BPA-Zusatz",
     popupContent:
       "Modernste Innenbeschichtung ohne absichtlichen BPA-Zusatz garantiert maximale Reinheit und unbeeinträchtigten Geschmack.",
@@ -84,8 +84,8 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "laborgeprueft",
-    title: " Unabhänge prüfung",
-    subtitle: "Kontrolle jeder Produktionscharge",
+    title: " Unabhänges prüflabor",
+    subtitle: "VŠCHT – Universität für Chemie und Technologie Prag",
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
     icon: CheckCircle2,
