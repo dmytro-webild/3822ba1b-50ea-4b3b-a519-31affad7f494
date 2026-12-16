@@ -150,7 +150,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
   {
     id: "blueberry",
     name: "Blueberry",
-    flavor: "Heidelbeere",
+    flavor: "Matcha",
     tagline: "Die Kraft der Beere",
     categoryBadge: "100 % Kaltgepresster Saft",
     description:
@@ -481,7 +481,7 @@ interface KidCan {
 const KIDS_CANS: KidCan[] = [
   {
     id: "himbeerixa",
-    name: "Himbeerixa",
+    name: "Himbella",
     flavor: "Himbeere",
     role: "Die Sammlerin & Forscherin",
     desc: "Fruchtige Himbeere mit natürlicher Frische. Der Liebling kleiner Entdecker!",
@@ -493,9 +493,9 @@ const KIDS_CANS: KidCan[] = [
   },
   {
     id: "heidelberix",
-    name: "Heidelberix",
-    flavor: "Heidelbeere",
-    role: "Der Anführer",
+    name: "Matchina",
+    flavor: "Matcha",
+    role: "Matcha",
     desc: "Köstlicher Heidelbeer-Direktsaft für mutige Abenteurer und schlaue Köpfe.",
     productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795664684317-dmf43nz0.png",
     characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795664684317-dmf43nz0.png",
@@ -505,7 +505,7 @@ const KIDS_CANS: KidCan[] = [
   },
   {
     id: "apfelrix",
-    name: "Apfelrix",
+    name: "Apingerix",
     flavor: "Apfel",
     role: "Der Kartograf",
     desc: "Knackig-süßer Apfelsaft aus heimischen Früchten – purer Naturgenuss.",
@@ -560,7 +560,7 @@ interface CharacterProfile {
 const CHARACTERS: CharacterProfile[] = [
   {
     id: "himbeerixxa",
-    name: "Himbeerixa",
+    name: "Himbella",
     role: "Die Sammlerin & Forscherin",
     tagline: "Neugierig, mutig und immer auf der Suche nach den besten Himbeeren.",
     summary: "Himbeerixxa kennt jeden Winkel des magischen Fruchtwaldes. Mit ihrer Lupe spürt sie die saftigsten Himbeeren auf.",
@@ -576,8 +576,8 @@ const CHARACTERS: CharacterProfile[] = [
   },
   {
     id: "heidelberix",
-    name: "Heidelberix",
-    role: "Der Anführer",
+    name: "Matchina",
+    role: "Matcha",
     tagline: "Clever, sportlich und ein echter Teamplayer mit großem Entdeckergeist.",
     summary: "Er leitet die Truppe der Frucht-Entdecker mit Mut und Weitsicht durch jedes noch so wilde Abenteuer.",
     fullStory:
@@ -592,7 +592,7 @@ const CHARACTERS: CharacterProfile[] = [
   },
   {
     id: "apfelrix",
-    name: "Apfelrix",
+    name: "Apingerix",
     role: "Der Kartograf",
     tagline: "Erkundet neue Orte, zeichnet Karten und liebt knackige Äpfel.",
     summary: "Mit Kompass und Pergament zeichnet Apfelrix die Pfade durch die geheimnisvollen Fruchtwelten.",
