@@ -54,7 +54,7 @@ const LOCATIONS: GlobeLocationItem[] = [
     rows: [
       { label: "Standort", value: "Steinbach im Taunus / Weinheim, Deutschland" },
       { label: "Funktion", value: "Hauptsitz, Unternehmensleitung & Kundenservice" },
-      { label: "Märkte", value: "Deutschland, Österreich, Schweiz & EU-Raum" }
+      { label: "Märkte", value: "Deutschland aktuell - in Zukunft mehr" }
     ],
     href: "/kontakt?tab=b2b#form"
   },
@@ -504,7 +504,7 @@ export default function WorldMapSection() {
             INTERNATIONALE PRÄSENZ
           </h2>
           <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed font-medium">
-            Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und primären Zielmärkte in Europa. Wählen Sie einen Standort aus, um Details zu erfahren.
+            Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und unsere zukünftige Zielmärkte in Europa. Wählen Sie einen Standort aus, um Details zu erfahren.
           </p>
         </div>
 
