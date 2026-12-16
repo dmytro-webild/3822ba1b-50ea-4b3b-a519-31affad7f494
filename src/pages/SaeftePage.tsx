@@ -664,7 +664,7 @@ const SAFTE_SHOP_URL = "https://shop.fontes-vitae.com/collections/safte";
 const TEAM_SPRITE_IMAGE =
   "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298772-yvnvx1z2.png";
 const LANDSCAPE_BANNER_IMAGE =
-  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298770-uzdr8si6.png";
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424470626-oboda5ht.png";
 const PRODUCTION_CENTER_IMAGE =
   "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298774-22q7mcx7.png";
 
