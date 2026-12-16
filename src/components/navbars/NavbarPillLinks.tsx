@@ -156,7 +156,7 @@ export default function NavbarPillLinks({
               className="min-w-0 flex items-center p-0 transition opacity-95 hover:opacity-100 bg-transparent border-0 shadow-none"
             >
               <Media
-                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795656931190-v9zzb3lo.png"
+                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797420843314-6ty82xzz.png"
                 alt="FONTES VITAE Logo"
                 className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-md"
               />
