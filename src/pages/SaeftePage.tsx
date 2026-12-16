@@ -225,7 +225,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
     cardIndex: 2,
     fullBodyImage:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611088-8j9sood2.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797454859205-1c05erls.png",
   },
   {
     id: "ingwerix",
