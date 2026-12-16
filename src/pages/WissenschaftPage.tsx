@@ -333,7 +333,7 @@ export default function WissenschaftPage() {
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
-      const scrollAmount = direction === "left" ? -340 : 340;
+      const scrollAmount = direction === "left" ? -380 : 380;
       carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
@@ -342,70 +342,181 @@ export default function WissenschaftPage() {
   const TopicIcon = activeTopic.icon;
 
   return (
-    <div className="bg-transparent min-h-screen text-[#0A1C3A] font-sans pb-16">
+    <div className="bg-transparent min-h-screen text-[#344454] font-['Inter',sans-serif] pb-24">
+      {/* PAGE HEADER BANNER */}
       <HeaderBanner
         title={t("wissenschaft.hero.title", "WISSENSCHAFT, STUDIEN & ZERTIFIKATE")}
         subtitle={t("wissenschaft.hero.subtitle", "Entdecken Sie verständlich aufbereitete Studien, aktuelle Forschungsergebnisse sowie transparente Prüfberichte und Zertifikate rund um molekularen Wasserstoff.")}
       >
-        <div className="pt-2 flex flex-wrap justify-center gap-3">
+        <div className="pt-3 flex flex-wrap justify-center gap-3">
+          <a
+            href="#forschungs-news"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-700 hover:bg-sky-800 px-4 py-2.5 rounded-full border border-sky-500 shadow-sm"
+          >
+            <BookOpen className="w-4 h-4 text-sky-300" /> Research News
+          </a>
           <a
             href="#sportwissenschaft"
-            className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-700 hover:bg-sky-800 px-4 py-2 rounded-full border border-sky-500 shadow-sm"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-white hover:text-sky-200 transition uppercase tracking-wider bg-sky-900 hover:bg-sky-950 px-4 py-2.5 rounded-full border border-sky-600 shadow-sm"
           >
             <Activity className="w-4 h-4 text-sky-300" /> Sport &amp; Performance
           </a>
           <a
             href="#wada-antidoping"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1C3A] hover:text-sky-700 transition uppercase tracking-wider bg-sky-100 hover:bg-sky-200 px-4 py-2 rounded-full border border-sky-300 shadow-xs"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-[#102B46] hover:text-sky-800 transition uppercase tracking-wider bg-sky-100 hover:bg-sky-200 px-4 py-2.5 rounded-full border border-sky-300 shadow-xs"
           >
-            <ShieldCheck className="w-4 h-4 text-sky-600" /> WADA &amp; Antidoping
+            <ShieldCheck className="w-4 h-4 text-sky-700" /> WADA &amp; Antidoping
+          </a>
+          <a
+            href="#studienanalyse"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-slate-800 hover:text-[#102B46] transition uppercase tracking-wider bg-white/90 hover:bg-white px-4 py-2.5 rounded-full border border-slate-300 shadow-xs"
+          >
+            <BarChart3 className="w-4 h-4 text-sky-600" /> Studienanalyse
+          </a>
+          <a
+            href="#universitaeten"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-slate-800 hover:text-[#102B46] transition uppercase tracking-wider bg-white/90 hover:bg-white px-4 py-2.5 rounded-full border border-slate-300 shadow-xs"
+          >
+            <Building className="w-4 h-4 text-slate-600" /> Universitäten
           </a>
           <a
             href="#zertifikate"
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-[#0A1C3A] transition uppercase tracking-wider bg-white/90 hover:bg-white px-4 py-2 rounded-full border border-slate-300 shadow-xs"
+            className="inline-flex items-center gap-2 text-[14px] font-bold text-slate-800 hover:text-[#102B46] transition uppercase tracking-wider bg-white/90 hover:bg-white px-4 py-2.5 rounded-full border border-slate-300 shadow-xs"
           >
             <Award className="w-4 h-4 text-slate-600" /> Zertifikate
           </a>
         </div>
       </HeaderBanner>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 sm:space-y-16">
+      {/* MAIN CONTENT CONTAINER (Expanded width 1280px–1440px on large desktop) */}
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16 lg:space-y-24">
 
-        {/* 1. SPORTWISSENSCHAFT & PERFORMANCE */}
-        <div id="sportwissenschaft" className="scroll-mt-24 space-y-8">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0A1C3A] via-[#102a56] to-[#0A1C3A] border border-sky-900/60 shadow-2xl p-8 sm:p-12 text-white">
-            <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]" />
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* 1. CURRENT RESEARCH NEWS: HORIZONTAL SWIPE CAROUSEL DIRECTLY BELOW PAGE INTRO */}
+        <section id="forschungs-news" className="scroll-mt-28 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest bg-sky-100 text-sky-900 px-3.5 py-1.5 rounded-full border border-sky-300">
+                <BookOpen className="w-4 h-4 text-sky-700" />
+                <span>Aktuelle Forschung &amp; Publikationen</span>
+              </div>
+              <h2 className="text-[26px] lg:text-[32px] font-black uppercase text-[#102B46] tracking-tight leading-tight">
+                Current Research News &amp; Study Carousel
+              </h2>
+              <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] max-w-3xl">
+                Wischen oder scollen Sie durch die neuesten Peer-Reviewed-Studien zur physiologischen Wirkungsweise von molekularem Wasserstoff bei Sportern, Regeneration und Zellschutz.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={() => scrollCarousel("left")}
+                className="w-12 h-12 rounded-full bg-white border border-slate-300 hover:bg-sky-50 hover:border-sky-400 flex items-center justify-center text-[#102B46] shadow-md transition"
+                aria-label="Vorheriges Karussell-Element"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                onClick={() => scrollCarousel("right")}
+                className="w-12 h-12 rounded-full bg-white border border-slate-300 hover:bg-sky-50 hover:border-sky-400 flex items-center justify-center text-[#102B46] shadow-md transition"
+                aria-label="Nächstes Karussell-Element"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={carouselRef}
+            className="flex items-stretch gap-8 overflow-x-auto pb-6 pt-2 snap-x snap-mandatory scrollbar-none"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {STUDY_ARTICLES.map((article) => (
+              <article
+                key={article.id}
+                className="w-[320px] sm:w-[380px] lg:w-[420px] shrink-0 snap-start bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group"
+              >
+                <div className="space-y-5">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                    <img
+                      src={article.imageSrc}
+                      alt={t(`studies.${article.id}.title`, article.title)}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-95"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#102B46] bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md border border-slate-200">
+                        {categoryLabel(article.category)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="px-6 lg:px-7 space-y-3">
+                    <div className="flex items-center gap-2 text-[14px] text-slate-500 font-medium">
+                      <Calendar className="w-4 h-4 text-sky-600 shrink-0" />
+                      <span>{article.publishDate}</span>
+                      <span>•</span>
+                      <span className="truncate max-w-[180px] font-semibold">{article.authorOrJournal}</span>
+                    </div>
+
+                    <h3 className="text-[19px] lg:text-[22px] font-extrabold text-[#102B46] leading-snug group-hover:text-sky-800 transition">
+                      {t(`studies.${article.id}.title`, article.title)}
+                    </h3>
+
+                    <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] line-clamp-3">
+                      {t(`studies.${article.id}.short`, article.shortDescription)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-6 lg:p-7 pt-4">
+                  <Link
+                    to={`/wissenschaft/beitrag/${article.slug}`}
+                    className="w-full bg-[#102B46] hover:bg-[#193d62] text-white py-3.5 px-5 rounded-2xl text-[15px] font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-md transition"
+                  >
+                    <span>Studie im Detail lesen</span>
+                    <ArrowRight className="w-4 h-4 text-sky-400" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. EXISTING DARK-BLUE „WISSENSCHAFT, SPORT & PERFORMANCE“ BANNER */}
+        <section id="sportwissenschaft" className="scroll-mt-28">
+          <div className="relative rounded-3xl lg:rounded-[36px] overflow-hidden bg-gradient-to-br from-[#102B46] via-[#16375c] to-[#0d2238] border border-sky-800/80 shadow-2xl p-8 sm:p-12 lg:p-16 text-white">
+            <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:20px_20px]" />
+            
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest bg-sky-500/20 text-sky-300 px-3.5 py-1.5 rounded-full border border-sky-400/30 backdrop-blur-md">
+                <div className="inline-flex items-center gap-2.5 text-xs font-black uppercase tracking-widest bg-sky-500/20 text-sky-300 px-4 py-2 rounded-full border border-sky-400/40 backdrop-blur-md">
                   <Activity className="w-4 h-4 text-sky-400" />
                   <span>Sportwissenschaft &amp; Leistungsphysiologie</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white leading-tight">
+                <h1 className="text-[30px] sm:text-[36px] lg:text-[40px] font-black uppercase tracking-tight text-white leading-tight">
                   Wissenschaft, Sport &amp; Performance
                 </h1>
 
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                <p className="text-[16px] lg:text-[17px] text-slate-200 leading-[1.65] max-w-3xl">
                   Ein forschungsbasierter Überblick über Leistung, Ermüdung, Laktatreaktion und Regeneration im Profisport. Molekularer Wasserstoff (H₂) bremst den Leistungsabfall bei hochintensiven Intervallen und unterstützt die zelluläre Wiederherstellung.
                 </p>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-amber-300" />
+                <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/20 space-y-4 shadow-inner">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-amber-300" />
                       Highlight: Systematische Metaanalyse (Zhou et al. 2024)
                     </span>
-                    <span className="text-[10px] font-mono bg-sky-900/80 text-sky-200 px-2.5 py-0.5 rounded-full border border-sky-700">
+                    <span className="text-xs font-mono bg-sky-900/90 text-sky-200 px-3 py-1 rounded-full border border-sky-700 font-bold">
                       Frontiers in Nutrition
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Auswertung von <strong className="text-white font-bold">27 Publikationen</strong> mit insgesamt <strong className="text-white font-bold">597 Teilnehmern</strong>: Molekularer Wasserstoff steigert die Explosivkraft der unteren Extremitäten, senkt den Blutlaktatspiegel und reduziert das subjektive Belastungsempfinden (RPE).
+                  <p className="text-[15px] sm:text-[16px] text-slate-100 leading-[1.65]">
+                    Auswertung von <strong className="text-white font-black">27 Publikationen</strong> mit insgesamt <strong className="text-white font-black">597 Teilnehmern</strong>: Molekularer Wasserstoff steigert die Explosivkraft der unteren Extremitäten, senkt den Blutlaktatspiegel und reduziert das subjektive Belastungsempfinden (RPE).
                   </p>
 
-                  <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between text-[11px] text-sky-200 gap-2 font-medium">
+                  <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between text-[14px] text-sky-200 gap-3 font-semibold">
                     <span>✓ Keine Beeinträchtigung natürlicher Anpassungsprozesse</span>
                     <span>✓ Nachgewiesene Laktatpufferung</span>
                     <span>✓ Erhalt der Sprintgeschwindigkeit</span>
@@ -413,27 +524,29 @@ export default function WissenschaftPage() {
                 </div>
               </div>
 
+              {/* ENLARGED STATISTICS DISPLAY IN SPORT BANNER */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="relative rounded-2xl overflow-hidden aspect-video sm:aspect-square bg-slate-900 shadow-xl border border-white/20 group">
+                <div className="relative rounded-3xl overflow-hidden aspect-video sm:aspect-square lg:aspect-[4/5] bg-slate-900 shadow-2xl border border-white/20 group">
                   <img
                     src="https://img.b2bpic.net/free-photo/full-length-portrait-muscular-sportsman-running_171337-9423.jpg"
                     alt="Full length portrait of a muscular sportsman running"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-4 left-4 right-4 bg-[#0A1C3A]/90 backdrop-blur-md p-4 rounded-xl border border-white/15">
-                    <div className="grid grid-cols-3 text-center divide-x divide-white/10">
-                      <div>
-                        <span className="text-lg font-black text-sky-400 block">27</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Studien</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B46] via-[#102B46]/40 to-transparent opacity-90" />
+                  
+                  <div className="absolute bottom-6 left-6 right-6 bg-[#102B46]/95 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-xl">
+                    <div className="grid grid-cols-3 text-center divide-x divide-white/15">
+                      <div className="px-2">
+                        <span className="text-[30px] sm:text-[36px] lg:text-[44px] font-black text-sky-400 block leading-none">27</span>
+                        <span className="text-[14px] sm:text-[15px] text-slate-200 uppercase font-bold mt-1.5 block">Publikationen</span>
                       </div>
-                      <div>
-                        <span className="text-lg font-black text-sky-400 block">597</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Athleten</span>
+                      <div className="px-2">
+                        <span className="text-[30px] sm:text-[36px] lg:text-[44px] font-black text-sky-400 block leading-none">597</span>
+                        <span className="text-[14px] sm:text-[15px] text-slate-200 uppercase font-bold mt-1.5 block">Athleten</span>
                       </div>
-                      <div>
-                        <span className="text-lg font-black text-emerald-400 block">−36,6%</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Muskelkater</span>
+                      <div className="px-2">
+                        <span className="text-[30px] sm:text-[36px] lg:text-[44px] font-black text-emerald-400 block leading-none">−36,6%</span>
+                        <span className="text-[14px] sm:text-[15px] text-slate-200 uppercase font-bold mt-1.5 block">Muskelkater</span>
                       </div>
                     </div>
                   </div>
@@ -441,69 +554,70 @@ export default function WissenschaftPage() {
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 2. H₂ & ANTIDOPING */}
-        <div id="wada-antidoping" className="scroll-mt-24">
-          <div className="bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-8 border border-sky-900/60 shadow-xl relative overflow-hidden">
-            <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* 3. WADA & ANTIDOPING */}
+        <section id="wada-antidoping" className="scroll-mt-28">
+          <div className="bg-[#102B46] text-white rounded-3xl lg:rounded-[36px] p-8 sm:p-10 lg:p-12 border border-sky-800/80 shadow-2xl relative overflow-hidden">
+            <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
             
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="flex items-start gap-4 max-w-4xl">
-                <div className="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0 shadow-inner">
-                  <ShieldCheck className="w-7 h-7" />
+            <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+              <div className="flex items-start gap-6 max-w-4xl">
+                <div className="w-16 h-16 rounded-3xl bg-sky-500/20 border border-sky-400/50 text-sky-300 flex items-center justify-center shrink-0 shadow-lg">
+                  <ShieldCheck className="w-9 h-9 text-sky-400" />
                 </div>
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="bg-sky-500/20 text-sky-300 text-[10px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider border border-sky-400/30">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="bg-sky-500/20 text-sky-300 text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider border border-sky-400/40">
                       Antidoping Status 2026
                     </span>
-                    <span className="text-xs font-mono text-slate-300">World Anti-Doping Agency (WADA)</span>
+                    <span className="text-sm font-mono text-slate-300 font-bold">World Anti-Doping Agency (WADA)</span>
                   </div>
 
-                  <h2 className="text-lg sm:text-xl font-black text-white leading-snug">
+                  <h2 className="text-[26px] lg:text-[32px] font-black text-white leading-tight">
                     „Molekularer Wasserstoff ist in der WADA-Verbotsliste 2026 nicht ausdrücklich aufgeführt.“
                   </h2>
 
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    WADA führt und aktualisiert die offizielle Verbotsliste. Die Nichtnennung einer Substanz ist <strong className="text-white">keine individuelle Produktfreigabe oder Zertifizierung</strong> eines konkreten Endprodukts durch WADA. Athleten unterliegen stets dem Prinzip der <em>Strict Liability</em>.
+                  <p className="text-[16px] lg:text-[17px] text-slate-200 leading-[1.65]">
+                    WADA führt und aktualisiert die offizielle Verbotsliste für den internationalen Profisport. Die Nichtnennung einer Substanz stellt <strong className="text-white">keine individuelle Produktfreigabe oder Zertifizierung</strong> eines konkreten Markenprodukts durch WADA dar. Athleten unterliegen stets dem sportrechtlichen Prinzip der <em>Strict Liability</em>.
                   </p>
                 </div>
               </div>
 
-              <div className="shrink-0 w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="shrink-0 w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <a
                   href="https://www.wada-ama.org/en/prohibited-list"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-sky-500 hover:bg-sky-400 text-[#0A1C3A] text-xs font-extrabold uppercase px-6 py-3 rounded-xl tracking-wider inline-flex items-center justify-center gap-2 shadow-lg transition"
+                  className="bg-sky-400 hover:bg-sky-300 text-[#102B46] text-[15px] font-black uppercase px-8 py-4 rounded-2xl tracking-wider inline-flex items-center justify-center gap-3 shadow-xl transition transform hover:scale-105"
                 >
-                  <span>WADA Verbotsliste 2026</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <span>Offizielle WADA Verbotsliste 2026</span>
+                  <ExternalLink className="w-5 h-5" />
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 3. INTERAKTIVE STUDIENANALYSE */}
-        <div id="studienanalyse" className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-8 scroll-mt-24">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
+        {/* 4. INTERAKTIVE STUDIENANALYSE */}
+        <section id="studienanalyse" className="bg-white rounded-3xl lg:rounded-[36px] p-8 sm:p-10 lg:p-12 border border-slate-200 shadow-xl space-y-10 scroll-mt-28">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-black uppercase tracking-widest text-sky-800 bg-sky-100 px-4 py-1.5 rounded-full border border-sky-300 inline-block">
                 Klinische Messwerte &amp; Evidenz
               </span>
-              <span className="text-xs text-slate-400 font-mono">Interactive Research Analysis</span>
+              <span className="text-sm text-slate-500 font-mono font-bold">Interactive Research Analysis</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#0A1C3A] tracking-tight">
+            <h2 className="text-[26px] lg:text-[32px] font-black uppercase text-[#102B46] tracking-tight leading-tight">
               INTERAKTIVE STUDIENANALYSE
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
-              Wählen Sie ein Forschungsfeld, um veröffentlichte Messwerte, Studiendesigns, Placebo-Vergleiche und Originalquellen aus akkreditierten Fachjournalen einzusehen.
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] max-w-4xl">
+              Wählen Sie ein Forschungsfeld, um verifizierte Labor-Messwerte, Studiendesigns, Placebo-Vergleiche und Originalquellen aus akkreditierten Fachjournalen im Detail einzusehen.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-6">
+          {/* TOPIC SELECTOR BUTTONS */}
+          <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 pb-8">
             {(Object.keys(RESEARCH_TOPICS) as ResearchTopicKey[]).map((topicKey) => {
               const isActive = activeTopicKey === topicKey;
               const topic = RESEARCH_TOPICS[topicKey];
@@ -512,103 +626,105 @@ export default function WissenschaftPage() {
                 <button
                   key={topicKey}
                   onClick={() => setActiveTopicKey(topicKey)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 border ${
+                  className={`px-5 py-3 rounded-2xl text-[15px] font-bold transition flex items-center gap-2.5 border ${
                     isActive
-                      ? "bg-[#0A1C3A] text-white border-[#0A1C3A] shadow-md scale-105"
-                      : "bg-[#f8fafc] text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-[#0A1C3A]"
+                      ? "bg-[#102B46] text-white border-[#102B46] shadow-lg scale-105"
+                      : "bg-[#f8fafc] text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-[#102B46]"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-sky-400" : "text-slate-500"}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? "text-sky-400" : "text-slate-500"}`} />
                   <span>{topicKey}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
+          {/* ACTIVE TOPIC CONTENT & COMPARISON CHART */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-7">
+              <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="bg-sky-100 text-sky-800 text-[10px] font-extrabold px-3 py-0.5 rounded-full uppercase border border-sky-300">
+                  <span className="bg-sky-100 text-sky-900 text-xs font-black px-3.5 py-1 rounded-full uppercase border border-sky-300">
                     {activeTopic.badge}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0A1C3A] flex items-center gap-2">
-                  <TopicIcon className="w-6 h-6 text-sky-600 shrink-0" />
+                <h3 className="text-[22px] lg:text-[26px] font-extrabold text-[#102B46] flex items-center gap-3 leading-snug">
+                  <TopicIcon className="w-7 h-7 text-sky-600 shrink-0" />
                   <span>{activeTopic.title}</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
                   {activeTopic.summary}
                 </p>
               </div>
 
-              <div className="bg-[#f8fafc] rounded-2xl p-5 border border-slate-200 space-y-3">
-                <h4 className="text-xs font-extrabold uppercase text-[#0A1C3A] tracking-wider border-b border-slate-200 pb-2">
+              <div className="bg-[#f8fafc] rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
+                <h4 className="text-xs font-black uppercase text-[#102B46] tracking-wider border-b border-slate-200 pb-3">
                   Studiendesign &amp; Rahmenbedingungen
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[15px]">
                   <div>
-                    <span className="text-slate-400 font-bold block text-[10px] uppercase">Studiendesign</span>
-                    <span className="text-[#0A1C3A] font-semibold">{activeTopic.design}</span>
+                    <span className="text-slate-500 font-bold block text-xs uppercase tracking-wider">Studiendesign</span>
+                    <span className="text-[#102B46] font-semibold">{activeTopic.design}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-bold block text-[10px] uppercase">Teilnehmer</span>
-                    <span className="text-[#0A1C3A] font-semibold">{activeTopic.participants}</span>
+                    <span className="text-slate-500 font-bold block text-xs uppercase tracking-wider">Teilnehmer</span>
+                    <span className="text-[#102B46] font-semibold">{activeTopic.participants}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-bold block text-[10px] uppercase">Messzeitpunkt</span>
-                    <span className="text-[#0A1C3A] font-semibold">{activeTopic.measurementTime}</span>
+                    <span className="text-slate-500 font-bold block text-xs uppercase tracking-wider">Messzeitpunkt</span>
+                    <span className="text-[#102B46] font-semibold">{activeTopic.measurementTime}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-bold block text-[10px] uppercase">Placebo-Vergleich</span>
-                    <span className="text-[#0A1C3A] font-semibold">{activeTopic.placeboComp}</span>
+                    <span className="text-slate-500 font-bold block text-xs uppercase tracking-wider">Placebo-Vergleich</span>
+                    <span className="text-[#102B46] font-semibold">{activeTopic.placeboComp}</span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs">
-                  <span className="text-[11px] text-slate-500 truncate max-w-[280px] sm:max-w-md">
-                    Quelle: {activeTopic.sourceText}
+                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between text-[14px] gap-2">
+                  <span className="text-slate-600 truncate max-w-md">
+                    Quelle: <strong className="text-[#102B46]">{activeTopic.sourceText}</strong>
                   </span>
                   <a
                     href={activeTopic.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-bold text-sky-700 hover:text-sky-900 shrink-0 text-xs"
+                    className="inline-flex items-center gap-1.5 font-bold text-sky-700 hover:text-sky-900 shrink-0 text-[14px]"
                   >
-                    <span>Originalstudie</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Originalstudie öffnen</span>
+                    <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
               </div>
 
-              <p className="text-[10px] text-slate-400 italic">
+              <p className="text-[14px] text-slate-500 italic leading-relaxed">
                 *Hinweis: Wissenschaftliche Studienergebnisse beschreiben beobachtete Mechanismen in klinischen Versuchsprotokollen und stellen keine versprochene individuelle Wirkung des Endprodukts dar.
               </p>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0A1C3A] text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl space-y-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            {/* COMPARISON CHART BOX WITH PROMINENT 40-48px NUMERICAL VALUES */}
+            <div className="lg:col-span-5 bg-[#102B46] text-white rounded-3xl p-8 lg:p-10 border border-slate-800 shadow-2xl space-y-8">
+              <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <span className="text-xs font-mono text-sky-300 uppercase tracking-wider font-bold">Vergleichs-Diagramm</span>
-                <span className="bg-sky-500/20 text-sky-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-sky-400/30">
+                <span className="bg-sky-500/20 text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full border border-sky-400/40">
                   {activeTopic.chart.changeText}
                 </span>
               </div>
 
-              <div className="space-y-1">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              <div className="space-y-2">
+                <h4 className="text-sm font-bold text-slate-300 uppercase tracking-wider">
                   {activeTopic.chart.metricLabel}
                 </h4>
-                <p className="text-[11px] text-sky-400 font-mono">
+                <p className="text-xs text-sky-400 font-mono font-semibold">
                   {activeTopic.chart.studyRef}
                 </p>
               </div>
 
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs font-bold">
+              <div className="space-y-3">
+                <div className="flex justify-between text-sm font-bold">
                   <span className="text-slate-300">Placebo-Gruppe</span>
-                  <span className="text-slate-300 font-mono">{activeTopic.chart.placeboVal} {activeTopic.chart.unit}</span>
+                  <span className="text-slate-200 font-mono text-base font-black">{activeTopic.chart.placeboVal} {activeTopic.chart.unit}</span>
                 </div>
-                <div className="w-full bg-slate-800 rounded-full h-4 p-0.5 border border-slate-700">
+                <div className="w-full bg-slate-800 rounded-full h-5 p-1 border border-slate-700">
                   <div
                     className="bg-gradient-to-r from-slate-400 to-slate-200 h-full rounded-full transition-all duration-700"
                     style={{ width: "90%" }}
@@ -616,14 +732,14 @@ export default function WissenschaftPage() {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs font-bold">
-                  <span className="text-sky-300 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-sky-400" /> Wasserstoffgruppe (H₂)
+              <div className="space-y-3">
+                <div className="flex justify-between text-sm font-bold">
+                  <span className="text-sky-300 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-sky-400" /> Wasserstoffgruppe (H₂)
                   </span>
-                  <span className="text-sky-300 font-mono font-extrabold">{activeTopic.chart.h2Val} {activeTopic.chart.unit}</span>
+                  <span className="text-sky-300 font-mono text-base font-black">{activeTopic.chart.h2Val} {activeTopic.chart.unit}</span>
                 </div>
-                <div className="w-full bg-slate-800 rounded-full h-4 p-0.5 border border-sky-500/40">
+                <div className="w-full bg-slate-800 rounded-full h-5 p-1 border border-sky-500/50">
                   <div
                     className="bg-gradient-to-r from-sky-500 to-cyan-300 h-full rounded-full transition-all duration-700 shadow-sm"
                     style={{
@@ -635,85 +751,89 @@ export default function WissenschaftPage() {
                 </div>
               </div>
 
-              <div className="bg-sky-950/60 rounded-2xl p-4 border border-sky-800/60 text-center space-y-1">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-400 block">Gemessener Unterschied</span>
-                <span className="text-2xl font-black text-white block">
+              {/* STAT PROMINENT KEY FIGURE (40-48px) */}
+              <div className="bg-sky-950/70 rounded-2xl p-6 border border-sky-800/80 text-center space-y-2 shadow-inner">
+                <span className="text-xs font-black uppercase tracking-widest text-sky-400 block">Gemessener Unterschied</span>
+                <span className="text-[32px] sm:text-[40px] lg:text-[48px] font-black text-white block leading-none">
                   {activeTopic.chart.changeText}
                 </span>
-                <span className="text-[11px] text-slate-300 block">
+                <span className="text-[14px] text-slate-300 block font-medium">
                   statistisch signifikante Abweichung gegenüber Kontrollgruppe
                 </span>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 4. UNIVERSITÄTEN & WISSENSCHAFTLER */}
-        <div id="universitaeten" className="space-y-8 scroll-mt-24">
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
+        {/* 5. UNIVERSITÄTEN & WISSENSCHAFTLER */}
+        <section id="universitaeten" className="space-y-10 scroll-mt-28">
+          <div className="text-center space-y-3 max-w-4xl mx-auto">
+            <span className="text-xs font-black tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
               Unabhängige Forschung &amp; Analytik
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#0A1C3A] tracking-tight">
+            <h2 className="text-[26px] lg:text-[32px] font-black uppercase text-[#102B46] tracking-tight leading-tight">
               UNIVERSITÄTEN &amp; WISSENSCHAFTLER
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
               Renommierte europäische Universitätseinrichtungen und Wissenschaftler erforschen die physikalischen sowie physiologischen Eigenschaften von molekularem Wasserstoff.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl hover:shadow-2xl transition flex flex-col justify-between group">
+          {/* TWO-COLUMN DESKTOP LAYOUT WITH ENLARGED PORTRAITS & CONTENT */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            {/* UCT PRAGUE CARD */}
+            <div className="bg-white rounded-3xl lg:rounded-[32px] border border-slate-200 overflow-hidden shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
               <div className="space-y-6">
-                <div className="relative aspect-video overflow-hidden bg-slate-900">
+                <div className="relative aspect-video sm:aspect-[16/9] overflow-hidden bg-slate-900">
                   <img
                     src="https://img.b2bpic.net/free-photo/neurology-medical-clinic-with-nobody-it-modernly-equipped-prepared-treatment-innovation-nervous-system-using-high-tech-microbiology-tools-scientific-research-laboratory_482257-16415.jpg"
-                    alt="Neurology medical clinic with nobody in it modernly equipped prepared for treatment innovation of nervous. System using "
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90"
+                    alt="University of Chemistry and Technology Prague Laboratory"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-90" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-400 bg-[#0A1C3A]/90 px-3 py-1 rounded-full border border-sky-800">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B46] via-transparent to-transparent opacity-90" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                    <span className="text-xs font-black uppercase tracking-widest text-sky-300 bg-[#102B46]/90 px-3.5 py-1 rounded-full border border-sky-700">
                       Prag, Tschechische Republik
                     </span>
-                    <h3 className="text-lg font-black uppercase text-white mt-1 leading-tight">
+                    <h3 className="text-[22px] lg:text-[24px] font-extrabold uppercase text-white leading-tight">
                       University of Chemistry and Technology, Prague
                     </h3>
-                    <p className="text-xs text-slate-300">Technopark Kralupy – Analytische Chemie</p>
+                    <p className="text-sm text-slate-200 font-medium">Technopark Kralupy – Analytische Chemie</p>
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-8 space-y-4">
-                  <div className="flex items-center gap-4 bg-[#f8fafc] p-4 rounded-2xl border border-slate-200">
+                <div className="px-6 sm:px-8 lg:px-10 space-y-6">
+                  <div className="flex items-center gap-5 bg-[#f8fafc] p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <img
                       src="https://img.b2bpic.net/free-photo/medium-shot-smiley-scientist_23-2148969947.jpg"
-                      alt="Medium shot smiley scientist"
-                      className="w-16 h-16 rounded-xl object-cover border-2 border-[#0A1C3A] shadow-md shrink-0"
+                      alt="Mgr. Jiří Čmelík, Ph.D."
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#102B46] shadow-md shrink-0"
                     />
-                    <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-[#0A1C3A]">Mgr. Jiří Čmelík, Ph.D.</h4>
-                      <p className="text-xs text-slate-600 font-medium">Unterzeichner des Prüfprotokolls A1/2026</p>
-                      <span className="text-[11px] font-mono text-sky-700 font-bold block mt-0.5">Technopark Kralupy UCT Prague</span>
+                    <div className="space-y-1">
+                      <h4 className="text-[19px] lg:text-[22px] font-extrabold text-[#102B46]">Mgr. Jiří Čmelík, Ph.D.</h4>
+                      <p className="text-[14px] text-slate-600 font-medium">Unterzeichner des Prüfprotokolls A1/2026</p>
+                      <span className="text-sm font-mono text-sky-700 font-bold block">Technopark Kralupy UCT Prague</span>
                     </div>
                   </div>
 
-                  <div className="space-y-2 text-xs text-slate-600">
-                    <div className="flex items-center justify-between bg-sky-50/70 p-3 rounded-xl border border-sky-100">
-                      <span className="font-bold text-[#0A1C3A]">Gemessene H₂-Konzentration:</span>
-                      <strong className="text-sky-900 font-mono font-extrabold text-sm">2,91 ± 0,10 mg/l H₂</strong>
+                  {/* PROMINENT STAT: 2,91 mg/l H2 */}
+                  <div className="bg-sky-50/80 p-6 rounded-2xl border border-sky-200 space-y-3">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Gemessene H₂-Konzentration (Prüfprotokoll A1/2026)</span>
+                    <div className="text-[30px] sm:text-[36px] lg:text-[42px] font-black text-sky-900 font-mono leading-none">
+                      2,91 ± 0,10 mg/l H₂
                     </div>
-                    <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="font-bold text-[#0A1C3A]">Analysenverfahren:</span>
-                      <span className="text-slate-700 font-medium">Silberionen-Reduktion &amp; ICP-OES</span>
+                    <div className="pt-2 border-t border-sky-200 flex justify-between text-[14px] text-[#344454]">
+                      <span className="font-bold">Analysenverfahren:</span>
+                      <span className="font-semibold text-slate-700">Silberionen-Reduktion &amp; ICP-OES</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 pt-4">
+              <div className="p-6 sm:p-8 lg:p-10 pt-4">
                 <button
                   onClick={() => setActiveCertModal({ title: "University of Chemistry and Technology, Prague – Prüfprotokoll A1/2026", imageSrc: CERT_H2_SCAN_URL })}
-                  className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                  className="w-full bg-[#102B46] hover:bg-[#193d62] text-white py-3.5 px-6 rounded-2xl text-[15px] font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-md transition"
                 >
                   <ExternalLink className="w-4 h-4 text-sky-400" />
                   <span>Originalprüfprotokoll A1/2026 öffnen</span>
@@ -721,54 +841,56 @@ export default function WissenschaftPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl hover:shadow-2xl transition flex flex-col justify-between group">
+            {/* PALACKÝ UNIVERSITY CARD */}
+            <div className="bg-white rounded-3xl lg:rounded-[32px] border border-slate-200 overflow-hidden shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
               <div className="space-y-6">
-                <div className="relative aspect-video overflow-hidden bg-slate-900">
+                <div className="relative aspect-video sm:aspect-[16/9] overflow-hidden bg-slate-900">
                   <img
                     src="https://img.b2bpic.net/free-photo/modern-buildings_1127-3313.jpg"
-                    alt="modern buildings"
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90"
+                    alt="Palacký University Olomouc Faculty"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-90" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-400 bg-[#0A1C3A]/90 px-3 py-1 rounded-full border border-sky-800">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B46] via-transparent to-transparent opacity-90" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                    <span className="text-xs font-black uppercase tracking-widest text-sky-300 bg-[#102B46]/90 px-3.5 py-1 rounded-full border border-sky-700">
                       Olomouc, Tschechische Republik
                     </span>
-                    <h3 className="text-lg font-black uppercase text-white mt-1 leading-tight">
+                    <h3 className="text-[22px] lg:text-[24px] font-extrabold uppercase text-white leading-tight">
                       Palacký University Olomouc
                     </h3>
-                    <p className="text-xs text-slate-300">Fakultät für Sportwissenschaften (FTK UPOL)</p>
+                    <p className="text-sm text-slate-200 font-medium">Fakultät für Sportwissenschaften (FTK UPOL)</p>
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-8 space-y-4">
-                  <div className="flex items-center gap-4 bg-[#f8fafc] p-4 rounded-2xl border border-slate-200">
+                <div className="px-6 sm:px-8 lg:px-10 space-y-6">
+                  <div className="flex items-center gap-5 bg-[#f8fafc] p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <img
                       src="https://img.b2bpic.net/free-photo/close-up-old-person-portrait_23-2149254432.jpg"
-                      alt="Close up on old person portrait"
-                      className="w-16 h-16 rounded-xl object-cover border-2 border-[#0A1C3A] shadow-md shrink-0"
+                      alt="Prof. PhDr. Michal Botek, Ph.D."
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#102B46] shadow-md shrink-0"
                     />
-                    <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-[#0A1C3A]">Prof. PhDr. Michal Botek, Ph.D.</h4>
-                      <p className="text-xs text-slate-600 font-medium">Leiter der Forschungsgruppe Leistungsphysiologie</p>
-                      <span className="text-[11px] font-mono text-sky-700 font-bold block mt-0.5">Forschung zu H₂, Laktat &amp; Regeneration</span>
+                    <div className="space-y-1">
+                      <h4 className="text-[19px] lg:text-[22px] font-extrabold text-[#102B46]">Prof. PhDr. Michal Botek, Ph.D.</h4>
+                      <p className="text-[14px] text-slate-600 font-medium">Leiter der Forschungsgruppe Leistungsphysiologie</p>
+                      <span className="text-sm font-mono text-sky-700 font-bold block">Forschung zu H₂, Laktat &amp; Regeneration</span>
                     </div>
                   </div>
 
-                  <div className="space-y-2 text-xs text-slate-600">
-                    <p className="leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Forschungsschwerpunkte &amp; Publikationen</span>
+                    <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
                       Prof. Botek leitet wegweisende klinische Interventionsstudien zum Einfluss von wasserstoffreichem Wasser auf die Sprintleistung, Muskelermüdung und autonom-nervliche Regeneration bei Profisportlern.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 pt-4">
+              <div className="p-6 sm:p-8 lg:p-10 pt-4">
                 <a
                   href="https://ftk.upol.cz/en/contacts/profile/empid/16167/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                  className="w-full bg-[#102B46] hover:bg-[#193d62] text-white py-3.5 px-6 rounded-2xl text-[15px] font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-md transition"
                 >
                   <ExternalLink className="w-4 h-4 text-sky-400" />
                   <span>Offizielles Universitätsprofil öffnen</span>
@@ -777,177 +899,116 @@ export default function WissenschaftPage() {
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 text-center italic max-w-2xl mx-auto">
+          <p className="text-[14px] text-slate-500 text-center italic max-w-3xl mx-auto leading-relaxed">
             *Transparenzhinweis: Unabhängige Wissenschaftler und Universitätseinrichtungen untersuchen die Wirkprinzipien von molekularem Wasserstoff. Sie treten nicht als Markenbotschafter für kommerzielle Endprodukte auf.
           </p>
+        </section>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-100">
+        {/* 6. INDEPENDENT LABORATORIES AND ANALYTICAL INSTITUTIONS */}
+        <section id="labore-institute" className="space-y-8 scroll-mt-28">
+          <div className="space-y-3 text-center sm:text-left">
+            <span className="text-xs font-black uppercase tracking-widest text-sky-800 bg-sky-100 px-4 py-1.5 rounded-full border border-sky-300 inline-block">
+              Qualitätssicherung &amp; Partner
+            </span>
+            <h2 className="text-[26px] lg:text-[32px] font-black uppercase text-[#102B46] tracking-tight leading-tight">
+              UNABHÄNGIGE LABORE &amp; ANALYTIK-INSTITUTE
+            </h2>
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] max-w-3xl">
+              Strikte Qualitätskontrolle durch zertifizierte europäischen Industriepartner und akkreditierte Prüflabore.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-3">
+              <span className="text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
                 Gas-Reinheit
               </span>
-              <h4 className="text-sm font-black text-[#0A1C3A]">Linde Gas</h4>
-              <p className="text-[11px] text-slate-600">
+              <h3 className="text-[18px] font-extrabold text-[#102B46]">Linde Gas</h3>
+              <p className="text-[15px] lg:text-[16px] text-[#344454] leading-[1.6]">
                 Hydrogen 4.0 Reinheitszertifizierung ≥ 99,99 % H₂ für lebensmitteltaugliche Physikanreicherung.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-100">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-3">
+              <span className="text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
                 Elektrolyse
               </span>
-              <h4 className="text-sm font-black text-[#0A1C3A]">Leancat Electrolyzers</h4>
-              <p className="text-[11px] text-slate-600">
+              <h3 className="text-[18px] font-extrabold text-[#102B46]">Leancat Electrolyzers</h3>
+              <p className="text-[15px] lg:text-[16px] text-[#344454] leading-[1.6]">
                 Hochpräzise PEM-Elektrolysezellen zur Erzeugung reinster Wasserstoffmoleküle ohne Nebenprodukte.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-100">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-3">
+              <span className="text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
                 Wasseranalyse
               </span>
-              <h4 className="text-sm font-black text-[#0A1C3A]">Středočeské vodárny</h4>
-              <p className="text-[11px] text-slate-600">
+              <h3 className="text-[18px] font-extrabold text-[#102B46]">Středočeské vodárny</h3>
+              <p className="text-[15px] lg:text-[16px] text-[#344454] leading-[1.6]">
                 Akkreditiertes Prüflabor ČIA L1429 – Trinkwasserkontrollprotokoll Nr. 1406/1/2024.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-100">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-3">
+              <span className="text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
                 Transparenz
               </span>
-              <h4 className="text-sm font-black text-[#0A1C3A]">H₂ Passport</h4>
-              <p className="text-[11px] text-slate-600">
+              <h3 className="text-[18px] font-extrabold text-[#102B46]">H₂ Passport</h3>
+              <p className="text-[15px] lg:text-[16px] text-[#344454] leading-[1.6]">
                 Digitales Chargen-Qualitätszertifikat für lückenlose Rückverfolgbarkeit und Produktsicherheit.
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 5. & 6. INTERNATIONALE STUDIEN & FORSCHUNGSNEWS */}
-        <div id="news-bibliothek" className="space-y-8 scroll-mt-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
-            <div className="space-y-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-sky-700 bg-sky-50 px-3 py-1 rounded-md border border-sky-200 inline-block">
-                Wissenschaftliche Bibliothek (9 Studien)
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#0A1C3A] tracking-tight">
-                INTERNATIONALE STUDIEN &amp; FORSCHUNGSNEWS
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
-                Erkunden Sie alle neun zitierten Forschungsarbeiten mit DOI/PMID-Verlinkungen, Studienergebnissen und Limitationen im Karussell oder in der Such-Bibliothek.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => scrollCarousel("left")}
-                className="w-10 h-10 rounded-full bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center text-[#0A1C3A] shadow-sm transition"
-                aria-label="Vorheriges Karussell-Element"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => scrollCarousel("right")}
-                className="w-10 h-10 rounded-full bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center text-[#0A1C3A] shadow-sm transition"
-                aria-label="Nächstes Karussell-Element"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
+        {/* 7. COMPLETE INTERNATIONAL STUDY LIBRARY WITH SEARCH AND FILTERS */}
+        <section id="studien-bibliothek" className="space-y-10 scroll-mt-28">
+          <div className="space-y-4">
+            <span className="text-xs font-black uppercase tracking-widest text-sky-800 bg-sky-100 px-4 py-1.5 rounded-full border border-sky-300 inline-block">
+              Wissenschaftliche Bibliothek (9 Studien)
+            </span>
+            <h2 className="text-[26px] lg:text-[32px] font-black uppercase text-[#102B46] tracking-tight leading-tight">
+              VOLLSTÄNDIGE INTERNATIONALE STUDIEN-BIBLIOTHEK
+            </h2>
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] max-w-3xl">
+              Nutzen Sie die Suchfunktion und Filter, um alle neun zitierten Forschungsarbeiten mit DOI/PMID-Verlinkungen, Studienergebnissen und Autorreferenzen zu durchsuchen.
+            </p>
           </div>
 
-          <div
-            ref={carouselRef}
-            className="flex items-stretch gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {STUDY_ARTICLES.map((article) => (
-              <div
-                key={article.id}
-                className="w-[300px] sm:w-[340px] shrink-0 snap-start bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg hover:shadow-xl transition flex flex-col justify-between group"
-              >
-                <div className="space-y-4">
-                  <div className="relative aspect-video overflow-hidden bg-slate-900">
-                    <img
-                      src={article.imageSrc}
-                      alt={t(`studies.${article.id}.title`, article.title)}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A1C3A] bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-200">
-                        {categoryLabel(article.category)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="px-5 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
-                      <Calendar className="w-3.5 h-3.5 text-sky-600" />
-                      <span>{article.publishDate}</span>
-                    </div>
-
-                    <h3 className="text-sm font-extrabold text-[#0A1C3A] leading-snug group-hover:text-sky-700 transition line-clamp-2">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                      {article.shortDescription}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-5 pt-3">
-                  <Link
-                    to={`/wissenschaft/beitrag/${article.slug}`}
-                    className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
-                  >
-                    <span>Studie lesen</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-md space-y-6">
-            <h3 className="text-lg font-black uppercase text-[#0A1C3A] border-b border-slate-100 pb-3">
-              Vollständige Studien-Bibliothek durchsuchen
-            </h3>
-
-            <div className="relative max-w-xl">
+          <div className="bg-white rounded-3xl lg:rounded-[32px] p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+            <div className="relative max-w-2xl">
               <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t("wissenschaft.search.placeholder", "Studien, Themen oder Stichworte suchen...")}
-                className="w-full bg-[#f8fafc] border border-slate-200 focus:border-[#0A1C3A] focus:bg-white pl-12 pr-10 py-3 rounded-2xl text-xs sm:text-sm text-[#0A1C3A] placeholder:text-slate-400 focus:outline-none transition"
+                placeholder={t("wissenschaft.search.placeholder", "Studien, Autoren, Themen oder Stichworte suchen...")}
+                className="w-full bg-[#f8fafc] border border-slate-200 focus:border-[#102B46] focus:bg-white pl-12 pr-12 py-3.5 rounded-2xl text-[15px] text-[#102B46] placeholder:text-slate-400 focus:outline-none transition shadow-inner"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-full transition"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-full transition"
                   title={t("wissenschaft.search.clear", "Suche zurücksetzen")}
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               )}
             </div>
 
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">{t("wissenschaft.filter.label", "Themenfilter:")}</span>
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">{t("wissenschaft.filter.label", "Themenfilter:")}</span>
+              <div className="flex flex-wrap items-center gap-2.5">
                 {STUDY_CATEGORIES.map((cat) => {
                   const isActive = selectedCategory === cat;
                   return (
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition border ${
+                      className={`px-4 py-2.5 rounded-xl text-[14px] font-bold transition border ${
                         isActive
-                          ? "bg-[#0A1C3A] text-white border-[#0A1C3A] shadow-sm"
-                          : "bg-[#f8fafc] text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-[#0A1C3A]"
+                          ? "bg-[#102B46] text-white border-[#102B46] shadow-md"
+                          : "bg-[#f8fafc] text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-[#102B46]"
                       }`}
                     >
                       {categoryLabel(cat)}
@@ -957,9 +1018,9 @@ export default function WissenschaftPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500 font-medium">
               <span>
-                {t("wissenschaft.results.show", "Zeige")} <strong className="text-[#0A1C3A]">{filteredArticles.length}</strong> {countWord}
+                {t("wissenschaft.results.show", "Zeige")} <strong className="text-[#102B46] font-bold">{filteredArticles.length}</strong> {countWord}
                 {selectedCategory !== "Alle Beiträge" && t("wissenschaft.results.in", " in „{cat}“", { cat: categoryLabel(selectedCategory) })}
               </span>
               {(selectedCategory !== "Alle Beiträge" || searchQuery) && (
@@ -968,7 +1029,7 @@ export default function WissenschaftPage() {
                     setSelectedCategory("Alle Beiträge");
                     setSearchQuery("");
                   }}
-                  className="text-sky-600 hover:underline font-bold text-[11px]"
+                  className="text-sky-700 hover:underline font-bold text-xs"
                 >
                   {t("wissenschaft.filter.resetAll", "Alle Filter zurücksetzen")}
                 </button>
@@ -979,59 +1040,59 @@ export default function WissenschaftPage() {
           {filteredArticles.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredArticles.map((article) => (
-                <div
+                <article
                   key={article.id}
-                  className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg hover:shadow-xl transition flex flex-col justify-between group"
+                  className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group"
                 >
                   <div className="space-y-4">
                     <div className="relative aspect-video overflow-hidden bg-slate-900">
                       <img
                         src={article.imageSrc}
                         alt={article.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A1C3A] bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-200">
+                        <span className="text-xs font-extrabold uppercase tracking-wider text-[#102B46] bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-slate-200">
                           {categoryLabel(article.category)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="px-6 space-y-3">
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-sky-600" />
+                    <div className="px-6 lg:px-7 space-y-3">
+                      <div className="flex items-center gap-2 text-[14px] text-slate-500 font-medium">
+                        <Calendar className="w-4 h-4 text-sky-600 shrink-0" />
                         <span>{article.publishDate}</span>
                         <span>•</span>
-                        <span className="truncate max-w-[150px]">{article.authorOrJournal}</span>
+                        <span className="truncate max-w-[160px] font-semibold">{article.authorOrJournal}</span>
                       </div>
 
-                      <h3 className="text-base font-extrabold text-[#0A1C3A] leading-snug group-hover:text-sky-700 transition line-clamp-2">
+                      <h3 className="text-[19px] lg:text-[22px] font-extrabold text-[#102B46] leading-snug group-hover:text-sky-800 transition">
                         {article.title}
                       </h3>
 
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                      <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] line-clamp-3">
                         {article.shortDescription}
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-6 pt-4">
+                  <div className="p-6 lg:p-7 pt-4">
                     <Link
                       to={`/wissenschaft/beitrag/${article.slug}`}
-                      className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                      className="w-full bg-[#102B46] hover:bg-[#193d62] text-white py-3 px-5 rounded-2xl text-[15px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition"
                     >
                       <span>{t("wissenschaft.card.read", "Beitrag lesen")}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4 text-sky-400" />
                     </Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           ) : (
             <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-md space-y-4">
-              <FileText className="w-10 h-10 text-slate-400 mx-auto" />
-              <h3 className="text-lg font-bold text-[#0A1C3A] uppercase">{t("wissenschaft.empty.title", "Keine Beiträge gefunden")}</h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <FileText className="w-12 h-12 text-slate-400 mx-auto" />
+              <h3 className="text-xl font-bold text-[#102B46] uppercase">{t("wissenschaft.empty.title", "Keine Beiträge gefunden")}</h3>
+              <p className="text-sm text-slate-500 max-w-md mx-auto">
                 {t("wissenschaft.empty.text", "Für Ihre Suchanfrage „{q}“ wurden in dieser Kategorie keine Treffer gefunden.", { q: searchQuery })}
               </p>
               <button
@@ -1039,98 +1100,104 @@ export default function WissenschaftPage() {
                   setSelectedCategory("Alle Beiträge");
                   setSearchQuery("");
                 }}
-                className="bg-[#0A1C3A] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider"
+                className="bg-[#102B46] text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#193d62] transition"
               >
                 {t("wissenschaft.empty.reset", "Filter zurücksetzen")}
               </button>
             </div>
           )}
-        </div>
+        </section>
 
-        {/* 7. BESTEHENDE INHALTE: CERTIFICATES & FDA/GRAS NOTICE */}
-        <div id="zertifikate" className="space-y-8 scroll-mt-24">
-          <div className="text-center space-y-3">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
+        {/* 8. EXISTING CERTIFICATES AND SCIENTIFIC DOCUMENTATION */}
+        <section id="zertifikate" className="space-y-10 scroll-mt-28">
+          <div className="text-center space-y-3 max-w-4xl mx-auto">
+            <span className="text-xs font-black tracking-widest uppercase bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full inline-block border border-sky-300">
               {t("wissenschaft.certs.badge", "Akkreditierte Prüfprotokolle & Dokumentation")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
+            <h2 className="text-[26px] lg:text-[32px] font-black uppercase tracking-tight text-[#102B46] leading-tight">
               {t("wissenschaft.certs.title", "ZERTIFIKATE & COMPLIANCE")}
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
               Vollständig unabhängig geprüft — Produktsicherheit, Wasserqualität und Wasserstoffkonzentration sind in akkreditierten europäischen Prüflaboren transparent dokumentiert.
             </p>
           </div>
 
-          <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <Award className="w-5 h-5" />
+          <div className="space-y-8">
+            {/* PRODUCT CERTIFICATIONS GRID */}
+            <div className="bg-white rounded-3xl lg:rounded-[32px] border border-slate-200 p-8 sm:p-10 lg:p-12 shadow-xl space-y-8">
+              <div className="flex items-center gap-4 border-b border-slate-200 pb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#102B46] text-sky-400 flex items-center justify-center shadow-md shrink-0">
+                  <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">{t("wissenschaft.certs.productTitle", "Produktzertifizierung & Standards")}</h3>
-                  <span className="text-xs text-slate-500 font-bold">{t("wissenschaft.certs.productCount", "4 bestätigte Qualitätsnachweis-Einträge")}</span>
+                  <h3 className="text-[20px] lg:text-[22px] font-extrabold uppercase text-[#102B46]">{t("wissenschaft.certs.productTitle", "Produktzertifizierung & Standards")}</h3>
+                  <span className="text-sm text-slate-500 font-bold">{t("wissenschaft.certs.productCount", "4 bestätigte Qualitätsnachweis-Einträge")}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <ShieldCheck className="w-4 h-4" /> HACCP
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-sky-700 font-extrabold text-sm">
+                    <ShieldCheck className="w-5 h-5 text-sky-600" /> HACCP
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
+                  <h4 className="text-[18px] font-extrabold text-[#102B46]">Gefahrenanalyse</h4>
+                  <p className="text-[15px] text-[#344454] leading-relaxed">
                     {t("wissenschaft.certs.haccpText", "Gefahrenanalyse und kritische Kontrollpunkte — Lebensmittelsicherheits-Managementsystem im Abfüllbetrieb.")}
                   </p>
                 </div>
 
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <Building className="w-4 h-4" /> {t("wissenschaft.certs.euLabel", "EU Food Legislation")}
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-sky-700 font-extrabold text-sm">
+                    <Building className="w-5 h-5 text-sky-600" /> {t("wissenschaft.certs.euLabel", "EU Food Legislation")}
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
+                  <h4 className="text-[18px] font-extrabold text-[#102B46]">EU-Richtlinien</h4>
+                  <p className="text-[15px] text-[#344454] leading-relaxed">
                     {t("wissenschaft.certs.euText", "EG 178/2002, EG 852/2004, EU 1169/2011 — Lebensmittelsicherheit, Hygiene & Kennzeichnung.")}
                   </p>
                 </div>
 
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <FileCheck2 className="w-4 h-4" /> SISPO
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-sky-700 font-extrabold text-sm">
+                    <FileCheck2 className="w-5 h-5 text-sky-600" /> SISPO
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
+                  <h4 className="text-[18px] font-extrabold text-[#102B46]">Abfallkonformität</h4>
+                  <p className="text-[15px] text-[#344454] leading-relaxed">
                     {t("wissenschaft.certs.sispoText", "Slowakisches System zur Registrierung der Verpackungs- und Abfallkonformität.")}
                   </p>
                 </div>
 
-                <div className="bg-[#f8fafc] p-4 rounded-2xl border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-sky-600 font-extrabold text-xs">
-                    <FileText className="w-4 h-4" /> {t("wissenschaft.certs.traceLabel", "Traceability")}
+                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-sky-700 font-extrabold text-sm">
+                    <FileText className="w-5 h-5 text-sky-600" /> {t("wissenschaft.certs.traceLabel", "Traceability")}
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
+                  <h4 className="text-[18px] font-extrabold text-[#102B46]">Chargenprüfung</h4>
+                  <p className="text-[15px] text-[#344454] leading-relaxed">
                     {t("wissenschaft.certs.traceText", "Lückenlose Chargendokumentation, Musterarchivierung und wiederkehrende Laboranalysen.")}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-mono text-sky-400 font-bold uppercase tracking-wider flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-sky-400" /> US FDA / GRAS Notice 000520
+            {/* US FDA GRAS NOTICE 000520 */}
+            <div className="bg-[#102B46] text-white rounded-3xl lg:rounded-[32px] p-8 sm:p-10 border border-slate-800 shadow-xl space-y-5">
+              <div className="flex flex-wrap items-center justify-between border-b border-slate-800 pb-4 gap-2">
+                <span className="text-sm font-mono text-sky-300 font-bold uppercase tracking-wider flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-sky-400" /> US FDA / GRAS Notice 000520
                 </span>
-                <span className="bg-sky-500/20 text-sky-300 text-[10px] font-bold px-3 py-0.5 rounded-full border border-sky-400/30">
+                <span className="bg-sky-500/20 text-sky-300 text-xs font-bold px-3.5 py-1 rounded-full border border-sky-400/40">
                   U.S. Food and Drug Administration (2014)
                 </span>
               </div>
 
-              <h4 className="text-base sm:text-lg font-black text-white">
+              <h3 className="text-[20px] lg:text-[22px] font-extrabold text-white">
                 Wasserstoff in Getränken: FDA GRAS Notice No. 000520 („no questions“)
-              </h4>
+              </h3>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Für molekularen Wasserstoff in Getränken existiert die US-amerikanische <strong className="text-white">GRAS Notice )</strong>, auf die die FDA mit „no questions“ antwortete. Dies bestätigt den Sicherheitsstatus (Generally Recognized As Safe) der Reinsubstanz Wasserstoffgas im Lebensmittelbereich.
+              <p className="text-[16px] lg:text-[17px] text-slate-200 leading-[1.65]">
+                Für molekularen Wasserstoff in Getränken existiert die US-amerikanische <strong className="text-white">GRAS Notice 000520</strong>, auf die die FDA mit „no questions“ antwortete. Dies bestätigt den Sicherheitsstatus (Generally Recognized As Safe) der Reinsubstanz Wasserstoffgas im Lebensmittelbereich.
               </p>
 
-              <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between text-sm text-slate-400 gap-2">
                 <span className="italic">
                   *Hinweis: Dies stellt keine FDA-Produktzulassung oder Empfehlung für FONTES VITAE als spezifisches Endprodukt dar.
                 </span>
@@ -1138,105 +1205,110 @@ export default function WissenschaftPage() {
                   href="https://www.fda.gov"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sky-400 hover:underline font-bold shrink-0 inline-flex items-center gap-1"
+                  className="text-sky-400 hover:underline font-bold shrink-0 inline-flex items-center gap-1.5"
                 >
-                  <span>FDA Referenz</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <span>FDA Referenz einsehen</span>
+                  <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <ShieldCheck className="w-5 h-5" />
+            {/* WATER QUALITY LAB TEST */}
+            <div className="bg-white rounded-3xl lg:rounded-[32px] border border-slate-200 p-8 sm:p-10 lg:p-12 shadow-xl space-y-6">
+              <div className="flex items-center gap-4 border-b border-slate-200 pb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#102B46] text-sky-400 flex items-center justify-center shadow-md shrink-0">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">{t("wissenschaft.certs.waterTitle", "Wasserqualität & Laborprüfung")}</h3>
-                  <span className="text-xs text-slate-500 font-bold">{t("wissenschaft.certs.waterLab", "Akkreditiertes Prüflabor Středočeské vodárny, a.s.")}</span>
+                  <h3 className="text-[20px] lg:text-[22px] font-extrabold uppercase text-[#102B46]">{t("wissenschaft.certs.waterTitle", "Wasserqualität & Laborprüfung")}</h3>
+                  <span className="text-sm text-slate-500 font-bold">{t("wissenschaft.certs.waterLab", "Akkreditiertes Prüflabor Středočeské vodárny, a.s.")}</span>
                 </div>
               </div>
 
-              <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="bg-[#0A1C3A] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+              <div className="bg-[#f8fafc] p-8 rounded-3xl border border-slate-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div className="space-y-3 max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="bg-[#102B46] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
                       {t("wissenschaft.certs.waterProtocol", "Protokoll Nr. 1406/1/2024")}
                     </span>
-                    <span className="text-xs font-bold text-slate-700">{t("wissenschaft.certs.waterAccredited", "Akkreditiertes Prüflabor (ČIA L1429)")}</span>
+                    <span className="text-sm font-bold text-slate-700">{t("wissenschaft.certs.waterAccredited", "Akkreditiertes Prüflabor (ČIA L1429)")}</span>
                   </div>
-                  <h4 className="text-base font-black text-[#0A1C3A] uppercase">{t("wissenschaft.certs.waterHeading", "Trinkwasseranalyse — Alle Parameter konform")}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <h4 className="text-[20px] font-extrabold text-[#102B46] uppercase">{t("wissenschaft.certs.waterHeading", "Trinkwasseranalyse — Alle Parameter konform")}</h4>
+                  <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
                     {t("wissenschaft.certs.waterText", "Vollständige Prüfung mikrobiologischer und chemischer Parameter (pH 7,3, Calcium 109 mg/L, Natrium 7.5 mg/L, Nitrat 12.7 mg/L, Eisen 0.04 mg/L). Alle Grenzwerte gemäß EU-Richtlinien unterschritten.")}
                   </p>
                 </div>
 
                 <button
                   onClick={() => setActiveCertModal({ title: t("wissenschaft.certs.waterModal", "Wasserqualitätsprotokoll Nr. 1406/1/2024 (Středočeské vodárny, a.s.)"), imageSrc: CERT_WATER_SCAN_URL })}
-                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl tracking-wider shrink-0 flex items-center gap-2 shadow-md transition transform hover:scale-105"
+                  className="bg-[#102B46] hover:bg-[#193d62] text-white text-[15px] font-bold uppercase px-8 py-4 rounded-2xl tracking-wider shrink-0 flex items-center gap-3 shadow-lg transition transform hover:scale-105"
                 >
-                  <ExternalLink className="w-4 h-4 text-sky-400" />
-                  <span>{t("wissenschaft.certs.waterButton", "Prüfprotokoll")}</span>
+                  <ExternalLink className="w-5 h-5 text-sky-400" />
+                  <span>{t("wissenschaft.certs.waterButton", "Prüfprotokoll öffnen")}</span>
                 </button>
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-300 p-6 sm:p-8 shadow-md space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-sky-400 flex items-center justify-center shadow-xs">
-                  <Flame className="w-5 h-5" />
+            {/* LINDE GAS & UCT PRAGUE CERTIFICATE SCANS */}
+            <div className="bg-white rounded-3xl lg:rounded-[32px] border border-slate-200 p-8 sm:p-10 lg:p-12 shadow-xl space-y-6">
+              <div className="flex items-center gap-4 border-b border-slate-200 pb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#102B46] text-sky-400 flex items-center justify-center shadow-md shrink-0">
+                  <Flame className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black uppercase text-[#0A1C3A]">{t("wissenschaft.certs.h2Title", "Wasserstoffversorgung & H₂-Konzentration")}</h3>
-                  <span className="text-xs text-slate-500 font-bold">Linde Gas &amp; Technopark Kralupy UCT Prague</span>
+                  <h3 className="text-[20px] lg:text-[22px] font-extrabold uppercase text-[#102B46]">{t("wissenschaft.certs.h2Title", "Wasserstoffversorgung & H₂-Konzentration")}</h3>
+                  <span className="text-sm text-slate-500 font-bold">Linde Gas &amp; Technopark Kralupy UCT Prague</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3">
-                  <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="bg-[#f8fafc] p-8 rounded-3xl border border-slate-200 space-y-4">
+                  <span className="text-xs font-black uppercase text-[#102B46] bg-white px-3.5 py-1.5 rounded-full border border-slate-200 inline-block">
                     Linde Gas — Hydrogen 4.0
                   </span>
-                  <h4 className="text-base font-extrabold text-[#0A1C3A]">{t("wissenschaft.certs.lindeHeading", "Höchste Gas-Reinheit")}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <h4 className="text-[20px] font-extrabold text-[#102B46]">{t("wissenschaft.certs.lindeHeading", "Höchste Gas-Reinheit")}</h4>
+                  <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
                     {t("wissenschaft.certs.lindeText", "Reinheitszertifizierung ≥ 99,99 % H₂ für die physikalische Anreicherung des Wassers ohne chemische Zusätze.")}
                   </p>
                 </div>
 
-                <div className="bg-[#f8fafc] p-6 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <span className="text-xs font-black uppercase text-[#0A1C3A] bg-white px-3 py-1 rounded-full border border-slate-200 inline-block">
+                <div className="bg-[#f8fafc] p-8 rounded-3xl border border-slate-200 space-y-5 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <span className="text-xs font-black uppercase text-[#102B46] bg-white px-3.5 py-1.5 rounded-full border border-slate-200 inline-block">
                       University of Chemistry and Technology, Prague
                     </span>
-                    <h4 className="text-base font-extrabold text-[#0A1C3A]">{t("wissenschaft.certs.uctHeading", "Analyse: 2,91 ± 0,10 mg/L H₂ gelöst")}</h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <h4 className="text-[20px] font-extrabold text-[#102B46]">{t("wissenschaft.certs.uctHeading", "Analyse: 2,91 ± 0,10 mg/L H₂ gelöst")}</h4>
+                    <div className="text-[32px] sm:text-[38px] font-black text-sky-900 font-mono leading-none">
+                      2,91 ± 0,10 mg/L H₂
+                    </div>
+                    <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
                       {t("wissenschaft.certs.uctText", "Technopark Kralupy — Protokoll Nr. A1/2026 (Mgr. Jiří Čmelík, Ph.D.). Bestimmung mittels Silberionen-Reduktion & ICP-OES in versiegelten 250-ml-Aluminiumdosen.")}
                     </p>
                   </div>
 
                   <button
                     onClick={() => setActiveCertModal({ title: t("wissenschaft.certs.uctModal", "Technopark Kralupy UCT Prague — Protokoll Nr. A1/2026"), imageSrc: CERT_H2_SCAN_URL })}
-                    className="mt-4 bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase px-5 py-2.5 rounded-xl tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                    className="mt-4 bg-[#102B46] hover:bg-[#193d62] text-white text-[15px] font-bold uppercase px-6 py-3.5 rounded-2xl tracking-wider flex items-center justify-center gap-2.5 shadow-md transition"
                   >
-                    <ExternalLink className="w-4 h-4 text-sky-400" />
+                    <ExternalLink className="w-5 h-5 text-sky-400" />
                     <span>{t("wissenschaft.certs.uctButton", "Zertifikat A1/2026 Scan öffnen")}</span>
                   </button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* VIDEO SHOWCASE */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-10">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
+        {/* VIDEO SHOWCASE SECTION */}
+        <section className="bg-white rounded-3xl lg:rounded-[36px] p-8 sm:p-12 lg:p-16 border border-slate-200 shadow-xl space-y-12">
+          <div className="text-center space-y-3 max-w-3xl mx-auto">
+            <span className="text-xs font-black tracking-widest uppercase bg-[#f4f6f8] text-[#102B46] px-4 py-1.5 rounded-full inline-block border border-slate-300">
               {t("wissenschaft.videos.badge", "Experten-Vorträge & Analysen")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] uppercase tracking-tight">
+            <h2 className="text-[26px] lg:text-[32px] font-black text-[#102B46] uppercase tracking-tight leading-tight">
               {t("wissenschaft.videos.title", "Wissenschaftliche Videos & Vorträge")}
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm">
+            <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65]">
               {t("wissenschaft.videos.text", "Erfahren Sie in anschaulichen Vorträgen renommierter Wissenschaftler mehr über die Wirkungsweise von H₂-Wasserstoff.")}
             </p>
           </div>
@@ -1245,12 +1317,12 @@ export default function WissenschaftPage() {
             {SCIENTIFIC_VIDEOS.map((video) => (
               <div
                 key={video.id}
-                className="bg-[#f8fafc] rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition group"
+                className="bg-[#f8fafc] rounded-3xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-md hover:shadow-xl transition duration-300 group"
               >
-                <div className="space-y-4 p-5">
+                <div className="space-y-4 p-6">
                   <div
                     onClick={() => openVideoModal(video.embedUrl)}
-                    className="relative aspect-video rounded-xl overflow-hidden bg-[#0A1C3A] cursor-pointer group-hover:opacity-95 transition"
+                    className="relative aspect-video rounded-2xl overflow-hidden bg-[#102B46] cursor-pointer group-hover:opacity-95 transition"
                   >
                     <img
                       src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
@@ -1258,148 +1330,149 @@ export default function WissenschaftPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
                     <div className="absolute inset-0 bg-slate-900/40 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-[#0A1C3A] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition border border-white/20">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
+                      <div className="w-14 h-14 rounded-full bg-[#102B46] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition border border-white/20">
+                        <Play className="w-6 h-6 fill-current ml-0.5 text-white" />
                       </div>
                     </div>
                   </div>
 
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md inline-block border border-sky-100">
+                  <span className="text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-md inline-block border border-sky-200">
                     {t(`wissenschaft.video.${video.id}.category`, video.category)}
                   </span>
 
-                  <h3 className="text-sm font-bold text-[#0A1C3A] leading-snug">
+                  <h3 className="text-[18px] lg:text-[20px] font-extrabold text-[#102B46] leading-snug">
                     {t(`wissenschaft.video.${video.id}.title`, video.title)}
                   </h3>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-[15px] lg:text-[16px] text-[#344454] leading-relaxed">
                     {t(`wissenschaft.video.${video.id}.description`, video.description)}
                   </p>
                 </div>
 
-                <div className="p-5 pt-0">
+                <div className="p-6 pt-0">
                   <button
                     onClick={() => openVideoModal(video.embedUrl)}
-                    className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+                    className="w-full bg-[#102B46] hover:bg-[#193d62] text-white py-3.5 rounded-2xl text-[15px] font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-md transition"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current" /> {t("wissenschaft.videos.watch", "Video ansehen")}
+                    <Play className="w-4 h-4 fill-current" /> {t("wissenschaft.videos.watch", "Video ansehen")}
                   </button>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* BUCHEMPFOHLEN / LITERATUR */}
-        <div id="weiterfuehrende-literatur" className="bg-white text-[#0A1C3A] rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        {/* RECOMMENDED LITERATURE / BOOKS */}
+        <section id="weiterfuehrende-literatur" className="bg-white text-[#102B46] rounded-3xl lg:rounded-[36px] p-8 sm:p-10 lg:p-12 border border-slate-200 shadow-xl space-y-8 relative overflow-hidden scroll-mt-28">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
-              <span className="text-[#0A1C3A] text-[11px] font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full border border-sky-300 inline-block mb-1.5">
+              <span className="text-[#102B46] text-xs font-black tracking-widest uppercase bg-sky-100 px-3.5 py-1 rounded-full border border-sky-300 inline-block mb-2">
                 {t("wissenschaft.book.badge", "Buchempfehlung")}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#0A1C3A]">
+              <h2 className="text-[26px] lg:text-[32px] font-black uppercase tracking-tight text-[#102B46]">
                 {t("wissenschaft.book.title", "Weiterführende Literatur")}
               </h2>
             </div>
-            <p className="text-xs text-slate-500 sm:max-w-xs">
+            <p className="text-sm text-slate-500 sm:max-w-sm">
               {t("wissenschaft.book.text", "Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.")}
             </p>
           </div>
 
-          <div className="bg-[#f8fafc] rounded-2xl p-5 border border-slate-200 flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
+          <div className="bg-[#f8fafc] rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col lg:flex-row items-center lg:items-start gap-8 relative z-10">
             <div className="shrink-0 flex justify-center">
               <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/20 to-blue-600/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-300" />
+                <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/20 to-blue-600/20 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300" />
                 <img
                   src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795659130409-bbngba3h.avif"
                   alt="Praxisbuch molekularer Wasserstoff - Brigitte Hamann (Kopp Verlag)"
-                  className="relative w-28 sm:w-36 h-auto max-h-[220px] object-contain rounded-lg shadow-md border border-slate-200 group-hover:scale-105 transition duration-300"
+                  className="relative w-32 sm:w-40 h-auto max-h-[250px] object-contain rounded-xl shadow-lg border border-slate-200 group-hover:scale-105 transition duration-300"
                 />
               </div>
             </div>
 
-            <div className="flex-1 space-y-4 text-center md:text-left">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold">
-                  <span className="bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">
+            <div className="flex-1 space-y-5 text-center lg:text-left">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-bold">
+                  <span className="bg-sky-100 text-sky-800 px-3 py-1 rounded-full border border-sky-200">
                     {t("wissenschaft.book.author", "Autorin: Brigitte Hamann")}
                   </span>
-                  <span className="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full border border-slate-200">
+                  <span className="bg-slate-200 text-slate-700 px-3 py-1 rounded-full border border-slate-300">
                     Kopp Verlag
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                <h3 className="text-[22px] lg:text-[26px] font-black uppercase tracking-tight text-[#102B46]">
                   Praxisbuch molekularer Wasserstoff
                 </h3>
-                <p className="text-xs font-semibold text-sky-600 italic">
+                <p className="text-sm font-semibold text-sky-700 italic">
                   Die natürliche Medizin der Zukunft
                 </p>
               </div>
 
-              <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                {t("wissenschaft.book.introA", "Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von ")}<strong>Brigitte Hamann</strong>{t("wissenschaft.book.introB", ". Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.")}
+              <p className="text-[16px] lg:text-[17px] text-[#344454] leading-[1.65] max-w-3xl">
+                {t("wissenschaft.book.introA", "Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von ")}<strong className="text-[#102B46]">Brigitte Hamann</strong>{t("wissenschaft.book.introB", ". Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.")}
               </p>
 
-              <div className="flex flex-wrap gap-2 text-[11px] text-slate-700 pt-1 justify-center md:justify-start">
-                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+              <div className="flex flex-wrap gap-3 text-sm text-slate-700 pt-1 justify-center lg:justify-start">
+                <span className="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
                   <span>{t("wissenschaft.book.point1", "Biochemische Wirkmechanismen")}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                <span className="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
                   <span>{t("wissenschaft.book.point2", "Zelluläre Entgiftung & Vitalität")}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                <span className="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
                   <span>{t("wissenschaft.book.point3", "Wissen für Praxis & Alltag")}</span>
                 </span>
               </div>
 
-              <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <a
                   href="https://link.amazon/B015fmeph"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold uppercase text-xs tracking-wider py-2.5 px-6 rounded-xl shadow-md transition duration-200 w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#102B46] hover:bg-[#193d62] text-white font-bold uppercase text-[15px] tracking-wider py-3.5 px-8 rounded-2xl shadow-lg transition duration-200 w-full sm:w-auto"
                 >
-                  <BookOpen className="w-4 h-4 text-sky-400" />
+                  <BookOpen className="w-5 h-5 text-sky-400" />
                   <span>{t("wissenschaft.book.order", "Jetzt bestellen")}</span>
-                  <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
+                  <ExternalLink className="w-4 h-4 ml-0.5 opacity-80" />
                 </a>
 
-                <p className="text-[10px] text-slate-400 italic">
+                <p className="text-xs text-slate-400 italic">
                   {t("wissenschaft.book.note", "*Hinweis: Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.")}
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Back to Shop CTA */}
-        <div className="text-center pt-4">
+        {/* BACK TO SHOP CTA */}
+        <section className="text-center pt-6">
           <a
             href="https://shop.fontes-vitae.com"
-            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-8 py-4 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition"
+            className="inline-flex items-center gap-3 bg-[#102B46] hover:bg-[#193d62] text-white px-10 py-5 rounded-2xl text-[15px] font-black uppercase tracking-wider shadow-xl transition transform hover:scale-105"
           >
-            {t("wissenschaft.cta.shop", "Jetzt FONTES VITAE im Shop bestellen")} <ArrowLeft className="w-4 h-4 rotate-180" />
+            <span>{t("wissenschaft.cta.shop", "Jetzt FONTES VITAE im Shop bestellen")}</span>
+            <ArrowLeft className="w-5 h-5 rotate-180 text-sky-400" />
           </a>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* CERTIFICATE SCAN MODAL OVERLAY */}
       {activeCertModal && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto relative shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6">
+          <div className="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 lg:p-10 space-y-6 max-h-[90vh] overflow-y-auto relative shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-              <h3 className="text-lg font-bold text-[#0A1C3A]">{activeCertModal.title}</h3>
+              <h3 className="text-xl font-bold text-[#102B46]">{activeCertModal.title}</h3>
               <button
                 onClick={() => setActiveCertModal(null)}
-                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition"
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition"
               >
-                <X className="w-5 h-5" />
+                <X className="w-6 h-6" />
               </button>
             </div>
-            <div className="bg-slate-900 rounded-2xl p-2 flex justify-center">
+            <div className="bg-slate-900 rounded-2xl p-4 flex justify-center">
               <img
                 src={activeCertModal.imageSrc}
                 alt={activeCertModal.title}
@@ -1409,7 +1482,7 @@ export default function WissenschaftPage() {
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setActiveCertModal(null)}
-                className="bg-[#0A1C3A] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#12284c] transition"
+                className="bg-[#102B46] text-white px-8 py-3 rounded-2xl text-[15px] font-bold uppercase tracking-wider hover:bg-[#193d62] transition"
               >
                 {t("wissenschaft.modal.close", "Schließen")}
               </button>
