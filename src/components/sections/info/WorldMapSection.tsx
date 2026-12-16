@@ -346,9 +346,10 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
       return new THREE.Color(r, g, b);
     };
 
-    const surface = read("#0A1C3A");
-    const ink = read("#38bdf8");
-    const markerCol = read("#93c5fd");
+    const surface = read("#0284c7");
+    const shade = read("#072346");
+    const ink = read("#0A1C3A");
+    const markerCol = read("#38bdf8");
     const activeMarkerCol = read("#f59e0b");
 
     const radius = { value: 1 };
@@ -356,7 +357,7 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
     const ballUniforms = {
       uRadius: radius,
       uSurface: { value: surface },
-      uShade: { value: read("#030814") }
+      uShade: { value: shade }
     };
     const dotUniforms = {
       uRadius: radius,
