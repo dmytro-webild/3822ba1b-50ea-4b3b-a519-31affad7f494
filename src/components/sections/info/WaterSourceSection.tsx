@@ -114,7 +114,7 @@ export default function WaterSourceSection() {
             </div>
 
             <p className="text-[10px] sm:text-xs text-slate-500 font-medium italic pt-1">
-              {t("watersource.footnote", "* Gemäß vorliegender Labor- und Wasseranalyse (Středočeské vodárny, a.s.).")}
+              {t("watersource.footnote", "* Gemäß vorliegenden Quellangaben: Wasseranalytischer Prüfbericht der Středočeské vodárny, a.s. (Mittelböhmische Wasserwerke AG, Tschechien).")}
             </p>
           </div>
 
