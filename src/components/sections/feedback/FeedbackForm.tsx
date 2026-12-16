@@ -22,7 +22,7 @@ const ALL_PRODUCTS: ProductChoice[] = [
   {
     id: "juice-blaubeere",
     name: "FONTES VITAE Blaubeere (Blueberry)",
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
+    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435247023-b987f705.png",
     category: "juice",
   },
   {
