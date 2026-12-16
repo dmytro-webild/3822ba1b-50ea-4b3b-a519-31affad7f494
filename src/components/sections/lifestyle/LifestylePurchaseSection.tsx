@@ -316,7 +316,7 @@ export default function LifestylePurchaseSection() {
                 Erlesene Qualität
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight uppercase">
-                PREMIUM SÄFTE – PURE NATUR
+                PREMIUM - NATURE DRINKS
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 Ergänzend zu unserem molekularen Wasserstoffwasser bieten wir naturbelassene Premium-Säfte aus besten Früchten für vitale Frische.
@@ -329,7 +329,7 @@ export default function LifestylePurchaseSection() {
               rel="noopener noreferrer"
               className="bg-[#0A1C3A] text-white hover:bg-[#122B54] transition-all font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-md shrink-0 cursor-pointer"
             >
-              <span>Jetzt Saftwelt entdecken</span>
+              <span>UNSERE ERFRISCHUNGSGETRÄNKE ENTDECKEN</span>
               <ArrowRight className="w-4 h-4 text-sky-300" />
             </a>
           </div>
