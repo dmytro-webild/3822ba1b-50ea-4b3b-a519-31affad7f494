@@ -663,7 +663,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
 
 const SAFTE_SHOP_URL = "https://shop.fontes-vitae.com/collections/safte";
 const TEAM_SPRITE_IMAGE =
-  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298772-yvnvx1z2.png";
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png";
 const LANDSCAPE_BANNER_IMAGE =
   "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424470626-oboda5ht.png";
 const PRODUCTION_CENTER_IMAGE =
