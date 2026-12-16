@@ -635,7 +635,7 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       barColor: "bg-teal-600",
     },
     image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435247023-b987f705.png",
     canVolume: "250 ml",
     tasteProfile: {
       sweetness: 2,
