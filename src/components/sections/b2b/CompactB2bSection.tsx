@@ -40,7 +40,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "einsatzkraefte",
     title: "Einsatzkräfte",
     icon: Siren,
-    image: "https://images.pexels.com/photos/32115962/pexels-photo-32115962.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=32115962",
+    image: "https://images.pexels.com/photos/10092912/pexels-photo-10092912.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=10092912",
     subcategories: ["Feuerwehr", "Rettungsdienst", "Polizei", "Katastrophenschutz"],
     description: "Maximale Belastungsfähigkeit & schnelle Hydration im 24/7 Schichteinsatz für Feuerwehr, Polizei & Rettungskräfte."
   },
