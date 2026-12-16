@@ -101,23 +101,23 @@ const SEARCH_DATABASE: SearchItem[] = [
     id: "page-saefte",
     title: "FONTES VITAE® Premium Säfte & Frucht-Entdecker",
     category: "Produkt",
-    description: "6 edle Direktsaft-Kreationen (Blueberry, Raspberry, Grape, Tonic Ginger, Apple & Ginger, Apple & Lime) sowie die Kinderserie Frucht-Entdecker®.",
+    description: "6 edle Kreationen (Matcha, Raspberry, Grape, Tonic Ginger, Apple & Ginger, Apple & Lime) sowie die Kinderserie Frucht-Entdecker®.",
     keywords: [
-      "säfte", "saefte", "saft", "fruchtsaft", "direktsaft", "fruchtgenuss", "blueberry", "raspberry",
-      "grape", "tonic ginger", "apple ginger", "apple lime", "frucht-entdecker", "kinderserie", "heidelbeere",
+      "säfte", "saefte", "saft", "fruchtsaft", "direktsaft", "fruchtgenuss", "matcha", "raspberry",
+      "grape", "tonic ginger", "apple ginger", "apple lime", "frucht-entdecker", "kinderserie",
       "himbeere", "traube", "ingwer", "apfel", "limette"
     ],
     href: "/saefte",
     icon: Sparkles,
   },
   {
-    id: "prod-juice-blaubeere",
-    title: "Blaubeere (Blueberry / Heidelbeere) – Vital-Fruchtsaft",
+    id: "prod-juice-matcha",
+    title: "Matchina (Matcha) – Bio Infusion",
     category: "Produkt",
-    description: "Köstlicher Direktsaft aus sonnengereiften Blaubeeren (Heidelbeeren). Reich an pflanzlichen Antioxidantien, 100% Vegan & BPA-Frei.",
+    description: "Kohlensäurehaltiges Matcha-Getränk mit natürlichem Koffeingehalt und feinherber Grünteenote.",
     keywords: [
-      "blaubeere", "blueberry", "heidelbeere", "heidelbeeren", "beere", "beeren",
-      "fruchtsaft", "direktsaft", "saft", "blaubeersaft", "heidelbeersaft", "blueberries",
+      "matcha", "matchina", "grüntee", "koffein", "tee", "japanisch",
+      "erfrischung", "saft", "matchateer", "bio", "infusion",
       "geschmack", "sorte", "juice"
     ],
     href: "https://shop.fontes-vitae.com",
