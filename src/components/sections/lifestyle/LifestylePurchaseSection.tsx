@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ShoppingBag,
@@ -323,15 +324,13 @@ export default function LifestylePurchaseSection() {
               </p>
             </div>
 
-            <a
-              href="https://fontes-vitea.com/saefte"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/saefte"
               className="bg-[#0A1C3A] text-white hover:bg-[#122B54] transition-all font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-md shrink-0 cursor-pointer"
             >
               <span>UNSERE ERFRISCHUNGSGETRÄNKE ENTDECKEN</span>
               <ArrowRight className="w-4 h-4 text-sky-300" />
-            </a>
+            </Link>
           </div>
         </div>
 
