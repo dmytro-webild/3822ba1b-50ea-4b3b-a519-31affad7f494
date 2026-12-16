@@ -17,6 +17,9 @@ export interface TeamMemberItem {
   role: string;
   cardIndex: number;
   fullBodyImage?: string;
+  imageFocus?: string;
+  imageScale?: number;
+  imageOffsetY?: string;
 }
 
 export interface TeamSpatialCardSliderProps {
@@ -171,8 +174,8 @@ export function TeamSpatialCardSlider({
             className="flex w-[15.5em] sm:w-[17em] flex-col justify-between rounded-2xl bg-amber-50/90 hover:bg-white backdrop-blur-md border border-amber-300/80 shadow-md hover:shadow-xl transition-colors duration-300 p-3.5 will-change-transform [grid-area:1/1] group"
           >
             <div>
-              {/* Separate original portrait image per card with object-fit: contain & object-position: center */}
-              <div className="w-full h-44 sm:h-48 overflow-hidden relative rounded-xl bg-amber-100/50 flex items-center justify-center p-2 border border-amber-200/50">
+              {/* Zoomed upper-body focused portrait frame */}
+              <div className="w-full h-48 sm:h-52 overflow-hidden relative rounded-xl bg-amber-100/50 flex items-center justify-center p-2 border border-amber-200/50">
                 {member.fullBodyImage ? (
                   <img
                     src={member.fullBodyImage}
@@ -180,7 +183,15 @@ export function TeamSpatialCardSlider({
                       prefix: member.titlePrefix && t(`saefte.member.${member.id}.prefix`, member.titlePrefix),
                       name: member.name,
                     })}
-                    className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-105 filter drop-shadow-md pointer-events-none"
+                    className="w-full h-full object-contain filter drop-shadow-md pointer-events-none transition-transform duration-300 scale-[var(--base-scale)] translate-y-[var(--base-offset-y)] group-hover:scale-[calc(var(--base-scale)*1.06)]"
+                    style={
+                      {
+                        objectPosition: member.imageFocus || "center 8%",
+                        transformOrigin: "top center",
+                        "--base-scale": member.imageScale || 1.85,
+                        "--base-offset-y": member.imageOffsetY || "6%",
+                      } as React.CSSProperties
+                    }
                     draggable={false}
                   />
                 ) : null}

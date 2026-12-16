@@ -164,6 +164,9 @@ interface TeamMember {
   };
   cardIndex: number;
   fullBodyImage?: string;
+  imageFocus?: string;
+  imageScale?: number;
+  imageOffsetY?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -186,6 +189,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 0,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
   {
     id: "limetix",
@@ -206,6 +212,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 1,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
   {
     id: "iwonix",
@@ -226,6 +235,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 2,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797454859205-1c05erls.png",
+    imageScale: 1.9,
+    imageFocus: "center 6%",
+    imageOffsetY: "7%",
   },
   {
     id: "ingwerix",
@@ -246,6 +258,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 3,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611092-qdpt3r9c.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
   {
     id: "traubixa",
@@ -266,6 +281,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 4,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611090-2yh7137q.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
   {
     id: "matchina",
@@ -286,6 +304,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 5,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611091-t4hlzimp.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
   {
     id: "himbella",
@@ -306,6 +327,9 @@ const TEAM_MEMBERS: TeamMember[] = [
     cardIndex: 6,
     fullBodyImage:
       "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797451014568-3829smb2.png",
+    imageScale: 1.85,
+    imageFocus: "center 8%",
+    imageOffsetY: "6%",
   },
 ];
 
