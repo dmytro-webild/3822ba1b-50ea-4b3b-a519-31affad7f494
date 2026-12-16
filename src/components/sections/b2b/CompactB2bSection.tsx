@@ -167,7 +167,7 @@ export default function CompactB2bSection() {
             <span>Gewerbliche Getränkeversorgung</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
-            Professionelle Getränkeversorgung für jeden Einsatzbereich.
+            ANWENDUNGSBEREICH
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
             Zuverlässige Getränkeversorgung für Mitarbeiter, Kunden, Gäste und Einsatzkräfte. Entdecke unsere individuellen Lösungen für unterschiedliche Branchen.
