@@ -435,7 +435,7 @@ export default function H2FocusSection() {
               WISSENCHECK
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              Erfahre mehr über die wissenschaftliche Entdeckungen über das H2 Moleküls
+              Die wichtigsten wissenschaftlichen Entdeckungen zum H₂-Molekül im Überblick 
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium">
               
