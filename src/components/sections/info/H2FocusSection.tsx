@@ -435,7 +435,7 @@ export default function H2FocusSection() {
               Wissenschaft &amp; Forschung
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              Biologische Mechanismen aus H₂-Studien
+              H₂ – Im Fokus der Wissenschaft.
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
               Elf miteinander verbundene Themen der molekularen Wasserstoffforschung. Entdecke die Mechanismen, beobachteten Reaktionen und die zugehörigen Publikationen.
