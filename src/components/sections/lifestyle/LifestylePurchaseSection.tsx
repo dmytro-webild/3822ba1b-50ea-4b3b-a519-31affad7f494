@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ChevronDown,
   ShoppingBag,
   Clock,
   ArrowRight,
-  Leaf
+  Leaf,
+  Droplet,
+  Atom,
+  Calendar,
+  Timer
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 
@@ -50,44 +53,54 @@ const LIFESTYLE_ITEMS: LifestyleItem[] = [
   }
 ];
 
-interface FaqItem {
+interface InfoCard {
   id: number;
+  icon: typeof Droplet;
   question: string;
-  answer: string;
+  stat: string;
+  description: string;
 }
 
-const FAQ_ITEMS: FaqItem[] = [
+const INFO_CARDS: InfoCard[] = [
   {
     id: 1,
+    icon: Droplet,
     question: "Wie viel Wasser sollte ich täglich trinken?",
-    answer: "Die allgemeine Empfehlung liegt bei etwa 1,5 bis 2,5 Litern Wasser pro Tag, um den Flüssigkeitshaushalt des Körpers in Balance zu halten. Je nach körperlicher Aktivität, Sport und Außentemperatur kann der Bedarf höher ausfallen. FONTES VITAE H₂-Quellwasser eignet sich perfekt als täglicher funktionaler Begleiter für zelluläre Erfrischung."
+    stat: "Ca. 1,5 Liter",
+    description: "Die DGE empfiehlt Erwachsenen täglich rund 1,5 Liter Getränke. Bei Sport und Hitze kann der Bedarf steigen."
   },
   {
     id: 2,
-    question: "Wie viel molekularen Wasserstoff nehme ich auf?",
-    answer: "FONTES VITAE H₂-Wasser wird mit einer optimalen Konzentration von 2,8 mg/L gelöstem molekularen Wasserstoff abgefüllt. Mit einer Dose (250 ml) nimmst du somit ca. 0,7 mg reinste H₂-Moleküle auf. Dank unserer innovativen BPANI-Dosenbeschichtung bleibt die H₂-Konzentration in der verschlossenen Dose bis zu 36 Monate lang geschützt."
+    icon: Atom,
+    question: "Wie hoch ist der Wasserstoffgehalt?",
+    stat: "2,8 mg/L H₂",
+    description: "Natürliches Quellwasser, angereichert mit molekularem Wasserstoff und trinkfertig abgefüllt."
   },
   {
     id: 3,
+    icon: Calendar,
+    question: "Wie viel H₂-Wasser kann ich täglich trinken?",
+    stat: "2–3 Dosen",
+    description: "Integriere beispielsweise zwei bis drei Dosen über den Tag verteilt in deine persönliche Trinkroutine. Eine feste H₂-Tagesdosis ist nicht vorgegeben."
+  },
+  {
+    id: 4,
+    icon: Timer,
     question: "Muss ich die Dose sofort austrinken?",
-    answer: "Nach dem Öffnen der Dose entweicht der gelöste molekulare Wasserstoff allmählich im Laufe der Zeit. Für die maximale Konzentration und optimale Frische wird empfohlen, das Wasser innerhalb von 30 bis 60 Minuten nach dem Öffnen zu genießen."
+    stat: "80 % nach 6 Stunden*",
+    description: "Nein. Nach sechs Stunden wurden im Test noch 80 % des ursprünglichen H₂-Gehalts gemessen."
   }
 ];
 
 export default function LifestylePurchaseSection() {
   const [selectedCardIndex, setSelectedCardIndex] = useState(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const toggleFaq = (id: number) => {
-    setOpenFaq(openFaq === id ? null : id);
-  };
 
   return (
     <section className="py-10 sm:py-14 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
       <div className="max-w-5xl mx-auto space-y-12 sm:space-y-16">
         
         {/* ==========================================
-            1. DEIN TAG. DEIN WASSER. (LIFESTYLE & FAQ)
+            1. DEIN TAG. DEIN WASSER. (LIFESTYLE & INFO CARDS)
            ========================================== */}
         <div className="space-y-6 sm:space-y-8">
           {/* Section Header */}
@@ -144,39 +157,39 @@ export default function LifestylePurchaseSection() {
             </p>
           </div>
 
-          {/* Three Compact FAQ Dropdowns */}
-          <div className="max-w-2xl mx-auto space-y-3 pt-2">
-            {FAQ_ITEMS.map((faq) => {
-              const isOpen = openFaq === faq.id;
-              return (
-                <div
-                  key={faq.id}
-                  className="bg-white rounded-xl border border-slate-300 shadow-xs hover:shadow-md overflow-hidden transition-all duration-200"
-                >
-                  <button
-                    onClick={() => toggleFaq(faq.id)}
-                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-extrabold text-[#0A1C3A] hover:bg-slate-50 transition-colors focus:outline-none cursor-pointer"
+          {/* Four Compact Static Information Cards */}
+          <div className="space-y-2 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              {INFO_CARDS.map((card) => {
+                const IconComponent = card.icon;
+                return (
+                  <div
+                    key={card.id}
+                    className="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3 shadow-xs"
                   >
-                    <span className="text-xs sm:text-sm flex items-center gap-2.5">
-                      <span className="w-5 h-5 rounded-md bg-[#0A1C3A]/10 text-[#0A1C3A] flex items-center justify-center text-[11px] font-black shrink-0">
-                        0{faq.id}
-                      </span>
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#0A1C3A] transition-transform duration-300 shrink-0 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-4 pb-4 text-xs text-slate-700 leading-relaxed border-t border-slate-100 pt-3 font-medium">
-                      {faq.answer}
+                    <div className="space-y-2">
+                      <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0 text-sky-600">
+                        <IconComponent className="w-4 h-4 text-sky-600" />
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-snug">
+                        {card.question}
+                      </h4>
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                    <div className="space-y-1 pt-1">
+                      <div className="text-base sm:text-lg font-black text-amber-600 tracking-tight">
+                        {card.stat}
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                        {card.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="text-[11px] sm:text-xs text-slate-500 font-medium italic pt-1">
+              * Gemäß vorliegender Messreihe unter Testbedingungen.
+            </p>
           </div>
         </div>
 
