@@ -826,7 +826,7 @@ export default function H2FocusSection() {
             />
             <div className="space-y-1">
               <span className="text-[11px] font-black uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full inline-block border border-sky-200">
-                Buchtipp
+                UNSERE EMPFEHLUNG - Das PRaxis buch von Brigitte hamman
               </span>
               <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
                 Mehr über die Funktionen von H₂ erfahren
