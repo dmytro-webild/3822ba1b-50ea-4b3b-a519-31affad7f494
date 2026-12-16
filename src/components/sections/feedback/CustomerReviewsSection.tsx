@@ -128,7 +128,7 @@ export default function CustomerReviewsSection({
                     <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
                       <div>
                         <h3 className="text-base font-black text-[#0A1C3A] tracking-tight">{rev.firstName}</h3>
-                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200 mt-1">
+                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#0A1C3A] bg-slate-100 px-2 py-0.5 rounded border border-slate-200 mt-1">
                           {rev.product}
                         </span>
                         {(rev.instagram || rev.tiktok) && (
@@ -160,10 +160,10 @@ export default function CustomerReviewsSection({
                       <div className="space-y-1.5 text-[11px] font-semibold text-slate-700">
                         {/* Süße */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-amber-800 font-bold">Süße:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Süße:</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-amber-500 h-full rounded-full"
+                              className="bg-[#0A1C3A] h-full rounded-full"
                               style={{ width: `${(rev.tasteRatings.sweetness / 5) * 100}%` }}
                             />
                           </div>
@@ -171,10 +171,10 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Säure */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-sky-800 font-bold">Säure:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Säure:</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-sky-500 h-full rounded-full"
+                              className="bg-[#0A1C3A] h-full rounded-full"
                               style={{ width: `${(rev.tasteRatings.acidity / 5) * 100}%` }}
                             />
                           </div>
@@ -182,10 +182,10 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Herbheit */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-emerald-800 font-bold">Herbheit:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Herbheit:</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-emerald-600 h-full rounded-full"
+                              className="bg-[#0A1C3A] h-full rounded-full"
                               style={{ width: `${(rev.tasteRatings.tartness / 5) * 100}%` }}
                             />
                           </div>
@@ -193,10 +193,10 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Geschmacksintensität */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-purple-800 font-bold">Intensität:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Intensität:</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-purple-600 h-full rounded-full"
+                              className="bg-[#0A1C3A] h-full rounded-full"
                               style={{ width: `${((rev.tasteRatings.intensity || 3) / 5) * 100}%` }}
                             />
                           </div>

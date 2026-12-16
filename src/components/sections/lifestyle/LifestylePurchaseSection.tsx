@@ -115,7 +115,7 @@ export default function LifestylePurchaseSection() {
                   <div
                     className={`relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-200 transition-all duration-300 ${
                       isSelected
-                        ? "ring-4 ring-sky-500 border-2 border-sky-600 shadow-lg scale-[1.02]"
+                        ? "ring-4 ring-[#0A1C3A] border-2 border-[#0A1C3A] shadow-lg scale-[1.02]"
                         : "border border-slate-300 opacity-90 hover:opacity-100 hover:border-slate-400"
                     }`}
                   >
@@ -135,7 +135,7 @@ export default function LifestylePurchaseSection() {
 
           {/* Shared Description Field Directly Below the 4 Images */}
           <div className="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 text-center max-w-2xl mx-auto shadow-sm transition-all duration-300">
-            <span className="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider block mb-1">
+            <span className="text-[11px] font-extrabold text-[#0A1C3A] uppercase tracking-wider block mb-1">
               {LIFESTYLE_ITEMS[selectedCardIndex].title}
             </span>
             <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
@@ -260,18 +260,18 @@ export default function LifestylePurchaseSection() {
                   </div>
 
                   {/* Option 3: Vorratspaket (Subtle Golden Border) */}
-                  <div className="bg-amber-50/50 border-2 border-amber-400 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
-                    <div className="absolute -top-2.5 right-3 bg-amber-400 text-[#0A1C3A] text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">
+                  <div className="bg-white border-2 border-amber-400 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
+                    <div className="absolute -top-2.5 right-3 bg-[#0A1C3A] text-white text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
                       Beliebt
                     </div>
                     <div className="space-y-1 mb-3">
-                      <span className="text-[10px] font-black text-amber-800 uppercase tracking-wider">
+                      <span className="text-[10px] font-black text-[#0A1C3A] uppercase tracking-wider">
                         Vorratspaket
                       </span>
                       <div className="text-base font-black text-[#0A1C3A]">
                         24 × 250 ml
                       </div>
-                      <div className="text-[11px] text-amber-900/80 font-medium">
+                      <div className="text-[11px] text-slate-500 font-medium">
                         6 Liter Gesamtinhalt
                       </div>
                     </div>
@@ -279,9 +279,9 @@ export default function LifestylePurchaseSection() {
                       href="https://shop.fontes-vitae.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full bg-amber-400 text-[#0A1C3A] font-black text-xs py-2.5 px-3 rounded-xl shadow-xs hover:bg-amber-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                      className="w-full bg-[#0A1C3A] text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-xs hover:bg-[#122B54] transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5 text-[#0A1C3A]" />
+                      <ShoppingBag className="w-3.5 h-3.5 text-sky-300" />
                       Shop
                     </a>
                   </div>
@@ -298,7 +298,7 @@ export default function LifestylePurchaseSection() {
               <Clock className="w-4 h-4 text-sky-400 shrink-0" />
               <span>Lieber regelmäßig geliefert?</span>
             </div>
-            <div className="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shrink-0">
+            <div className="bg-slate-800 text-sky-300 border border-slate-700 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shrink-0">
               Flexibles Wasser-Abo in Planung.
             </div>
           </div>
@@ -308,20 +308,17 @@ export default function LifestylePurchaseSection() {
         {/* ==========================================
             3. PREMIUM SÄFTE – PURE NATUR (PROMOTIONAL BANNER)
            ========================================== */}
-        <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-amber-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-700/50 relative overflow-hidden">
-          {/* Subtle Background Glow Accent */}
-          <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
-
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-300 text-[#0A1C3A] relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300 bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-flex items-center gap-1.5">
-                <Leaf className="w-3.5 h-3.5 text-amber-300" />
+              <span className="text-[#0A1C3A] text-[10px] sm:text-xs font-extrabold tracking-widest uppercase bg-slate-100 px-3 py-1 rounded-full border border-slate-300 inline-flex items-center gap-1.5">
+                <Leaf className="w-3.5 h-3.5 text-[#0A1C3A]" />
                 Erlesene Qualität
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight uppercase">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight uppercase">
                 PREMIUM SÄFTE – PURE NATUR
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 Ergänzend zu unserem molekularen Wasserstoffwasser bieten wir naturbelassene Premium-Säfte aus besten Früchten für vitale Frische.
               </p>
             </div>
@@ -330,10 +327,10 @@ export default function LifestylePurchaseSection() {
               href="https://shop.fontes-vitae.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-emerald-950 hover:bg-amber-300 transition-all font-black text-xs sm:text-sm px-6 py-3.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-lg shrink-0 cursor-pointer"
+              className="bg-[#0A1C3A] text-white hover:bg-[#122B54] transition-all font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-md shrink-0 cursor-pointer"
             >
               <span>Jetzt Saftwelt entdecken</span>
-              <ArrowRight className="w-4 h-4 text-emerald-900" />
+              <ArrowRight className="w-4 h-4 text-sky-300" />
             </a>
           </div>
         </div>

@@ -220,7 +220,7 @@ const HeroWordmarkProduct = ({
         {/* Visible Info (i) Icon top corner */}
         <div
           className={cn(
-            "absolute -top-1 flex items-center justify-center w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded-full bg-sky-500/20 text-sky-600 border border-sky-400/40 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-500 transition-all shadow-xs",
+            "absolute -top-1 flex items-center justify-center w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded-full bg-[#0A1C3A]/10 text-[#0A1C3A] border border-[#0A1C3A]/20 group-hover:bg-[#0A1C3A] group-hover:text-white group-hover:border-[#0A1C3A] transition-all shadow-xs",
             alignment === "left" ? "-left-1 xs:-left-1.5 sm:-left-2" : "-right-1 xs:-right-1.5 sm:-right-2"
           )}
         >

@@ -57,7 +57,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Optimale Flüssigkeitsversorgung im Ring – unterstützt schnelle Reaktionszeit & Ausdauer.",
     image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=compress&w=800&q=80",
     icon: Flame,
-    badgeColor: "text-red-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "trainingscamps",
@@ -66,7 +66,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Regenerationsschub für mehrtägige Belastungsprofile und kompromisslose Leistungssteigerung.",
     image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=compress&w=800&q=80",
     icon: Zap,
-    badgeColor: "text-amber-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "sportvereine",
@@ -75,7 +75,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Reines H2-Quellwasser für Fußballteams & Mannschaftssportler – Kraft tanken vor, während und nach dem Match.",
     image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=compress&w=800&q=80",
     icon: Users,
-    badgeColor: "text-emerald-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "militaer",
@@ -84,7 +84,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Höchste Belastungsfähigkeit & mentale Ausdauer unter Extrembedingungen für Streitkräfte und Spezialkräfte.",
     image: "https://images.pexels.com/photos/28288637/pexels-photo-28288637.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=28288637",
     icon: Shield,
-    badgeColor: "text-emerald-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "einsatzkraefte",
@@ -93,7 +93,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Zuverlässige Hydration im 24/7 Schichteinsatz – schnelle Regeneration für Feuerwehr, Polizei & THW.",
     image: "https://images.pexels.com/photos/32115962/pexels-photo-32115962.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=32115962",
     icon: Siren,
-    badgeColor: "text-red-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "personaltraining",
@@ -102,7 +102,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Das funktionale Premiumingredienz für exklusive Coaching-Kunden und schnelle Trainingserfolge.",
     image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=compress&w=800&q=80",
     icon: UserCheck,
-    badgeColor: "text-[#0A1C3A]",
+    badgeColor: "text-sky-400",
   },
   {
     id: "profisport",
@@ -111,7 +111,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Selektive Reduzierung von oxidativem Stress & Laktatansammlungen in den Wettkampfphasen.",
     image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=compress&w=800&q=80",
     icon: Trophy,
-    badgeColor: "text-amber-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "skifahrer",
@@ -129,7 +129,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Hält die Konzentration über lange Sätze aufrecht & reduziert muskuläre Ermüdung.",
     image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=compress&w=800&q=80",
     icon: Activity,
-    badgeColor: "text-emerald-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "golfspieler",
@@ -138,7 +138,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Dauerhafte mentale Schärfe über 18 Löcher hinweg ohne Leistungstiefs.",
     image: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=compress&w=800&q=80",
     icon: Target,
-    badgeColor: "text-amber-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "segler",
@@ -156,7 +156,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Geistige Frische bei Bildschirmarbeit – vertreibt das Nachmittagstief ohne Koffein.",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=compress&w=800&q=80",
     icon: Briefcase,
-    badgeColor: "text-indigo-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "restaurants",
@@ -165,7 +165,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Das exklusive Erfrischungserlebnis für gehobene Gastronomie – feinstes H₂-Wasser als edler Speisenbegleiter.",
     image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=compress&w=800&q=80",
     icon: Utensils,
-    badgeColor: "text-amber-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "bars",
@@ -174,7 +174,7 @@ const EINSATZBEREICHE: EinsatzbereichCard[] = [
     description: "Alkoholfreier Premium-Genuss & belebende Hydration für lange Nächte und anspruchsvolle Bargäste.",
     image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=compress&w=800&q=80",
     icon: Wine,
-    badgeColor: "text-rose-400",
+    badgeColor: "text-sky-400",
   },
   {
     id: "universitaetsmensen",
