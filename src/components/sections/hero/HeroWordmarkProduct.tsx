@@ -84,7 +84,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "laborgeprueft",
-    title: "Laborgeprüfte Qualität",
+    title: " Unabhänge prüfung",
     subtitle: "Kontrolle jeder Produktionscharge",
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
