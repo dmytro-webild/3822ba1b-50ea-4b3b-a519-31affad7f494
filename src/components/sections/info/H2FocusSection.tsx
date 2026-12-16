@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Play, Pause, ExternalLink, Sparkles, Info } from "lucide-react";
 
 interface H2Topic {
@@ -817,17 +816,32 @@ export default function H2FocusSection() {
           </div>
         </div>
 
-        {/* ─── DISCOVER SCIENCE BUTTON BELOW SECTION ─── */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p className="text-xs text-slate-500 font-medium text-center sm:text-left">
-            Basierend auf peer-reviewten experimentellen Studien zu H₂ in der Zellbiologie.
-          </p>
-          <Link
-            to="/wissenschaft"
-            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 shrink-0"
+        {/* ─── COMPACT BOOK RECOMMENDATION SECTION ─── */}
+        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-300 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-4 sm:gap-5 text-center sm:text-left">
+            <img
+              src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797418558642-7rxc7rig.png"
+              alt="Buch Cover: Molekularer Wasserstoff"
+              className="h-20 sm:h-24 w-auto object-contain rounded-lg shadow-sm border border-slate-200 shrink-0"
+            />
+            <div className="space-y-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full inline-block border border-sky-200">
+                Buchtipp
+              </span>
+              <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
+                Mehr über die Funktionen von H₂ erfahren
+              </h4>
+            </div>
+          </div>
+          <a
+            href="https://shop.fontes-vitae.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 shrink-0"
           >
-            Sämtliche Studien auf /wissenschaft ansehen →
-          </Link>
+            <span>Jetzt bestellen</span>
+            <span className="text-base">→</span>
+          </a>
         </div>
       </div>
     </section>
