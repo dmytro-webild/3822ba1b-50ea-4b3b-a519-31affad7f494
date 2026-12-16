@@ -427,6 +427,31 @@ export default function H2FocusSection() {
           </div>
         </div>
 
+        {/* ─── BUTTON BANNER: NEWS & STUDIEN ─── */}
+        <div className="bg-gradient-to-r from-[#0A1C3A] via-[#112a53] to-[#0A1C3A] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-sky-800/40 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center sm:text-left">
+            <div className="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+              News &amp; Studien
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Neugierig auf H₂-Wasser?
+            </h3>
+            <p className="text-sky-100 text-sm sm:text-base font-medium">
+              Entdecke unser Clean Pure Wasser in deinem Alltag.
+            </p>
+          </div>
+          <a
+            href="https://shop.fontes-vitae.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 shrink-0"
+          >
+            <span>Jetzt probieren</span>
+            <span className="text-lg">→</span>
+          </a>
+        </div>
+
         {/* ─── SECTION 2: WISSENSCHAFT & FORSCHUNG – HORIZONTAL DNA ANIMATION ─── */}
         <div id="dna-animation" className="bg-slate-50/90 rounded-3xl p-5 sm:p-8 border border-slate-300 shadow-xl space-y-6">
           {/* Section Header */}

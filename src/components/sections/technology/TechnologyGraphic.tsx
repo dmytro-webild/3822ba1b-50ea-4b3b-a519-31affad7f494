@@ -92,35 +92,26 @@ const H2_PARTICLES = [
 
 // Helper to compute individual particle opacity based on concentration percentage
 function getParticleOpacity(particleIdx: number, percentage: number): number {
-  // 16 particles (indices 0..15) remain fully visible throughout (16 of 20 = 80%)
   if (particleIdx < 16) return 1;
 
-  // 4 particles (indices 16..19) fade out progressively synchronized with concentration
-  // Particle 16: fades immediately as concentration drops after 2h (from 100% down to 96.0%, t = 2.0h to ~2.55h)
-  // At t = 2.5h (percentage = 96.43%), opacity is ~0.11, making disappearance clearly visible by 2.5h
   if (particleIdx === 16) {
     if (percentage >= 100) return 1;
     if (percentage <= 96.0) return 0;
     return (percentage - 96.0) / (100.0 - 96.0);
   }
 
-  // Particle 17: fades from percentage = 96.5% down to 92.86% (t = ~2.5h to 3.0h)
   if (particleIdx === 17) {
     if (percentage >= 96.5) return 1;
     if (percentage <= 92.86) return 0;
     return (percentage - 92.86) / (96.5 - 92.86);
   }
 
-  // Particle 18: fades from percentage = 92.86% down to 86.43% (t = 4.0h to ~4.9h)
-  // Between t = 3.0h and 4.0h, concentration is constant at 92.86%, so particle 18 remains at opacity 1.0 (molecule count stable).
   if (particleIdx === 18) {
     if (percentage >= 92.86) return 1;
     if (percentage <= 86.43) return 0;
     return (percentage - 86.43) / (92.86 - 86.43);
   }
 
-  // Particle 19: fades from percentage = 86.43% down to 80.0% (t = ~4.9h to 6.0h)
-  // At t = 6.0h (percentage = 80.0%), opacity is 0. Exactly 16 of 20 molecules (80%) remain!
   if (particleIdx === 19) {
     if (percentage >= 86.43) return 1;
     if (percentage <= 80.0) return 0;
@@ -153,7 +144,6 @@ export default function TechnologyGraphic() {
       const animate = (now: number) => {
         if (lastTimeRef.current !== null) {
           const deltaSec = (now - lastTimeRef.current) / 1000;
-          // 6 hours over 8 seconds = 0.75 hours/sec
           setCurrentTime((prev) => {
             let next = prev + deltaSec * 0.75;
             if (next >= 6.0) {
@@ -188,7 +178,6 @@ export default function TechnologyGraphic() {
     if (!svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    // Padding left = 45, chart width = 380 in SVG viewBox 0 0 450 200
     const svgX = (x / rect.width) * 450;
     const clampedSvgX = Math.max(45, Math.min(425, svgX));
     const newT = ((clampedSvgX - 45) / 380) * 6;
@@ -216,10 +205,6 @@ export default function TechnologyGraphic() {
     setCurrentTime(0);
   };
 
-  // Calculate SVG curve path & data points
-  // viewBox: 0 0 450 200
-  // Left: 45, Right: 425 (Width: 380)
-  // Top: 25 (val=3), Bottom: 160 (val=0) (Height: 135)
   const getSvgY = (val: number) => 25 + ((3 - val) / 3) * 135;
   const getSvgX = (t: number) => 45 + (t / 6) * 380;
 
@@ -250,38 +235,140 @@ export default function TechnologyGraphic() {
   };
 
   return (
-    <div className="w-full space-y-6 select-none font-sans">
-      {/* 2-COLUMN MAIN RESPONSIVE GRID */}
+    <div className="w-full space-y-10 select-none font-sans">
+      {/* ================= 1. EXACTLY SIX COMPACT STATIC INFO CARDS (3x2 GRID) ================= */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        {/* Card 1 */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+              H₂-Anreicherung
+            </span>
+            <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              Herstellereigenes Verfahren
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              Molekularer Wasserstoff wird gezielt im natürlichen Quellwasser gelöst. Die Dose ist direkt trinkfertig.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 2 */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+              H₂-Konzentration
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
+              2,8 mg/L*
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              Die dokumentierte Konzentration entspricht 0,7 mg gelöstem H₂ pro 250-ml-Dose beim angegebenen Messwert.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 3: Hochreiner Wasserstoff & Original LINDE Logo */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+                Hochreiner Wasserstoff
+              </span>
+              {/* LINDE Original Logo Styling */}
+              <div className="inline-flex items-center gap-1.5 bg-[#0066B2]/10 border border-[#0066B2]/20 px-2.5 py-1 rounded-md">
+                <svg className="h-4 w-auto text-[#0066B2]" viewBox="0 0 100 24" fill="currentColor">
+                  <text x="0" y="18" fontFamily="sans-serif" fontSize="20" fontWeight="900" fontStyle="italic" letterSpacing="-0.5">Linde</text>
+                </svg>
+                <span className="text-[10px] font-extrabold text-[#0066B2] tracking-wider uppercase">Gas 4.0</span>
+              </div>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
+              ≥ 99,99 %*
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              LINDE Hydrogen 4.0: Die Angabe bezeichnet die Reinheit des verwendeten Wasserstoffgases.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 4 */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+              Clean Pure
+            </span>
+            <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              Reines Quellwasser
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              Natürliches stilles Quellwasser, angereichert mit H₂ – ohne Zucker und Koffein.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 5 */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+              Langzeitstabilität
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
+              36 Monate*
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              Der Hersteller dokumentiert einen Messzeitraum von 36 Monaten in geschlossenen Dosen.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 6 */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="space-y-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+              Chargentransparenz
+            </span>
+            <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              Prüfdokumentation
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              Veröffentlichte Prüfdokumentation macht die Qualitätskontrolle nachvollziehbar.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ================= 2. INTERACTIVE ANIMATIONS (LEFT: WHITE BG STABILITY CHART / RIGHT: LIGHT ICE-BLUE CAN) ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
-        {/* ================= LEFT SIDE – Qualität, die bleibt ================= */}
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-7 shadow-sm text-[#0A1C3A] space-y-5 flex flex-col justify-between h-full">
+        {/* LEFT SIDE – STABILITY CHART (WHITE BACKGROUND, DARK NAVY TEXT, GOLD HIGHLIGHTS) */}
+        <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-7 shadow-md text-[#0A1C3A] space-y-5 flex flex-col justify-between h-full">
           <div>
             {/* Header */}
             <div>
               <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1C3A]">
                 Qualität, die bleibt.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
                 H₂-Konzentration nach dem Öffnen – interaktiv entdecken.
               </p>
             </div>
 
             {/* Two compact stat cards */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 my-5">
-              <div className="bg-[#f4f8fc] border border-slate-200/80 rounded-2xl p-3.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              <div className="bg-[#f4f8fc] border border-sky-100 rounded-2xl p-4 text-center">
+                <div className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
                   36 Monate*
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-tight">
+                <div className="text-xs text-slate-600 font-semibold mt-1 leading-tight">
                   Messzeitraum der geschlossenen Dose
                 </div>
               </div>
 
-              <div className="bg-[#f4f8fc] border border-slate-200/80 rounded-2xl p-3.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              <div className="bg-[#f4f8fc] border border-sky-100 rounded-2xl p-4 text-center">
+                <div className="text-xl sm:text-2xl font-black text-[#D4AF37]">
                   80 %*
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-tight">
+                <div className="text-xs text-slate-600 font-semibold mt-1 leading-tight">
                   H₂-Gehalt nach sechs Stunden im Test
                 </div>
               </div>
@@ -289,7 +376,7 @@ export default function TechnologyGraphic() {
 
             {/* Interactive Stability Chart Container */}
             <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
-              <h4 className="text-sm sm:text-base font-black text-[#0A1C3A]">
+              <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
                 H₂-Konzentration nach dem Öffnen
               </h4>
 
@@ -323,7 +410,7 @@ export default function TechnologyGraphic() {
                         <text
                           x="32"
                           y={y + 4}
-                          className="text-[11px] fill-slate-400 font-semibold text-right"
+                          className="text-[11px] fill-slate-500 font-semibold text-right"
                           textAnchor="end"
                         >
                           {val}
@@ -340,7 +427,7 @@ export default function TechnologyGraphic() {
                         key={pt.t}
                         x={x}
                         y="185"
-                        className="text-[11px] fill-slate-500 font-medium"
+                        className="text-[11px] fill-slate-600 font-bold"
                         textAnchor="middle"
                       >
                         {pt.label}
@@ -364,7 +451,7 @@ export default function TechnologyGraphic() {
                       key={pt.t}
                       cx={getSvgX(pt.t)}
                       cy={getSvgY(pt.val)}
-                      r="4"
+                      r="4.5"
                       fill="#0284c7"
                     />
                   ))}
@@ -375,24 +462,24 @@ export default function TechnologyGraphic() {
                     y1="25"
                     x2={currentSvgX}
                     y2="160"
-                    stroke="#eab308"
+                    stroke="#D4AF37"
                     strokeDasharray="4 4"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                   />
 
                   {/* Highlighted Gold Circle Marker on Curve */}
                   <circle
                     cx={currentSvgX}
                     cy={currentSvgY}
-                    r="7.5"
-                    fill="#eab308"
+                    r="8"
+                    fill="#D4AF37"
                     stroke="#ffffff"
-                    strokeWidth="2.5"
+                    strokeWidth="3"
                     className="drop-shadow-md"
                   />
                 </svg>
 
-                <p className="text-[10px] sm:text-[11px] text-slate-400 text-center mt-1 font-medium">
+                <p className="text-[11px] text-slate-500 text-center mt-1 font-medium">
                   Diese Animation dient ausschließlich der Veranschaulichung.
                 </p>
               </div>
@@ -439,7 +526,7 @@ export default function TechnologyGraphic() {
                     setIsPlaying(false);
                     setCurrentTime(parseFloat(e.target.value));
                   }}
-                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0284c7]"
+                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
                 />
 
                 {/* Plus Button */}
@@ -466,7 +553,7 @@ export default function TechnologyGraphic() {
 
             {/* Display Selected Value Details */}
             <div className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-4 sm:p-5 mt-4 space-y-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
                 H₂-KONZENTRATION
               </span>
               <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
@@ -477,11 +564,11 @@ export default function TechnologyGraphic() {
                   {formatGermanNumber(concentration, concentration % 1 === 0 ? 1 : concentration * 10 % 1 === 0 ? 1 : 2)} mg/L
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 font-semibold">
+              <p className="text-xs sm:text-sm text-slate-700 font-bold">
                 {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} % des Ausgangswerts
               </p>
-              <p className="text-xs text-slate-500 leading-relaxed font-normal pt-1">
-                Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.\*
+              <p className="text-xs text-slate-600 leading-relaxed font-normal pt-1">
+                Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.*
               </p>
 
               <div className="pt-2">
@@ -496,20 +583,20 @@ export default function TechnologyGraphic() {
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 font-normal pt-2">
-            \* Angaben gemäß Hersteller und veröffentlichten Analysen.
+          <p className="text-[11px] text-slate-500 font-medium pt-2">
+            * Angaben gemäß Hersteller und veröffentlichten Analysen.
           </p>
         </div>
 
-        {/* ================= RIGHT SIDE – Innovative Schutzbarriere ================= */}
-        <div className="bg-[#0A1C3A] border border-slate-800 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-col justify-between h-full relative overflow-hidden">
+        {/* RIGHT SIDE – CAN CROSS-SECTION (LIGHT ICE-BLUE BACKGROUND, DARK NAVY TEXT, GOLD HIGHLIGHTS) */}
+        <div className="bg-gradient-to-b from-[#eaf4fb] via-[#e2f0fb] to-[#d8ebfa] border border-sky-200/90 rounded-3xl p-5 sm:p-7 text-[#0A1C3A] shadow-md flex flex-col justify-between h-full relative overflow-hidden">
           <div className="space-y-5">
             {/* Header */}
             <div>
-              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1C3A]">
                 Innovative Schutzbarriere
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
                 Entdecke die drei Schichten unserer Dose.
               </p>
             </div>
@@ -521,13 +608,13 @@ export default function TechnologyGraphic() {
                 {/* Circular Layer Graphic & Markers Container */}
                 <div className="relative z-20 w-56 h-56 sm:w-64 sm:h-64 shrink-0 flex items-center justify-center">
 
-                  {/* Circular Layer Graphic (overflow-hidden for internal rings and water) */}
-                  <div className="absolute inset-0 rounded-full border-4 border-slate-400 shadow-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                  {/* Circular Layer Graphic */}
+                  <div className="absolute inset-0 rounded-full border-4 border-slate-300 shadow-xl overflow-hidden bg-slate-900 flex items-center justify-center">
                     {/* Outer Layer 1: Aluminium Ring */}
                     <div
                       className={`absolute inset-0 rounded-full border-[14px] transition-all duration-300 flex items-center justify-center ${
                         activeLayer === 1
-                          ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)]"
+                          ? "border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.7)]"
                           : "border-slate-400/90"
                       }`}
                     >
@@ -535,20 +622,20 @@ export default function TechnologyGraphic() {
                       <div
                         className={`absolute inset-1 rounded-full border-4 transition-all duration-300 flex items-center justify-center ${
                           activeLayer === 2
-                            ? "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.6)] bg-sky-500/20"
+                            ? "border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.7)] bg-sky-500/20"
                             : "border-sky-400/70"
                         }`}
                       >
                         {/* Layer 3: Inner Water Container */}
                         <div
-                          className={`w-full h-full rounded-full bg-gradient-to-tr from-slate-950 via-[#061838] to-slate-900 flex items-center justify-center relative overflow-hidden transition-all duration-300 ${
-                            activeLayer === 3 ? "ring-2 ring-amber-400/80" : ""
+                          className={`w-full h-full rounded-full bg-gradient-to-tr from-[#061838] via-[#0b295b] to-[#061838] flex items-center justify-center relative overflow-hidden transition-all duration-300 ${
+                            activeLayer === 3 ? "ring-4 ring-[#D4AF37]" : ""
                           }`}
                         >
                           {/* Glow effect */}
-                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.3)_0%,transparent_75%)]" />
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.35)_0%,transparent_75%)]" />
 
-                          {/* Floating H2 Particles (Synchronized with currentTime / concentration) */}
+                          {/* Floating H2 Particles */}
                           {H2_PARTICLES.map((particle, idx) => {
                             const opacity = getParticleOpacity(idx, percentage);
                             if (opacity <= 0) return null;
@@ -577,45 +664,45 @@ export default function TechnologyGraphic() {
                     </div>
                   </div>
 
-                  {/* Overlay for Markers 1, 2, 3: Permanently visible and clickable */}
+                  {/* Overlay for Markers 1, 2, 3 */}
                   <div className="absolute inset-0 z-30 pointer-events-none">
-                    {/* Marker 1 (Aluminium - Top Left) */}
+                    {/* Marker 1 (Aluminium) */}
                     <button
                       type="button"
                       onClick={() => setActiveLayer(1)}
                       title="Schicht 1: Aluminiumlegierung"
                       className={`absolute top-2 left-4 sm:top-3 sm:left-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 1
-                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                          ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
+                          : "bg-white text-[#0A1C3A] border-2 border-[#0A1C3A] hover:bg-sky-100"
                       }`}
                     >
                       1
                     </button>
 
-                    {/* Marker 2 (BPANI - Top Right) */}
+                    {/* Marker 2 (BPANI) */}
                     <button
                       type="button"
                       onClick={() => setActiveLayer(2)}
                       title="Schicht 2: BPANI-Innenbeschichtung"
                       className={`absolute top-2 right-4 sm:top-3 sm:right-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 2
-                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                          ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
+                          : "bg-white text-[#0A1C3A] border-2 border-[#0A1C3A] hover:bg-sky-100"
                       }`}
                     >
                       2
                     </button>
 
-                    {/* Marker 3 (Wasserstoffwasser - Bottom Center) */}
+                    {/* Marker 3 (Wasserstoffwasser) */}
                     <button
                       type="button"
                       onClick={() => setActiveLayer(3)}
                       title="Schicht 3: Wasserstoffwasser"
                       className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 3
-                          ? "bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-110"
-                          : "bg-slate-800 text-slate-100 border-2 border-slate-400 hover:bg-slate-700 hover:border-amber-400"
+                          ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
+                          : "bg-white text-[#0A1C3A] border-2 border-[#0A1C3A] hover:bg-sky-100"
                       }`}
                     >
                       3
@@ -624,33 +711,33 @@ export default function TechnologyGraphic() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 text-center mt-1">
+              <p className="text-xs text-slate-600 font-bold text-center mt-1">
                 Tippe auf 1, 2 oder 3, um die Schicht zu entdecken.
               </p>
             </div>
 
             {/* Stat Row beneath can */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+            <div className="bg-white/90 border border-sky-200/90 rounded-2xl p-4 flex items-center justify-between shadow-2xs">
               <div>
-                <div className="text-[11px] text-slate-400 font-medium">
+                <div className="text-[11px] text-slate-500 font-bold uppercase">
                   {formatTimeHeading(currentTime)}
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-white mt-0.5">
+                <div className="text-xl sm:text-2xl font-black text-[#0A1C3A] mt-0.5">
                   {formatGermanNumber(concentration, concentration % 1 === 0 ? 1 : concentration * 10 % 1 === 0 ? 1 : 2)} mg/L
                 </div>
               </div>
 
               <div className="text-right">
-                <div className="text-[11px] text-slate-400 font-medium">
+                <div className="text-[11px] text-slate-500 font-bold uppercase">
                   H₂-Gehalt
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">
+                <div className="text-xl sm:text-2xl font-black text-[#D4AF37] mt-0.5">
                   {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} %
                 </div>
               </div>
             </div>
 
-            <p className="text-[10px] text-slate-400 text-center font-normal">
+            <p className="text-[11px] text-slate-500 text-center font-medium">
               Diese Animation dient ausschließlich der Veranschaulichung. Die H₂-Molekülsymbole zeigen den relativen Gehalt.
             </p>
 
@@ -661,11 +748,11 @@ export default function TechnologyGraphic() {
                 onClick={() => setActiveLayer(1)}
                 className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
                   activeLayer === 1
-                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
-                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                    ? "bg-white border-[#D4AF37] text-[#0A1C3A] font-extrabold shadow-sm ring-2 ring-[#D4AF37]/30"
+                    : "bg-white/70 border-slate-300 text-slate-700 hover:bg-white"
                 }`}
               >
-                <span className="block text-[10px] text-amber-400 font-black">01</span>
+                <span className="block text-[10px] text-[#D4AF37] font-black">01</span>
                 Aluminium
               </button>
 
@@ -674,11 +761,11 @@ export default function TechnologyGraphic() {
                 onClick={() => setActiveLayer(2)}
                 className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
                   activeLayer === 2
-                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
-                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                    ? "bg-white border-[#D4AF37] text-[#0A1C3A] font-extrabold shadow-sm ring-2 ring-[#D4AF37]/30"
+                    : "bg-white/70 border-slate-300 text-slate-700 hover:bg-white"
                 }`}
               >
-                <span className="block text-[10px] text-amber-400 font-black">02</span>
+                <span className="block text-[10px] text-[#D4AF37] font-black">02</span>
                 BPANI-Beschichtung
               </button>
 
@@ -687,21 +774,21 @@ export default function TechnologyGraphic() {
                 onClick={() => setActiveLayer(3)}
                 className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition cursor-pointer ${
                   activeLayer === 3
-                    ? "bg-amber-400/20 border-amber-400 text-amber-300 shadow-md"
-                    : "bg-slate-900/60 border-slate-700/80 text-slate-300 hover:bg-slate-800"
+                    ? "bg-white border-[#D4AF37] text-[#0A1C3A] font-extrabold shadow-sm ring-2 ring-[#D4AF37]/30"
+                    : "bg-white/70 border-slate-300 text-slate-700 hover:bg-white"
                 }`}
               >
-                <span className="block text-[10px] text-amber-400 font-black">03</span>
+                <span className="block text-[10px] text-[#D4AF37] font-black">03</span>
                 H₂-Wasser
               </button>
             </div>
 
             {/* Active Layer Description Box */}
-            <div className="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-1">
-              <h4 className="text-sm font-black text-amber-300">
+            <div className="bg-white border border-sky-200/90 rounded-2xl p-4 space-y-1 shadow-2xs">
+              <h4 className="text-sm sm:text-base font-black text-[#D4AF37]">
                 {layerData[activeLayer].title}
               </h4>
-              <p className="text-xs text-slate-300 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                 {layerData[activeLayer].desc}
               </p>
             </div>
@@ -709,48 +796,48 @@ export default function TechnologyGraphic() {
             {/* 2 Accordion Dropdowns */}
             <div className="space-y-2 pt-1">
               {/* Accordion 1: BPANI-Beschichtung */}
-              <div className="border border-slate-700/80 rounded-xl overflow-hidden bg-slate-900/40">
+              <div className="border border-sky-200/90 rounded-xl overflow-hidden bg-white shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setOpenBpaniAccordion((prev) => !prev)}
-                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#0A1C3A] hover:bg-sky-50/50 transition cursor-pointer"
                 >
                   <span>BPANI-Beschichtung – was bedeutet das?</span>
                   {openBpaniAccordion ? (
-                    <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#D4AF37] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
                 </button>
                 {openBpaniAccordion && (
-                  <div className="p-3.5 pt-0 text-xs text-slate-300 leading-relaxed border-t border-slate-800 font-normal">
+                  <div className="p-3.5 pt-0 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 font-medium">
                     Unsere moderne BPANI-Beschichtung ist eine fortschrittliche Polymertechnologie, bei der BPA nicht absichtlich zugesetzt wird (BPANI = BPA Non-Intent). BPANI bedeutet keinen absichtlich zugesetzten BPA-Zusatz, garantiert jedoch keine absolute BPA-Freiheit. Sie bildet eine zuverlässige Schutzbarriere zwischen Getränk und Aluminium und bewahrt die Qualität des Quellwassers.
                   </div>
                 )}
               </div>
 
               {/* Accordion 2: BPA */}
-              <div className="border border-slate-700/80 rounded-xl overflow-hidden bg-slate-900/40">
+              <div className="border border-sky-200/90 rounded-xl overflow-hidden bg-white shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setOpenBpaAccordion((prev) => !prev)}
-                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:bg-slate-800/50 transition cursor-pointer"
+                  className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#0A1C3A] hover:bg-sky-50/50 transition cursor-pointer"
                 >
                   <span>BPA – was ist das?</span>
                   {openBpaAccordion ? (
-                    <ChevronUp className="w-4 h-4 text-amber-400 shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#D4AF37] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
                 </button>
                 {openBpaAccordion && (
-                  <div className="p-3.5 pt-0 text-xs text-slate-300 leading-relaxed border-t border-slate-800 font-normal">
+                  <div className="p-3.5 pt-0 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 font-medium">
                     BPA steht für Bisphenol A. Der Stoff wurde unter anderem zur Herstellung bestimmter Doseninnenbeschichtungen verwendet. Rückstände können aus dem Material in Lebensmittel oder Getränke übergehen. Deshalb setzt unsere Beschichtung laut Hersteller auf eine Rezeptur ohne bewusst eingesetztes BPA.{" "}
                     <a
                       href="https://www.bfr.bund.de/de/fragen_und_antworten_zu_bisphenol_a_in_papier_und_karton_sowie_in_konservendosen-194098.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1"
+                      className="underline text-sky-700 hover:text-sky-900 font-bold inline-flex items-center gap-1"
                     >
                       Mehr über BPA beim BfR
                       <ExternalLink className="w-3 h-3" />
@@ -764,9 +851,121 @@ export default function TechnologyGraphic() {
       </div>
 
       {/* SECTION BOTTOM DISCLAIMER */}
-      <p className="text-center text-xs text-slate-400 font-normal pt-2">
+      <p className="text-center text-xs text-slate-500 font-medium pt-2">
         Diese Animation dient ausschließlich der Veranschaulichung.
       </p>
+
+      {/* ================= 3. TRANSPARENZ SECTION IMMEDIATELY BELOW BOTH ANIMATIONS ================= */}
+      <div className="space-y-6 sm:space-y-8 pt-6 border-t border-slate-200">
+        {/* Transparenz Header */}
+        <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+          <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-2xs">
+            Transparenz
+          </span>
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A1C3A] tracking-tight">
+            Qualität, die sich nachvollziehen lässt.
+          </h3>
+          <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            Wer unser Wasser trinkt, soll wissen, woher es stammt, wie es geprüft wurde und welche Messwerte dokumentiert sind.
+          </p>
+        </div>
+
+        {/* Three Static Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Static Card 1: Wasseranalyse */}
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
+            <div className="space-y-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+                Wasseranalyse
+              </span>
+              <h4 className="text-lg font-black text-[#0A1C3A]">
+                Středočeské vodárny, a.s.
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                Analyse der Wasserzusammensetzung und Mineralstoffwerte.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-slate-100">
+              <a
+                href="#quelle"
+                className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
+              >
+                <span>Mineralstoffprofil ansehen</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Static Card 2: H₂-Konzentration & Stabilität */}
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
+            <div className="space-y-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+                H₂-Konzentration &amp; Stabilität
+              </span>
+              <h4 className="text-lg font-black text-[#0A1C3A]">
+                Dokumentierte Messreihe
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                Messung des gelösten Wasserstoffs sowie seines Verlaufs nach dem Öffnen und während der Lagerung.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-slate-100">
+              <a
+                href="#technologie"
+                className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
+              >
+                <span>Stabilitätskurve ansehen</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Static Card 3: Gasreinheit */}
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
+            <div className="space-y-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
+                Gasreinheit
+              </span>
+              <h4 className="text-lg font-black text-[#0A1C3A]">
+                LINDE Hydrogen 4.0
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                Dokumentation der Reinheit des verwendeten H₂-Gases (≥ 99,99 %).
+              </p>
+            </div>
+            <div className="pt-3 border-t border-slate-100">
+              <a
+                href="https://h2passport.com/de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
+              >
+                <span>Prüfdokumentation</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= 4. THIN PURCHASE BANNER BELOW TRANSPARENZ CARDS ================= */}
+        <div className="bg-gradient-to-r from-sky-50 via-white to-blue-50 border border-sky-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="space-y-1 text-center sm:text-left">
+            <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A] tracking-tight">
+              Qualität kennenlernen.
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium">
+              Wähle dein passendes H₂-Wasser-Paket.
+            </p>
+          </div>
+          <a
+            href="#dein-tag-dein-wasser"
+            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md transition shrink-0"
+          >
+            <span>Zu den Paketen</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

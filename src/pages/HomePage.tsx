@@ -256,6 +256,9 @@ export default function HomePage() {
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
                 Was unser Wasser besonders macht.
               </h2>
+              <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
+                Natürliches Quellwasser, hochreiner Wasserstoff und eine abgestimmte Verpackungstechnologie.
+              </p>
             </div>
 
             {/* Combined Stability Chart & Can Animation Section */}
