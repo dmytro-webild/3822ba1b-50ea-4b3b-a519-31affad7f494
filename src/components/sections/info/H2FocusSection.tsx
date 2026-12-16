@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, Play, Pause, ExternalLink, Sparkles, Info } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Pause, ExternalLink, Sparkles, Info, BookOpen, CheckCircle2 } from "lucide-react";
 
 interface H2Topic {
   id: string;
@@ -816,32 +816,85 @@ export default function H2FocusSection() {
           </div>
         </div>
 
-        {/* ─── COMPACT BOOK RECOMMENDATION SECTION ─── */}
-        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-300 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
-          <div className="flex items-center gap-4 sm:gap-5 text-center sm:text-left">
-            <img
-              src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795659130409-bbngba3h.avif"
-              alt="Buch Cover: Molekularer Wasserstoff"
-              className="h-20 sm:h-24 w-auto object-contain rounded-lg shadow-sm border border-slate-200 shrink-0"
-            />
-            <div className="space-y-1">
-              <span className="text-[11px] font-black uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full inline-block border border-sky-200">
-                UNSERE EMPFEHLUNG - Das PRaxis buch von Brigitte hamman
+        {/* ─── BUCHEMPFOHLEN / LITERATUR ─── */}
+        <div id="weiterfuehrende-literatur" className="bg-white text-[#0A1C3A] rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span className="text-[#0A1C3A] text-[11px] font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full border border-sky-300 inline-block mb-1.5">
+                Buchempfehlung
               </span>
-              <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
-                Mehr über die Funktionen von H₂ erfahren
-              </h4>
+              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                Weiterführende Literatur
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500 sm:max-w-xs">
+              Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.
+            </p>
+          </div>
+
+          <div className="bg-[#f8fafc] rounded-2xl p-5 border border-slate-200 flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
+            <div className="shrink-0 flex justify-center">
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/20 to-blue-600/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-300" />
+                <img
+                  src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795659130409-bbngba3h.avif"
+                  alt="Praxisbuch molekularer Wasserstoff - Brigitte Hamann (Kopp Verlag)"
+                  className="relative w-28 sm:w-36 h-auto max-h-[220px] object-contain rounded-lg shadow-md border border-slate-200 group-hover:scale-105 transition duration-300"
+                />
+              </div>
+            </div>
+
+            <div className="flex-1 space-y-4 text-center md:text-left">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold">
+                  <span className="bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">
+                    Autorin: Brigitte Hamann
+                  </span>
+                  <span className="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full border border-slate-200">
+                    Kopp Verlag
+                  </span>
+                </div>
+                <h4 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                  Praxisbuch molekularer Wasserstoff
+                </h4>
+                <p className="text-xs font-semibold text-sky-600 italic">
+                  Die natürliche Medizin der Zukunft
+                </p>
+              </div>
+
+              <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
+                Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von <strong>Brigitte Hamann</strong>. Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.
+              </p>
+
+              <div className="flex flex-wrap gap-2 text-[11px] text-slate-700 pt-1 justify-center md:justify-start">
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Biochemische Wirkmechanismen</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Zelluläre Entgiftung &amp; Vitalität</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Wissen für Praxis &amp; Alltag</span>
+                </span>
+              </div>
+
+              <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a
+                  href="https://shop.fontes-vitae.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold uppercase text-xs tracking-wider py-2.5 px-6 rounded-xl shadow-md transition duration-200 w-full sm:w-auto"
+                >
+                  <BookOpen className="w-4 h-4 text-sky-400" />
+                  <span>Jetzt bestellen</span>
+                  <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
+                </a>
+              </div>
             </div>
           </div>
-          <a
-            href="https://shop.fontes-vitae.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 shrink-0"
-          >
-            <span>Jetzt bestellen</span>
-            <span className="text-base">→</span>
-          </a>
         </div>
       </div>
     </section>
