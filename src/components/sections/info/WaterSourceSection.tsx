@@ -34,7 +34,7 @@ export default function WaterSourceSection() {
             Die Herkunft unseres Wassers
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
-            Natürliches Quellwasser aus 136 Metern Tiefe.
+            Unser natürliches Quellwasser aus 136 Metern Tiefe.
           </h2>
         </div>
 
