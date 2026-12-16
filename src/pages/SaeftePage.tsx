@@ -309,7 +309,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
     cardIndex: 6,
     fullBodyImage:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611093-t5w279cq.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797451014568-3829smb2.png",
   },
 ];
 
