@@ -45,8 +45,8 @@ type BubbleItem = {
 const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "h2-konzentration",
-    title: "min. 2,8 mg/L H₂",
-    subtitle: "Messbarer molekularer Wasserstoff",
+    title: "Molekularer Wasserstoff",
+    subtitle: "2,91 mg/l – rund 0,73 mg H₂ pro Dose, laboranalytisch ermittelt.",
     popupContent:
       "Reines Quellwasser angereichert mit 2,8 mg/L molekularem Wasserstoff. Hochstabil und in jeder Charge messbar.",
     icon: Droplets,
@@ -55,7 +55,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "quelle",
     title: "Natürliches Quellwasser",
-    subtitle: "Aus 136 Metern Tiefe aus einem Naturschutzgebiet.",
+    subtitle: "Aus 136 Metern Tiefe.",
     popupContent:
       "Gefiltert durch tiefe Gesteinsschichten. Reinste Quellwasserqualität, unverfälscht und natürlich rein.",
     icon: Mountain,
@@ -64,7 +64,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "durchmesser",
     title: "3 JAHRE H₂-STABILITÄTsgarantie",
-    subtitle: "Wasserstoffgehalt in der geschlossene Dose bleibt stabil.",
+    subtitle: "Wasserstoffgehalt von ca. 2,8 mg/l auch nach 36 Monaten.",
     popupContent:
       "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
     icon: Sparkles,
@@ -84,7 +84,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "laborgeprueft",
-    title: " Unabhänges prüflabor",
+    title: "Unabhänges prüflabor",
     subtitle: "VŠCHT – Universität für Chemie und Technologie Prag",
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
@@ -94,7 +94,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "reinheit",
     title: "H₂-PASSPort ",
-    subtitle: 'Prüfbericht per QR-Code sofort ersichtbar, "Geburtsurkunde" jeder Dose.',
+    subtitle: 'Die Geburtsurkunde jeder Dose – transparente und rückverfolgbare Qualitätsdaten.',
     popupContent:
       "Erfrischung pur – 100 % frei von Zucker, Kalorien, Koffein und synthetischen Stimulanzien.",
     icon: Flame,

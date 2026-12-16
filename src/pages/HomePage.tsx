@@ -27,7 +27,7 @@ export default function HomePage() {
           productImageAlt={t("hero.productImageAlt", "FONTES VITAE H2 Wasserstoff Dose")}
           brand=""
           title="H2 - HYDROGEN WATER"
-          subtitle={t("hero.subtitle", "HYDRATION EINER NEUEN GENERATION")}
+          subtitle={t("hero.subtitle", "HYDRATION EINER NEUEN GENERATION ")}
           description={t("hero.description", "Natürliches Quellwasser aus 136 Metern Tiefe, angereichert mit molekularem Wasserstoff (H₂).                     Durch unabhängiges Universitätslabor geprüfter H₂-Gehalt: ≈ 2,91 ± 0,10 mg/L.Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
           tagline={t("hero.tagline", "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien")}
           primaryButton={{
