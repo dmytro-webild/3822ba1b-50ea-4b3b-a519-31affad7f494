@@ -63,7 +63,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "durchmesser",
-    title: "3 jahre ",
+    title: "3 JAHRE H₂-STABILITÄTsgarantie",
     subtitle: "Stabilität in der geschlossene Dose",
     popupContent:
       "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
@@ -93,8 +93,8 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "reinheit",
-    title: "0 Zucker · 0 Koffein",
-    subtitle: "Reine, natürliche Hydration",
+    title: "H₂-PASSPort ",
+    subtitle: 'Prüfbericht per QR-Code sofort ersichtbar, "Geburtsurkunde" jeder Dose.',
     popupContent:
       "Erfrischung pur – 100 % frei von Zucker, Kalorien, Koffein und synthetischen Stimulanzien.",
     icon: Flame,
