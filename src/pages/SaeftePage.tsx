@@ -1,7 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 import {
   Sparkles,
   CheckCircle2,
@@ -12,101 +10,362 @@ import {
   ShoppingBag,
   ArrowRight,
   Info,
-  Building2,
-  Utensils,
-  Dumbbell,
-  GraduationCap,
-  PartyPopper,
-  Recycle,
   X,
   Award,
   Zap,
   Heart,
-  Mountain,
-  Droplets,
   Trees,
   Citrus,
   Timer,
-  Thermometer,
   Sprout,
   Layers,
+  Play,
+  Pause,
+  RotateCcw,
+  ChevronLeft,
+  ChevronRight,
+  Target,
+  Droplets,
+  Mountain,
   type LucideIcon
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
 // ─── DATA DEFINITIONS ────────────────────────────────────────────────────────
 
+// Section 2: Herkunft & Qualitätsversprechen (Compact 3x2 Layout)
+interface QualityCardItem {
+  title: string;
+  icon: LucideIcon;
+}
+
+const QUALITY_CARDS_6: QualityCardItem[] = [
+  {
+    title: "Ausgewählte Äpfel aus eigenen Obstgärten des Herstellers",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Rückverfolgbare Herkunft der Zitrusfrüchte und des Ingwers",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Schonende Pressung der verwendeten Fruchtbestandteile",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Maximal 60 Minuten zwischen Pressung und Abfüllung bei Apfel & Ingwer, Apfel & Limette und Himbeere",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Kaltabfüllung und schonende Tunnelpasteurisierung",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Zertifizierte HACCP-Qualitätsstandards",
+    icon: CheckCircle2,
+  },
+];
+
+// Section 3: Premium Fruchtgenuss Info Cards & Pop-ups (8 compact cards)
 interface JuiceBubbleItem {
   id: string;
   title: string;
   subtitle: string;
   popupContent: string;
   icon: LucideIcon;
-  floatDuration: number;
 }
 
-const LEFT_JUICE_BUBBLES: JuiceBubbleItem[] = [
+const LEFT_INFO_CARDS: JuiceBubbleItem[] = [
   {
     id: "natuerlicher-genuss",
     title: "Natürlicher Fruchtgenuss",
     subtitle: "Ausgewählte Früchte",
     popupContent:
-      "Unsere Fruchtgetränke werden aus ausgewählten Früchten hergestellt. Je nach Sorte genießen Sie reinen Fruchtsaft oder eine erfrischende Kombination aus Fruchtsaft und natürlichem Quellwasser.",
+      "Unsere Fruchtgetränke werden aus sorgfältig ausgewählten Früchten hergestellt. Je nach Sorte genießen Sie reinen Fruchtsaft oder eine erfrischende Kombination aus Fruchtsaft und natürlichem Quellwasser.",
     icon: Leaf,
-    floatDuration: 3.8,
   },
   {
     id: "schonende-pressung",
     title: "Schonende Pressung",
     subtitle: "Direkt aus der Frucht",
     popupContent:
-      "Durch schonende Pressverfahren wird der Saft direkt aus den Früchten gewonnen. Dabei steht der natürliche und unverfälschte Fruchtgeschmack im Mittelpunkt.",
+      "Durch schonende Kaltpressung wird der Saft direkt aus den Früchten gewonnen. Dabei steht der natürliche, unverfälschte Fruchtgeschmack und der Erhalt wertvoller Inhaltsstoffe im Mittelpunkt.",
     icon: Citrus,
-    floatDuration: 4.4,
   },
   {
     id: "max-60-minuten",
     title: "Maximal 60 Minuten",
-    subtitle: "Von Pressung bis Abfüllung",
+    subtitle: "Bei ausgewählten Getränken",
     popupContent:
-      "Zwischen der Pressung und der Abfüllung liegen laut Hersteller maximal 60 Minuten. Der gekühlte Transport dauert dabei ungefähr 20 Minuten.",
+      "Zwischen der Pressung und der Abfüllung liegen laut Herstellernachweis maximal 60 Minuten. Gilt speziell für die Sorten Apfel & Ingwer, Apfel & Limette sowie Himbeere.",
     icon: Timer,
-    floatDuration: 4.0,
   },
 ];
 
-const RIGHT_JUICE_BUBBLES: JuiceBubbleItem[] = [
+const RIGHT_INFO_CARDS: JuiceBubbleItem[] = [
   {
     id: "vegan",
     title: "Vegan",
-    subtitle: "Rein pflanzlich",
+    subtitle: "Bei ausgewählten Getränken",
     popupContent:
-      "Unsere fünf Fruchtprodukte sind laut Hersteller für Veganer geeignet sowie laktose- und glutenfrei. Die Angaben zum Botanical Tonic werden separat geprüft.",
+      "Unsere Fruchtgetränke Apfel & Ingwer, Apfel & Limette, Himbeere sowie Traube sind rein pflanzlich und für Veganer geeignet. Matcha und Ingwer Tonic sind von der Vegan-Auszeichnung ausgeschlossen.",
     icon: Sprout,
-    floatDuration: 3.6,
   },
   {
-    id: "ohne-konservierungsstoffe",
-    title: "Ohne zusätzliche stoffe",
-    subtitle: "Schonend pasteurisiert",
+    id: "ohne-kuenstliche-suessstoffe",
+    title: "Ohne künstliche Süßstoffe",
+    subtitle: "Auch ohne Aspartam",
     popupContent:
-      "Wir verzichten komplett auf künstliche Konservierungsstoffe. Die Haltbarkeit wird durch schonende Pasteurisierung erzielt.",
+      "Wir verzichten konsequent auf künstliche Süßstoffe wie Aspartam, Sucralose oder Acesulfam-K. Die angenehme Süße stammt ausschließlich aus den verarbeiteten Früchten.",
     icon: ShieldCheck,
-    floatDuration: 4.2,
   },
   {
     id: "bpani-beschichtung",
-    title: "BPANI-INNOVATION",
+    title: "BPA-NI-Innenbeschichtung",
     subtitle: "Ohne absichtlichen BPA-Zusatz",
     popupContent:
-      "Modernste Innenbeschichtung (BPANI) ohne absichtlichen BPA-Zusatz schützt den Saft und garantiert unverfälschten Fruchtgeschmack.",
+      "Modernste Innenbeschichtung (BPA-NI = BPA Non-Intent) ohne absichtlichen BPA-Zusatz schützt den Inhalt perfekt und garantiert unverfälschten Fruchtgeschmack.",
     icon: Layers,
-    floatDuration: 4.6,
   },
 ];
 
+const BOTTOM_INFO_CARDS: JuiceBubbleItem[] = [
+  {
+    id: "ohne-zuckersirupe",
+    title: "Ohne Zuckersirupe",
+    subtitle: "Ohne Invert- und Glukosesirup",
+    popupContent:
+      "Kein Invertzuckersirup, Glukosesirup oder zugesetzter Industriezucker (ausgenommen das traditionelle Botanical Tonic). Reine Fruchtsüße für natürlichen Genuss.",
+    icon: ShieldCheck,
+  },
+  {
+    id: "ohne-stabilisatoren",
+    title: "Ohne Stabilisatoren",
+    subtitle: "Für alle sechs Getränke",
+    popupContent:
+      "Alle sechs Getränke unseres Sortiments kommen komplett ohne künstliche Stabilisatoren, Emulgatoren, Farbstoffe oder chemische Dickungsmittel aus.",
+    icon: Leaf,
+  },
+];
+
+// Section 4: Team FONTES VITAE & Shared Taste Profile Data
+interface TeamMember {
+  id: string;
+  titlePrefix: string;
+  name: string;
+  role: string; // Fachgebiet
+  domain: string;
+  mission: string;
+  introText: string;
+  associatedBeverage: string;
+  tasteProfile: {
+    sweetness: number; // 0-5
+    acidity: number; // 0-5
+    bitterness: number; // 0-5
+    intensity: number; // 0-5
+  };
+  cardIndex: number;
+  fullBodyImage?: string;
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: "apingerix",
+    titlePrefix: "Professor",
+    name: "Apingerix",
+    role: "Safttechnologie & Genuss",
+    domain: "Safttechnologie",
+    mission: "Naturgenuss",
+    introText:
+      "Ich erforsche die ideale Kombination aus kaltgepressten Äpfeln und scharfem Ingwer für unverfälschten Naturgenuss.",
+    associatedBeverage: "Apple & Ginger",
+    tasteProfile: {
+      sweetness: 4,
+      acidity: 2,
+      bitterness: 3,
+      intensity: 4,
+    },
+    cardIndex: 0,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
+  },
+  {
+    id: "limetix",
+    titlePrefix: "Professor",
+    name: "Limetix",
+    role: "Ernährung & Geschmack",
+    domain: "Rezepturen",
+    mission: "Genussharmonie",
+    introText:
+      "Ich entwickle Getränkerezepturen und kombiniere natürliche Zutaten, um Fruchtsüße und Säure harmonisch aufeinander abzustimmen.",
+    associatedBeverage: "Apple & Lime",
+    tasteProfile: {
+      sweetness: 3,
+      acidity: 4,
+      bitterness: 2,
+      intensity: 4,
+    },
+    cardIndex: 1,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
+  },
+  {
+    id: "iwonix",
+    titlePrefix: "Professorin",
+    name: "Iwonix",
+    role: "Chemie, Biologie & Qualität",
+    domain: "Laboranalysen",
+    mission: "Qualitätssicherung",
+    introText:
+      "Ich überwache alle Laboranalysen und stelle sicher, dass unsere Getränke höchsten Qualitäts- und Sicherheitsstandards entsprechen.",
+    associatedBeverage: "Qualitätsforschung",
+    tasteProfile: {
+      sweetness: 0,
+      acidity: 0,
+      bitterness: 0,
+      intensity: 0,
+    },
+    cardIndex: 2,
+  },
+  {
+    id: "ingwerix",
+    titlePrefix: "",
+    name: "Ingwerix",
+    role: "Botanik & Wurzelforschung",
+    domain: "Botanicals",
+    mission: "Wurzelkraft",
+    introText:
+      "Ich erforsche Botanik und Wurzelspezialitäten, um das volle Potential von Ingwer und natürlichen Kräutern zu entfalten.",
+    associatedBeverage: "Ginger Tonic",
+    tasteProfile: {
+      sweetness: 2,
+      acidity: 3,
+      bitterness: 4,
+      intensity: 5,
+    },
+    cardIndex: 3,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
+  },
+  {
+    id: "traubixa",
+    titlePrefix: "",
+    name: "Traubixa",
+    role: "Sensorik & Fruchtreifung",
+    domain: "Sensorik",
+    mission: "Erntequalität",
+    introText:
+      "Traubixa begleitet die Fruchtreifung und Ernte. Reife, Aroma und die Qualität der Rohstoffe bilden die Grundlage für den späteren Geschmack.",
+    associatedBeverage: "Grape",
+    tasteProfile: {
+      sweetness: 5,
+      acidity: 2,
+      bitterness: 1,
+      intensity: 4,
+    },
+    cardIndex: 4,
+  },
+  {
+    id: "matchina",
+    titlePrefix: "",
+    name: "Matchina",
+    role: "Teekultur & Pflanzenkunde",
+    domain: "Pflanzenkunde",
+    mission: "Teekultur",
+    introText:
+      "Ich verbinde jahrhundertealte Teekultur mit moderner Pflanzenkunde für harmonischen und belebenden Matcha-Genuss.",
+    associatedBeverage: "Matcha",
+    tasteProfile: {
+      sweetness: 2,
+      acidity: 1,
+      bitterness: 3,
+      intensity: 4,
+    },
+    cardIndex: 5,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
+  },
+  {
+    id: "himbella",
+    titlePrefix: "",
+    name: "Himbella",
+    role: "Junge Entdeckerin",
+    domain: "Beerenkunde",
+    mission: "Entdeckerfreude",
+    introText:
+      "Ich sammle die sonnengereiftesten Himbeeren und erforsche mit großer Neugier die fruchtigsten Geschmackserlebnisse.",
+    associatedBeverage: "Raspberry",
+    tasteProfile: {
+      sweetness: 3,
+      acidity: 4,
+      bitterness: 1,
+      intensity: 5,
+    },
+    cardIndex: 6,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
+  },
+];
+
+// Section 4 Part B: Forschungs- und Produktionszentrum (5 Stations)
+interface Station {
+  id: number;
+  characterName: string;
+  name: string;
+  role: string;
+  description: string;
+  leftPercent: string;
+}
+
+const PRODUCTION_STATIONS: Station[] = [
+  {
+    id: 1,
+    characterName: "Professor Apingerix",
+    name: "Anbau",
+    role: "Safttechnologie & Genuss",
+    description:
+      "Im eigenen Obstgarten und kontrollierten Partnerbetrieben wachsen Äpfel, Früchte und Rohstoffe unter optimalen Naturbedingungen heran.",
+    leftPercent: "14%",
+  },
+  {
+    id: 2,
+    characterName: "Traubixa",
+    name: "Ernte & Auswahl",
+    role: "Sensorik & Fruchtreifung",
+    description:
+      "Traubixa begleitet die Fruchtreifung und Ernte. Reife, Aroma und die Qualität der Rohstoffe bilden die Grundlage für den späteren Geschmack.",
+    leftPercent: "27%",
+  },
+  {
+    id: 3,
+    characterName: "Professor Limetix",
+    name: "Verarbeitung",
+    role: "Ernährung & Geschmack",
+    description:
+      "Schonende Kaltpressung direkt nach der Ernte bewahrt wertvolle Vitamine und das unverfälschte Fruchtaroma.",
+    leftPercent: "46%",
+  },
+  {
+    id: 4,
+    characterName: "Professorin Iwonix",
+    name: "Forschung & Entwicklung",
+    role: "Chemie, Biologie & Qualität",
+    description:
+      "Professorin Iwonix analysiert im Labor kontinuierlich Inhaltsstoffe, Reinheit und Qualitätsstandards für maximale Produktsicherheit.",
+    leftPercent: "65%",
+  },
+  {
+    id: 5,
+    characterName: "Himbella & Team",
+    name: "Abfüllung",
+    role: "Abfüllung & Frische",
+    description:
+      "Kaltabfüllung in BPA-NI-Dosen und schonende Tunnelpasteurisierung garantieren Frische und lange Haltbarkeit ohne künstliche Zusätze.",
+    leftPercent: "84%",
+  },
+];
+
+// Section 5: Unsere Getränke im Detail (6 final products: Apple & Ginger, Apple & Lime, Raspberry, Grape, Ginger Tonic, Matcha)
 interface JuiceProduct {
   id: string;
   name: string;
@@ -121,16 +380,15 @@ interface JuiceProduct {
     accent: string;
     buttonBg: string;
     badgeBg: string;
-    starColor: string;
     barColor: string;
   };
   image: string;
-  canVolume: string;
+  canVolume: string; // 250 ml (shown ONLY ONCE per card)
   tasteProfile: {
-    sweetness: number; // 1-5
-    acidity: number; // 1-5
-    bitterness: number; // 1-5
-    intensity: number; // 1-5
+    sweetness: number;
+    acidity: number;
+    bitterness: number;
+    intensity: number;
   };
   highlights: { title: string; desc: string; icon: LucideIcon }[];
   ingredients: string;
@@ -148,47 +406,88 @@ interface JuiceProduct {
 
 const PREMIUM_JUICES: JuiceProduct[] = [
   {
-    id: "blueberry",
-    name: "Blueberry",
-    flavor: "Matcha",
-    tagline: "Die Kraft der Beere",
-    categoryBadge: "100 % Kaltgepresster Saft",
+    id: "apple-ginger",
+    name: "Apple & Ginger",
+    flavor: "Apfel & Ingwer",
+    tagline: "Fruchtig-Würziger Charakter",
+    categoryBadge: "96 % Apfel & 4 % Ingwer",
     description:
-      "Aus ausgewählten Heidelbeeren durch schonende Kaltpressung gewonnen. Der 100-prozentige Direktsaft überzeugt durch seinen vollmundigen, fruchtig-herben Geschmack. Ohne Wasserzusatz, Farbstoffe, Aromen oder Konservierungsstoffe. Enthält ausschließlich von Natur aus vorkommenden Zucker. Ein authentischer Fruchtgenuss für alle, die besonderen Wert auf Natürlichkeit legen.",
+      "96 % kaltgepresster Apfelsaft aus den eigenen Obstgärten des Herstellers vereinen sich mit 4 % natürlichem, kaltgepresstem Ingwersaft. Die angenehme Apfelsüße wird durch die charakteristische Schärfe des Ingwers ergänzt. Ohne Wasserzusatz, zugesetzten Zucker, künstliche Aromen oder Konservierungsstoffe.",
     colorTheme: {
-      bg: "bg-purple-900/10 hover:bg-purple-900/15",
-      border: "border-purple-300/40",
-      text: "text-purple-950",
-      accent: "text-purple-700",
-      buttonBg: "bg-purple-700 hover:bg-purple-800 text-white shadow-purple-900/20",
-      badgeBg: "bg-purple-100 text-purple-900 border-purple-300",
-      starColor: "text-purple-600",
-      barColor: "bg-purple-600"
+      bg: "bg-amber-900/10 hover:bg-amber-900/15",
+      border: "border-amber-300/50",
+      text: "text-amber-950",
+      accent: "text-amber-700",
+      buttonBg: "bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-amber-900/20",
+      badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+      barColor: "bg-[#EA580C]",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png",
     canVolume: "250 ml",
     tasteProfile: {
       sweetness: 4,
       acidity: 2,
-      bitterness: 2,
-      intensity: 5
+      bitterness: 3,
+      intensity: 4,
     },
     highlights: [
-      { title: "100 % Kaltgepresst", desc: "Ohne Wasserzusatz schonend gekeltert", icon: Sparkles },
-      { title: "Vollmundig & Herb", desc: "Fruchtig-herbes Beerenaroma", icon: Heart },
-      { title: "Antioxidantien-Kraft", desc: "Naturgenuss aus Heidelbeeren", icon: Leaf }
+      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
+      { title: "4 % Ingwersaft", desc: "Kaltgepresste, feurige Schärfe", icon: Leaf },
+      { title: "Fruchtig-Würzig", desc: "Belebender Naturgenuss", icon: Heart },
     ],
-    ingredients: "100 % kaltgepresster Heidelbeersaft. Ohne Wasserzusatz, ohne Zuckerzusatz.",
+    ingredients: "96 % kaltgepresster Apfelsaft, 4 % kaltgepresster Ingwersaft. Ohne Zuckerzusatz, ohne künstliche Süßstoffe.",
     nutrition: {
-      energy: "198 kJ / 47 kcal",
+      energy: "195 kJ / 46 kcal",
       fat: "< 0,5 g",
       fatSat: "< 0,1 g",
-      carbs: "11,2 g",
-      sugar: "9,8 g",
-      protein: "0,4 g",
+      carbs: "10,8 g",
+      sugar: "9,9 g",
+      protein: "0,2 g",
       salt: "< 0,01 g",
-      vitaminC: "12 mg (15% NRV)"
-    }
+    },
+  },
+  {
+    id: "apple-lime",
+    name: "Apple & Lime",
+    flavor: "Apfel & Limette",
+    tagline: "Frisch & Spritzig",
+    categoryBadge: "100 % Fruchtsaft (Kaltgepresst)",
+    description:
+      "Ausgewählte Äpfel aus den eigenen Obstgärten des Herstellers treffen auf natürlichen Limettensaft. Durch schonende Kaltpressung entsteht eine harmonische Verbindung aus fruchtiger Apfelsüße und erfrischender Zitrussäure. 100 % Fruchtsaft ohne Wasserzusatz, Farbstoffe oder Konservierungsstoffe.",
+    colorTheme: {
+      bg: "bg-lime-900/10 hover:bg-lime-900/15",
+      border: "border-lime-300/50",
+      text: "text-lime-950",
+      accent: "text-lime-700",
+      buttonBg: "bg-[#15803D] hover:bg-[#166534] text-white shadow-lime-900/20",
+      badgeBg: "bg-lime-100 text-lime-900 border-lime-300",
+      barColor: "bg-[#15803D]",
+    },
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134219308-nr3iwk4m.png",
+    canVolume: "250 ml",
+    tasteProfile: {
+      sweetness: 3,
+      acidity: 4,
+      bitterness: 2,
+      intensity: 4,
+    },
+    highlights: [
+      { title: "100 % Fruchtsaft", desc: "Schonend kaltgepresster Genuss", icon: Zap },
+      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
+      { title: "Natürliche Limette", desc: "Spritzige Frische im Abgang", icon: Sparkles },
+    ],
+    ingredients: "100 % Fruchtsaft (kaltgepresster Apfelsaft aus eigenen Obstgärten des Herstellers, Limettensaft).",
+    nutrition: {
+      energy: "188 kJ / 45 kcal",
+      fat: "< 0,5 g",
+      fatSat: "< 0,1 g",
+      carbs: "10,2 g",
+      sugar: "9,4 g",
+      protein: "0,2 g",
+      salt: "< 0,01 g",
+    },
   },
   {
     id: "raspberry",
@@ -197,29 +496,29 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Intensiv & Belebend",
     categoryBadge: "30 % Himbeersaft & 70 % Quellwasser",
     description:
-      "Eine erfrischende Kombination aus 30 % natürlichem Himbeersaft und 70 % Quellwasser. Die feinperlige Kohlensäure unterstreicht das intensive Himbeeraroma und sorgt für einen angenehm spritzigen Genuss. Ohne Zuckerzusatz, künstliche Aromen, Farbstoffe oder Konservierungsstoffe. Besonders erfrischend, wenn es gekühlt serviert wird.",
+      "Eine erfrischende Kombination aus 30 % natürlichem Himbeersaft und 70 % Quellwasser. Die feinperlige Kohlensäure unterstreicht das intensive Himbeeraroma und sorgt für einen angenehm spritzigen Genuss. Ohne Zuckerzusatz, künstliche Aromen, Farbstoffe oder Konservierungsstoffe.",
     colorTheme: {
       bg: "bg-rose-900/10 hover:bg-rose-900/15",
-      border: "border-rose-300/40",
+      border: "border-rose-300/50",
       text: "text-rose-950",
       accent: "text-rose-700",
       buttonBg: "bg-[#D81B60] hover:bg-[#C2185B] text-white shadow-rose-900/20",
       badgeBg: "bg-rose-100 text-rose-900 border-rose-300",
-      starColor: "text-rose-600",
-      barColor: "bg-[#D81B60]"
+      barColor: "bg-[#D81B60]",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134073186-opauqy4r.png",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134073186-opauqy4r.png",
     canVolume: "250 ml",
     tasteProfile: {
       sweetness: 3,
       acidity: 4,
       bitterness: 1,
-      intensity: 5
+      intensity: 5,
     },
     highlights: [
       { title: "30 % Natürlicher Himbeersaft", desc: "Aromatischer Fruchtgenuss", icon: Zap },
       { title: "70 % Natürliches Quellwasser", desc: "Reines Quellwasser für leichte Frische", icon: Droplets },
-      { title: "Leicht Kohlensäurehaltig", desc: "Spritzig & erfrischend lecker", icon: Sparkles }
+      { title: "Leicht Kohlensäurehaltig", desc: "Spritzig & erfrischend lecker", icon: Sparkles },
     ],
     ingredients: "70 % Quellwasser, 30 % natürlicher Himbeersaft, Kohlensäure. Ohne Zuckerzusatz.",
     nutrition: {
@@ -230,8 +529,8 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       sugar: "8,2 g",
       protein: "0,6 g",
       salt: "< 0,01 g",
-      vitaminC: "25 mg (31% NRV)"
-    }
+      vitaminC: "25 mg (31% NRV)",
+    },
   },
   {
     id: "grape",
@@ -240,29 +539,29 @@ const PREMIUM_JUICES: JuiceProduct[] = [
     tagline: "Der Klassiker",
     categoryBadge: "100 % Natürlicher Traubensaft",
     description:
-      "Hergestellt aus 100 % natürlichem Traubensaft ausgewählter Trauben. Die dezente Kohlensäure verleiht dem Getränk einen lebendigen und erfrischenden Charakter. Die natürliche Süße stammt ausschließlich aus den Trauben. Ohne Wasserzusatz, zugesetzten Zucker, Aromen oder Konservierungsstoffe. Eine fruchtige, alkoholfreie Alternative für besondere Genussmomente.",
+      "Hergestellt aus 100 % natürlichem Traubensaft ausgewählter Trauben. Die dezente Kohlensäure verleiht dem Getränk einen lebendigen und erfrischenden Charakter. Die natürliche Süße stammt ausschließlich aus den Trauben. Ohne Wasserzusatz, zugesetzten Zucker, Aromen oder Konservierungsstoffe.",
     colorTheme: {
       bg: "bg-emerald-900/10 hover:bg-emerald-900/15",
-      border: "border-emerald-300/40",
+      border: "border-emerald-300/50",
       text: "text-emerald-950",
       accent: "text-emerald-700",
       buttonBg: "bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-900/20",
       badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
-      starColor: "text-emerald-600",
-      barColor: "bg-emerald-600"
+      barColor: "bg-emerald-600",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1794874862677-cd34mdsd.png",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1794874862677-cd34mdsd.png",
     canVolume: "250 ml",
     tasteProfile: {
       sweetness: 5,
       acidity: 2,
       bitterness: 1,
-      intensity: 4
+      intensity: 4,
     },
     highlights: [
       { title: "100 % Traubensaft", desc: "Aus besten Weintrauben", icon: Leaf },
       { title: "Ohne Wasserzusatz", desc: "Purer Fruchtgeschmack", icon: Heart },
-      { title: "Feinperlige Kohlensäure", desc: "Prickelnde Erfrischung", icon: Award }
+      { title: "Feinperlige Kohlensäure", desc: "Prickelnde Erfrischung", icon: Award },
     ],
     ingredients: "100 % natürlicher Traubensaft, Kohlensäure. Ohne Wasserzusatz.",
     nutrition: {
@@ -272,41 +571,41 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       carbs: "16,0 g",
       sugar: "15,5 g",
       protein: "0,3 g",
-      salt: "< 0,01 g"
-    }
+      salt: "< 0,01 g",
+    },
   },
   {
     id: "tonic-ginger",
-    name: "Botanical Tonic",
-    flavor: "Kräuter & Frucht",
+    name: "Ginger Tonic",
+    flavor: "Botanical Tonic",
     tagline: "Exklusive Kräuterrezeptur",
-    categoryBadge: "Kräuter- & Fruchtspezialität",
+    categoryBadge: "Kräuter- & Ingwerspezialität",
     description:
-      "Ein außergewöhnliches alkoholfreies Tonic nach einer individuellen Rezeptur aus natürlichen Zutaten, Früchten und Kräutern. Die Kräuter werden vor der Verarbeitung in isländischem Gletscherwasser mazeriert, um ihre charakteristischen Aromen zu gewinnen. Abgerundet mit 4 % Apfelsaft und 4 % Limettensaft. Ideal pur auf Eis oder als Basis für kreative Mixgetränke.",
+      "Ein außergewöhnliches alkoholfreies Tonic nach einer individuellen Rezeptur aus natürlichen Zutaten, Ingwer und Kräutern. Mazeriert in isländischem Gletscherwasser zur vollen Aromafreisetzung. Abgerundet mit 4 % Apfelsaft und 4 % Limettensaft.",
     colorTheme: {
       bg: "bg-amber-900/10 hover:bg-amber-900/15",
-      border: "border-amber-300/40",
+      border: "border-amber-300/50",
       text: "text-amber-950",
       accent: "text-amber-700",
       buttonBg: "bg-[#D97706] hover:bg-[#B45309] text-white shadow-amber-900/20",
       badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
-      starColor: "text-amber-600",
-      barColor: "bg-[#D97706]"
+      barColor: "bg-[#D97706]",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133989332-pq9c0ikc.png",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133989332-pq9c0ikc.png",
     canVolume: "250 ml",
     tasteProfile: {
       sweetness: 2,
       acidity: 3,
       bitterness: 4,
-      intensity: 5
+      intensity: 5,
     },
     highlights: [
       { title: "Isländisches Gletscherwasser", desc: "Kräutermazeration in Gletscherwasser", icon: Mountain },
       { title: "Je 4 % Apfel & Limette", desc: "Fruchtig balanciertes Aroma", icon: Sparkles },
-      { title: "Pur oder als Mixer", desc: "Mit Chinin & Invertzuckersirup", icon: CheckCircle2 }
+      { title: "Pur oder als Mixer", desc: "Mit Chinin & Invertzuckersirup", icon: CheckCircle2 },
     ],
-    ingredients: "Isländisches Gletscherwasser, Kräutermazerat, 4 % Apfelsaft, 4 % Limettensaft, Invertzuckersirup, Kohlensäure, Chinin.",
+    ingredients: "Isländisches Gletscherwasser, Ingwer- & Kräutermazerat, 4 % Apfelsaft, 4 % Limettensaft, Invertzuckersirup, Kohlensäure, Chinin.",
     nutrition: {
       energy: "160 kJ / 38 kcal",
       fat: "< 0,5 g",
@@ -314,341 +613,84 @@ const PREMIUM_JUICES: JuiceProduct[] = [
       carbs: "8,8 g",
       sugar: "7,5 g",
       protein: "0,4 g",
-      salt: "< 0,01 g"
-    }
+      salt: "< 0,01 g",
+    },
   },
   {
-    id: "apple-ginger",
-    name: "Apple & Ginger",
-    flavor: "Apfel & Ingwer",
-    tagline: "Fruchtig-Würziger Charakter",
-    categoryBadge: "96 % Apfel & 4 % Ingwer",
+    id: "matcha",
+    name: "Matcha",
+    flavor: "Matcha Tee & Zitrone",
+    tagline: "Belebend & Harmonisch",
+    categoryBadge: "Bio Matcha Infusion",
     description:
-      "96 % kaltgepresster Apfelsaft aus den eigenen Obstgärten des Herstellers vereinen sich mit 4 % natürlichem, kaltgepresstem Ingwersaft. Die angenehme Apfelsüße wird durch die charakteristische Schärfe des Ingwers ergänzt. Ohne Wasserzusatz, zugesetzten Zucker, künstliche Aromen oder Konservierungsstoffe. Ein außergewöhnliches Geschmackserlebnis mit einer unverwechselbaren würzigen Note.",
+      "Feinster zeremonieller Matcha-Grüntee sanft aufgebrüht und mit einem Hauch natürlicher Zitrone verfeinert. Bietet sanfte Energie und ein unverwechselbar feinherbes Aroma ohne künstliche Zusätze. Perfekt für fokusreiche Genussmomente.",
     colorTheme: {
-      bg: "bg-orange-900/10 hover:bg-orange-900/15",
-      border: "border-orange-300/40",
-      text: "text-orange-950",
-      accent: "text-orange-700",
-      buttonBg: "bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-orange-900/20",
-      badgeBg: "bg-orange-100 text-orange-900 border-orange-300",
-      starColor: "text-orange-600",
-      barColor: "bg-[#EA580C]"
+      bg: "bg-teal-900/10 hover:bg-teal-900/15",
+      border: "border-teal-300/50",
+      text: "text-teal-950",
+      accent: "text-teal-700",
+      buttonBg: "bg-teal-700 hover:bg-teal-800 text-white shadow-teal-900/20",
+      badgeBg: "bg-teal-100 text-teal-900 border-teal-300",
+      barColor: "bg-teal-600",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
     canVolume: "250 ml",
     tasteProfile: {
-      sweetness: 4,
-      acidity: 2,
+      sweetness: 2,
+      acidity: 1,
       bitterness: 3,
-      intensity: 4
+      intensity: 4,
     },
     highlights: [
-      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
-      { title: "4 % Ingwersaft", desc: "Kaltgepresste, feurige Schärfe", icon: Leaf },
-      { title: "Fruchtig-Würzig", desc: "Belebender Naturgenuss", icon: Heart }
+      { title: "Zeremonieller Matcha", desc: "Hochwertiger Matcha Grüntee", icon: Leaf },
+      { title: "Sanfte Energie", desc: "Natürlich belebend & fokussiert", icon: Zap },
+      { title: "Spritzer Zitrone", desc: "Abgerundet mit frischer Zitrone", icon: Sparkles },
     ],
-    ingredients: "96 % kaltgepresster Apfelsaft, 4 % kaltgepresster Ingwersaft. Ohne Zuckerzusatz.",
+    ingredients: "Aufgebrühter Grüntee (Wasser, Bio-Matcha-Pulver), Zitronensaft, Kohlensäure. Ohne Zuckerzusatz.",
     nutrition: {
-      energy: "195 kJ / 46 kcal",
-      fat: "< 0,5 g",
+      energy: "75 kJ / 18 kcal",
+      fat: "< 0,1 g",
       fatSat: "< 0,1 g",
-      carbs: "10,8 g",
-      sugar: "9,9 g",
+      carbs: "4,2 g",
+      sugar: "3,8 g",
       protein: "0,2 g",
-      salt: "< 0,01 g"
-    }
-  },
-  {
-    id: "apple-lime",
-    name: "Apple & Lime",
-    flavor: "Apfel & Limette",
-    tagline: "Frisch & Spritzig",
-    categoryBadge: "100 % Fruchtsaft (Kaltgepresst)",
-    description:
-      "Ausgewählte Äpfel aus den eigenen Obstgärten des Herstellers treffen auf natürlichen Limettensaft. Durch schonende Kaltpressung entsteht eine harmonische Verbindung aus fruchtiger Apfelsüße und erfrischender Zitrussäure. 100 % Fruchtsaft ohne Wasserzusatz, Farbstoffe oder Konservierungsstoffe. Ein ausgewogener Genuss mit lebendigem Fruchtcharakter.",
-    colorTheme: {
-      bg: "bg-lime-900/10 hover:bg-lime-900/15",
-      border: "border-lime-300/40",
-      text: "text-lime-950",
-      accent: "text-lime-700",
-      buttonBg: "bg-[#15803D] hover:bg-[#166534] text-white shadow-lime-900/20",
-      badgeBg: "bg-lime-100 text-lime-900 border-lime-300",
-      starColor: "text-lime-600",
-      barColor: "bg-[#15803D]"
+      salt: "< 0,01 g",
     },
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134219308-nr3iwk4m.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 3,
-      acidity: 4,
-      bitterness: 2,
-      intensity: 4
-    },
-    highlights: [
-      { title: "100 % Fruchtsaft", desc: "Schonend kaltgepresster Genuss", icon: Zap },
-      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
-      { title: "Natürliche Limette", desc: "Spritzige Frische im Abgang", icon: Sparkles }
-    ],
-    ingredients: "100 % Fruchtsaft (kaltgepresster Apfelsaft aus eigenen Obstgärten des Herstellers, Limettensaft).",
-    nutrition: {
-      energy: "188 kJ / 45 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "10,2 g",
-      sugar: "9,4 g",
-      protein: "0,2 g",
-      salt: "< 0,01 g"
-    }
-  }
-];
-
-const QUALITY_CARDS_4 = [
-  {
-    title: "Ohne Aspartam",
-    sub: "Keine künstlichen Süßstoffe",
-    icon: ShieldCheck
   },
-  {
-    title: "Ohne künstliche Süßstoffe",
-    sub: "Ausschließlich fruchteigene Süße",
-    icon: Sparkles
-  },
-  {
-    title: "Ohne Stabilisatoren & Emulgatoren",
-    sub: "100 % natürliche Inhaltsstoffe",
-    icon: Leaf
-  },
-  {
-    title: "Recycelbare Aluminiumdose",
-    sub: "Nachhaltig & umweltfreundlich",
-    icon: Recycle
-  }
-];
-
-const USE_CASES = [
-  {
-    title: "Gastronomie & Hotellerie",
-    desc: "Edler Begleiter im Restaurant, Frühstücksbuffet und exklusiven Barbereich.",
-    icon: Utensils,
-    color: "border-amber-300/50 text-[#0A1C3A]"
-  },
-  {
-    title: "Büro & Unternehmen",
-    desc: "Gesundes Getränkeangebot für Konferenzräume, Mitarbeiter & geschäftliche Gäste.",
-    icon: Building2,
-    color: "border-blue-300/50 text-[#0A1C3A]"
-  },
-  {
-    title: "Sport & Fitness",
-    desc: "Natürliche Energie & Erfrischung vor oder nach dem intensivem Workout.",
-    icon: Dumbbell,
-    color: "border-emerald-300/50 text-[#0A1C3A]"
-  },
-  {
-    title: "Schulen & Bildung",
-    desc: "Fruchtiger Naturgenuss ohne Rohrzuckerzusatz für Kinder und Jugendliche.",
-    icon: GraduationCap,
-    color: "border-purple-300/50 text-[#0A1C3A]"
-  },
-  {
-    title: "Events & Veranstaltungen",
-    desc: "Der stilvolle Hingucker auf Messen, Catering-Events & feierlichen Anlässen.",
-    icon: PartyPopper,
-    color: "border-rose-300/50 text-[#0A1C3A]"
-  },
-  {
-    title: "Einzelhandel & Kioske",
-    desc: "Attraktives Premium-Getränk im Kühlregal für qualitätsbewusste Konsumenten.",
-    icon: ShoppingBag,
-    color: "border-sky-300/50 text-[#0A1C3A]"
-  }
-];
-
-interface KidCan {
-  id: string;
-  name: string;
-  flavor: string;
-  role: string;
-  desc: string;
-  productImage: string;
-  characterImage: string;
-  profileImage: string;
-  color: string;
-  badgeBg: string;
-}
-
-const KIDS_CANS: KidCan[] = [
-  {
-    id: "himbeerixa",
-    name: "Himbella",
-    flavor: "Himbeere",
-    role: "Die Sammlerin & Forscherin",
-    desc: "Fruchtige Himbeere mit natürlicher Frische. Der Liebling kleiner Entdecker!",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    color: "border-rose-300/60 text-rose-950",
-    badgeBg: "bg-[#D81B60] text-white"
-  },
-  {
-    id: "heidelberix",
-    name: "Matchina",
-    flavor: "Matcha",
-    role: "Matcha",
-    desc: "Köstlicher Heidelbeer-Direktsaft für mutige Abenteurer und schlaue Köpfe.",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    color: "border-purple-300/60 text-purple-950",
-    badgeBg: "bg-purple-700 text-white"
-  },
-  {
-    id: "apfelrix",
-    name: "Apingerix",
-    flavor: "Apfel",
-    role: "Der Kartograf",
-    desc: "Knackig-süßer Apfelsaft aus heimischen Früchten – purer Naturgenuss.",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    color: "border-orange-300/60 text-orange-950",
-    badgeBg: "bg-[#EA580C] text-white"
-  },
-  {
-    id: "ingwerix",
-    name: "Ingwerix",
-    flavor: "Apfel mit Ingwer",
-    role: "Der Historiker",
-    desc: "Milder Apfel mit mohniger Ingwernote – kinderfreundlich ausbalanciert.",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    color: "border-amber-300/60 text-amber-950",
-    badgeBg: "bg-[#D97706] text-white"
-  },
-  {
-    id: "limetix",
-    name: "Limetix",
-    flavor: "Apfel mit Limette",
-    role: "Der Fruchtexperte",
-    desc: "Spritzig-frischer Apfel-Limette-Mix für den ultimativen Erfrischungskick.",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    color: "border-lime-300/60 text-lime-950",
-    badgeBg: "bg-[#15803D] text-white"
-  }
-];
-
-interface CharacterProfile {
-  id: string;
-  name: string;
-  role: string;
-  tagline: string;
-  summary: string;
-  fullStory: string;
-  favoriteFruit: string;
-  productImage: string;
-  characterImage: string;
-  profileImage: string;
-  colorTheme: string;
-  bgGradient: string;
-  btnBg: string;
-}
-
-const CHARACTERS: CharacterProfile[] = [
-  {
-    id: "himbeerixxa",
-    name: "Himbella",
-    role: "Die Sammlerin & Forscherin",
-    tagline: "Neugierig, mutig und immer auf der Suche nach den besten Himbeeren.",
-    summary: "Himbeerixxa kennt jeden Winkel des magischen Fruchtwaldes. Mit ihrer Lupe spürt sie die saftigsten Himbeeren auf.",
-    fullStory:
-      "Himbeerixxa ist die schlaueste Forscherin im Fruchtwald. Wo immer seltene Beeren wachsen, findet sie den Weg! Mit ihrer magischen Lupe prüft sie die Sonne auf den Früchten und sorgt dafür, dass nur die frischesten Himbeeren geerntet werden. Ihr Motto: Natur pur ist das größte Abenteuer!",
-    favoriteFruit: "Sonnengereifte Himbeeren",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
-    colorTheme: "border-rose-300/80 bg-rose-50/70 text-rose-950",
-    bgGradient: "bg-gradient-to-b from-rose-100/90 via-rose-200/50 to-rose-300/40 border border-rose-300/60 shadow-inner",
-    btnBg: "bg-[#D81B60] hover:bg-[#C2185B]"
-  },
-  {
-    id: "heidelberix",
-    name: "Matchina",
-    role: "Matcha",
-    tagline: "Clever, sportlich und ein echter Teamplayer mit großem Entdeckergeist.",
-    summary: "Er leitet die Truppe der Frucht-Entdecker mit Mut und Weitsicht durch jedes noch so wilde Abenteuer.",
-    fullStory:
-      "Heidelberix liebt den Sport und die freie Natur. Als Anführer der Frucht-Entdecker hat er stets einen klaren Kopf und motiviert das ganze Team. Seine Lieblingsbeere, die blaue Heidelbeere, spendet ihm die nötige Energie für rasante Abenteuer in den Bergen.",
-    favoriteFruit: "Wilde Wald-Heidelbeeren",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
-    colorTheme: "border-purple-300/80 bg-purple-50/70 text-purple-950",
-    bgGradient: "bg-gradient-to-b from-purple-100/90 via-purple-200/50 to-purple-300/40 border border-purple-300/60 shadow-inner",
-    btnBg: "bg-purple-700 hover:bg-purple-800"
-  },
-  {
-    id: "apfelrix",
-    name: "Apingerix",
-    role: "Der Kartograf",
-    tagline: "Erkundet neue Orte, zeichnet Karten und liebt knackige Äpfel.",
-    summary: "Mit Kompass und Pergament zeichnet Apfelrix die Pfade durch die geheimnisvollen Fruchtwelten.",
-    fullStory:
-      "Kein Weg ist Apfelrix zu weit. Als meisterhafter Kartograf zeichnet er genaue Landkarten für die Truppe. Ein knackiger roter Apfel ist seine liebste Stärkung auf langen Wanderungen über wogende Wiesen und Hügel.",
-    favoriteFruit: "Knackige rote Äpfel",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
-    colorTheme: "border-orange-300/80 bg-orange-50/70 text-orange-950",
-    bgGradient: "bg-gradient-to-b from-orange-100/90 via-orange-200/50 to-orange-300/40 border border-orange-300/60 shadow-inner",
-    btnBg: "bg-[#EA580C] hover:bg-[#C2410C]"
-  },
-  {
-    id: "ingwerix",
-    name: "Ingwerix",
-    role: "Der Historiker",
-    tagline: "Kennt spannende Geschichten und das Geheimnis des Ingwers.",
-    summary: "Der weise Kopf der Gruppe liest in alten Schriften und weiß alles über die Kraft der Wurzeln.",
-    fullStory:
-      "Ingwerix trägt ein altes Buch voller Geschichten mit sich. Er weiß exakt, wie wertvoll die Ingwerwurzel seit Jahrtausenden für Wohlbefinden und Vitalität ist. Seine spannenden Erzählungen am Lagerfeuer begeistern alle Entdecker.",
-    favoriteFruit: "Frische Ingwerwurzel & Apfel",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
-    colorTheme: "border-amber-300/80 bg-amber-50/70 text-amber-950",
-    bgGradient: "bg-gradient-to-b from-amber-100/90 via-amber-200/50 to-amber-300/40 border border-amber-300/60 shadow-inner",
-    btnBg: "bg-[#D97706] hover:bg-[#B45309]"
-  },
-  {
-    id: "limetix",
-    name: "Limetix",
-    role: "Der Fruchtexperte",
-    tagline: "Der Experte für besondere Früchte und frische Limetten.",
-    summary: "Limetix zaubert mit feiner Limettennote die spritzigste Erfrischung in jede Entdeckertour.",
-    fullStory:
-      "Limetix ist der Gourmet unter den Entdeckern. Mit geschultem Geschmackssinn findet er die saftigsten grünen Limetten und kombiniert sie mit mildem Apfelsaft. Sein Ergebnis ist eine natürliche Erfrischung, die alle strahlen lässt!",
-    favoriteFruit: "Sonnige grüne Limetten",
-    productImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    characterImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    profileImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
-    colorTheme: "border-lime-300/80 bg-lime-50/70 text-lime-950",
-    bgGradient: "bg-gradient-to-b from-lime-100/90 via-lime-200/50 to-lime-300/40 border border-lime-300/60 shadow-inner",
-    btnBg: "bg-[#15803D] hover:bg-[#166534]"
-  }
 ];
 
 const SAFTE_SHOP_URL = "https://shop.fontes-vitae.com/collections/safte";
+const TEAM_SPRITE_IMAGE =
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298772-yvnvx1z2.png";
+const LANDSCAPE_BANNER_IMAGE =
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298770-uzdr8si6.png";
+const PRODUCTION_CENTER_IMAGE =
+  "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797427298774-22q7mcx7.png";
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 
 export default function SaeftePage() {
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
-  const [activeCharacter, setActiveCharacter] = useState<CharacterProfile | null>(null);
+  const [activeTeamMember, setActiveTeamMember] = useState<TeamMember | null>(null);
   const [activeJuiceBubble, setActiveJuiceBubble] = useState<JuiceBubbleItem | null>(null);
+
+  // Production center state
+  const [activeStationId, setActiveStationId] = useState<number>(2); // Default 2: Ernte & Auswahl (as in ref-5)
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval> | null = null;
+    if (isPlaying) {
+      interval = setInterval(() => {
+        setActiveStationId((prev) => (prev % 5) + 1);
+      }, 4000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isPlaying]);
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion((prev) => (prev === id ? null : id));
@@ -658,288 +700,450 @@ export default function SaeftePage() {
     setExpandedDescriptions((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const renderJuiceBubbleButton = (bubble: JuiceBubbleItem, alignment: "left" | "right") => {
-    const IconComponent = bubble.icon;
-    return (
-      <motion.button
-        key={bubble.id}
-        type="button"
-        onClick={() => setActiveJuiceBubble(bubble)}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-          y: [0, -4, 0],
-        }}
-        transition={{
-          opacity: { duration: 0.5, delay: 0 },
-          scale: { duration: 0.5, delay: 0 },
-          y: {
-            duration: bubble.floatDuration,
-            repeat: Infinity,
-            repeatType: "mirror",
-            ease: "easeInOut",
-          },
-        }}
-        className={cn(
-          "relative backdrop-blur-md bg-white/95 border border-amber-300/80 shadow-lg rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-3.5 md:p-4 lg:p-5 text-[#0A1C3A] hover:bg-white hover:border-amber-500 hover:scale-105 transition-all duration-300 cursor-pointer flex items-center gap-1.5 xs:gap-2 sm:gap-3.5 lg:gap-4.5 w-full h-auto min-w-[125px] min-[360px]:min-w-[140px] xs:min-w-[160px] sm:min-w-[210px] max-w-[145px] min-[360px]:max-w-[160px] xs:max-w-[190px] sm:max-w-[260px] md:max-w-[310px] lg:max-w-[360px] xl:max-w-[390px] group z-20 pointer-events-auto",
-          alignment === "left" ? "text-right flex-row-reverse self-end" : "text-left flex-row self-start"
-        )}
-      >
-        <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors shadow-xs">
-          <IconComponent className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 lg:w-6 lg:h-6" />
-        </div>
-        <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
-          <span
-            className={cn(
-              "font-black text-[9px] min-[360px]:text-[10px] xs:text-[11px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight text-[#0A1C3A] leading-snug whitespace-normal break-words",
-              alignment === "left" ? "text-right" : "text-left"
-            )}
-          >
-            {bubble.title}
-          </span>
-          <span
-            className={cn(
-              "text-[7.5px] min-[360px]:text-[8.5px] xs:text-[9.5px] sm:text-[11px] md:text-xs lg:text-sm text-slate-700 font-medium group-hover:text-[#0A1C3A] transition-colors leading-snug mt-0.5 whitespace-normal break-words",
-              alignment === "left" ? "text-right" : "text-left"
-            )}
-          >
-            {bubble.subtitle}
-          </span>
-        </div>
-        {/* Visible Info (i) Icon top corner */}
-        <div
-          className={cn(
-            "absolute -top-1.5 flex items-center justify-center w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-5.5 sm:h-5.5 lg:w-6.5 lg:h-6.5 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/60 group-hover:bg-amber-500 group-hover:text-white group-hover:border-amber-500 transition-all shadow-xs z-30 cursor-pointer pointer-events-auto",
-            alignment === "left" ? "-left-1.5 xs:-left-2 sm:-left-2.5" : "-right-1.5 xs:-right-2 sm:-right-2.5"
-          )}
-        >
-          <Info className="w-2.5 h-2.5 xs:w-3 xs:h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4 stroke-[2.5]" />
-        </div>
-      </motion.button>
-    );
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
+  const activeStation =
+    PRODUCTION_STATIONS.find((s) => s.id === activeStationId) || PRODUCTION_STATIONS[1];
+
   return (
-    <div className="min-h-screen text-slate-900 font-sans pb-20 relative isolate">
-      
-      {/* Dedicated Warm Natural Background Image for Säfte Page */}
+    <div className="min-h-screen text-slate-900 font-sans pb-16 relative isolate">
+      {/* Background theme texture */}
       <div
-        className="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat bg-fixed"
+        className="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat bg-fixed opacity-60"
         style={{
-          backgroundImage: `url("https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795661668977-alc320uj.png")`
+          backgroundImage: `url("https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795661668977-alc320uj.png")`,
         }}
         aria-hidden="true"
       />
-      
-      {/* ─── 1. HERO BANNER SECTION ─────────────────────────────────────────── */}
-      <section className="relative pt-28 sm:pt-32 pb-10 sm:pb-14 overflow-hidden">
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-          
-          {/* Header Tagline & Brand Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-[#0A1C3A] border border-amber-500/30 text-xs sm:text-sm font-extrabold tracking-wide uppercase mb-4 backdrop-blur-md shadow-xs"
-          >
-            <Sparkles className="w-4 h-4 text-amber-600" />
-            <span>FONTES VITAE® Premium Direktsäfte</span>
-          </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A1C3A] tracking-tight uppercase"
-          >
-            PREMIUM FRUCHTGENUSS
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-3 text-lg sm:text-xl text-amber-950 font-semibold max-w-2xl mx-auto italic"
-          >
-            „Von der Natur inspiriert. Mit Leidenschaft verfeinert.“
-          </motion.p>
-
-          {/* Interactive Product Showcase with 3 Cans & 6 Floating Info Bubbles */}
-          <div className="relative z-10 max-w-6xl mx-auto px-1 sm:px-4 w-full flex flex-col items-center gap-4 mt-6 sm:mt-8">
-            <div className="relative w-full max-w-5xl flex items-center justify-center py-2 sm:py-4 min-h-[300px] xs:min-h-[340px] sm:min-h-[460px] md:min-h-[520px]">
-              
-              {/* Dashed Connecting Lines SVG Overlay */}
-              <svg
-                className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
-                aria-hidden="true"
-              >
-                {/* Desktop Left Connecting Lines */}
-                <line x1="26%" y1="18%" x2="41%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="41%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                <line x1="26%" y1="50%" x2="40%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="40%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                <line x1="26%" y1="82%" x2="41%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="41%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                {/* Desktop Right Connecting Lines */}
-                <line x1="74%" y1="18%" x2="59%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="59%" cy="28%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                <line x1="74%" y1="50%" x2="60%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="60%" cy="50%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                <line x1="74%" y1="82%" x2="59%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="4 4" className="hidden sm:block" />
-                <circle cx="59%" cy="72%" r="3.5" fill="#D97706" fillOpacity="0.7" className="hidden sm:block" />
-
-                {/* Mobile Adjusted Connecting Lines (Inward shifted bubbles) */}
-                <line x1="34%" y1="18%" x2="44%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="44%" cy="28%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-
-                <line x1="35%" y1="50%" x2="43%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="43%" cy="50%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-
-                <line x1="34%" y1="82%" x2="44%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="44%" cy="72%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-
-                <line x1="66%" y1="18%" x2="56%" y2="28%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="56%" cy="28%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-
-                <line x1="65%" y1="50%" x2="57%" y2="50%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="57%" cy="50%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-
-                <line x1="66%" y1="82%" x2="56%" y2="72%" stroke="#D97706" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="3 3" className="sm:hidden" />
-                <circle cx="56%" cy="72%" r="3" fill="#D97706" fillOpacity="0.7" className="sm:hidden" />
-              </svg>
-
-              {/* Symmetrical 3-Column Layout: Left Bubbles | Product Cans Center | Right Bubbles */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0.5 min-[360px]:gap-1 xs:gap-1.5 sm:gap-6 lg:gap-12 w-full max-w-5xl mx-auto z-10 px-1 sm:px-2">
-                {/* 3 Left Bubbles (Inward shifted on mobile, covering outer left can partially, leaving center can clear) */}
-                <div className="flex flex-col justify-between items-end gap-2 xs:gap-3 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -mr-8 min-[360px]:-mr-10 xs:-mr-12 sm:mr-0 z-20">
-                  {LEFT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "left"))}
-                </div>
-
-                {/* Product Cans Center (Blueberry hinten links, Raspberry mittig, Grape hinten rechts) */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0 }}
-                  className="relative z-10 flex items-center justify-center px-0.5 sm:px-2 shrink-0 pointer-events-none"
-                >
-                  <img
-                    src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
-                    alt="FONTES VITAE Premium Säfte 3 Dosen - Blueberry, Raspberry, Grape"
-                    className="w-auto h-[190px] xs:h-[230px] sm:h-[330px] md:h-[430px] lg:h-[490px] max-w-full object-contain filter drop-shadow-2xl"
-                  />
-                </motion.div>
-
-                {/* 3 Right Bubbles (Inward shifted on mobile, covering outer right can partially, leaving center can clear) */}
-                <div className="flex flex-col justify-between items-start gap-2 xs:gap-3 sm:gap-6 lg:gap-8 h-full py-1 sm:py-2 -ml-8 min-[360px]:-ml-10 xs:-ml-12 sm:ml-0 z-20">
-                  {RIGHT_JUICE_BUBBLES.map((bubble) => renderJuiceBubbleButton(bubble, "right"))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 4 Kompakte Qualitätskarten: 4 Desktop / 2 Mobile & Tablet (Direkt unter den Produktdosen) */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto w-full mt-6 sm:mt-8 px-2"
-          >
-            {QUALITY_CARDS_4.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white/85 hover:bg-white backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-amber-300/60 shadow-md hover:shadow-lg transition text-center flex flex-col items-center justify-center group"
-                >
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-500/15 text-[#0A1C3A] flex items-center justify-center mb-2 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 transition duration-300">
-                    <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-tight uppercase">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] text-slate-700 font-medium mt-1 leading-snug">
-                    {item.sub}
-                  </p>
-                </div>
-              );
-            })}
-          </motion.div>
-
-          </div>
+      {/* ─── 1. ORIGINALBANNER ───────────────────────────────────────────────── */}
+      <section className="relative pt-24 sm:pt-28 pb-4 max-w-7xl mx-auto px-3 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-white/40 backdrop-blur-md"
+        >
+          <Media
+            src={LANDSCAPE_BANNER_IMAGE}
+            alt="FONTES VITAE® Originalbanner Landscape"
+            className="w-full h-auto object-cover max-h-[480px]"
+          />
+        </motion.div>
       </section>
 
-      {/* ─── 2. SECHS PREMIUM-SÄFTE IM DETAIL ───────────────────────────────── */}
-      <section id="saefte-detail" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
-        
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-            Unsere Premium-Säfte im Detail
-          </h3>
-          <p className="text-slate-800 text-sm sm:text-base font-medium mt-2">
-            Entdecke unsere sechs Premium-Säfte – natürlich, fruchtig und voller erstklassigem Geschmack.
+      {/* ─── 2. HERKUNFT & QUALITÄTSVERSPRECHEN ─────────────────────────────── */}
+      <section className="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
+            Herkunft &amp; Qualitätsversprechen
+          </h2>
+        </div>
+
+        {/* Compact 3x2 Grid Directly Below Banner */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-w-6xl mx-auto">
+          {QUALITY_CARDS_6.map((card, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: idx * 0.04 }}
+              className="bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-amber-200/90 shadow-sm hover:shadow-md transition flex items-start gap-3.5"
+            >
+              <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/80">
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
+              <p className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
+                {card.title}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+        <p className="text-[11px] text-slate-600 font-medium text-center mt-3 italic">
+          Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.
+        </p>
+      </section>
+
+      {/* ─── 3. PREMIUM FRUCHTGENUSS ─────────────────────────────────────────── */}
+      <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-800 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-2">
+            PREMIUM JUICE · NATURE PURE
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
+            Premium Fruchtgenuss.
+          </h2>
+          <p className="mt-2 text-base sm:text-lg text-amber-950 font-semibold italic">
+            „Von der Natur inspiriert. Mit Leidenschaft verfeinert.“
           </p>
         </div>
 
-        {/* HERKUNFT & QUALITÄT KOMPAKT-BLOCK */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-10 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/85 backdrop-blur-md border border-amber-300/80 shadow-lg"
-        >
-          <div className="flex items-center gap-2.5 mb-4 border-b border-amber-200/80 pb-3">
-            <Award className="w-5 h-5 text-amber-600 shrink-0" />
-            <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] tracking-tight uppercase">
-              Herkunft & Qualitätsversprechen
+        {/* Central Can Presentation & 8 Compact Cards */}
+        <div className="max-w-6xl mx-auto mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            {/* Left Column Cards (3 cards) */}
+            <div className="lg:col-span-4 flex flex-col gap-3">
+              {LEFT_INFO_CARDS.map((card) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => setActiveJuiceBubble(card)}
+                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
+                      <card.icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
+                        {card.title}
+                      </h4>
+                      <p className="text-[11px] text-slate-600 font-medium mt-0.5">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
+                    +
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Central Can Presentation (Apple & Ginger Front & Side Cans) */}
+            <div className="lg:col-span-4 flex justify-center py-2 relative group">
+              <div className="absolute inset-0 bg-amber-200/40 blur-3xl rounded-full scale-90 pointer-events-none" />
+              <img
+                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
+                alt="FONTES VITAE Apple & Ginger Premium Cans"
+                className="h-64 sm:h-80 lg:h-96 w-auto object-contain filter drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            {/* Right Column Cards (3 cards) */}
+            <div className="lg:col-span-4 flex flex-col gap-3">
+              {RIGHT_INFO_CARDS.map((card) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => setActiveJuiceBubble(card)}
+                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
+                      <card.icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
+                        {card.title}
+                      </h4>
+                      <p className="text-[11px] text-slate-600 font-medium mt-0.5">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
+                    +
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Below Cans Cards (2 cards) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto mt-4">
+            {BOTTOM_INFO_CARDS.map((card) => (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setActiveJuiceBubble(card)}
+                className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
+                    <card.icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
+                      {card.title}
+                    </h4>
+                    <p className="text-[11px] text-slate-600 font-medium mt-0.5">
+                      {card.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
+                  +
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* Button: Unsere Getränke entdecken → */}
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => scrollToSection("unsere-getraenke")}
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer"
+            >
+              <span>Unsere Getränke entdecken</span>
+              <ArrowRight className="w-4 h-4 text-amber-400" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 4. DAS TEAM VON FONTES VITAE INKLUSIVE FORSCHUNGS- UND PRODUKTIONSZENTRUM ─── */}
+      <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+        
+        {/* Part A: Team Header */}
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] tracking-tight">
+            Das Team von FONTES VITAE.
+          </h2>
+          <p className="text-slate-800 font-medium text-xs sm:text-sm mt-2">
+            Lerne unsere Figuren kennen und entdecke ihre Welt der Natur, Wissenschaft und Getränkekultur.
+          </p>
+        </div>
+
+        {/* 7 Closed Character Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5 sm:gap-4 mb-12">
+          {TEAM_MEMBERS.map((member) => (
+            <motion.div
+              key={member.id}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: member.cardIndex * 0.05 }}
+              className="bg-amber-50/80 hover:bg-white backdrop-blur-md rounded-2xl border border-amber-300/80 shadow-md hover:shadow-lg transition flex flex-col justify-between overflow-hidden group"
+            >
+              <div>
+                {/* Upper Body Character Portrait Sprite from ref-2 */}
+                <div className="w-full h-40 sm:h-44 overflow-hidden relative rounded-t-xl bg-amber-100/50">
+                  <img
+                    src={TEAM_SPRITE_IMAGE}
+                    alt={`${member.titlePrefix} ${member.name} Portrait`}
+                    className="absolute top-0 max-w-none h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      width: "700%",
+                      left: `-${member.cardIndex * 100}%`,
+                    }}
+                  />
+                </div>
+
+                <div className="p-3 text-center">
+                  <p className="text-[11px] font-bold text-slate-700 leading-none">
+                    {member.titlePrefix}
+                  </p>
+                  <h3 className="text-sm sm:text-base font-black text-[#0A1C3A] mt-0.5">
+                    {member.name}
+                  </h3>
+                  <p className="text-[11px] font-bold text-amber-900 mt-1 leading-snug">
+                    {member.role}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3 pt-0 text-center">
+                <button
+                  type="button"
+                  onClick={() => setActiveTeamMember(member)}
+                  className="w-full py-1.5 px-2 rounded-lg bg-white border border-amber-300 text-amber-950 font-extrabold text-[11px] hover:bg-[#0A1C3A] hover:text-amber-300 transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <span>Profil ansehen</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Part B: Forschungs- und Produktionszentrum (directly below team) */}
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-amber-300/80 shadow-xl space-y-6">
+          <div className="text-center max-w-3xl mx-auto space-y-1">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A]">
+              Das Forschungs- und Produktionszentrum.
             </h3>
+            <p className="text-slate-700 font-medium text-xs sm:text-sm">
+              Von der Natur zum fertigen Getränk – entdecke die fünf Stationen mit dem FONTES-VITAE-Team.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <Trees className="w-5 h-5 text-amber-700 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Ausgewählte Äpfel aus eigenen Obstgärten des Herstellers
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <Leaf className="w-5 h-5 text-emerald-700 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Rückverfolgbare Herkunft der Zitrusfrüchte und des Ingwers
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <Citrus className="w-5 h-5 text-amber-600 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Schonende Kaltpressung aller Zutaten
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <Timer className="w-5 h-5 text-orange-600 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Maximal 60 Minuten zwischen Pressung und Abfüllung
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <Thermometer className="w-5 h-5 text-blue-600 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Kaltabfüllung und schonende Tunnelpasteurisierung
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                Zertifizierte HACCP-Qualitätsstandards
+
+          {/* Interactive Graphic Image with Hotspots */}
+          <div className="relative rounded-2xl overflow-hidden border border-amber-300/70 shadow-md">
+            <img
+              src={PRODUCTION_CENTER_IMAGE}
+              alt="Das Forschungs- und Produktionszentrum FONTES VITAE"
+              className="w-full h-auto object-cover max-h-[520px]"
+            />
+
+            {/* Hotspot Markers on Graphic */}
+            {PRODUCTION_STATIONS.map((station) => {
+              const isActive = station.id === activeStationId;
+              return (
+                <button
+                  key={station.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveStationId(station.id);
+                    setIsPlaying(false);
+                  }}
+                  style={{ left: station.leftPercent, top: "28%" }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 transition-all flex items-center justify-center cursor-pointer ${
+                    isActive
+                      ? "bg-amber-400 border-white text-[#0A1C3A] scale-125 shadow-lg z-20"
+                      : "bg-white/80 border-amber-500 text-slate-800 hover:scale-110 z-10"
+                  }`}
+                  aria-label={`Station ${station.id}: ${station.name}`}
+                >
+                  <span className="text-xs font-black">{station.id}</span>
+                </button>
+              );
+            })}
+
+            {/* Active Station Banner Badge over bottom of image */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
+              <span className="px-5 py-2 rounded-xl bg-white/95 text-[#0A1C3A] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg border border-amber-300">
+                {activeStation.name}
               </span>
             </div>
           </div>
-        </motion.div>
+
+          {/* 5 Station Tab Buttons */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {PRODUCTION_STATIONS.map((st) => {
+              const isActive = st.id === activeStationId;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveStationId(st.id);
+                    setIsPlaying(false);
+                  }}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition text-center cursor-pointer ${
+                    isActive
+                      ? "bg-emerald-50 text-emerald-950 border-emerald-500 shadow-xs ring-2 ring-emerald-400/40"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  {st.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Station Detail Info Box */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 text-left space-y-2">
+            <span className="text-emerald-800 font-extrabold text-xs uppercase tracking-wider block">
+              {activeStation.characterName}
+            </span>
+            <h4 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
+              {activeStation.name}
+            </h4>
+            <p className="text-xs font-bold text-emerald-900">
+              {activeStation.role}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed pt-1">
+              {activeStation.description}
+            </p>
+          </div>
+
+          {/* Player Control Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStationId((prev) => (prev === 1 ? 5 : prev - 1));
+                setIsPlaying(false);
+              }}
+              className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
+              aria-label="Vorherige Station"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0A1C3A] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:bg-[#12284c] transition"
+            >
+              {isPlaying ? (
+                <>
+                  <Pause className="w-3.5 h-3.5 text-amber-300" />
+                  <span>II Pause</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Abspielen</span>
+                </>
+              )}
+            </button>
+
+            <span className="text-xs font-extrabold text-slate-600 px-2">
+              {activeStationId} / 5
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStationId((prev) => (prev === 5 ? 1 : prev + 1));
+                setIsPlaying(false);
+              }}
+              className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
+              aria-label="Nächste Station"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStationId(1);
+                setIsPlaying(false);
+              }}
+              className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
+              aria-label="Zurücksetzen"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          </div>
+
+          <p className="text-[11px] text-slate-700 text-center italic font-medium">
+            Illustrative Darstellung unserer fiktiven Markenwelt.
+          </p>
+
+          {/* Bottom Callout Banner */}
+          <div className="p-6 rounded-2xl bg-emerald-100/70 border border-emerald-300 text-center space-y-1 mt-4">
+            <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
+              Die Natur verstehen, ihre Geheimnisse erforschen und aus ihren Schätzen etwas Besonderes erschaffen.
+            </h4>
+            <p className="text-xs text-emerald-900 font-bold">
+              Wissenschaft · Natur · Genuss
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      {/* ─── 5. UNSERE GETRÄNKE IM DETAIL ────────────────────────────────────── */}
+      <section id="unsere-getraenke" className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
+            Unsere Getränke im Detail
+          </h2>
+          <p className="text-slate-800 text-sm sm:text-base font-medium mt-2">
+            Entdecke unsere sechs Premium-Getränke – natürlich, spritzig und voller erstklassigem Geschmack.
+          </p>
+        </div>
 
         {/* List of 6 Juices */}
         <div className="space-y-8">
@@ -950,21 +1154,18 @@ export default function SaeftePage() {
             return (
               <motion.div
                 key={juice.id}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className={`rounded-2xl sm:rounded-3xl border ${juice.colorTheme.border} ${juice.colorTheme.bg} bg-white/75 backdrop-blur-md p-5 sm:p-8 transition-all duration-300 shadow-lg hover:shadow-xl relative overflow-hidden`}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className={`rounded-3xl border ${juice.colorTheme.border} ${juice.colorTheme.bg} bg-white/80 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-lg hover:shadow-xl relative overflow-hidden`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   
-                  {/* Left Column: Can Presentation (Single View) */}
+                  {/* Left Column: Can Image */}
                   <div className="lg:col-span-4 flex flex-col items-center justify-center relative">
                     <div className="relative group">
-                      {/* Glow backdrop */}
                       <div className="absolute inset-0 bg-white/70 blur-2xl rounded-full scale-110 pointer-events-none" />
-                      
-                      {/* Can Image (Single View) */}
                       <div className="relative flex items-center justify-center py-2">
                         <Media
                           src={juice.image}
@@ -973,16 +1174,10 @@ export default function SaeftePage() {
                         />
                       </div>
                     </div>
-
-                    {/* Can Volume Badge */}
-                    <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-300 text-xs font-extrabold text-[#0A1C3A] shadow-xs">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      <span>Füllmenge: {juice.canVolume}</span>
-                    </div>
                   </div>
 
                   {/* Right Column: Details & Taste Profile */}
-                  <div className="lg:col-span-8 flex flex-col justify-between space-y-6">
+                  <div className="lg:col-span-8 flex flex-col justify-between space-y-5">
                     
                     {/* Header info */}
                     <div>
@@ -1002,7 +1197,7 @@ export default function SaeftePage() {
                         {juice.tagline}
                       </p>
                       
-                      {/* Description with Mobile Expandable Toggle */}
+                      {/* Description */}
                       <div className="mt-3">
                         <p className={`text-slate-800 text-xs sm:text-sm font-medium leading-relaxed ${
                           !isDescExpanded ? "line-clamp-3 sm:line-clamp-none" : ""
@@ -1117,7 +1312,7 @@ export default function SaeftePage() {
                       </div>
                     </div>
 
-                    {/* Action Bar (Füllmenge, Zutaten/Nährwerte Toggle & Shop CTA) */}
+                    {/* Action Bar (Show 250 ml ONLY ONCE per card, Zutaten/Nährwerte & Shop CTA) */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/60">
                       
                       <div className="flex items-center gap-2 text-xs font-extrabold text-[#0A1C3A] bg-white/80 px-3 py-1.5 rounded-lg border border-slate-200">
@@ -1129,10 +1324,10 @@ export default function SaeftePage() {
                         <button
                           type="button"
                           onClick={() => toggleAccordion(juice.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold border border-slate-300 hover:bg-white transition shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold border border-slate-300 hover:bg-white transition shadow-2xs cursor-pointer"
                         >
                           <Info className="w-3.5 h-3.5 text-slate-600" />
-                          <span>Zutaten & Nährwerte</span>
+                          <span>Zutaten &amp; Nährwerte</span>
                           {isAccordionOpen ? (
                             <ChevronUp className="w-3.5 h-3.5 text-slate-600" />
                           ) : (
@@ -1235,295 +1430,198 @@ export default function SaeftePage() {
 
       </section>
 
-      {/* ─── 3. EINSATZBEREICHE & ANWENDUNGSGEBIETE ─────────────────────────── */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
-        
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="px-3.5 py-1 rounded-full bg-emerald-600/15 text-emerald-950 border border-emerald-500/30 text-xs font-extrabold uppercase tracking-wider inline-block mb-2 backdrop-blur-md">
-            Vielseitige Einsatzbereiche
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-            Perfekt für jeden Anlass & jedes Umfeld
-          </h2>
-          <p className="text-slate-800 font-medium text-sm sm:text-base mt-2">
-            Unsere Säfte sind die ideale, natürliche Erfrischung – perfekt für viele Gelegenheiten:
-          </p>
-        </div>
-
-        {/* Desktop Grid (3 columns) / Mobile Horizontal Swipe Carousel without visible scrollbar */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 pb-4 md:grid md:grid-cols-3 md:overflow-visible">
-          {USE_CASES.map((uc, idx) => {
-            const Icon = uc.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className={`min-w-[82vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0 rounded-2xl bg-white/80 backdrop-blur-md border ${uc.color} p-6 shadow-md hover:shadow-lg transition flex flex-col justify-between`}
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-[#0A1C3A] flex items-center justify-center mb-4 shadow-sm border border-slate-200/60">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#0A1C3A] mb-2">
-                    {uc.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
-                    {uc.desc}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-300/60 flex items-center justify-between text-xs font-extrabold text-[#0A1C3A]">
-                  <span>Premium Partner</span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-      </section>
-
-      {/* ─── 5. DIE FRUCHT-ENTDECKER (GROSSFLÄCHIGES BANNER) ────────────────── */}
-      <section className="py-8 max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative rounded-3xl overflow-hidden border-2 border-amber-400/80 shadow-2xl group bg-white/40 backdrop-blur-md"
-        >
-          <Media
-            src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424470626-oboda5ht.png"
-            alt="Die Frucht-Entdecker Originalbanner"
-            className="w-full h-auto object-cover max-h-[550px] transition-transform duration-700 group-hover:scale-[1.01]"
-          />
-        </motion.div>
-      </section>
-
-      {/* ─── 6. UNSERE KINDERSERIE ─────────────────────────────────────────── */}
-      <section className="py-12 sm:py-16 bg-white/60 backdrop-blur-md border-t border-amber-300/40 my-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="px-3.5 py-1.5 rounded-full bg-orange-600 text-white text-xs font-extrabold uppercase tracking-wider inline-block mb-3 shadow-xs">
-              Demnächst Erhältlich
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] tracking-tight">
-              Unsere Kinderserie – Die Frucht-Entdecker®
-            </h2>
-            <p className="text-slate-800 font-medium text-sm sm:text-base mt-2">
-              Spannend, lehrreich und natürlich fruchtig! Speziell entwickelte Rezepturen in 5 tollen Geschmacksrichtungen.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {KIDS_CANS.map((can, idx) => (
-              <motion.div
-                key={can.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className={`rounded-2xl border ${can.color} bg-white/90 backdrop-blur-md p-4 flex flex-col items-center text-center justify-between shadow-md hover:shadow-xl transition group overflow-hidden`}
-              >
-                <div className="w-full flex flex-col items-center">
-                  
-                  {/* Status Badge */}
-                  <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-2 shadow-xs ${can.badgeBg}`}>
-                    Demnächst
-                  </span>
-
-                  {/* Significantly enlarged Can Presentation without unnecessary white space */}
-                  <div className="w-full h-64 sm:h-72 lg:h-80 flex items-center justify-center p-1 my-1 relative overflow-hidden">
-                    <Media
-                      src={can.productImage}
-                      alt={`Kinderserie ${can.name} Dose`}
-                      className="h-full w-auto max-w-full object-contain filter drop-shadow-xl group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] mt-1">
-                    {can.name}
-                  </h3>
-                  <p className="text-xs font-extrabold text-amber-900 mt-0.5">
-                    {can.flavor}
-                  </p>
-                  <p className="text-[11px] font-semibold text-slate-600 italic mt-0.5">
-                    {can.role}
-                  </p>
-
-                  <p className="text-xs text-slate-800 font-medium mt-2 leading-relaxed">
-                    {can.desc}
-                  </p>
-                </div>
-
-                <div className="w-full mt-3 pt-2.5 border-t border-slate-300/70 flex flex-col gap-1 text-[11px]">
-                  <div className="flex items-center justify-center gap-1 font-bold text-slate-800">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Füllmenge: 250 ml</span>
-                  </div>
-                  <div className="flex items-center justify-center gap-1 text-slate-800 font-semibold">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Ohne Zuckerzusatz</span>
-                  </div>
-                </div>
-
-              </motion.div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ─── 7. WER SIND DIE FRUCHT-ENTDECKER? (FIGUREN-PROFILE) ───────────── */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
-        
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="px-3.5 py-1.5 rounded-full bg-[#0A1C3A] text-amber-300 text-xs font-extrabold uppercase tracking-wider inline-block mb-3 shadow-xs">
-            Charaktere & Geschichten
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] tracking-tight">
-            Die Figuren der Frucht-Entdecker® – Ihre Profile
-          </h2>
-          <p className="text-slate-800 font-medium text-sm sm:text-base mt-2">
-            Lerne die fünf mutigen Helden kennen! Klicke auf ein Profil, um mehr über ihre Abenteuer zu erfahren.
-          </p>
-        </div>
-
-        {/* 5 Character Cards with Large Full-Figure Display & Color-Coordinated Background */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {CHARACTERS.map((char, idx) => (
-            <motion.div
-              key={char.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className={`rounded-2xl border ${char.colorTheme} backdrop-blur-md p-4 flex flex-col items-center text-center justify-between shadow-md hover:shadow-xl transition group overflow-hidden`}
-            >
-              <div className="w-full flex flex-col items-center">
-                
-                {/* Full-Figure Character Motif with Color-Coordinated Background Frame */}
-                <div className={`w-full h-64 sm:h-72 rounded-xl overflow-hidden flex items-center justify-center p-3 mb-3 relative group-hover:scale-[1.02] transition duration-300 ${char.bgGradient}`}>
-                  <Media
-                    src={char.characterImage}
-                    alt={char.name}
-                    className="h-full w-auto max-w-full object-contain filter drop-shadow-xl"
-                  />
-                </div>
-
-                <h3 className="text-xl font-black text-[#0A1C3A]">
-                  {char.name}
-                </h3>
-                <p className="text-xs font-extrabold text-amber-800 mt-0.5">
-                  {char.role}
-                </p>
-
-                <p className="text-xs text-slate-800 font-medium mt-2 leading-relaxed">
-                  {char.summary}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveCharacter(char)}
-                className={`mt-4 w-full py-2.5 px-3 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition transform active:scale-95 flex items-center justify-center gap-1.5 ${char.btnBg}`}
-              >
-                <span>Zum Profil</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-
-            </motion.div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* ─── CHARACTER PROFILE MODAL ────────────────────────────────────────── */}
+      {/* ─── TEAM MEMBER PROFILE MODAL (Opened profile modal) ────────────────── */}
       <AnimatePresence>
-        {activeCharacter && (
+        {activeTeamMember && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C3A]/70 backdrop-blur-md">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3 }}
-              className="relative w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200 text-slate-900"
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-300 text-slate-900 max-h-[90vh] overflow-y-auto"
             >
               {/* Close Button */}
               <button
                 type="button"
-                onClick={() => setActiveCharacter(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition z-10"
+                onClick={() => setActiveTeamMember(null)}
+                className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition z-10 cursor-pointer"
                 aria-label="Schließen"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex flex-col items-center text-center">
-                {/* Large Full-Figure Display with Color-Coordinated Background in Modal */}
-                <div className={`w-full h-64 sm:h-72 rounded-2xl p-4 flex items-center justify-center overflow-hidden mb-4 ${activeCharacter.bgGradient}`}>
-                  <Media
-                    src={activeCharacter.profileImage}
-                    alt={activeCharacter.name}
-                    className="h-full w-auto max-w-full object-contain filter drop-shadow-2xl"
-                  />
-                </div>
-
-                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-1">
-                  {activeCharacter.role}
-                </span>
-
-                <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A]">
-                  {activeCharacter.name}
-                </h3>
-                <p className="text-xs sm:text-sm font-bold text-amber-800 italic mt-1">
-                  „{activeCharacter.tagline}“
-                </p>
-
-                <div className="my-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-left text-xs sm:text-sm text-slate-800 leading-relaxed">
-                  <p className="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-amber-600" />
-                    Die Geschichte von {activeCharacter.name}:
-                  </p>
-                  <p className="mt-1 text-slate-700 font-medium">{activeCharacter.fullStory}</p>
-                  
-                  <div className="mt-3 pt-3 border-t border-amber-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
-                    <span>Lieblingsfrucht:</span>
-                    <span className="font-bold text-amber-900">{activeCharacter.favoriteFruit}</span>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                {/* Left Side: Character Image */}
+                <div className="md:col-span-5 flex items-center justify-center">
+                  <div className="w-full h-64 md:h-80 rounded-2xl bg-amber-50/80 border border-amber-200 p-3 flex items-center justify-center overflow-hidden relative">
+                    {activeTeamMember.fullBodyImage ? (
+                      <Media
+                        src={activeTeamMember.fullBodyImage}
+                        alt={`${activeTeamMember.name} Vollfigur`}
+                        className="h-full w-auto max-w-full object-contain filter drop-shadow-xl"
+                      />
+                    ) : (
+                      <div className="w-full h-full overflow-hidden relative rounded-xl">
+                        <img
+                          src={TEAM_SPRITE_IMAGE}
+                          alt={`${activeTeamMember.name} Portrait`}
+                          className="absolute top-0 max-w-none h-full object-cover scale-110"
+                          style={{
+                            width: "700%",
+                            left: `-${activeTeamMember.cardIndex * 100}%`,
+                          }}
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveCharacter(null)}
-                  className="w-full py-3 rounded-xl bg-[#0A1C3A] hover:bg-[#061226] text-white font-extrabold text-xs uppercase tracking-wider transition"
-                >
-                  Profil Schließen
-                </button>
-              </div>
+                {/* Right Side: Profile Details */}
+                <div className="md:col-span-7 flex flex-col justify-between space-y-4">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A]">
+                      {activeTeamMember.titlePrefix ? `${activeTeamMember.titlePrefix} ` : ""}
+                      {activeTeamMember.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5">
+                      {activeTeamMember.role}
+                    </p>
 
+                    <p className="mt-3 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed italic bg-amber-50/60 p-3 rounded-xl border border-amber-200/60">
+                      „{activeTeamMember.introText}“
+                    </p>
+                  </div>
+
+                  {/* Fachgebiet & Mission Boxes */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
+                      <span className="text-[11px] font-extrabold text-amber-800 flex items-center gap-1.5 uppercase tracking-wide">
+                        <Target className="w-3.5 h-3.5" />
+                        Fachgebiet
+                      </span>
+                      <p className="text-xs font-black text-[#0A1C3A] mt-1">
+                        {activeTeamMember.domain}
+                      </p>
+                    </div>
+
+                    <div className="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
+                      <span className="text-[11px] font-extrabold text-amber-800 flex items-center gap-1.5 uppercase tracking-wide">
+                        <Award className="w-3.5 h-3.5" />
+                        Mission
+                      </span>
+                      <p className="text-xs font-black text-[#0A1C3A] mt-1">
+                        {activeTeamMember.mission}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Synchronized Taste Profile (0-5 scale) */}
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-xs font-black uppercase text-[#0A1C3A] tracking-wider flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                        Geschmacksprofil
+                      </h4>
+                      <span className="text-[11px] font-bold text-slate-500">
+                        {activeTeamMember.associatedBeverage}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
+                      <div>
+                        <div className="flex justify-between font-bold text-slate-700 mb-1">
+                          <span>Süße</span>
+                          <span>{activeTeamMember.tasteProfile.sweetness}/5</span>
+                        </div>
+                        <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-amber-500"
+                            style={{
+                              width: `${(activeTeamMember.tasteProfile.sweetness / 5) * 100}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between font-bold text-slate-700 mb-1">
+                          <span>Säure</span>
+                          <span>{activeTeamMember.tasteProfile.acidity}/5</span>
+                        </div>
+                        <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-emerald-500"
+                            style={{
+                              width: `${(activeTeamMember.tasteProfile.acidity / 5) * 100}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between font-bold text-slate-700 mb-1">
+                          <span>Herbheit</span>
+                          <span>{activeTeamMember.tasteProfile.bitterness}/5</span>
+                        </div>
+                        <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-purple-500"
+                            style={{
+                              width: `${(activeTeamMember.tasteProfile.bitterness / 5) * 100}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between font-bold text-slate-700 mb-1">
+                          <span>Intensität</span>
+                          <span>{activeTeamMember.tasteProfile.intensity}/5</span>
+                        </div>
+                        <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-orange-500"
+                            style={{
+                              width: `${(activeTeamMember.tasteProfile.intensity / 5) * 100}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex justify-start">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTeamMember(null)}
+                      className="px-6 py-2.5 rounded-xl bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-xs uppercase tracking-wider transition cursor-pointer"
+                    >
+                      Schließen
+                    </button>
+                  </div>
+                </div>
+
+              </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
 
-      {/* ─── JUICE INFO BUBBLE MODAL ────────────────────────────────────────── */}
+      {/* ─── JUICE INFO POPUP MODAL ────────────────────────────────────────── */}
       <AnimatePresence>
         {activeJuiceBubble && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C3A]/60 backdrop-blur-md animate-in fade-in duration-200"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C3A]/60 backdrop-blur-md"
             onClick={() => setActiveJuiceBubble(null)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 10 }}
+              initial={{ scale: 0.95, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 10 }}
+              exit={{ scale: 0.95, opacity: 0, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-amber-300 text-[#0A1C3A]"
+              className="relative w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-amber-300 text-[#0A1C3A]"
             >
               <button
                 type="button"
@@ -1534,29 +1632,29 @@ export default function SaeftePage() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
-                  <activeJuiceBubble.icon className="w-6 h-6" />
+              <div className="flex items-center gap-3.5 mb-4">
+                <div className="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+                  <activeJuiceBubble.icon className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block">
                     FONTES VITAE Qualitätsversprechen
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] uppercase tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] uppercase tracking-tight">
                     {activeJuiceBubble.title}
                   </h3>
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed pt-4 border-t border-slate-200">
+              <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed pt-3 border-t border-slate-200">
                 {activeJuiceBubble.popupContent}
               </p>
 
-              <div className="mt-6 flex justify-end">
+              <div className="mt-5 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setActiveJuiceBubble(null)}
-                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-amber-300 text-xs font-extrabold uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition cursor-pointer"
+                  className="bg-[#0A1C3A] hover:bg-[#12284c] text-amber-300 text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
                 >
                   Schließen
                 </button>
