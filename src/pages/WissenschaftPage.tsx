@@ -649,82 +649,84 @@ export default function WissenschaftPage() {
         </div>
 
         {/* ─── BUCHEMPFOHLEN / LITERATUR ─── */}
-        <div id="weiterfuehrende-literatur" className="bg-white text-[#0A1C3A] rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-8 relative overflow-hidden">
-          <div className="space-y-3 relative z-10 text-center sm:text-left">
-            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 px-4 py-1.5 rounded-full border border-sky-300 inline-block">
-              Buchempfehlung
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-              WEITERFÜHRENDE LITERATUR
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-700 max-w-2xl">
+        <div id="weiterfuehrende-literatur" className="bg-white text-[#0A1C3A] rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span className="text-[#0A1C3A] text-[11px] font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full border border-sky-300 inline-block mb-1.5">
+                Buchempfehlung
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#0A1C3A]">
+                Weiterführende Literatur
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 sm:max-w-xs">
               Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-4 flex justify-center">
+          <div className="bg-[#f8fafc] rounded-2xl p-5 border border-slate-200 flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
+            <div className="shrink-0 flex justify-center">
               <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/30 to-blue-600/30 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition duration-500" />
+                <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/20 to-blue-600/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-300" />
                 <img
                   src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795659130409-bbngba3h.avif"
                   alt="Praxisbuch molekularer Wasserstoff - Brigitte Hamann (Kopp Verlag)"
-                  className="relative w-48 sm:w-56 h-auto max-h-[360px] object-contain rounded-xl shadow-2xl border border-sky-400/30 group-hover:scale-105 transition duration-500"
+                  className="relative w-28 sm:w-36 h-auto max-h-[220px] object-contain rounded-lg shadow-md border border-slate-200 group-hover:scale-105 transition duration-300"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-6">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-400">
-                  <span className="bg-white/10 text-sky-300 px-3 py-1 rounded-full border border-white/10">
+            <div className="flex-1 space-y-4 text-center md:text-left">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold">
+                  <span className="bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">
                     Autorin: Brigitte Hamann
                   </span>
-                  <span className="bg-white/10 text-slate-300 px-3 py-1 rounded-full border border-white/10">
+                  <span className="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full border border-slate-200">
                     Kopp Verlag
                   </span>
                 </div>
-                <h3 className="text-2xl font-black uppercase tracking-tight text-white">
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1C3A]">
                   Praxisbuch molekularer Wasserstoff
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-sky-300 italic">
+                <p className="text-xs font-semibold text-sky-600 italic">
                   Die natürliche Medizin der Zukunft
                 </p>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
                 Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von <strong>Brigitte Hamann</strong>. Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.
               </p>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300 pt-1">
-                <li className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Detaillierter Überblick über biochemische Wirkmechanismen</span>
-                </li>
-                <li className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Praktische Leitfäden für zelluläre Entgiftung &amp; Vitalität</span>
-                </li>
-                <li className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10 sm:col-span-2">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Fundiertes Wissen für gesundheitsbewusste Menschen &amp; Fachkreise</span>
-                </li>
-              </ul>
+              <div className="flex flex-wrap gap-2 text-[11px] text-slate-700 pt-1 justify-center md:justify-start">
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Biochemische Wirkmechanismen</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Zelluläre Entgiftung &amp; Vitalität</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Wissen für Praxis &amp; Alltag</span>
+                </span>
+              </div>
 
-              <div className="space-y-3 pt-3 border-t border-slate-700/80">
+              <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <a
                   href="https://link.amazon/B015fmeph"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-[#0A1C3A] font-black uppercase text-xs sm:text-sm tracking-wider py-3.5 px-7 rounded-xl shadow-lg transition duration-200"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold uppercase text-xs tracking-wider py-2.5 px-6 rounded-xl shadow-md transition duration-200 w-full sm:w-auto"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  <span>Jetzt Bestellen</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
+                  <BookOpen className="w-4 h-4 text-sky-400" />
+                  <span>Jetzt bestellen</span>
+                  <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
                 </a>
 
-                <p className="text-[11px] text-slate-400 italic leading-normal">
-                  *Hinweis: Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Beim Klick auf den Button werden Sie zu Amazon weitergeleitet.
+                <p className="text-[10px] text-slate-400 italic">
+                  *Hinweis: Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.
                 </p>
               </div>
             </div>
