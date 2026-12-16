@@ -435,10 +435,10 @@ export default function H2FocusSection() {
               News &amp; Studien
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              Neugierig auf H₂-Wasser?
+              Erfahre mehr über die wissenschaftliche Entdeckungen über das H2 Moleküls
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium">
-              Entdecke unser Clean Pure Wasser in deinem Alltag.
+              
             </p>
           </div>
           <a
@@ -447,7 +447,7 @@ export default function H2FocusSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#112a53] text-white font-black text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 shrink-0"
           >
-            <span>Jetzt probieren</span>
+            <span>News &amp; Studien</span>
             <span className="text-lg">→</span>
           </a>
         </div>
