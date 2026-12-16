@@ -262,7 +262,7 @@ export default function TechnologyGraphic() {
               {t("technology.card2.badge", "H₂-Konzentration")}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              {t("technology.card2.value", "2,8 mg/L*")}
+              {t("technology.card2.value", "min. 2,8 mg/L*")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
               {t("technology.card2.text", "Die dokumentierte Konzentration entspricht 0,7 mg gelöstem H₂ pro 250-ml-Dose beim angegebenen Messwert.")}
