@@ -176,7 +176,7 @@ export default function WaterSourceSection() {
                 {/* Source Note */}
                 <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                   <span className="font-semibold text-slate-700">
-                    {t("watersource.source", "Quelle: H₂ Passport, Středočeské vodárny, a.s.")}
+                    {t("watersource.source", "Quelle: H₂ Passport, Středočeské vodárny, a.s. (Mittelböhmische Wasserwerke AG, Tschechien).")}
                   </span>
                   <span className="text-[10px] text-slate-400">
                     {t("watersource.tested", "Geprüft nach SR/EU-Trinkwasserstandards")}
