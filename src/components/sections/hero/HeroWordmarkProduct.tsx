@@ -64,7 +64,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "durchmesser",
     title: "3 JAHRE H₂-STABILITÄTsgarantie",
-    subtitle: "Stabilität in der geschlossene Dose",
+    subtitle: "Wasserstoffgehalt in der geschlossene Dose bleibt stabil.",
     popupContent:
       "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
     icon: Sparkles,
