@@ -30,33 +30,60 @@ import { getStoredBeverages, BEVERAGE_UPDATED_EVENT, type BeverageProduct } from
 
 // Section 2: Herkunft & Qualitätsversprechen (Compact 3x2 Layout)
 interface QualityCardItem {
-  title: string;
+  id: string;
+  heading: string;
+  subtitle: string;
+  description: string;
   icon: LucideIcon;
 }
 
 const QUALITY_CARDS_6: QualityCardItem[] = [
   {
-    title: "Ausgewählte Äpfel aus eigenen Obstgärten des Herstellers",
+    id: "eigene-obstgaerten",
+    heading: "Eigene Obstgärten",
+    subtitle: "Qualität beginnt beim Anbau.",
+    description:
+      "Die Äpfel für unsere Apfel-Direktsäfte stammen aus eigenen Obstgärten des Herstellers. Dadurch lassen sich Herkunft, Ernte und Rohstoffauswahl besser nachvollziehen.",
     icon: CheckCircle2,
   },
   {
-    title: "Rückverfolgbare Herkunft der Zitrusfrüchte und des Ingwers",
+    id: "rueckverfolgbare-herkunft",
+    heading: "Rückverfolgbare Herkunft",
+    subtitle: "Wissen, woher die Zutaten stammen.",
+    description:
+      "Auch bei Zitrusfrüchten und Ingwer spielt die dokumentierte Herkunft eine wichtige Rolle. Die Rückverfolgbarkeit ermöglicht es, Rohstoffe ihren Lieferanten und Lieferchargen zuzuordnen.",
     icon: CheckCircle2,
   },
   {
-    title: "Schonende Pressung der verwendeten Fruchtbestandteile",
+    id: "schonende-pressung",
+    heading: "Schonende Pressung",
+    subtitle: "Den natürlichen Fruchtcharakter bewahren.",
+    description:
+      "Bei der Pressung wird der Saft mechanisch aus den Früchten gewonnen. Eine schonende Verarbeitung ist darauf ausgerichtet, das ursprüngliche Aroma und den charakteristischen Geschmack zu erhalten.",
     icon: CheckCircle2,
   },
   {
-    title: "Maximal 60 Minuten zwischen Pressung und Abfüllung bei Apfel & Ingwer, Apfel & Limette und Himbeere",
+    id: "maximal-60-minuten",
+    heading: "Maximal 60 Minuten",
+    subtitle: "Von der Pressung bis zur Abfüllung.",
+    description:
+      "Bei Apfel & Ingwer, Apfel & Limette und Himbeere beträgt die Zeit zwischen Pressung und Abfüllung laut Hersteller maximal 60 Minuten. Kurze Verarbeitungszeiten können den Kontakt mit Sauerstoff und unerwünschte Oxidationsprozesse begrenzen.",
     icon: CheckCircle2,
   },
   {
-    title: "Kaltabfüllung und schonende Tunnelpasteurisierung",
+    id: "kaltabfuellung",
+    heading: "Kaltabfüllung & Tunnelpasteurisierung",
+    subtitle: "Abgestimmte Verarbeitung und Haltbarkeit.",
+    description:
+      "Bei der Kaltabfüllung wird das Getränk ohne Heißabfüllung in die Dose gefüllt. Anschließend durchlaufen die verschlossenen Dosen bei der Tunnelpasteurisierung kontrollierte Erwärmungs- und Abkühlungszonen. Dadurch wird die Anzahl relevanter Mikroorganismen reduziert.",
     icon: CheckCircle2,
   },
   {
-    title: "Zertifizierte HACCP-Qualitätsstandards",
+    id: "haccp",
+    heading: "HACCP-Qualitätsstandards",
+    subtitle: "Systematische Lebensmittelsicherheit.",
+    description:
+      "HACCP steht für Hazard Analysis and Critical Control Points – Gefahrenanalyse und kritische Kontrollpunkte. Das Konzept dient dazu, biologische, chemische und physikalische Gefahren während der Lebensmittelherstellung zu erkennen, zu bewerten und zu kontrollieren.",
     icon: CheckCircle2,
   },
 ];
@@ -449,10 +476,16 @@ export default function SaeftePage() {
   const { t, language } = useLanguage();
   const num = (value: string) => (language === "en" ? value.replace(/(\d),(\d)/g, "$1.$2") : value);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  const [rightAccordion, setRightAccordion] = useState<string | null>("herkunft");
+  const [openQualityCards, setOpenQualityCards] = useState<Record<string, boolean>>({});
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeTeamMember, setActiveTeamMember] = useState<TeamMember | null>(null);
   const [activeJuiceBubble, setActiveJuiceBubble] = useState<JuiceBubbleItem | null>(null);
   const [beverageProducts, setBeverageProducts] = useState<BeverageProduct[]>(getStoredBeverages());
+
+  const toggleQualityCard = (id: string) => {
+    setOpenQualityCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     setBeverageProducts(getStoredBeverages());
@@ -525,59 +558,59 @@ export default function SaeftePage() {
       </section>
 
       {/* ─── 2. PREMIUM EDITORIAL: HERKUNFT & PREMIUM FRUCHTGENUSS ───────────────────────── */}
-      <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-6 sm:py-10 max-w-7xl mx-auto px-3 sm:px-6">
         {/* 1. Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-900 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-3 shadow-xs">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+          <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-900 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-2.5 shadow-xs">
             PREMIUM JUICE · NATURE PURE
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
             {t("saefte.hero.heading", "Premium Fruchtgenuss.")}
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-amber-950 font-semibold italic">
+          <p className="mt-1.5 text-base sm:text-lg text-amber-950 font-semibold italic">
             {t("saefte.hero.quote", "„Von der Natur inspiriert. Mit Leidenschaft verfeinert.“")}
           </p>
         </div>
 
         {/* 2. Two-Column Editorial Layout (Left 40%, Right 60%) */}
-        <div className="max-w-6xl mx-auto bg-white/60 backdrop-blur-md rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-300/80 shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="max-w-6xl mx-auto bg-white/60 backdrop-blur-md rounded-3xl p-4 sm:p-6 lg:p-8 border border-amber-300/80 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             
             {/* LEFT COLUMN (40% -> lg:col-span-5): Cans + 3 Information Bubbles */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              {/* Can Image (Slightly larger) */}
-              <div className="relative group flex justify-center py-2 w-full">
-                <div className="absolute inset-0 bg-amber-200/40 blur-3xl rounded-full scale-90 pointer-events-none" />
+            <div className="lg:col-span-5 flex flex-col items-center justify-start">
+              {/* Can Image (Reduced space around cans) */}
+              <div className="relative group flex justify-center py-1 w-full">
+                <div className="absolute inset-0 bg-amber-200/40 blur-2xl rounded-full scale-90 pointer-events-none" />
                 <img
                   src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png"
                   alt="FONTES VITAE Apple & Ginger Premium Cans"
-                  className="h-72 sm:h-88 lg:h-[420px] w-auto object-contain filter drop-shadow-2xl transition-transform duration-300 group-hover:scale-105"
+                  className="h-56 sm:h-64 lg:h-72 w-auto object-contain filter drop-shadow-xl transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
-              {/* Exactly 3 Interactive Information Bubbles */}
-              <div className="w-full flex flex-col gap-3 mt-4">
+              {/* 3 Interactive Information Bubbles (Reduced height & spacing, functionality intact) */}
+              <div className="w-full flex flex-col gap-2 mt-3">
                 {THREE_PREMIUM_BUBBLES.map((card) => (
                   <button
                     key={card.id}
                     type="button"
                     onClick={() => setActiveJuiceBubble(card)}
-                    className="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer w-full"
+                    className="bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-amber-300/80 shadow-xs hover:shadow-md hover:border-amber-400 transition-all text-left flex items-center justify-between group cursor-pointer w-full"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition border border-emerald-300/60">
-                        <card.icon className="w-4 h-4" />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition border border-emerald-300/60">
+                        <card.icon className="w-3.5 h-3.5" />
                       </div>
-                      <div>
-                        <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
+                      <div className="min-w-0">
+                        <h4 className="text-xs font-extrabold text-[#0A1C3A] leading-tight truncate">
                           {t(`saefte.bubble.${card.id}.title`, card.title)}
                         </h4>
-                        <p className="text-[11px] text-slate-600 font-medium mt-0.5">
+                        <p className="text-[10px] text-slate-600 font-medium leading-tight mt-0.5 truncate">
                           {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
                         </p>
                       </div>
                     </div>
-                    <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
+                    <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-sm px-1 shrink-0">
                       +
                     </span>
                   </button>
@@ -585,75 +618,168 @@ export default function SaeftePage() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN (60% -> lg:col-span-7): Editorial Storytelling */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+            {/* RIGHT COLUMN (60% -> lg:col-span-7): Compact Accordion Dropdowns */}
+            <div className="lg:col-span-7 flex flex-col justify-start space-y-3">
               <div>
                 <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-900 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-3 shadow-xs">
                   {t("saefte.premium.eyebrow", "Unser Verständnis von Premium")}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight mb-3">
-                  {t("saefte.premium.headline1", "Das Besondere beginnt mit der Herkunft.")}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium mb-3">
-                  {t(
-                    "saefte.premium.body1_1",
-                    "Ein außergewöhnliches Getränk entsteht nicht erst bei der Abfüllung. Es beginnt mit der Auswahl seiner Rohstoffe, dem richtigen Reifegrad und dem natürlichen Aroma seiner Zutaten."
-                  )}
-                </p>
-                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
-                  {t(
-                    "saefte.premium.body1_2",
-                    "Die Äpfel aus den eigenen Obstgärten unseres Herstellers bilden die Grundlage unserer Apfel-Direktsäfte. In Verbindung mit ausgewählten Früchten, Wurzeln und pflanzlichen Zutaten entstehen charaktervolle Getränkekompositionen."
-                  )}
-                </p>
               </div>
 
-              {/* Subtle Golden Separator */}
-              <div className="w-full h-px bg-gradient-to-r from-amber-300/90 via-amber-400/50 to-transparent" />
-
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight mb-3">
-                  {t("saefte.premium.headline2", "Tradition trifft moderne Technologie.")}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium mb-3">
-                  {t(
-                    "saefte.premium.body2_1",
-                    "Wir verbinden traditionelle Fruchtverarbeitung mit modernen Herstellungsverfahren. Schonende Pressung, kurze Verarbeitungszeiten und kontrollierte Produktionsbedingungen bilden die Grundlage unseres Qualitätsanspruchs."
+              {/* Accordion 1: Das Besondere beginnt mit der Herkunft. (Open by default) */}
+              <div className="border border-amber-300/80 rounded-2xl bg-white/80 overflow-hidden shadow-xs transition-all">
+                <button
+                  type="button"
+                  onClick={() => setRightAccordion(rightAccordion === "herkunft" ? null : "herkunft")}
+                  className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left font-extrabold text-[#0A1C3A] hover:bg-amber-50/60 transition cursor-pointer"
+                >
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#0A1C3A] tracking-tight pr-2">
+                    {t("saefte.premium.headline1", "Das Besondere beginnt mit der Herkunft.")}
+                  </h3>
+                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+                    {rightAccordion === "herkunft" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </div>
+                </button>
+                <AnimatePresence initial={false}>
+                  {rightAccordion === "herkunft" && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3.5 sm:px-4 pb-3.5 pt-1 text-xs sm:text-sm text-slate-800 leading-relaxed font-medium space-y-2 border-t border-amber-200/60 bg-white/60">
+                        <p>
+                          {t(
+                            "saefte.premium.body1_1",
+                            "Ein außergewöhnliches Getränk entsteht nicht erst bei der Abfüllung. Es beginnt mit der Auswahl seiner Rohstoffe, dem richtigen Reifegrad und dem natürlichen Aroma seiner Zutaten."
+                          )}
+                        </p>
+                        <p>
+                          {t(
+                            "saefte.premium.body1_2",
+                            "Die Äpfel aus den eigenen Obstgärten unseres Herstellers bilden die Grundlage unserer Apfel-Direktsäfte. In Verbindung mit ausgewählten Früchten, Wurzeln und pflanzlichen Zutaten entstehen charaktervolle Getränkekompositionen."
+                          )}
+                        </p>
+                      </div>
+                    </motion.div>
                   )}
-                </p>
-                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
-                  {t(
-                    "saefte.premium.body2_2",
-                    "Dabei geht es nicht um einen einheitlichen Geschmack, sondern um die individuellen Eigenschaften jeder einzelnen Zutat."
-                  )}
-                </p>
+                </AnimatePresence>
               </div>
+
+              {/* Accordion 2: Tradition trifft moderne Technologie. (Closed by default) */}
+              <div className="border border-amber-300/80 rounded-2xl bg-white/80 overflow-hidden shadow-xs transition-all">
+                <button
+                  type="button"
+                  onClick={() => setRightAccordion(rightAccordion === "technologie" ? null : "technologie")}
+                  className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left font-extrabold text-[#0A1C3A] hover:bg-amber-50/60 transition cursor-pointer"
+                >
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#0A1C3A] tracking-tight pr-2">
+                    {t("saefte.premium.headline2", "Tradition trifft moderne Technologie.")}
+                  </h3>
+                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+                    {rightAccordion === "technologie" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </div>
+                </button>
+                <AnimatePresence initial={false}>
+                  {rightAccordion === "technologie" && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3.5 sm:px-4 pb-3.5 pt-1 text-xs sm:text-sm text-slate-800 leading-relaxed font-medium space-y-2 border-t border-amber-200/60 bg-white/60">
+                        <p>
+                          {t(
+                            "saefte.premium.body2_1",
+                            "Wir verbinden traditionelle Fruchtverarbeitung mit modernen Herstellungsverfahren. Schonende Pressung, kurze Verarbeitungszeiten und kontrollierte Produktionsbedingungen bilden die Grundlage unseres Qualitätsanspruchs."
+                          )}
+                        </p>
+                        <p>
+                          {t(
+                            "saefte.premium.body2_2",
+                            "Dabei geht es nicht um einen einheitlichen Geschmack, sondern um die individuellen Eigenschaften jeder einzelnen Zutat."
+                          )}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
             </div>
 
           </div>
 
-          {/* 3. Below Both Columns: Herkunft & Qualitätsversprechen 3x2 Grid */}
-          <div className="mt-10 sm:mt-12 pt-8 border-t border-amber-300/60">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] text-center tracking-tight mb-6">
-              {t("saefte.origin.title", "Herkunft & Qualitätsversprechen")}
-            </h3>
-
-            {/* Static Compact 3x2 Grid with small green icons & subtle golden borders */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-w-5xl mx-auto">
-              {QUALITY_CARDS_6.map((card, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-sm flex items-start gap-3.5 hover:border-amber-400 transition"
-                >
-                  <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/80">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
-                    {t(`saefte.origin.p${idx + 1}`, card.title)}
-                  </p>
-                </div>
-              ))}
+          {/* 3. Herkunft & Qualitätsversprechen: Compact 3x2 Desktop & 2-Column Mobile Grid with Accordions */}
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-amber-300/60">
+            <div className="text-center max-w-2xl mx-auto mb-6">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight">
+                {t("saefte.origin.title", "Herkunft & Qualitätsversprechen")}
+              </h3>
+              <p className="text-xs sm:text-sm text-amber-950 font-medium mt-1.5 leading-relaxed">
+                {t(
+                  "saefte.origin.subtitle",
+                  "Premiumqualität ist kein Zufall. Sie beginnt bei der Auswahl unserer Rohstoffe und setzt sich in jedem Verarbeitungsschritt fort."
+                )}
+              </p>
             </div>
+
+            {/* Compact 3x2 Grid (desktop) / 2-column (mobile) with Expandable Descriptions */}
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 max-w-5xl mx-auto">
+              {QUALITY_CARDS_6.map((card) => {
+                const isOpen = !!openQualityCards[card.id];
+                return (
+                  <div
+                    key={card.id}
+                    className="bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300/80 shadow-xs hover:border-amber-400 transition overflow-hidden flex flex-col justify-between"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleQualityCard(card.id)}
+                      className="w-full text-left p-3 sm:p-3.5 flex items-start justify-between gap-2 cursor-pointer group"
+                    >
+                      <div className="flex items-start gap-2 min-w-0">
+                        <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/80">
+                          <card.icon className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A] leading-snug group-hover:text-amber-800 transition">
+                            {t(`saefte.origin.card.${card.id}.heading`, card.heading)}
+                          </h4>
+                          <p className="text-[10px] sm:text-xs text-amber-950/80 font-semibold leading-tight mt-0.5">
+                            {t(`saefte.origin.card.${card.id}.subtitle`, card.subtitle)}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-100/80 text-amber-900 flex items-center justify-center shrink-0 transition group-hover:bg-amber-200 mt-0.5">
+                        {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      </div>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-3 sm:px-3.5 pb-3 pt-1 text-[11px] sm:text-xs text-slate-700 font-medium leading-relaxed border-t border-amber-200/60 bg-amber-50/40">
+                            {t(`saefte.origin.card.${card.id}.desc`, card.description)}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+
             <p className="text-[11px] text-slate-600 font-medium text-center mt-4 italic">
               {t("saefte.origin.note", "Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.")}
             </p>
