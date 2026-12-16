@@ -28,7 +28,7 @@ export default function HomePage() {
           brand=""
           title="H2 - HYDROGEN WATER"
           subtitle={t("hero.subtitle", "HYDRATION EINER NEUEN GENERATION")}
-          description={t("hero.description", "Reines Quellwasser, angereichert mit min. 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
+          description={t("hero.description", "Reines Quellwasser, angereichert mit min. 2,8 mg/L molekularem Wasserstoff ( H2 ). Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
           tagline={t("hero.tagline", "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien")}
           primaryButton={{
             text: t("hero.primaryButton", "Jetzt Shop entdecken"),
