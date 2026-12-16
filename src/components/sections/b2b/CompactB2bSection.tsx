@@ -48,7 +48,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "krankenhaeuser",
     title: "Krankenhäuser",
     icon: Hospital,
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=compress&w=800&q=80",
+    image: "https://img.b2bpic.net/free-photo/person-suffering-from-ptsd_23-2149280856.jpg",
     subcategories: ["Kliniken", "Arztpraxen", "Pflegeeinrichtungen", "Klinikpersonal"],
     description: "Reine und verlässliche Getränkeversorgung für Patienten, medizinisches Personal und Pflegekräfte."
   },
@@ -88,7 +88,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "notfallversorgung",
     title: "Notfallversorgung",
     icon: AlertTriangle,
-    image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=compress&w=800&q=80",
+    image: "https://img.b2bpic.net/free-photo/filling-beer-glass_23-2148111071.jpg",
     subcategories: ["Schutzräume", "Sicherheitstrakte", "Notfalllager", "Betriebliche Krisenvorsorge"],
     description: "Langzeitstabile und verlässliche Vorsorge für Krisenfälle, Schutzbunker und Sicherheitszonen."
   },
@@ -129,7 +129,7 @@ const SUPPLY_SOLUTIONS: SupplySolutionItem[] = [
     title: "Getränkeschränke",
     subtitle: "Premium Kühlung",
     description: "Getränkeschränke mit fünf Premium-Säften und H₂-Wasser. Individuell auf Anfrage.",
-    image: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=compress&w=400&q=80"
+    image: "https://img.b2bpic.net/free-photo/tricolor-juice-three-different-fruits_114579-19806.jpg"
   }
 ];
 
