@@ -88,7 +88,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "notfallversorgung",
     title: "Notfallversorgung",
     icon: AlertTriangle,
-    image: "https://img.b2bpic.net/free-photo/filling-beer-glass_23-2148111071.jpg",
+    image: "https://images.pexels.com/photos/7005294/pexels-photo-7005294.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=7005294",
     subcategories: ["Schutzräume", "Sicherheitstrakte", "Notfalllager", "Betriebliche Krisenvorsorge"],
     description: "Langzeitstabile und verlässliche Vorsorge für Krisenfälle, Schutzbunker und Sicherheitszonen."
   },
