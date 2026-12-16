@@ -317,53 +317,146 @@ interface Station {
   role: string;
   description: string;
   leftPercent: string;
+  characterIds: string[];
 }
+
+interface StationCharacterInfo {
+  id: string;
+  name: string;
+  title: string;
+  image: string;
+}
+
+const CHARACTER_MAP: Record<string, StationCharacterInfo> = {
+  ingwerix: {
+    id: "ingwerix",
+    name: "Ingwerix",
+    title: "Botanik & Wurzelforschung",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611092-qdpt3r9c.png",
+  },
+  matchina: {
+    id: "matchina",
+    name: "Matchina",
+    title: "Pflanzenkunde & Teekultur",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611091-t4hlzimp.png",
+  },
+  traubixa: {
+    id: "traubixa",
+    name: "Traubixa",
+    title: "Sensorik & Fruchtreifung",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611090-2yh7137q.png",
+  },
+  apingerix: {
+    id: "apingerix",
+    name: "Professor Apingerix",
+    title: "Safttechnologie & Verarbeitung",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png",
+  },
+  iwonix: {
+    id: "iwonix",
+    name: "Professorin Iwonix",
+    title: "Qualitätskontrolle & Labor",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797454859205-1c05erls.png",
+  },
+  limetix: {
+    id: "limetix",
+    name: "Professor Limetix",
+    title: "Getränkekompositionen",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424329866-snvhxlze.png",
+  },
+  himbella: {
+    id: "himbella",
+    name: "Himbella",
+    title: "Kreative Rezepturideen",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797451014568-3829smb2.png",
+  },
+};
+
+interface StationIllustrationPos {
+  stationId: number;
+  characterId: string;
+  leftPercent: string;
+  bottomPercent: string;
+}
+
+const STATION_CHARACTER_POSITIONS: StationIllustrationPos[] = [
+  // Station 1: Anbau (Ingwerix & Matchina)
+  { stationId: 1, characterId: "ingwerix", leftPercent: "10%", bottomPercent: "12%" },
+  { stationId: 1, characterId: "matchina", leftPercent: "17%", bottomPercent: "12%" },
+
+  // Station 2: Ernte & Auswahl (Traubixa)
+  { stationId: 2, characterId: "traubixa", leftPercent: "27%", bottomPercent: "12%" },
+
+  // Station 3: Verarbeitung (Professor Apingerix)
+  { stationId: 3, characterId: "apingerix", leftPercent: "46%", bottomPercent: "12%" },
+
+  // Station 4: Forschung & Entwicklung (Professorin Iwonix, Professor Limetix & Himbella)
+  { stationId: 4, characterId: "iwonix", leftPercent: "59%", bottomPercent: "12%" },
+  { stationId: 4, characterId: "limetix", leftPercent: "65%", bottomPercent: "12%" },
+  { stationId: 4, characterId: "himbella", leftPercent: "71%", bottomPercent: "12%" },
+
+  // Station 5: Abfüllung (Professor Apingerix & Professorin Iwonix)
+  { stationId: 5, characterId: "apingerix", leftPercent: "81%", bottomPercent: "12%" },
+  { stationId: 5, characterId: "iwonix", leftPercent: "87%", bottomPercent: "12%" },
+];
 
 const PRODUCTION_STATIONS: Station[] = [
   {
     id: 1,
-    characterName: "Professor Apingerix",
+    characterName: "Ingwerix & Matchina",
     name: "Anbau",
-    role: "Safttechnologie & Genuss",
+    role: "Botanik, Pflanzenkunde und natürliche Rohstoffe",
     description:
-      "Im eigenen Obstgarten und kontrollierten Partnerbetrieben wachsen Äpfel, Früchte und Rohstoffe unter optimalen Naturbedingungen heran.",
+      "Alles beginnt mit der Auswahl geeigneter Pflanzen und Früchte. Bodenbeschaffenheit, Wasser, Sonnenlicht und klimatische Bedingungen beeinflussen ihre Entwicklung. Ingwerix beschäftigt sich mit Pflanzen und Wurzeln, während Matchina die Eigenschaften von Teepflanzen und natürlichen pflanzlichen Zutaten erklärt.",
     leftPercent: "14%",
+    characterIds: ["ingwerix", "matchina"],
   },
   {
     id: 2,
     characterName: "Traubixa",
     name: "Ernte & Auswahl",
-    role: "Sensorik & Fruchtreifung",
+    role: "Sensorik und Fruchtreifung",
     description:
-      "Traubixa begleitet die Fruchtreifung und Ernte. Reife, Aroma und die Qualität der Rohstoffe bilden die Grundlage für den späteren Geschmack.",
+      "Der richtige Erntezeitpunkt beeinflusst die natürliche Süße, Säure und das Aroma der Früchte. Bei der Auswahl werden Reifegrad, Aussehen und Qualität berücksichtigt. Traubixa erklärt, wie unterschiedliche Fruchteigenschaften den späteren Geschmack eines Getränks prägen.",
     leftPercent: "27%",
+    characterIds: ["traubixa"],
   },
   {
     id: 3,
-    characterName: "Professor Limetix",
+    characterName: "Professor Apingerix",
     name: "Verarbeitung",
-    role: "Ernährung & Geschmack",
+    role: "Safttechnologie und Verarbeitung",
     description:
-      "Schonende Kaltpressung direkt nach der Ernte bewahrt wertvolle Vitamine und das unverfälschte Fruchtaroma.",
+      "Nach der Auswahl werden die Früchte gereinigt und für die Verarbeitung vorbereitet. Bei der Kaltpressung wird der Saft mechanisch aus den Früchten gewonnen. Je nach Getränkerezeptur werden anschließend verschiedene Säfte und weitere Zutaten miteinander kombiniert.",
     leftPercent: "46%",
+    characterIds: ["apingerix"],
   },
   {
     id: 4,
-    characterName: "Professorin Iwonix",
+    characterName: "Professorin Iwonix, Professor Limetix & Himbella",
     name: "Forschung & Entwicklung",
-    role: "Chemie, Biologie & Qualität",
+    role: "Qualitätskontrolle, Rezepturen und Geschmack",
     description:
-      "Professorin Iwonix analysiert im Labor kontinuierlich Inhaltsstoffe, Reinheit und Qualitätsstandards für maximale Produktsicherheit.",
+      "In der Forschungswelt treffen Lebensmitteltechnologie, Chemie und Sensorik aufeinander. Iwonix erklärt die Bedeutung von Laboranalysen und Qualitätskontrollen. Professor Limetix entwickelt ausgewogene Getränkekompositionen aus Süße, Säure und natürlichen Aromen. Himbella entdeckt neue Geschmackskombinationen und begleitet kreative Rezepturideen.",
     leftPercent: "65%",
+    characterIds: ["iwonix", "limetix", "himbella"],
   },
   {
     id: 5,
-    characterName: "Himbella & Team",
+    characterName: "Professor Apingerix & Professorin Iwonix",
     name: "Abfüllung",
-    role: "Abfüllung & Frische",
+    role: "Verpackung und Qualitätssicherung",
     description:
-      "Kaltabfüllung in BPA-NI-Dosen und schonende Tunnelpasteurisierung garantieren Frische und lange Haltbarkeit ohne künstliche Zusätze.",
+      "Nach der Verarbeitung werden die Getränke entsprechend ihrer Rezeptur abgefüllt. Geeignete Verfahren zur Haltbarmachung, hygienische Produktionsbedingungen und Verpackungskontrollen sind wichtige Bestandteile der Getränkeherstellung. Abschließend werden die fertigen Dosen für Lagerung und Transport vorbereitet.",
     leftPercent: "84%",
+    characterIds: ["apingerix", "iwonix"],
   },
 ];
 
@@ -650,15 +743,51 @@ export default function SaeftePage() {
             </p>
           </div>
 
-          {/* Interactive Graphic Image with Hotspots */}
-          <div className="relative rounded-2xl overflow-hidden border border-amber-300/70 shadow-md">
+          {/* Interactive Graphic Image with Character Integration & Hotspots */}
+          <div className="relative rounded-2xl overflow-hidden border border-amber-300/70 shadow-md bg-amber-50/20">
             <img
               src={PRODUCTION_CENTER_IMAGE}
               alt={t("saefte.center.alt", "Das Forschungs- und Produktionszentrum FONTES VITAE")}
-              className="w-full h-auto object-cover max-h-[520px]"
+              className="w-full h-auto object-cover min-h-[320px] max-h-[540px]"
             />
 
-            {/* Hotspot Markers on Graphic */}
+            {/* Character Figures Placed Directly Inside Illustration at respective stations */}
+            {STATION_CHARACTER_POSITIONS.map((pos, idx) => {
+              const isActiveStation = pos.stationId === activeStationId;
+              const char = CHARACTER_MAP[pos.characterId];
+              if (!char) return null;
+
+              return (
+                <div
+                  key={`${pos.stationId}-${pos.characterId}-${idx}`}
+                  style={{ left: pos.leftPercent, bottom: pos.bottomPercent }}
+                  onClick={() => {
+                    setActiveStationId(pos.stationId);
+                    setIsPlaying(false);
+                  }}
+                  className={`absolute -translate-x-1/2 transition-all duration-500 flex flex-col items-center cursor-pointer group ${
+                    isActiveStation
+                      ? "scale-110 sm:scale-125 z-30 opacity-100 filter drop-shadow-[0_8px_16px_rgba(245,158,11,0.8)]"
+                      : "scale-90 sm:scale-100 z-10 opacity-75 hover:opacity-100 hover:scale-105 filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
+                  }`}
+                  title={`${char.name} – Station 0${pos.stationId}`}
+                >
+                  {/* Subtle active glow badge overhead */}
+                  {isActiveStation && (
+                    <span className="mb-1 px-1.5 py-0.5 rounded-md bg-amber-400 text-[#0A1C3A] font-black text-[9px] sm:text-[10px] shadow-sm animate-bounce">
+                      {char.name}
+                    </span>
+                  )}
+                  <img
+                    src={char.image}
+                    alt={char.name}
+                    className="h-20 sm:h-28 md:h-36 lg:h-40 w-auto object-contain transition-all duration-500"
+                  />
+                </div>
+              );
+            })}
+
+            {/* Hotspot Numbered Markers (1-5) on Graphic */}
             {PRODUCTION_STATIONS.map((station) => {
               const isActive = station.id === activeStationId;
               return (
@@ -669,23 +798,27 @@ export default function SaeftePage() {
                     setActiveStationId(station.id);
                     setIsPlaying(false);
                   }}
-                  style={{ left: station.leftPercent, top: "28%" }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 transition-all flex items-center justify-center cursor-pointer ${
+                  style={{ left: station.leftPercent, top: "22%" }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 transition-all flex items-center justify-center cursor-pointer ${
                     isActive
-                      ? "bg-amber-400 border-white text-[#0A1C3A] scale-125 shadow-lg z-20"
-                      : "bg-white/80 border-amber-500 text-slate-800 hover:scale-110 z-10"
+                      ? "bg-amber-400 border-white text-[#0A1C3A] scale-125 shadow-lg z-40 ring-4 ring-amber-400/40"
+                      : "bg-white/90 border-amber-500 text-slate-800 hover:scale-110 z-20"
                   }`}
-                  aria-label={t("saefte.center.stationAria", "Station {n}: {name}", { n: station.id, name: t(`saefte.station.${station.id}.name`, station.name) })}
+                  aria-label={t("saefte.center.stationAria", "Station {n}: {name}", {
+                    n: station.id,
+                    name: station.name,
+                  })}
                 >
-                  <span className="text-xs font-black">{station.id}</span>
+                  <span className="text-xs sm:text-sm font-black">{station.id}</span>
                 </button>
               );
             })}
 
             {/* Active Station Banner Badge over bottom of image */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
-              <span className="px-5 py-2 rounded-xl bg-white/95 text-[#0A1C3A] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg border border-amber-300">
-                {t(`saefte.station.${activeStation.id}.name`, activeStation.name)}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
+              <span className="px-4 py-1.5 rounded-xl bg-white/95 text-[#0A1C3A] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg border border-amber-300 backdrop-blur-xs flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                Station 0{activeStation.id}: {activeStation.name}
               </span>
             </div>
           </div>
@@ -708,26 +841,70 @@ export default function SaeftePage() {
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
-                  {t(`saefte.station.${st.id}.name`, st.name)}
+                  <span className="text-amber-600 mr-1">0{st.id}</span>
+                  {st.name}
                 </button>
               );
             })}
           </div>
 
-          {/* Active Station Detail Info Box */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 text-left space-y-2">
-            <span className="text-emerald-800 font-extrabold text-xs uppercase tracking-wider block">
-              {t(`saefte.station.${activeStation.id}.character`, activeStation.characterName)}
-            </span>
-            <h4 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              {t(`saefte.station.${activeStation.id}.name`, activeStation.name)}
-            </h4>
-            <p className="text-xs font-bold text-emerald-900">
-              {t(`saefte.station.${activeStation.id}.role`, activeStation.role)}
-            </p>
-            <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed pt-1">
-              {t(`saefte.station.${activeStation.id}.description`, activeStation.description)}
-            </p>
+          {/* Compact Two-Column Information Panel */}
+          <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-emerald-50/90 via-slate-50/95 to-amber-50/90 border-2 border-amber-300/80 shadow-lg relative overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {/* Left Column: Corresponding Character Portraits */}
+              <div className="lg:col-span-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-amber-200/90 shadow-xs min-h-[200px]">
+                {activeStation.characterIds.map((charId) => {
+                  const char = CHARACTER_MAP[charId];
+                  if (!char) return null;
+                  return (
+                    <motion.div
+                      key={charId}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3 }}
+                      className="flex flex-col items-center text-center p-2 group"
+                    >
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-amber-300/30 blur-md rounded-full scale-105 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <img
+                          src={char.image}
+                          alt={char.name}
+                          className="h-32 sm:h-40 md:h-44 w-auto object-contain filter drop-shadow-md transition-transform duration-300 group-hover:scale-105 relative z-10"
+                        />
+                      </div>
+                      <span className="mt-2 text-xs sm:text-sm font-black text-[#0A1C3A] block">
+                        {char.name}
+                      </span>
+                      <span className="text-[11px] font-semibold text-emerald-800 block max-w-[130px] leading-tight">
+                        {char.title}
+                      </span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Right Column: Detailed German Explanations */}
+              <div className="lg:col-span-7 space-y-3 text-left">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-amber-400 text-[#0A1C3A] font-black text-xs uppercase tracking-wider shadow-2xs">
+                    0{activeStation.id} – {activeStation.name}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 font-extrabold text-xs tracking-wide border border-emerald-300">
+                    {activeStation.role}
+                  </span>
+                </div>
+
+                <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A] tracking-tight">
+                  {activeStation.characterName}
+                </h4>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-white/95 border border-amber-200/90 shadow-2xs space-y-2">
+                  <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed italic">
+                    „{activeStation.description}“
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Player Control Bar */}
@@ -747,7 +924,7 @@ export default function SaeftePage() {
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0A1C3A] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:bg-[#12284c] transition"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0A1C3A] text-[#ffffff] font-extrabold text-xs uppercase tracking-wider shadow-md hover:bg-[#12284c] transition"
             >
               {isPlaying ? (
                 <>
