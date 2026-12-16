@@ -3,6 +3,7 @@ import { sendToOwner } from "@/lib/sendToOwner";
 import { Star, CheckCircle2, AlertCircle, MessageSquare, Send } from "lucide-react";
 import { addReview } from "@/utils/feedbackStore";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ProductChoice {
   id: string;
@@ -124,9 +125,12 @@ interface TasteBarProps {
   value: number; // 0..5
   onChange: (val: number) => void;
   labelsMap: Record<number, string>;
+  scaleKey: "sweetness" | "acidity" | "tartness" | "intensity";
 }
 
-function TasteBar({ label, colorName, value, onChange, labelsMap }: TasteBarProps) {
+function TasteBar({ label, colorName, value, onChange, labelsMap, scaleKey }: TasteBarProps) {
+  const { t } = useLanguage();
+  const stepLabel = (step: number) => t(`feedbackform.${scaleKey}.${step}`, labelsMap[step]);
   const styles = {
     orange: {
       bg: "bg-amber-500 text-white border-amber-500 shadow-amber-500/20",
@@ -158,11 +162,11 @@ function TasteBar({ label, colorName, value, onChange, labelsMap }: TasteBarProp
         </span>
         {value > 0 ? (
           <span className={`text-xs font-black px-3 py-1 rounded-full border shadow-xs ${styles.badge}`}>
-            {labelsMap[value]} – {value}/5
+            {stepLabel(value)} – {value}/5
           </span>
         ) : (
           <span className="text-xs text-amber-600 font-bold bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">
-            Bitte wählen (1–5) *
+            {t("feedbackform.choose", "Bitte wählen (1–5) *")}
           </span>
         )}
       </div>
@@ -192,14 +196,16 @@ function TasteBar({ label, colorName, value, onChange, labelsMap }: TasteBarProp
       </div>
 
       <div className="flex justify-between px-1 text-[10px] text-slate-400 font-bold">
-        <span>1 ({labelsMap[1]})</span>
-        <span>5 ({labelsMap[5]})</span>
+        <span>1 ({stepLabel(1)})</span>
+        <span>5 ({stepLabel(5)})</span>
       </div>
     </div>
   );
 }
 
 export default function FeedbackForm() {
+  const { t } = useLanguage();
+  const productName = (p: ProductChoice) => t(`reviews.product.${p.id}`, p.name);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [instagram, setInstagram] = useState("");
@@ -227,47 +233,47 @@ export default function FeedbackForm() {
     setSuccessMsg(null);
 
     if (!firstName.trim()) {
-      setErrorMsg("Bitte geben Sie Ihren Vornamen ein.");
+      setErrorMsg(t("feedbackform.errFirstName", "Bitte geben Sie Ihren Vornamen ein."));
       return;
     }
 
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErrorMsg("Bitte geben Sie eine gültige E-Mail-Adresse ein.");
+      setErrorMsg(t("feedbackform.errEmail", "Bitte geben Sie eine gültige E-Mail-Adresse ein."));
       return;
     }
 
     if (rating === 0) {
-      setErrorMsg("Bitte wählen Sie eine Gesamtbewertung von 1 bis 5 Sternen.");
+      setErrorMsg(t("feedbackform.errRating", "Bitte wählen Sie eine Gesamtbewertung von 1 bis 5 Sternen."));
       return;
     }
 
     if (sweetness === 0) {
-      setErrorMsg("Bitte wählen Sie einen Wert für Süße (1–5).");
+      setErrorMsg(t("feedbackform.errSweetness", "Bitte wählen Sie einen Wert für Süße (1–5)."));
       return;
     }
 
     if (acidity === 0) {
-      setErrorMsg("Bitte wählen Sie einen Wert für Säure (1–5).");
+      setErrorMsg(t("feedbackform.errAcidity", "Bitte wählen Sie einen Wert für Säure (1–5)."));
       return;
     }
 
     if (tartness === 0) {
-      setErrorMsg("Bitte wählen Sie einen Wert für Herbheit (1–5).");
+      setErrorMsg(t("feedbackform.errTartness", "Bitte wählen Sie einen Wert für Herbheit (1–5)."));
       return;
     }
 
     if (intensity === 0) {
-      setErrorMsg("Bitte wählen Sie einen Wert für Geschmacksintensität (1–5).");
+      setErrorMsg(t("feedbackform.errIntensity", "Bitte wählen Sie einen Wert für Geschmacksintensität (1–5)."));
       return;
     }
 
     if (!comment.trim()) {
-      setErrorMsg("Bitte verfassen Sie einen schriftlichen Erfahrungsbericht.");
+      setErrorMsg(t("feedbackform.errComment", "Bitte verfassen Sie einen schriftlichen Erfahrungsbericht."));
       return;
     }
 
     if (!consent) {
-      setErrorMsg("Bitte stimmen Sie der Veröffentlichung Ihrer Bewertung zu.");
+      setErrorMsg(t("feedbackform.errConsent", "Bitte stimmen Sie der Veröffentlichung Ihrer Bewertung zu."));
       return;
     }
 
@@ -312,7 +318,7 @@ export default function FeedbackForm() {
         consent: true,
       });
 
-      setSuccessMsg("Vielen Dank! Deine Bewertung wurde erfolgreich veröffentlicht.");
+      setSuccessMsg(t("feedbackform.success", "Vielen Dank! Deine Bewertung wurde erfolgreich veröffentlicht."));
 
       // Reset form
       setFirstName("");
@@ -328,7 +334,7 @@ export default function FeedbackForm() {
       setComment("");
       setConsent(false);
     } catch {
-      setErrorMsg("Fehler beim Speichern. Bitte versuchen Sie es erneut.");
+      setErrorMsg(t("feedbackform.errSave", "Fehler beim Speichern. Bitte versuchen Sie es erneut."));
     } finally {
       setIsSubmitting(false);
     }
@@ -340,13 +346,13 @@ export default function FeedbackForm() {
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-2 bg-[#0A1C3A] text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
           <MessageSquare className="w-4 h-4 text-sky-400" />
-          <span>Feedback &amp; Produktbewertung</span>
+          <span>{t("feedbackform.badge", "Feedback & Produktbewertung")}</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-          Deine Meinung zählt!
+          {t("feedbackform.title", "Deine Meinung zählt!")}
         </h2>
         <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto">
-          Teile deine Erfahrungen mit FONTES VITAE® – deine ehrliche Produktbewertung unterstützt unsere Community und hilft anderen Kunden.
+          {t("feedbackform.intro", "Teile deine Erfahrungen mit FONTES VITAE® – deine ehrliche Produktbewertung unterstützt unsere Community und hilft anderen Kunden.")}
         </p>
       </div>
 
@@ -369,28 +375,28 @@ export default function FeedbackForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A]">
-              Vorname *
+              {t("feedbackform.firstName", "Vorname *")}
             </label>
             <input
               type="text"
               required
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              placeholder="z. B. Maximilian"
+              placeholder={t("feedbackform.firstNamePh", "z. B. Maximilian")}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] text-[#0A1C3A] font-semibold"
             />
           </div>
 
           <div className="space-y-1.5">
             <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A]">
-              E-Mail-Adresse *
+              {t("feedbackform.email", "E-Mail-Adresse *")}
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="z. B. max@beispiel.de"
+              placeholder={t("feedbackform.emailPh", "z. B. max@beispiel.de")}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] text-[#0A1C3A] font-semibold"
             />
           </div>
@@ -425,13 +431,13 @@ export default function FeedbackForm() {
         {/* Product Selection with Automatic 250-ml Can Image */}
         <div className="space-y-2">
           <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A]">
-            Produktauswahl (12 Produkte inkl. Kinderserie) *
+            {t("feedbackform.productLabel", "Produktauswahl (12 Produkte inkl. Kinderserie) *")}
           </label>
           <div className="flex flex-col sm:flex-row gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-300">
             <div className="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-xl border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-sm">
               <Media
                 src={selectedProduct.image}
-                alt={selectedProduct.name}
+                alt={productName(selectedProduct)}
                 className="max-h-full max-w-full object-contain"
               />
             </div>
@@ -441,30 +447,30 @@ export default function FeedbackForm() {
                 onChange={(e) => setSelectedProductId(e.target.value)}
                 className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-bold text-[#0A1C3A] focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] cursor-pointer"
               >
-                <optgroup label="Wasserstoff-Wasser (Original H2)">
+                <optgroup label={t("feedbackform.groupH2", "Wasserstoff-Wasser (Original H2)")}>
                   {ALL_PRODUCTS.filter((p) => p.category === "h2").map((prod) => (
                     <option key={prod.id} value={prod.id}>
-                      {prod.name}
+                      {productName(prod)}
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="Vital-Fruchtsäfte (100% Frucht)">
+                <optgroup label={t("feedbackform.groupJuice", "Vital-Fruchtsäfte (100% Frucht)")}>
                   {ALL_PRODUCTS.filter((p) => p.category === "juice").map((prod) => (
                     <option key={prod.id} value={prod.id}>
-                      {prod.name}
+                      {productName(prod)}
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="Kinderserie (Special Edition)">
+                <optgroup label={t("feedbackform.groupKids", "Kinderserie (Special Edition)")}>
                   {ALL_PRODUCTS.filter((p) => p.category === "kids").map((prod) => (
                     <option key={prod.id} value={prod.id}>
-                      {prod.name}
+                      {productName(prod)}
                     </option>
                   ))}
                 </optgroup>
               </select>
               <p className="text-xs text-slate-500 font-medium">
-                Ausgewähltes Produkt: <strong className="text-[#0A1C3A] font-bold">{selectedProduct.name}</strong> (250-ml Aluminiumdose)
+                {t("feedbackform.selected", "Ausgewähltes Produkt:")} <strong className="text-[#0A1C3A] font-bold">{productName(selectedProduct)}</strong> {t("feedbackform.canNote", "(250-ml Aluminiumdose)")}
               </p>
             </div>
           </div>
@@ -473,7 +479,7 @@ export default function FeedbackForm() {
         {/* 5-Star Overall Rating */}
         <div className="bg-slate-50 p-5 rounded-2xl border border-slate-300 space-y-2 text-center sm:text-left">
           <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A]">
-            Gesamtbewertung (1–5 Sterne) *
+            {t("feedbackform.ratingLabel", "Gesamtbewertung (1–5 Sterne) *")}
           </label>
           <div className="flex items-center justify-center sm:justify-start gap-2 pt-1">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -492,11 +498,11 @@ export default function FeedbackForm() {
             ))}
             {rating > 0 ? (
               <span className="ml-3 text-xs font-bold text-slate-700 font-mono">
-                ({rating} von 5 Sterne)
+                {t("feedbackform.ratingValue", "({n} von 5 Sterne)", { n: rating })}
               </span>
             ) : (
               <span className="ml-3 text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
-                Bitte auswählen (1–5 Sterne) *
+                {t("feedbackform.ratingChoose", "Bitte auswählen (1–5 Sterne) *")}
               </span>
             )}
           </div>
@@ -506,48 +512,52 @@ export default function FeedbackForm() {
         <div className="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-300 space-y-4">
           <div>
             <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#0A1C3A]">
-              Geschmacksprofil-Bewertung (Pflichtfelder, Skala 1 bis 5)
+              {t("feedbackform.tasteTitle", "Geschmacksprofil-Bewertung (Pflichtfelder, Skala 1 bis 5)")}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Wähle für jede der vier Eigenschaften die passende Stufe aus.
+              {t("feedbackform.tasteHint", "Wähle für jede der vier Eigenschaften die passende Stufe aus.")}
             </p>
           </div>
 
           <div className="space-y-4">
             {/* Süße */}
             <TasteBar
-              label="Süße (Orange)"
+              label={t("feedbackform.sweetnessLabel", "Süße (Orange)")}
               colorName="orange"
               value={sweetness}
               onChange={setSweetness}
               labelsMap={SWEETNESS_MAP}
+              scaleKey="sweetness"
             />
 
             {/* Säure */}
             <TasteBar
-              label="Säure (Blau)"
+              label={t("feedbackform.acidityLabel", "Säure (Blau)")}
               colorName="blue"
               value={acidity}
               onChange={setAcidity}
               labelsMap={ACIDITY_MAP}
+              scaleKey="acidity"
             />
 
             {/* Herbheit */}
             <TasteBar
-              label="Herbheit (Grün)"
+              label={t("feedbackform.tartnessLabel", "Herbheit (Grün)")}
               colorName="green"
               value={tartness}
               onChange={setTartness}
               labelsMap={TARTNESS_MAP}
+              scaleKey="tartness"
             />
 
             {/* Geschmacksintensität */}
             <TasteBar
-              label="Geschmacksintensität (Violett)"
+              label={t("feedbackform.intensityLabel", "Geschmacksintensität (Violett)")}
               colorName="purple"
               value={intensity}
               onChange={setIntensity}
               labelsMap={INTENSITY_MAP}
+              scaleKey="intensity"
             />
           </div>
         </div>
@@ -555,14 +565,14 @@ export default function FeedbackForm() {
         {/* Written Review */}
         <div className="space-y-2">
           <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A]">
-            Schriftlicher Erfahrungsbericht *
+            {t("feedbackform.commentLabel", "Schriftlicher Erfahrungsbericht *")}
           </label>
           <textarea
             required
             rows={4}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="Beschreiben Sie Geschmack, Verträglichkeit, Erfrischung und Ihren Gesamteindruck..."
+            placeholder={t("feedbackform.commentPh", "Beschreiben Sie Geschmack, Verträglichkeit, Erfrischung und Ihren Gesamteindruck...")}
             className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1C3A] text-[#0A1C3A] font-medium"
           />
         </div>
@@ -578,14 +588,14 @@ export default function FeedbackForm() {
               className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#0A1C3A] focus:ring-[#0A1C3A] cursor-pointer"
             />
             <span className="text-xs text-slate-700 leading-relaxed font-medium">
-              Ich bin damit einverstanden, dass mein Vorname, meine Produktbewertung, mein Geschmacksprofil und mein Feedback öffentlich auf der Website von FONTES VITAE® angezeigt werden. Meine E-Mail-Adresse bleibt vertraulich. Meine Einwilligung kann ich jederzeit widerrufen (siehe{" "}
+              {t("feedbackform.consent", "Ich bin damit einverstanden, dass mein Vorname, meine Produktbewertung, mein Geschmacksprofil und mein Feedback öffentlich auf der Website von FONTES VITAE® angezeigt werden. Meine E-Mail-Adresse bleibt vertraulich. Meine Einwilligung kann ich jederzeit widerrufen (siehe")}{" "}
               <a
                 href="/impressum"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline font-bold text-[#0A1C3A] hover:text-sky-600"
               >
-                Datenschutzerklärung
+                {t("feedbackform.privacy", "Datenschutzerklärung")}
               </a>
               ). *
             </span>
@@ -600,7 +610,7 @@ export default function FeedbackForm() {
             className="w-full bg-[#0A1C3A] hover:bg-[#12284c] text-white py-4 rounded-xl font-black uppercase tracking-wider text-sm shadow-xl transition transform hover:scale-[1.01] active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2.5 border border-slate-700 cursor-pointer"
           >
             <Send className="w-4 h-4 text-sky-400" />
-            <span>{isSubmitting ? "Wird eingereicht..." : "Bewertung jetzt absenden"}</span>
+            <span>{isSubmitting ? t("feedbackform.submitting", "Wird eingereicht...") : t("feedbackform.submit", "Bewertung jetzt absenden")}</span>
           </button>
         </div>
       </form>

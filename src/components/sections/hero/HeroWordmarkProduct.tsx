@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import { ShieldCheck, Droplets, Sparkles, Mountain, Flame, CheckCircle2, Quote, X, Info } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -103,19 +104,27 @@ const RIGHT_BUBBLES: BubbleItem[] = [
 
 const HeroWordmarkProduct = ({
   title = "H2 - HYDROGEN WATER",
-  subtitle = "CLEAN & PURE – HYDRATION EINER NEUEN GENERATION",
-  description = "Reines Quellwasser, angereichert mit 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.",
-  tagline = "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien",
-  primaryButton = { text: "Jetzt Shop entdecken", href: "https://shop.fontes-vitae.com" },
-  quoteText = '"Es ist ein göttliches Molekül. Es ist unglaublich. Gott sprach ein Wort, und die Welt ward – dieses Wort wäre Wasserstoff."',
+  subtitle: subtitleProp,
+  description: descriptionProp,
+  tagline: taglineProp,
+  primaryButton: primaryButtonProp,
+  quoteText: quoteTextProp,
   quoteAuthor = "Dr. Tyler W. LeBaron, MSc, PhD (USA)",
-  quoteAuthorTitle = "Biochemiker und Physiologe, Gründer des Molecular Hydrogen Institute (MHI).",
+  quoteAuthorTitle: quoteAuthorTitleProp,
   introDelay = 0,
   productImageSrc = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795132125149-eraq7h8f.png",
-  productImageAlt = "FONTES VITAE H2 Wasserstoff Dose",
+  productImageAlt: productImageAltProp,
   ariaLabel,
   className,
 }: HeroWordmarkProductProps) => {
+  const { t } = useLanguage();
+  const subtitle = subtitleProp ?? t("hero.subtitle", "CLEAN & PURE – HYDRATION EINER NEUEN GENERATION");
+  const description = descriptionProp ?? t("hero.description", "Reines Quellwasser, angereichert mit 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.");
+  const tagline = taglineProp ?? t("hero.tagline", "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien");
+  const primaryButton = primaryButtonProp ?? { text: t("hero.primaryButton", "Jetzt Shop entdecken"), href: "https://shop.fontes-vitae.com" };
+  const quoteText = quoteTextProp ?? t("hero.quoteText", '"Es ist ein göttliches Molekül. Es ist unglaublich. Gott sprach ein Wort, und die Welt ward – dieses Wort wäre Wasserstoff."');
+  const quoteAuthorTitle = quoteAuthorTitleProp ?? t("hero.quoteAuthorTitle", "Biochemiker und Physiologe, Gründer des Molecular Hydrogen Institute (MHI).");
+  const productImageAlt = productImageAltProp ?? t("hero.productImageAlt", "FONTES VITAE H2 Wasserstoff Dose");
   const reduce = useReducedMotion();
   const { ease, slow } = useKitMotion();
   const [go, setGo] = useState(introDelay <= 0);
@@ -206,7 +215,7 @@ const HeroWordmarkProduct = ({
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
-            {bubble.title}
+            {t(`hero.bubble.${bubble.id}.title`, bubble.title)}
           </span>
           <span
             className={cn(
@@ -214,7 +223,7 @@ const HeroWordmarkProduct = ({
               alignment === "left" ? "text-right" : "text-left"
             )}
           >
-            {bubble.subtitle}
+            {t(`hero.bubble.${bubble.id}.subtitle`, bubble.subtitle)}
           </span>
         </div>
         {/* Visible Info (i) Icon top corner */}
@@ -403,7 +412,7 @@ const HeroWordmarkProduct = ({
             <button
               onClick={() => setActiveBubble(null)}
               className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition"
-              aria-label="Schließen"
+              aria-label={t("hero.close", "Schließen")}
             >
               <X className="w-5 h-5" />
             </button>
@@ -414,16 +423,16 @@ const HeroWordmarkProduct = ({
               </div>
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 block">
-                  FONTES VITAE Qualitätsversprechen
+                  {t("hero.qualityPromise", "FONTES VITAE Qualitätsversprechen")}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                  {activeBubble.title}
+                  {t(`hero.bubble.${activeBubble.id}.title`, activeBubble.title)}
                 </h3>
               </div>
             </div>
 
             <p className="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed pt-4 border-t border-slate-200">
-              {activeBubble.popupContent}
+              {t(`hero.bubble.${activeBubble.id}.popup`, activeBubble.popupContent)}
             </p>
 
             <div className="mt-6 flex justify-end">
@@ -431,7 +440,7 @@ const HeroWordmarkProduct = ({
                 onClick={() => setActiveBubble(null)}
                 className="bg-[#0A1C3A] hover:bg-[#12284c] text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition"
               >
-                Schließen
+                {t("hero.close", "Schließen")}
               </button>
             </div>
           </motion.div>

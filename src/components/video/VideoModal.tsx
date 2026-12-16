@@ -1,8 +1,10 @@
 import { useCart } from "@/context/CartContext";
 import { X, PlayCircle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function VideoModal() {
   const { activeVideoUrl, closeVideoModal } = useCart();
+  const { t } = useLanguage();
 
   if (!activeVideoUrl) return null;
 
@@ -19,11 +21,10 @@ export default function VideoModal() {
         <div className="p-4 flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-2 text-xs font-semibold text-sky-400">
             <PlayCircle className="w-4 h-4" />
-            <span>FONTES VITAE Wissenschaftsvideo</span>
+            <span>{t("video.label", "FONTES VITAE Wissenschaftsvideo")}</span>
           </div>
           <button
-            onClick={closeVideoModal}
-            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition"
+            onClick={closeVideoModal}            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -33,7 +34,7 @@ export default function VideoModal() {
           <iframe
             className="w-full h-full"
             src={activeVideoUrl}
-            title="Wissenschaftliche Studie H2 Wasserstoff"
+            title={t("video.iframeTitle", "Wissenschaftliche Studie H2 Wasserstoff")}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />

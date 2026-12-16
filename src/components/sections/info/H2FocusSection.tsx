@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Play, Pause, ExternalLink, Sparkles, Info, BookOpen, CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface H2Topic {
   id: string;
@@ -186,6 +187,7 @@ const H2_TOPICS: H2Topic[] = [
 ];
 
 export default function H2FocusSection() {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const playTimerRef = useRef<number | null>(null);
@@ -306,13 +308,13 @@ export default function H2FocusSection() {
           {/* Header */}
           <div className="text-center space-y-2.5 max-w-3xl mx-auto">
             <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
-              Molekularer Wasserstoff
+              {t("h2focus.introBadge", "Molekularer Wasserstoff")}
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
-              Das kleinste Molekül im Fokus der modernen Wissenschaft.
+              {t("h2focus.introTitle", "Das kleinste Molekül im Fokus der modernen Wissenschaft.")}
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-              Ein faszinierendes Molekül. Besondere physikalische Eigenschaften. Ein international erforschtes wissenschaftliches Potenzial.
+              {t("h2focus.introText", "Ein faszinierendes Molekül. Besondere physikalische Eigenschaften. Ein international erforschtes wissenschaftliches Potenzial.")}
             </p>
           </div>
 
@@ -322,14 +324,14 @@ export default function H2FocusSection() {
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md flex flex-col justify-between space-y-4">
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] mb-4">
-                  Was ist H₂-Wasser?
+                  {t("h2focus.whatTitle", "Was ist H₂-Wasser?")}
                 </h3>
                 <div className="space-y-4 text-slate-700 text-base leading-relaxed font-medium">
                   <p>
-                    Wasserstoff ist das häufigste Element im Universum. In molekularer Form verbinden sich zwei Wasserstoffatome zu H₂. Anders als der chemisch gebundene Wasserstoff in H₂O liegt H₂ in unserem Wasser zusätzlich als gelöstes Gas vor. Das Wasser selbst bleibt H₂O.
+                    {t("h2focus.whatText1", "Wasserstoff ist das häufigste Element im Universum. In molekularer Form verbinden sich zwei Wasserstoffatome zu H₂. Anders als der chemisch gebundene Wasserstoff in H₂O liegt H₂ in unserem Wasser zusätzlich als gelöstes Gas vor. Das Wasser selbst bleibt H₂O.")}
                   </p>
                   <p>
-                    Die H–H-Bindung hat eine Bindungsenergie von rund 436 kJ/mol. H₂ ist deshalb unter physiologischen Bedingungen vergleichsweise reaktionsträge; seine geringe Größe ermöglicht eine schnelle Diffusion.
+                    {t("h2focus.whatText2", "Die H–H-Bindung hat eine Bindungsenergie von rund 436 kJ/mol. H₂ ist deshalb unter physiologischen Bedingungen vergleichsweise reaktionsträge; seine geringe Größe ermöglicht eine schnelle Diffusion.")}
                   </p>
                 </div>
               </div>
@@ -340,20 +342,20 @@ export default function H2FocusSection() {
               <div className="w-full flex justify-center items-center py-2">
                 <img
                   src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797414446072-8y42yayf.png"
-                  alt="H / H₂ / H₂O Molekülvergleich"
+                  alt={t("h2focus.moleculeAlt", "H / H₂ / H₂O Molekülvergleich")}
                   className="max-h-44 sm:max-h-52 object-contain w-auto rounded-xl"
                 />
               </div>
 
               <div className="space-y-1.5 w-full bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200 shadow-xs">
                 <div className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-                  0,289 nm
+                  {t("h2focus.diameterValue", "0,289 nm")}
                 </div>
                 <p className="text-slate-700 text-base font-medium leading-normal max-w-md mx-auto">
-                  Kinetischer Durchmesser von H₂ – etwa 240.000 Moleküle nebeneinander entsprechen rechnerisch einer Haarbreite von 70.000 nm.
+                  {t("h2focus.diameterText", "Kinetischer Durchmesser von H₂ – etwa 240.000 Moleküle nebeneinander entsprechen rechnerisch einer Haarbreite von 70.000 nm.")}
                 </p>
                 <p className="text-xs text-slate-500 italic pt-1">
-                  Schematische Darstellung, nicht maßstabsgetreu.
+                  {t("h2focus.schematic", "Schematische Darstellung, nicht maßstabsgetreu.")}
                 </p>
               </div>
             </div>
@@ -366,10 +368,10 @@ export default function H2FocusSection() {
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
-                  PHYSIKALISCHE EIGENSCHAFTEN
+                  {t("h2focus.card1Title", "PHYSIKALISCHE EIGENSCHAFTEN")}
                 </h4>
                 <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
-                  Molekularer Wasserstoff ist ein farbloses, geruchloses und elektrisch neutrales Gas. Mit einer molaren Masse von rund 2,016 g/mol ist H₂ das leichteste Molekül. Seine geringe Wasserlöslichkeit und hohe Beweglichkeit stellen besondere Anforderungen an Anreicherung und Verpackung.
+                  {t("h2focus.card1Text", "Molekularer Wasserstoff ist ein farbloses, geruchloses und elektrisch neutrales Gas. Mit einer molaren Masse von rund 2,016 g/mol ist H₂ das leichteste Molekül. Seine geringe Wasserlöslichkeit und hohe Beweglichkeit stellen besondere Anforderungen an Anreicherung und Verpackung.")}
                 </p>
               </div>
             </div>
@@ -379,10 +381,10 @@ export default function H2FocusSection() {
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
-                  DIFFUSION
+                  {t("h2focus.card2Title", "DIFFUSION")}
                 </h4>
                 <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
-                  Aufgrund seiner geringen Größe und unpolaren Struktur kann H₂ biologische Membranen durch passive Diffusion passieren. Es benötigt dafür keinen spezifischen Membrantransporter. Die Verteilung erfolgt entlang von Konzentrationsgefällen.
+                  {t("h2focus.card2Text", "Aufgrund seiner geringen Größe und unpolaren Struktur kann H₂ biologische Membranen durch passive Diffusion passieren. Es benötigt dafür keinen spezifischen Membrantransporter. Die Verteilung erfolgt entlang von Konzentrationsgefällen.")}
                 </p>
               </div>
             </div>
@@ -392,10 +394,10 @@ export default function H2FocusSection() {
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
-                  DARMMIKROBIOTA
+                  {t("h2focus.card3Title", "DARMMIKROBIOTA")}
                 </h4>
                 <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
-                  Molekularer Wasserstoff entsteht auch auf natürliche Weise im menschlichen Darm. Bestimmte Mikroorganismen bilden H₂ bei der Fermentation unverdaulicher Kohlenhydrate. Ein Teil wird von anderen Mikroorganismen verbraucht oder über die Atemluft ausgeschieden.
+                  {t("h2focus.card3Text", "Molekularer Wasserstoff entsteht auch auf natürliche Weise im menschlichen Darm. Bestimmte Mikroorganismen bilden H₂ bei der Fermentation unverdaulicher Kohlenhydrate. Ein Teil wird von anderen Mikroorganismen verbraucht oder über die Atemluft ausgeschieden.")}
                 </p>
               </div>
             </div>
@@ -405,10 +407,10 @@ export default function H2FocusSection() {
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
-                  MODERNE FORSCHUNG
+                  {t("h2focus.card4Title", "MODERNE FORSCHUNG")}
                 </h4>
                 <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
-                  2007 veröffentlichten Ohsawa und Kollegen in Nature Medicine eine grundlegende Arbeit zu H₂ und oxidativen Schäden. Seither beschäftigt sich die Forschung unter anderem mit Redox-Signalwegen, mitochondrialen Prozessen und der Regulation der Genexpression.
+                  {t("h2focus.card4Text", "2007 veröffentlichten Ohsawa und Kollegen in Nature Medicine eine grundlegende Arbeit zu H₂ und oxidativen Schäden. Seither beschäftigt sich die Forschung unter anderem mit Redox-Signalwegen, mitochondrialen Prozessen und der Regulation der Genexpression.")}
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-100 mt-2">
@@ -418,7 +420,7 @@ export default function H2FocusSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
                 >
-                  <span>Publikation ansehen</span>
+                  <span>{t("h2focus.viewPublication", "Publikation ansehen")}</span>
                   <span className="group-hover:translate-x-0.5 transition-transform">→</span>
                 </a>
               </div>
@@ -431,10 +433,10 @@ export default function H2FocusSection() {
           <div className="space-y-2 text-center sm:text-left">
             <div className="inline-flex items-center gap-2 bg-sky-200/70 text-[#0A1C3A] border border-sky-300 text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">
               <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-              WISSENCHECK
+              {t("h2focus.bannerBadge", "WISSENCHECK")}
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              Die wichtigsten wissenschaftlichen Entdeckungen zum H₂-Molekül im Überblick 
+              {t("h2focus.bannerTitle", "Die wichtigsten wissenschaftlichen Entdeckungen zum H₂-Molekül im Überblick")}
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium">
               
@@ -446,7 +448,7 @@ export default function H2FocusSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#112a53] text-white font-black text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 shrink-0"
           >
-            <span>News &amp; Studien</span>
+            <span>{t("h2focus.bannerButton", "News & Studien")}</span>
             <span className="text-lg">→</span>
           </a>
         </div>
@@ -456,13 +458,13 @@ export default function H2FocusSection() {
           {/* Section Header */}
           <div className="text-center space-y-2">
             <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
-              Wissenschaft &amp; Forschung
+              {t("h2focus.scienceBadge", "Wissenschaft & Forschung")}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              H₂ – Im Fokus der Wissenschaft.
+              {t("h2focus.scienceTitle", "H₂ – Im Fokus der Wissenschaft.")}
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
-              Elf miteinander verbundene Themen der molekularen Wasserstoffforschung. Entdecke die Mechanismen, beobachteten Reaktionen und die zugehörigen Publikationen.
+              {t("h2focus.scienceText", "Elf miteinander verbundene Themen der molekularen Wasserstoffforschung. Entdecke die Mechanismen, beobachteten Reaktionen und die zugehörigen Publikationen.")}
             </p>
           </div>
 
@@ -471,7 +473,7 @@ export default function H2FocusSection() {
             ref={scrollContainerRef}
             className="w-full overflow-x-auto scrollbar-none py-4 px-2 select-none"
             tabIndex={0}
-            aria-label="Interaktive DNA Doppelhelix Navigation"
+            aria-label={t("h2focus.dnaAria", "Interaktive DNA Doppelhelix Navigation")}
           >
             <div className="min-w-[880px] md:min-w-full flex justify-center">
               <svg
@@ -585,7 +587,7 @@ export default function H2FocusSection() {
                       onClick={() => handleSelectTopic(st.index)}
                       className="cursor-pointer group"
                       role="button"
-                      aria-label={`Station ${topic.number}: ${topic.title}`}
+                      aria-label={t("h2focus.stationAria", "Station {n}: {title}", { n: topic.number, title: t(`h2focus.topics.${topic.id}.title`, topic.title) })}
                     >
                       {/* Hit Target Rect for easy clicking */}
                       <rect
@@ -719,34 +721,34 @@ export default function H2FocusSection() {
             {/* Top Badge & Subterm */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <span className="text-xs font-black tracking-wider uppercase text-[#0A1C3A] bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
-                11 FUNKTIONEN
+                {t("h2focus.functionsBadge", "11 FUNKTIONEN")}
               </span>
               <span className="text-xs sm:text-sm text-slate-500 font-bold tracking-wide">
-                {activeTopic.subterm}
+                {t(`h2focus.topics.${activeTopic.id}.subterm`, activeTopic.subterm)}
               </span>
             </div>
 
             {/* Function Headline: 24–28 px */}
             <h3 className="text-2xl sm:text-[28px] font-black text-[#0A1C3A] tracking-tight leading-snug">
-              {activeTopic.headline}
+              {t(`h2focus.topics.${activeTopic.id}.headline`, activeTopic.headline)}
             </h3>
 
             {/* Description Text: 17–18 px */}
             <div className="space-y-3 text-[17px] sm:text-[18px] text-slate-800 font-medium leading-relaxed">
               <p>
-                {activeTopic.mechanism}
+                {t(`h2focus.topics.${activeTopic.id}.mechanism`, activeTopic.mechanism)}
               </p>
               <p className="text-slate-700">
-                <strong className="font-bold text-[#0A1C3A]">Biologische Bedeutung:</strong>{" "}
-                {activeTopic.significance}
+                <strong className="font-bold text-[#0A1C3A]">{t("h2focus.significanceLabel", "Biologische Bedeutung:")}</strong>{" "}
+                {t(`h2focus.topics.${activeTopic.id}.significance`, activeTopic.significance)}
               </p>
             </div>
 
             {/* Biological Model Identification & Original Publication Link: 14–15 px */}
             <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs sm:text-sm text-slate-500 font-medium">
-                <span className="font-semibold text-slate-700">Dokumentiertes Modell:</span>{" "}
-                {activeTopic.model}
+                <span className="font-semibold text-slate-700">{t("h2focus.modelLabel", "Dokumentiertes Modell:")}</span>{" "}
+                {t(`h2focus.topics.${activeTopic.id}.model`, activeTopic.model)}
               </div>
 
               <a
@@ -755,7 +757,7 @@ export default function H2FocusSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0A1C3A] hover:text-sky-600 transition group"
               >
-                <span>Original-Publikation: {activeTopic.publication.citation}</span>
+                <span>{t("h2focus.originalPublication", "Original-Publikation:")} {activeTopic.publication.citation}</span>
                 <ExternalLink className="w-4 h-4 text-sky-600 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
@@ -767,7 +769,7 @@ export default function H2FocusSection() {
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Vorheriges Thema"
+                aria-label={t("h2focus.prev", "Vorheriges Thema")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -776,20 +778,20 @@ export default function H2FocusSection() {
               <button
                 type="button"
                 onClick={togglePlay}
-                aria-label={isPlaying ? "Pause" : "Play"}
+                aria-label={isPlaying ? t("h2focus.pause", "Pause") : t("h2focus.play", "Play")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-[#B58919] hover:bg-amber-50 transition cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
               </button>
 
               <span className="text-sm font-bold text-[#0A1C3A] px-2 tracking-wider">
-                Station {activeTopic.number} / 11
+                {t("h2focus.stationCounter", "Station {n} / 11", { n: activeTopic.number })}
               </span>
 
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Nächstes Thema"
+                aria-label={t("h2focus.next", "Nächstes Thema")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -798,19 +800,19 @@ export default function H2FocusSection() {
 
             <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 inline-block" />
-              <span>Automatische Wiedergabe: 5,5 Sekunden Lesedauer pro Station</span>
+              <span>{t("h2focus.autoplayNote", "Automatische Wiedergabe: 5,5 Sekunden Lesedauer pro Station")}</span>
             </div>
           </div>
 
           {/* ─── MANDATORY DISCLAIMER & EXPLANATORY NOTE ─── */}
           <div className="pt-4 border-t border-slate-200/80 space-y-2 text-center text-xs text-slate-500 font-medium leading-relaxed">
             <p className="font-semibold text-slate-600">
-              Diese Animation dient ausschließlich der Veranschaulichung.
+              {t("h2focus.disclaimer", "Diese Animation dient ausschließlich der Veranschaulichung.")}
             </p>
             <p className="max-w-3xl mx-auto flex items-center justify-center gap-1.5">
               <Info className="w-4 h-4 text-slate-400 shrink-0 inline-block" />
               <span>
-                Hinweis: Die DNA-Doppelhelix stellt ein symbolisches Navigationselement dar. Molekularer Wasserstoff bindet nicht direkt an die DNA, sondern entfaltet seine beobachteten Effekte über zelluläre Signalwege und Redoxprozesse.
+                {t("h2focus.dnaNote", "Hinweis: Die DNA-Doppelhelix stellt ein symbolisches Navigationselement dar. Molekularer Wasserstoff bindet nicht direkt an die DNA, sondern entfaltet seine beobachteten Effekte über zelluläre Signalwege und Redoxprozesse.")}
               </span>
             </p>
           </div>
@@ -821,14 +823,14 @@ export default function H2FocusSection() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <span className="text-[#0A1C3A] text-[11px] font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full border border-sky-300 inline-block mb-1.5">
-                Buchempfehlung
+                {t("h2focus.bookBadge", "Buchempfehlung")}
               </span>
               <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#0A1C3A]">
-                Weiterführende Literatur
+                {t("h2focus.bookSectionTitle", "Weiterführende Literatur")}
               </h3>
             </div>
             <p className="text-xs text-slate-500 sm:max-w-xs">
-              Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.
+              {t("h2focus.bookSectionText", "Wissenschaftlich fundierte Lektüre über die Wirkweise und Anwendungsfelder von molekularem Wasserstoff.")}
             </p>
           </div>
 
@@ -848,7 +850,7 @@ export default function H2FocusSection() {
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold">
                   <span className="bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">
-                    Autorin: Brigitte Hamann
+                    {t("h2focus.bookAuthor", "Autorin: Brigitte Hamann")}
                   </span>
                   <span className="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full border border-slate-200">
                     Kopp Verlag
@@ -863,21 +865,21 @@ export default function H2FocusSection() {
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von <strong>Brigitte Hamann</strong>. Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.
+                {t("h2focus.bookTextBefore", "Für alle, die tiefer in die Welt des molekularen Wasserstoffs eintauchen möchten, empfehlen wir das Praxisbuch molekularer Wasserstoff von ")}<strong>Brigitte Hamann</strong>{t("h2focus.bookTextAfter", ". Das Werk erläutert verständlich und wissenschaftlich fundiert, wie gelöster molekularer Wasserstoff als Jungbrunnen für die Zellen wirkt, oxidativen Stress abwendet und die Mitochondrienfunktion belebt.")}
               </p>
 
               <div className="flex flex-wrap gap-2 text-[11px] text-slate-700 pt-1 justify-center md:justify-start">
                 <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                  <span>Biochemische Wirkmechanismen</span>
+                  <span>{t("h2focus.bookChip1", "Biochemische Wirkmechanismen")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                  <span>Zelluläre Entgiftung &amp; Vitalität</span>
+                  <span>{t("h2focus.bookChip2", "Zelluläre Entgiftung & Vitalität")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                  <span>Wissen für Praxis &amp; Alltag</span>
+                  <span>{t("h2focus.bookChip3", "Wissen für Praxis & Alltag")}</span>
                 </span>
               </div>
 
@@ -889,7 +891,7 @@ export default function H2FocusSection() {
                   className="inline-flex items-center justify-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold uppercase text-xs tracking-wider py-2.5 px-6 rounded-xl shadow-md transition duration-200 w-full sm:w-auto"
                 >
                   <BookOpen className="w-4 h-4 text-sky-400" />
-                  <span>Jetzt bestellen</span>
+                  <span>{t("h2focus.orderNow", "Jetzt bestellen")}</span>
                   <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
                 </a>
               </div>

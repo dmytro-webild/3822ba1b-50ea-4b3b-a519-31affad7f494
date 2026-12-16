@@ -37,6 +37,16 @@ export const STUDY_CATEGORIES = [
 
 export type StudyCategory = (typeof STUDY_CATEGORIES)[number];
 
+export const CATEGORY_KEYS: Record<StudyCategory, string> = {
+  "Alle Beiträge": "all",
+  "Wissenschaft & Forschung": "science",
+  "Sport & Leistung": "sport",
+  "Regeneration": "regeneration",
+  "Gesundheit": "health",
+  "Antidoping": "antidoping",
+  "Technologie & Innovation": "tech",
+};
+
 export const STUDY_ARTICLES: StudyArticle[] = [
   {
     id: "1",

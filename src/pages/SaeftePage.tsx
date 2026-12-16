@@ -30,6 +30,7 @@ import {
   type LucideIcon
 } from "lucide-react";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 
 // ─── DATA DEFINITIONS ────────────────────────────────────────────────────────
 
@@ -671,6 +672,8 @@ const PRODUCTION_CENTER_IMAGE =
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 
 export default function SaeftePage() {
+  const { t, language } = useLanguage();
+  const num = (value: string) => (language === "en" ? value.replace(/(\d),(\d)/g, "$1.$2") : value);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeTeamMember, setActiveTeamMember] = useState<TeamMember | null>(null);
@@ -731,7 +734,7 @@ export default function SaeftePage() {
         >
           <Media
             src={LANDSCAPE_BANNER_IMAGE}
-            alt="FONTES VITAE® Originalbanner Landscape"
+            alt={t("saefte.banner.alt", "FONTES VITAE® Originalbanner Landscape")}
             className="w-full h-auto object-cover max-h-[480px]"
           />
         </motion.div>
@@ -741,7 +744,7 @@ export default function SaeftePage() {
       <section className="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-6">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-            Herkunft &amp; Qualitätsversprechen
+            {t("saefte.origin.title", "Herkunft & Qualitätsversprechen")}
           </h2>
         </div>
 
@@ -760,13 +763,13 @@ export default function SaeftePage() {
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <p className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
-                {card.title}
+                {t(`saefte.origin.p${idx + 1}`, card.title)}
               </p>
             </motion.div>
           ))}
         </div>
         <p className="text-[11px] text-slate-600 font-medium text-center mt-3 italic">
-          Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.
+          {t("saefte.origin.note", "Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.")}
         </p>
       </section>
 
@@ -777,10 +780,10 @@ export default function SaeftePage() {
             PREMIUM JUICE · NATURE PURE
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
-            Premium Fruchtgenuss.
+            {t("saefte.hero.heading", "Premium Fruchtgenuss.")}
           </h2>
           <p className="mt-2 text-base sm:text-lg text-amber-950 font-semibold italic">
-            „Von der Natur inspiriert. Mit Leidenschaft verfeinert.“
+            {t("saefte.hero.quote", "„Von der Natur inspiriert. Mit Leidenschaft verfeinert.“")}
           </p>
         </div>
 
@@ -803,10 +806,10 @@ export default function SaeftePage() {
                     </div>
                     <div>
                       <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                        {card.title}
+                        {t(`saefte.bubble.${card.id}.title`, card.title)}
                       </h4>
                       <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                        {card.subtitle}
+                        {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
                       </p>
                     </div>
                   </div>
@@ -842,10 +845,10 @@ export default function SaeftePage() {
                     </div>
                     <div>
                       <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                        {card.title}
+                        {t(`saefte.bubble.${card.id}.title`, card.title)}
                       </h4>
                       <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                        {card.subtitle}
+                        {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
                       </p>
                     </div>
                   </div>
@@ -872,10 +875,10 @@ export default function SaeftePage() {
                   </div>
                   <div>
                     <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                      {card.title}
+                      {t(`saefte.bubble.${card.id}.title`, card.title)}
                     </h4>
                     <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                      {card.subtitle}
+                      {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
                     </p>
                   </div>
                 </div>
@@ -893,7 +896,7 @@ export default function SaeftePage() {
               onClick={() => scrollToSection("unsere-getraenke")}
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer"
             >
-              <span>Unsere Getränke entdecken</span>
+              <span>{t("saefte.discover", "Unsere Getränke entdecken")}</span>
               <ArrowRight className="w-4 h-4 text-amber-400" />
             </button>
           </div>
@@ -906,10 +909,10 @@ export default function SaeftePage() {
         {/* Part A: Team Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-3xl sm:text-4xl font-black text-[#0A1C3A] tracking-tight">
-            Das Team von FONTES VITAE.
+            {t("saefte.team.title", "Das Team von FONTES VITAE.")}
           </h2>
           <p className="text-slate-800 font-medium text-xs sm:text-sm mt-2">
-            Lerne unsere Figuren kennen und entdecke ihre Welt der Natur, Wissenschaft und Getränkekultur.
+            {t("saefte.team.intro", "Lerne unsere Figuren kennen und entdecke ihre Welt der Natur, Wissenschaft und Getränkekultur.")}
           </p>
         </div>
 
@@ -929,7 +932,7 @@ export default function SaeftePage() {
                 <div className="w-full h-40 sm:h-44 overflow-hidden relative rounded-t-xl bg-amber-100/50">
                   <img
                     src={TEAM_SPRITE_IMAGE}
-                    alt={`${member.titlePrefix} ${member.name} Portrait`}
+                    alt={t("saefte.member.portraitAlt", "{prefix} {name} Portrait", { prefix: member.titlePrefix && t(`saefte.member.${member.id}.prefix`, member.titlePrefix), name: member.name })}
                     className="absolute top-0 max-w-none h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     style={{
                       width: "700%",
@@ -940,13 +943,13 @@ export default function SaeftePage() {
 
                 <div className="p-3 text-center">
                   <p className="text-[11px] font-bold text-slate-700 leading-none">
-                    {member.titlePrefix}
+                    {member.titlePrefix && t(`saefte.member.${member.id}.prefix`, member.titlePrefix)}
                   </p>
                   <h3 className="text-sm sm:text-base font-black text-[#0A1C3A] mt-0.5">
                     {member.name}
                   </h3>
                   <p className="text-[11px] font-bold text-amber-900 mt-1 leading-snug">
-                    {member.role}
+                    {t(`saefte.member.${member.id}.role`, member.role)}
                   </p>
                 </div>
               </div>
@@ -957,7 +960,7 @@ export default function SaeftePage() {
                   onClick={() => setActiveTeamMember(member)}
                   className="w-full py-1.5 px-2 rounded-lg bg-white border border-amber-300 text-amber-950 font-extrabold text-[11px] hover:bg-[#0A1C3A] hover:text-amber-300 transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <span>Profil ansehen</span>
+                  <span>{t("saefte.team.viewProfile", "Profil ansehen")}</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
@@ -969,10 +972,10 @@ export default function SaeftePage() {
         <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-amber-300/80 shadow-xl space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-1">
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A]">
-              Das Forschungs- und Produktionszentrum.
+              {t("saefte.center.title", "Das Forschungs- und Produktionszentrum.")}
             </h3>
             <p className="text-slate-700 font-medium text-xs sm:text-sm">
-              Von der Natur zum fertigen Getränk – entdecke die fünf Stationen mit dem FONTES-VITAE-Team.
+              {t("saefte.center.intro", "Von der Natur zum fertigen Getränk – entdecke die fünf Stationen mit dem FONTES-VITAE-Team.")}
             </p>
           </div>
 
@@ -980,7 +983,7 @@ export default function SaeftePage() {
           <div className="relative rounded-2xl overflow-hidden border border-amber-300/70 shadow-md">
             <img
               src={PRODUCTION_CENTER_IMAGE}
-              alt="Das Forschungs- und Produktionszentrum FONTES VITAE"
+              alt={t("saefte.center.alt", "Das Forschungs- und Produktionszentrum FONTES VITAE")}
               className="w-full h-auto object-cover max-h-[520px]"
             />
 
@@ -1001,7 +1004,7 @@ export default function SaeftePage() {
                       ? "bg-amber-400 border-white text-[#0A1C3A] scale-125 shadow-lg z-20"
                       : "bg-white/80 border-amber-500 text-slate-800 hover:scale-110 z-10"
                   }`}
-                  aria-label={`Station ${station.id}: ${station.name}`}
+                  aria-label={t("saefte.center.stationAria", "Station {n}: {name}", { n: station.id, name: t(`saefte.station.${station.id}.name`, station.name) })}
                 >
                   <span className="text-xs font-black">{station.id}</span>
                 </button>
@@ -1011,7 +1014,7 @@ export default function SaeftePage() {
             {/* Active Station Banner Badge over bottom of image */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
               <span className="px-5 py-2 rounded-xl bg-white/95 text-[#0A1C3A] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg border border-amber-300">
-                {activeStation.name}
+                {t(`saefte.station.${activeStation.id}.name`, activeStation.name)}
               </span>
             </div>
           </div>
@@ -1034,7 +1037,7 @@ export default function SaeftePage() {
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
-                  {st.name}
+                  {t(`saefte.station.${st.id}.name`, st.name)}
                 </button>
               );
             })}
@@ -1043,16 +1046,16 @@ export default function SaeftePage() {
           {/* Active Station Detail Info Box */}
           <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 text-left space-y-2">
             <span className="text-emerald-800 font-extrabold text-xs uppercase tracking-wider block">
-              {activeStation.characterName}
+              {t(`saefte.station.${activeStation.id}.character`, activeStation.characterName)}
             </span>
             <h4 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              {activeStation.name}
+              {t(`saefte.station.${activeStation.id}.name`, activeStation.name)}
             </h4>
             <p className="text-xs font-bold text-emerald-900">
-              {activeStation.role}
+              {t(`saefte.station.${activeStation.id}.role`, activeStation.role)}
             </p>
             <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed pt-1">
-              {activeStation.description}
+              {t(`saefte.station.${activeStation.id}.description`, activeStation.description)}
             </p>
           </div>
 
@@ -1065,7 +1068,7 @@ export default function SaeftePage() {
                 setIsPlaying(false);
               }}
               className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
-              aria-label="Vorherige Station"
+              aria-label={t("saefte.center.prev", "Vorherige Station")}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -1078,12 +1081,12 @@ export default function SaeftePage() {
               {isPlaying ? (
                 <>
                   <Pause className="w-3.5 h-3.5 text-amber-300" />
-                  <span>II Pause</span>
+                  <span>{t("saefte.center.pause", "II Pause")}</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Abspielen</span>
+                  <span>{t("saefte.center.play", "Abspielen")}</span>
                 </>
               )}
             </button>
@@ -1099,7 +1102,7 @@ export default function SaeftePage() {
                 setIsPlaying(false);
               }}
               className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
-              aria-label="Nächste Station"
+              aria-label={t("saefte.center.next", "Nächste Station")}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -1111,23 +1114,23 @@ export default function SaeftePage() {
                 setIsPlaying(false);
               }}
               className="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-2xs"
-              aria-label="Zurücksetzen"
+              aria-label={t("saefte.center.reset", "Zurücksetzen")}
             >
               <RotateCcw className="w-4 h-4" />
             </button>
           </div>
 
           <p className="text-[11px] text-slate-700 text-center italic font-medium">
-            Illustrative Darstellung unserer fiktiven Markenwelt.
+            {t("saefte.center.note", "Illustrative Darstellung unserer fiktiven Markenwelt.")}
           </p>
 
           {/* Bottom Callout Banner */}
           <div className="p-6 rounded-2xl bg-emerald-100/70 border border-emerald-300 text-center space-y-1 mt-4">
             <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
-              Die Natur verstehen, ihre Geheimnisse erforschen und aus ihren Schätzen etwas Besonderes erschaffen.
+              {t("saefte.center.callout", "Die Natur verstehen, ihre Geheimnisse erforschen und aus ihren Schätzen etwas Besonderes erschaffen.")}
             </h4>
             <p className="text-xs text-emerald-900 font-bold">
-              Wissenschaft · Natur · Genuss
+              {t("saefte.center.tags", "Wissenschaft · Natur · Genuss")}
             </p>
           </div>
         </div>
@@ -1138,10 +1141,10 @@ export default function SaeftePage() {
       <section id="unsere-getraenke" className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-            Unsere Getränke im Detail
+            {t("saefte.drinks.title", "Unsere Getränke im Detail")}
           </h2>
           <p className="text-slate-800 text-sm sm:text-base font-medium mt-2">
-            Entdecke unsere sechs Premium-Getränke – natürlich, spritzig und voller erstklassigem Geschmack.
+            {t("saefte.drinks.intro", "Entdecke unsere sechs Premium-Getränke – natürlich, spritzig und voller erstklassigem Geschmack.")}
           </p>
         </div>
 
@@ -1169,7 +1172,7 @@ export default function SaeftePage() {
                       <div className="relative flex items-center justify-center py-2">
                         <Media
                           src={juice.image}
-                          alt={`FONTES VITAE ${juice.name} ${juice.flavor} Dose`}
+                          alt={t("saefte.juiceAlt", "FONTES VITAE {name} {flavor} Dose", { name: juice.name, flavor: t(`saefte.juice.${juice.id}.flavor`, juice.flavor) })}
                           className="h-64 sm:h-72 w-auto object-contain filter drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
@@ -1183,18 +1186,18 @@ export default function SaeftePage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span className={`px-3 py-0.5 rounded-full text-xs font-extrabold border ${juice.colorTheme.badgeBg}`}>
-                          {juice.flavor}
+                          {t(`saefte.juice.${juice.id}.flavor`, juice.flavor)}
                         </span>
                         <span className="text-xs font-extrabold text-[#0A1C3A] bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-                          {juice.categoryBadge}
+                          {t(`saefte.juice.${juice.id}.badge`, juice.categoryBadge)}
                         </span>
                       </div>
 
                       <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-                        {juice.name} <span className="font-normal text-slate-700">– {juice.flavor}</span>
+                        {juice.name} <span className="font-normal text-slate-700">– {t(`saefte.juice.${juice.id}.flavor`, juice.flavor)}</span>
                       </h3>
                       <p className={`text-xs sm:text-sm font-bold ${juice.colorTheme.accent} mt-0.5 italic`}>
-                        {juice.tagline}
+                        {t(`saefte.juice.${juice.id}.tagline`, juice.tagline)}
                       </p>
                       
                       {/* Description */}
@@ -1202,7 +1205,7 @@ export default function SaeftePage() {
                         <p className={`text-slate-800 text-xs sm:text-sm font-medium leading-relaxed ${
                           !isDescExpanded ? "line-clamp-3 sm:line-clamp-none" : ""
                         }`}>
-                          {juice.description}
+                          {t(`saefte.juice.${juice.id}.description`, juice.description)}
                         </p>
                         <button
                           type="button"
@@ -1211,12 +1214,12 @@ export default function SaeftePage() {
                         >
                           {isDescExpanded ? (
                             <>
-                              <span>Weniger anzeigen</span>
+                              <span>{t("saefte.showLess", "Weniger anzeigen")}</span>
                               <ChevronUp className="w-3.5 h-3.5" />
                             </>
                           ) : (
                             <>
-                              <span>Mehr anzeigen</span>
+                              <span>{t("saefte.showMore", "Mehr anzeigen")}</span>
                               <ChevronDown className="w-3.5 h-3.5" />
                             </>
                           )}
@@ -1237,8 +1240,8 @@ export default function SaeftePage() {
                               <Icon className="w-4 h-4" />
                             </div>
                             <div>
-                              <p className="text-xs font-extrabold text-[#0A1C3A]">{hl.title}</p>
-                              <p className="text-[11px] text-slate-700 leading-tight mt-0.5 font-medium">{hl.desc}</p>
+                              <p className="text-xs font-extrabold text-[#0A1C3A]">{t(`saefte.juice.${juice.id}.hl${hIdx}.title`, hl.title)}</p>
+                              <p className="text-[11px] text-slate-700 leading-tight mt-0.5 font-medium">{t(`saefte.juice.${juice.id}.hl${hIdx}.desc`, hl.desc)}</p>
                             </div>
                           </div>
                         );
@@ -1249,14 +1252,14 @@ export default function SaeftePage() {
                     <div className="bg-white/90 backdrop-blur-sm p-4 rounded-xl border border-slate-200/80 shadow-xs">
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-3 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                        Geschmacksprofil
+                        {t("saefte.taste.title", "Geschmacksprofil")}
                       </h4>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         
                         {/* Süße */}
                         <div>
                           <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
-                            <span>Süße</span>
+                            <span>{t("saefte.taste.sweetness", "Süße")}</span>
                             <span>{juice.tasteProfile.sweetness}/5</span>
                           </div>
                           <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
@@ -1270,7 +1273,7 @@ export default function SaeftePage() {
                         {/* Säure */}
                         <div>
                           <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
-                            <span>Säure</span>
+                            <span>{t("saefte.taste.acidity", "Säure")}</span>
                             <span>{juice.tasteProfile.acidity}/5</span>
                           </div>
                           <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
@@ -1284,7 +1287,7 @@ export default function SaeftePage() {
                         {/* Herbheit */}
                         <div>
                           <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
-                            <span>Herbheit</span>
+                            <span>{t("saefte.taste.bitterness", "Herbheit")}</span>
                             <span>{juice.tasteProfile.bitterness}/5</span>
                           </div>
                           <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
@@ -1298,7 +1301,7 @@ export default function SaeftePage() {
                         {/* Geschmacksintensität */}
                         <div>
                           <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
-                            <span>Intensität</span>
+                            <span>{t("saefte.taste.intensity", "Intensität")}</span>
                             <span>{juice.tasteProfile.intensity}/5</span>
                           </div>
                           <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
@@ -1317,7 +1320,7 @@ export default function SaeftePage() {
                       
                       <div className="flex items-center gap-2 text-xs font-extrabold text-[#0A1C3A] bg-white/80 px-3 py-1.5 rounded-lg border border-slate-200">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Füllmenge: {juice.canVolume}</span>
+                        <span>{t("saefte.fillVolume", "Füllmenge:")} {juice.canVolume}</span>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0 ml-auto">
@@ -1327,7 +1330,7 @@ export default function SaeftePage() {
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold border border-slate-300 hover:bg-white transition shadow-2xs cursor-pointer"
                         >
                           <Info className="w-3.5 h-3.5 text-slate-600" />
-                          <span>Zutaten &amp; Nährwerte</span>
+                          <span>{t("saefte.ingredientsToggle", "Zutaten & Nährwerte")}</span>
                           {isAccordionOpen ? (
                             <ChevronUp className="w-3.5 h-3.5 text-slate-600" />
                           ) : (
@@ -1340,7 +1343,7 @@ export default function SaeftePage() {
                           className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition transform active:scale-95 shadow-md ${juice.colorTheme.buttonBg}`}
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Zum Shop</span>
+                          <span>{t("saefte.toShop", "Zum Shop")}</span>
                         </a>
                       </div>
                     </div>
@@ -1361,13 +1364,13 @@ export default function SaeftePage() {
                             <div>
                               <h5 className="font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-2 flex items-center gap-1.5 text-xs">
                                 <Leaf className="w-4 h-4 text-emerald-600" />
-                                Zutaten
+                                {t("saefte.ingredients", "Zutaten")}
                               </h5>
                               <p className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 leading-relaxed text-slate-700 font-medium">
-                                {juice.ingredients}
+                                {t(`saefte.juice.${juice.id}.ingredients`, juice.ingredients)}
                               </p>
                               <p className="mt-2 text-[11px] text-slate-600 italic font-medium">
-                                * Ohne künstliche Zusätze, ohne Aspartam, ohne Konservierungsstoffe.
+                                {t("saefte.ingredientsNote", "* Ohne künstliche Zusätze, ohne Aspartam, ohne Konservierungsstoffe.")}
                               </p>
                             </div>
 
@@ -1375,41 +1378,41 @@ export default function SaeftePage() {
                             <div>
                               <h5 className="font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-2 flex items-center gap-1.5 text-xs">
                                 <Sparkles className="w-4 h-4 text-amber-500" />
-                                Nährwerte pro 100 ml
+                                {t("saefte.nutrition.title", "Nährwerte pro 100 ml")}
                               </h5>
                               <div className="bg-slate-50 rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60">
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">Brennwert:</span>
-                                  <span className="font-bold text-slate-900">{juice.nutrition.energy}</span>
+                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.energy", "Brennwert:")}</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.energy)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">Fett:</span>
-                                  <span className="font-bold text-slate-900">{juice.nutrition.fat}</span>
+                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.fat", "Fett:")}</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.fat)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5 pl-5 text-[11px]">
-                                  <span className="text-slate-500">davon gesättigte Fettsäuren:</span>
-                                  <span className="font-semibold text-slate-800">{juice.nutrition.fatSat}</span>
+                                  <span className="text-slate-500">{t("saefte.nutrition.fatSat", "davon gesättigte Fettsäuren:")}</span>
+                                  <span className="font-semibold text-slate-800">{num(juice.nutrition.fatSat)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">Kohlenhydrate:</span>
-                                  <span className="font-bold text-slate-900">{juice.nutrition.carbs}</span>
+                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.carbs", "Kohlenhydrate:")}</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.carbs)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5 pl-5 text-[11px]">
-                                  <span className="text-slate-500">davon fruchteigener Zucker:</span>
-                                  <span className="font-semibold text-slate-800">{juice.nutrition.sugar}</span>
+                                  <span className="text-slate-500">{t("saefte.nutrition.sugar", "davon fruchteigener Zucker:")}</span>
+                                  <span className="font-semibold text-slate-800">{num(juice.nutrition.sugar)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">Eiweiß:</span>
-                                  <span className="font-bold text-slate-900">{juice.nutrition.protein}</span>
+                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.protein", "Eiweiß:")}</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.protein)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">Salz:</span>
-                                  <span className="font-bold text-slate-900">{juice.nutrition.salt}</span>
+                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.salt", "Salz:")}</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.salt)}</span>
                                 </div>
                                 {juice.nutrition.vitaminC && (
                                   <div className="flex justify-between px-3 py-1.5 bg-amber-50 text-amber-900">
-                                    <span className="font-extrabold">Vitamin C:</span>
-                                    <span className="font-extrabold">{juice.nutrition.vitaminC}</span>
+                                    <span className="font-extrabold">{t("saefte.nutrition.vitaminC", "Vitamin C:")}</span>
+                                    <span className="font-extrabold">{t(`saefte.juice.${juice.id}.vitaminC`, juice.nutrition.vitaminC)}</span>
                                   </div>
                                 )}
                               </div>
@@ -1446,7 +1449,7 @@ export default function SaeftePage() {
                 type="button"
                 onClick={() => setActiveTeamMember(null)}
                 className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition z-10 cursor-pointer"
-                aria-label="Schließen"
+                aria-label={t("saefte.close", "Schließen")}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1459,14 +1462,14 @@ export default function SaeftePage() {
                     {activeTeamMember.fullBodyImage ? (
                       <Media
                         src={activeTeamMember.fullBodyImage}
-                        alt={`${activeTeamMember.name} Vollfigur`}
+                        alt={t("saefte.member.fullAlt", "{name} Vollfigur", { name: activeTeamMember.name })}
                         className="h-full w-auto max-w-full object-contain filter drop-shadow-xl"
                       />
                     ) : (
                       <div className="w-full h-full overflow-hidden relative rounded-xl">
                         <img
                           src={TEAM_SPRITE_IMAGE}
-                          alt={`${activeTeamMember.name} Portrait`}
+                          alt={t("saefte.member.nameAlt", "{name} Portrait", { name: activeTeamMember.name })}
                           className="absolute top-0 max-w-none h-full object-cover scale-110"
                           style={{
                             width: "700%",
@@ -1482,15 +1485,15 @@ export default function SaeftePage() {
                 <div className="md:col-span-7 flex flex-col justify-between space-y-4">
                   <div>
                     <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A]">
-                      {activeTeamMember.titlePrefix ? `${activeTeamMember.titlePrefix} ` : ""}
+                      {activeTeamMember.titlePrefix ? `${t(`saefte.member.${activeTeamMember.id}.prefix`, activeTeamMember.titlePrefix)} ` : ""}
                       {activeTeamMember.name}
                     </h3>
                     <p className="text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5">
-                      {activeTeamMember.role}
+                      {t(`saefte.member.${activeTeamMember.id}.role`, activeTeamMember.role)}
                     </p>
 
                     <p className="mt-3 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed italic bg-amber-50/60 p-3 rounded-xl border border-amber-200/60">
-                      „{activeTeamMember.introText}“
+                      {t("saefte.quoteOpen", "„")}{t(`saefte.member.${activeTeamMember.id}.intro`, activeTeamMember.introText)}{t("saefte.quoteClose", "“")}
                     </p>
                   </div>
 
@@ -1499,20 +1502,20 @@ export default function SaeftePage() {
                     <div className="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
                       <span className="text-[11px] font-extrabold text-amber-800 flex items-center gap-1.5 uppercase tracking-wide">
                         <Target className="w-3.5 h-3.5" />
-                        Fachgebiet
+                        {t("saefte.member.domainLabel", "Fachgebiet")}
                       </span>
                       <p className="text-xs font-black text-[#0A1C3A] mt-1">
-                        {activeTeamMember.domain}
+                        {t(`saefte.member.${activeTeamMember.id}.domain`, activeTeamMember.domain)}
                       </p>
                     </div>
 
                     <div className="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
                       <span className="text-[11px] font-extrabold text-amber-800 flex items-center gap-1.5 uppercase tracking-wide">
                         <Award className="w-3.5 h-3.5" />
-                        Mission
+                        {t("saefte.member.missionLabel", "Mission")}
                       </span>
                       <p className="text-xs font-black text-[#0A1C3A] mt-1">
-                        {activeTeamMember.mission}
+                        {t(`saefte.member.${activeTeamMember.id}.mission`, activeTeamMember.mission)}
                       </p>
                     </div>
                   </div>
@@ -1522,17 +1525,17 @@ export default function SaeftePage() {
                     <div className="flex items-center justify-between mb-2">
                       <h4 className="text-xs font-black uppercase text-[#0A1C3A] tracking-wider flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                        Geschmacksprofil
+                        {t("saefte.taste.title", "Geschmacksprofil")}
                       </h4>
                       <span className="text-[11px] font-bold text-slate-500">
-                        {activeTeamMember.associatedBeverage}
+                        {t(`saefte.member.${activeTeamMember.id}.beverage`, activeTeamMember.associatedBeverage)}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
                       <div>
                         <div className="flex justify-between font-bold text-slate-700 mb-1">
-                          <span>Süße</span>
+                          <span>{t("saefte.taste.sweetness", "Süße")}</span>
                           <span>{activeTeamMember.tasteProfile.sweetness}/5</span>
                         </div>
                         <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -1547,7 +1550,7 @@ export default function SaeftePage() {
 
                       <div>
                         <div className="flex justify-between font-bold text-slate-700 mb-1">
-                          <span>Säure</span>
+                          <span>{t("saefte.taste.acidity", "Säure")}</span>
                           <span>{activeTeamMember.tasteProfile.acidity}/5</span>
                         </div>
                         <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -1562,7 +1565,7 @@ export default function SaeftePage() {
 
                       <div>
                         <div className="flex justify-between font-bold text-slate-700 mb-1">
-                          <span>Herbheit</span>
+                          <span>{t("saefte.taste.bitterness", "Herbheit")}</span>
                           <span>{activeTeamMember.tasteProfile.bitterness}/5</span>
                         </div>
                         <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -1577,7 +1580,7 @@ export default function SaeftePage() {
 
                       <div>
                         <div className="flex justify-between font-bold text-slate-700 mb-1">
-                          <span>Intensität</span>
+                          <span>{t("saefte.taste.intensity", "Intensität")}</span>
                           <span>{activeTeamMember.tasteProfile.intensity}/5</span>
                         </div>
                         <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -1598,7 +1601,7 @@ export default function SaeftePage() {
                       onClick={() => setActiveTeamMember(null)}
                       className="px-6 py-2.5 rounded-xl bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-xs uppercase tracking-wider transition cursor-pointer"
                     >
-                      Schließen
+                      {t("saefte.close", "Schließen")}
                     </button>
                   </div>
                 </div>
@@ -1627,7 +1630,7 @@ export default function SaeftePage() {
                 type="button"
                 onClick={() => setActiveJuiceBubble(null)}
                 className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
-                aria-label="Schließen"
+                aria-label={t("saefte.close", "Schließen")}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1638,16 +1641,16 @@ export default function SaeftePage() {
                 </div>
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block">
-                    FONTES VITAE Qualitätsversprechen
+                    {t("saefte.bubbleModal.eyebrow", "FONTES VITAE Qualitätsversprechen")}
                   </span>
                   <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                    {activeJuiceBubble.title}
+                    {t(`saefte.bubble.${activeJuiceBubble.id}.title`, activeJuiceBubble.title)}
                   </h3>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed pt-3 border-t border-slate-200">
-                {activeJuiceBubble.popupContent}
+                {t(`saefte.bubble.${activeJuiceBubble.id}.popup`, activeJuiceBubble.popupContent)}
               </p>
 
               <div className="mt-5 flex justify-end">
@@ -1656,7 +1659,7 @@ export default function SaeftePage() {
                   onClick={() => setActiveJuiceBubble(null)}
                   className="bg-[#0A1C3A] hover:bg-[#12284c] text-amber-300 text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
                 >
-                  Schließen
+                  {t("saefte.close", "Schließen")}
                 </button>
               </div>
             </motion.div>

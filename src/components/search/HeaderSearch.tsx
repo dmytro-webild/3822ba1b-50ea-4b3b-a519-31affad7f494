@@ -26,6 +26,25 @@ interface SearchItem {
   icon: typeof Package;
 }
 
+type Translate = ReturnType<typeof useLanguage>["t"];
+
+const CATEGORY_KEYS: Record<SearchItem["category"], string> = {
+  Produkt: "product",
+  Quelle: "source",
+  Vorteile: "benefits",
+  "Über uns": "about",
+  Technologie: "technology",
+  Wissenschaft: "science",
+  Kontakt: "contact",
+  Rechtliches: "legal",
+};
+
+const localize = (item: SearchItem, t: Translate) => ({
+  title: t(`search.${item.id}.title`, item.title),
+  description: t(`search.${item.id}.description`, item.description),
+  category: t(`search.category.${CATEGORY_KEYS[item.category]}`, item.category),
+});
+
 const SYNONYMS_MAP: Record<string, string[]> = {
   blueberry: ["blaubeere", "heidelbeere", "heidelbeeren", "blueberries", "beere"],
   blaubeere: ["blueberry", "heidelbeere", "heidelbeeren", "blueberries", "beere"],
@@ -335,6 +354,7 @@ function SearchResultsList({
   handleSelect,
   query,
 }: SearchResultsListProps) {
+  const { t } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 4 }}
@@ -344,10 +364,10 @@ function SearchResultsList({
     >
       <div className="px-3 pt-1 pb-2 flex items-center justify-between border-b border-slate-100">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-          Suchergebnisse ({results.length})
+          {t("search.resultsCount", "Suchergebnisse ({n})", { n: results.length })}
         </span>
         <span className="text-[10px] text-slate-400 font-medium">
-          Esc zum Schließen
+          {t("search.escHint", "Esc zum Schließen")}
         </span>
       </div>
 
@@ -356,6 +376,7 @@ function SearchResultsList({
           {results.map((item, index) => {
             const IconComp = item.icon;
             const isSelected = index === selectedIndex;
+            const shown = localize(item, t);
 
             return (
               <li key={item.id} role="option" aria-selected={isSelected}>
@@ -382,14 +403,14 @@ function SearchResultsList({
                   <div className="flex-grow min-w-0">
                     <div className="flex items-center gap-2 mb-0.5 flex-wrap">
                       <span className="text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 px-2 py-0.5 rounded border border-sky-200/60">
-                        {item.category}
+                        {shown.category}
                       </span>
                       <span className="text-xs font-black text-[#0A1C3A] truncate">
-                        {item.title}
+                        {shown.title}
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                      {item.description}
+                      {shown.description}
                     </p>
                   </div>
 
@@ -404,10 +425,10 @@ function SearchResultsList({
       ) : (
         <div className="py-8 text-center space-y-2">
           <p className="text-sm font-bold text-[#0A1C3A]">
-            Keine Ergebnisse gefunden
+            {t("search.noResults", "Keine Ergebnisse gefunden")}
           </p>
           <p className="text-xs text-slate-500 max-w-[260px] mx-auto">
-            Für &quot;{query}&quot; konnte nichts Passendes gefunden werden. Versuchen Sie es mit Begriffen wie &quot;Blaubeere&quot;, &quot;Zertifikat&quot; oder &quot;Partner werden&quot;.
+            {t("search.noResultsHint", "Für \"{query}\" konnte nichts Passendes gefunden werden. Versuchen Sie es mit Begriffen wie \"Blaubeere\", \"Zertifikat\" oder \"Partner werden\".", { query })}
           </p>
         </div>
       )}
@@ -448,9 +469,10 @@ export default function HeaderSearch() {
     const candidateList = Array.from(expandedTokens);
 
     return SEARCH_DATABASE.filter((item) => {
-      const itemTitle = item.title.toLowerCase();
-      const itemDesc = item.description.toLowerCase();
-      const itemCat = item.category.toLowerCase();
+      const shown = localize(item, t);
+      const itemTitle = `${item.title} ${shown.title}`.toLowerCase();
+      const itemDesc = `${item.description} ${shown.description}`.toLowerCase();
+      const itemCat = `${item.category} ${shown.category}`.toLowerCase();
       const itemKeywords = item.keywords.map((k) => k.toLowerCase());
 
       return candidateList.some((term) => {
@@ -461,7 +483,7 @@ export default function HeaderSearch() {
         return inTitle || inDesc || inCat || inKw;
       });
     });
-  }, []);
+  }, [t]);
 
   const results = filterResults(query);
 
@@ -587,7 +609,7 @@ export default function HeaderSearch() {
         className={`flex size-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full bg-[#0A1C3A] text-white hover:bg-[#12284c] active:scale-95 transition shadow-sm border border-slate-700/50 ${
           isOpen ? "ring-2 ring-sky-400 bg-[#12284c]" : ""
         }`}
-        aria-label={isOpen ? "Suche schließen" : "Suche öffnen"}
+        aria-label={isOpen ? t("search.close", "Suche schließen") : t("search.open", "Suche öffnen")}
         aria-expanded={isOpen}
       >
         <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-100" />
@@ -610,7 +632,7 @@ export default function HeaderSearch() {
                   <Search className="w-5 h-5 text-[#0A1C3A]" />
                 </div>
 
-                <label htmlFor={`${searchInputId}-desktop`} className="sr-only">Was suchen Sie?</label>
+                <label htmlFor={`${searchInputId}-desktop`} className="sr-only">{t("search.placeholder", "Was suchen Sie?")}</label>
                 <input
                   id={`${searchInputId}-desktop`}
                   ref={desktopInputRef}
@@ -635,7 +657,7 @@ export default function HeaderSearch() {
                       desktopInputRef.current?.focus();
                     }}
                     className="p-1 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition shrink-0"
-                    aria-label="Eingabe löschen"
+                    aria-label={t("search.clear", "Eingabe löschen")}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -645,7 +667,7 @@ export default function HeaderSearch() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   className="p-1.5 rounded-xl bg-[#0A1C3A] text-white hover:bg-[#12284c] transition shrink-0"
-                  aria-label="Suche schließen"
+                  aria-label={t("search.close", "Suche schließen")}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -675,7 +697,7 @@ export default function HeaderSearch() {
                   <Search className="w-5 h-5 text-[#0A1C3A]" />
                 </div>
 
-                <label htmlFor={`${searchInputId}-mobile`} className="sr-only">Was suchen Sie?</label>
+                <label htmlFor={`${searchInputId}-mobile`} className="sr-only">{t("search.placeholder", "Was suchen Sie?")}</label>
                 <input
                   id={`${searchInputId}-mobile`}
                   ref={mobileInputRef}
@@ -700,7 +722,7 @@ export default function HeaderSearch() {
                       mobileInputRef.current?.focus();
                     }}
                     className="p-1 rounded-full text-slate-400 hover:text-[#0A1C3A] hover:bg-slate-100 transition shrink-0"
-                    aria-label="Eingabe löschen"
+                    aria-label={t("search.clear", "Eingabe löschen")}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -710,7 +732,7 @@ export default function HeaderSearch() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   className="p-1.5 rounded-xl bg-[#0A1C3A] text-white hover:bg-[#12284c] transition shrink-0"
-                  aria-label="Suche schließen"
+                  aria-label={t("search.close", "Suche schließen")}
                 >
                   <X className="w-4 h-4" />
                 </button>

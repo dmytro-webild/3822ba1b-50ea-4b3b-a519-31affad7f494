@@ -12,6 +12,7 @@ import {
   ExternalLink,
   ArrowRight,
 } from "lucide-react";
+import { useLanguage, translate, currentLocale } from "@/context/LanguageContext";
 
 // Measurement points according to request
 const MEASUREMENT_POINTS = [
@@ -49,7 +50,7 @@ function getInterpolatedData(t: number) {
 
 // Format number in German format (e.g., 2,8 or 2,24 or 80)
 function formatGermanNumber(num: number, decimals: number = 2): string {
-  return num.toLocaleString("de-DE", {
+  return num.toLocaleString(currentLocale(), {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
@@ -57,13 +58,13 @@ function formatGermanNumber(num: number, decimals: number = 2): string {
 
 function formatTimeHeading(t: number): string {
   const roundedT = Math.round(t * 100) / 100;
-  if (roundedT === 0) return "Beim Öffnen";
-  if (Math.abs(roundedT - 1) < 0.05) return "Nach 1 Stunde";
-  if (Math.abs(roundedT - 6) < 0.05) return "Nach 6 Stunden";
-  const formattedT = roundedT.toLocaleString("de-DE", {
+  if (roundedT === 0) return translate("technology.atOpening", "Beim Öffnen");
+  if (Math.abs(roundedT - 1) < 0.05) return translate("technology.after1h", "Nach 1 Stunde");
+  if (Math.abs(roundedT - 6) < 0.05) return translate("technology.after6h", "Nach 6 Stunden");
+  const formattedT = roundedT.toLocaleString(currentLocale(), {
     maximumFractionDigits: 1,
   });
-  return `Nach ${formattedT} Stunden`;
+  return translate("technology.afterHours", "Nach {n} Stunden", { n: formattedT });
 }
 
 // 20 fixed H2 particle positions inside inner circle (radius 85px)
@@ -122,6 +123,7 @@ function getParticleOpacity(particleIdx: number, percentage: number): number {
 }
 
 export default function TechnologyGraphic() {
+  const { t } = useLanguage();
   // Shared time variable (0 to 6 hours)
   const [currentTime, setCurrentTime] = useState(6.0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -219,18 +221,18 @@ export default function TechnologyGraphic() {
   const layerData = {
     1: {
       number: "01",
-      title: "Aluminiumlegierung",
-      desc: "Hochfeste Legierung für Stabilität und 100 % Lichtschutz. Schützt das Getränk vor äußeren Einflüssen.",
+      title: t("technology.layer1.title", "Aluminiumlegierung"),
+      desc: t("technology.layer1.desc", "Hochfeste Legierung für Stabilität und 100 % Lichtschutz. Schützt das Getränk vor äußeren Einflüssen."),
     },
     2: {
       number: "02",
-      title: "BPANI-Innenbeschichtung",
-      desc: "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂-Wasser und Säfte sind somit sicher vor Migrationsstoffen.",
+      title: t("technology.layer2.title", "BPANI-Innenbeschichtung"),
+      desc: t("technology.layer2.desc", "Ultradünne, funktionale Innenbeschichtung ohne BPA. Die Schutzschicht verhindert jeden Metallkontakt – H₂-Wasser und Säfte sind somit sicher vor Migrationsstoffen."),
     },
     3: {
       number: "03",
-      title: "Wasserstoffwasser",
-      desc: "Im Inneren befindet sich unser Quellwasser mit gelöstem H₂. Die sichtbaren Moleküle verändern sich mit der ausgewählten Konzentration.",
+      title: t("technology.layer3.title", "Wasserstoffwasser"),
+      desc: t("technology.layer3.desc", "Im Inneren befindet sich unser Quellwasser mit gelöstem H₂. Die sichtbaren Moleküle verändern sich mit der ausgewählten Konzentration."),
     },
   };
 
@@ -242,13 +244,13 @@ export default function TechnologyGraphic() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
           <div className="space-y-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-              H₂-Anreicherung
+              {t("technology.card1.badge", "H₂-Anreicherung")}
             </span>
             <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              Herstellereigenes Verfahren
+              {t("technology.card1.title", "Herstellereigenes Verfahren")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Molekularer Wasserstoff wird gezielt im natürlichen Quellwasser gelöst. Die Dose ist direkt trinkfertig.
+              {t("technology.card1.text", "Molekularer Wasserstoff wird gezielt im natürlichen Quellwasser gelöst. Die Dose ist direkt trinkfertig.")}
             </p>
           </div>
         </div>
@@ -257,13 +259,13 @@ export default function TechnologyGraphic() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
           <div className="space-y-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-              H₂-Konzentration
+              {t("technology.card2.badge", "H₂-Konzentration")}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              2,8 mg/L*
+              {t("technology.card2.value", "2,8 mg/L*")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Die dokumentierte Konzentration entspricht 0,7 mg gelöstem H₂ pro 250-ml-Dose beim angegebenen Messwert.
+              {t("technology.card2.text", "Die dokumentierte Konzentration entspricht 0,7 mg gelöstem H₂ pro 250-ml-Dose beim angegebenen Messwert.")}
             </p>
           </div>
         </div>
@@ -273,7 +275,7 @@ export default function TechnologyGraphic() {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-                Hochreiner Wasserstoff
+                {t("technology.card3.badge", "Hochreiner Wasserstoff")}
               </span>
               {/* LINDE Original Logo Styling */}
               <div className="inline-flex items-center gap-1.5 bg-[#0066B2]/10 border border-[#0066B2]/20 px-2.5 py-1 rounded-md">
@@ -284,10 +286,10 @@ export default function TechnologyGraphic() {
               </div>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              ≥ 99,99 %*
+              {t("technology.card3.value", "≥ 99,99 %*")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              LINDE Hydrogen 4.0: Die Angabe bezeichnet die Reinheit des verwendeten Wasserstoffgases.
+              {t("technology.card3.text", "LINDE Hydrogen 4.0: Die Angabe bezeichnet die Reinheit des verwendeten Wasserstoffgases.")}
             </p>
           </div>
         </div>
@@ -299,10 +301,10 @@ export default function TechnologyGraphic() {
               Clean Pure
             </span>
             <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              Reines Quellwasser
+              {t("technology.card4.title", "Reines Quellwasser")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Natürliches stilles Quellwasser, angereichert mit H₂ – ohne Zucker und Koffein.
+              {t("technology.card4.text", "Natürliches stilles Quellwasser, angereichert mit H₂ – ohne Zucker und Koffein.")}
             </p>
           </div>
         </div>
@@ -311,13 +313,13 @@ export default function TechnologyGraphic() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
           <div className="space-y-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-              Langzeitstabilität
+              {t("technology.card5.badge", "Langzeitstabilität")}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              36 Monate*
+              {t("technology.months", "36 Monate*")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Der Hersteller dokumentiert einen Messzeitraum von 36 Monaten in geschlossenen Dosen.
+              {t("technology.card5.text", "Der Hersteller dokumentiert einen Messzeitraum von 36 Monaten in geschlossenen Dosen.")}
             </p>
           </div>
         </div>
@@ -326,13 +328,13 @@ export default function TechnologyGraphic() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
           <div className="space-y-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-              Chargentransparenz
+              {t("technology.card6.badge", "Chargentransparenz")}
             </span>
             <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              Prüfdokumentation
+              {t("technology.testDocs", "Prüfdokumentation")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              Veröffentlichte Prüfdokumentation macht die Qualitätskontrolle nachvollziehbar.
+              {t("technology.card6.text", "Veröffentlichte Prüfdokumentation macht die Qualitätskontrolle nachvollziehbar.")}
             </p>
           </div>
         </div>
@@ -346,10 +348,10 @@ export default function TechnologyGraphic() {
             {/* Header */}
             <div>
               <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1C3A]">
-                Qualität, die bleibt.
+                {t("technology.qualityTitle", "Qualität, die bleibt.")}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
-                H₂-Konzentration nach dem Öffnen – interaktiv entdecken.
+                {t("technology.qualitySubtitle", "H₂-Konzentration nach dem Öffnen – interaktiv entdecken.")}
               </p>
             </div>
 
@@ -357,10 +359,10 @@ export default function TechnologyGraphic() {
             <div className="grid grid-cols-2 gap-3 sm:gap-4 my-5">
               <div className="bg-[#f4f8fc] border border-sky-100 rounded-2xl p-4 text-center">
                 <div className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
-                  36 Monate*
+                  {t("technology.months", "36 Monate*")}
                 </div>
                 <div className="text-xs text-slate-600 font-semibold mt-1 leading-tight">
-                  Messzeitraum der geschlossenen Dose
+                  {t("technology.monthsLabel", "Messzeitraum der geschlossenen Dose")}
                 </div>
               </div>
 
@@ -369,7 +371,7 @@ export default function TechnologyGraphic() {
                   80 %*
                 </div>
                 <div className="text-xs text-slate-600 font-semibold mt-1 leading-tight">
-                  H₂-Gehalt nach sechs Stunden im Test
+                  {t("technology.percentLabel", "H₂-Gehalt nach sechs Stunden im Test")}
                 </div>
               </div>
             </div>
@@ -377,7 +379,7 @@ export default function TechnologyGraphic() {
             {/* Interactive Stability Chart Container */}
             <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
               <h4 className="text-base sm:text-lg font-black text-[#0A1C3A]">
-                H₂-Konzentration nach dem Öffnen
+                {t("technology.chartTitle", "H₂-Konzentration nach dem Öffnen")}
               </h4>
 
               {/* SVG Stability Chart */}
@@ -430,7 +432,7 @@ export default function TechnologyGraphic() {
                         className="text-[11px] fill-slate-600 font-bold"
                         textAnchor="middle"
                       >
-                        {pt.label}
+                        {pt.t === 0 ? t("technology.atOpening", "Beim Öffnen") : pt.label}
                       </text>
                     );
                   })}
@@ -480,7 +482,7 @@ export default function TechnologyGraphic() {
                 </svg>
 
                 <p className="text-[11px] text-slate-500 text-center mt-1 font-medium">
-                  Diese Animation dient ausschließlich der Veranschaulichung.
+                  {t("technology.disclaimer", "Diese Animation dient ausschließlich der Veranschaulichung.")}
                 </p>
               </div>
 
@@ -495,12 +497,12 @@ export default function TechnologyGraphic() {
                   {isPlaying ? (
                     <>
                       <Pause className="w-3.5 h-3.5 fill-current" />
-                      <span>Pause</span>
+                      <span>{t("technology.pause", "Pause")}</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Play</span>
+                      <span>{t("technology.play", "Play")}</span>
                     </>
                   )}
                 </button>
@@ -509,7 +511,7 @@ export default function TechnologyGraphic() {
                 <button
                   type="button"
                   onClick={handleMinus}
-                  title="Zeit verringern"
+                  title={t("technology.timeDown", "Zeit verringern")}
                   className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
                 >
                   <Minus className="w-4 h-4" />
@@ -526,14 +528,14 @@ export default function TechnologyGraphic() {
                     setIsPlaying(false);
                     setCurrentTime(parseFloat(e.target.value));
                   }}
-                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
+                  className="flex-1 min-w-0 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
                 />
 
                 {/* Plus Button */}
                 <button
                   type="button"
                   onClick={handlePlus}
-                  title="Zeit erhöhen"
+                  title={t("technology.timeUp", "Zeit erhöhen")}
                   className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
@@ -543,7 +545,7 @@ export default function TechnologyGraphic() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  title="Zurücksetzen"
+                  title={t("technology.reset", "Zurücksetzen")}
                   className="w-8 h-8 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 transition cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -554,7 +556,7 @@ export default function TechnologyGraphic() {
             {/* Display Selected Value Details */}
             <div className="bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-4 sm:p-5 mt-4 space-y-2">
               <span className="text-xs font-black uppercase tracking-wider text-slate-500">
-                H₂-KONZENTRATION
+                {t("technology.concentrationLabel", "H₂-KONZENTRATION")}
               </span>
               <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
                 {formatTimeHeading(currentTime)}
@@ -565,10 +567,10 @@ export default function TechnologyGraphic() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-700 font-bold">
-                {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} % des Ausgangswerts
+                {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} {t("technology.ofInitial", "% des Ausgangswerts")}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed font-normal pt-1">
-                Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.*
+                {t("technology.howTo", "Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.*")}
               </p>
 
               <div className="pt-2">
@@ -576,7 +578,7 @@ export default function TechnologyGraphic() {
                   to="/wissenschaft"
                   className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#0A1C3A] font-extrabold text-xs px-4 py-2 rounded-full border border-slate-300 shadow-2xs transition"
                 >
-                  <span>Messdaten &amp; Nachweise</span>
+                  <span>{t("technology.dataLink", "Messdaten & Nachweise")}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -584,7 +586,7 @@ export default function TechnologyGraphic() {
           </div>
 
           <p className="text-[11px] text-slate-500 font-medium pt-2">
-            * Angaben gemäß Hersteller und veröffentlichten Analysen.
+            {t("technology.footnote", "* Angaben gemäß Hersteller und veröffentlichten Analysen.")}
           </p>
         </div>
 
@@ -594,10 +596,10 @@ export default function TechnologyGraphic() {
             {/* Header */}
             <div>
               <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1C3A]">
-                Innovative Schutzbarriere
+                {t("technology.barrierTitle", "Innovative Schutzbarriere")}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
-                Entdecke die drei Schichten unserer Dose.
+                {t("technology.barrierSubtitle", "Entdecke die drei Schichten unserer Dose.")}
               </p>
             </div>
 
@@ -670,7 +672,7 @@ export default function TechnologyGraphic() {
                     <button
                       type="button"
                       onClick={() => setActiveLayer(1)}
-                      title="Schicht 1: Aluminiumlegierung"
+                      title={t("technology.marker1", "Schicht 1: Aluminiumlegierung")}
                       className={`absolute top-2 left-4 sm:top-3 sm:left-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 1
                           ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
@@ -684,7 +686,7 @@ export default function TechnologyGraphic() {
                     <button
                       type="button"
                       onClick={() => setActiveLayer(2)}
-                      title="Schicht 2: BPANI-Innenbeschichtung"
+                      title={t("technology.marker2", "Schicht 2: BPANI-Innenbeschichtung")}
                       className={`absolute top-2 right-4 sm:top-3 sm:right-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 2
                           ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
@@ -698,7 +700,7 @@ export default function TechnologyGraphic() {
                     <button
                       type="button"
                       onClick={() => setActiveLayer(3)}
-                      title="Schicht 3: Wasserstoffwasser"
+                      title={t("technology.marker3", "Schicht 3: Wasserstoffwasser")}
                       className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-black text-xs sm:text-sm flex items-center justify-center transition cursor-pointer shadow-xl pointer-events-auto ${
                         activeLayer === 3
                           ? "bg-[#D4AF37] text-slate-950 ring-4 ring-[#D4AF37]/50 scale-110"
@@ -712,7 +714,7 @@ export default function TechnologyGraphic() {
               </div>
 
               <p className="text-xs text-slate-600 font-bold text-center mt-1">
-                Tippe auf 1, 2 oder 3, um die Schicht zu entdecken.
+                {t("technology.tapHint", "Tippe auf 1, 2 oder 3, um die Schicht zu entdecken.")}
               </p>
             </div>
 
@@ -729,7 +731,7 @@ export default function TechnologyGraphic() {
 
               <div className="text-right">
                 <div className="text-[11px] text-slate-500 font-bold uppercase">
-                  H₂-Gehalt
+                  {t("technology.content", "H₂-Gehalt")}
                 </div>
                 <div className="text-xl sm:text-2xl font-black text-[#D4AF37] mt-0.5">
                   {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} %
@@ -738,7 +740,7 @@ export default function TechnologyGraphic() {
             </div>
 
             <p className="text-[11px] text-slate-500 text-center font-medium">
-              Diese Animation dient ausschließlich der Veranschaulichung. Die H₂-Molekülsymbole zeigen den relativen Gehalt.
+              {t("technology.disclaimerSymbols", "Diese Animation dient ausschließlich der Veranschaulichung. Die H₂-Molekülsymbole zeigen den relativen Gehalt.")}
             </p>
 
             {/* 3 Interactive Layer Tabs */}
@@ -753,7 +755,7 @@ export default function TechnologyGraphic() {
                 }`}
               >
                 <span className="block text-[10px] text-[#D4AF37] font-black">01</span>
-                Aluminium
+                {t("technology.tab1", "Aluminium")}
               </button>
 
               <button
@@ -766,7 +768,7 @@ export default function TechnologyGraphic() {
                 }`}
               >
                 <span className="block text-[10px] text-[#D4AF37] font-black">02</span>
-                BPANI-Beschichtung
+                {t("technology.tab2", "BPANI-Beschichtung")}
               </button>
 
               <button
@@ -779,7 +781,7 @@ export default function TechnologyGraphic() {
                 }`}
               >
                 <span className="block text-[10px] text-[#D4AF37] font-black">03</span>
-                H₂-Wasser
+                {t("technology.tab3", "H₂-Wasser")}
               </button>
             </div>
 
@@ -802,7 +804,7 @@ export default function TechnologyGraphic() {
                   onClick={() => setOpenBpaniAccordion((prev) => !prev)}
                   className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#0A1C3A] hover:bg-sky-50/50 transition cursor-pointer"
                 >
-                  <span>BPANI-Beschichtung – was bedeutet das?</span>
+                  <span>{t("technology.bpaniQuestion", "BPANI-Beschichtung – was bedeutet das?")}</span>
                   {openBpaniAccordion ? (
                     <ChevronUp className="w-4 h-4 text-[#D4AF37] shrink-0" />
                   ) : (
@@ -811,7 +813,7 @@ export default function TechnologyGraphic() {
                 </button>
                 {openBpaniAccordion && (
                   <div className="p-3.5 pt-0 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 font-medium">
-                    Unsere moderne BPANI-Beschichtung ist eine fortschrittliche Polymertechnologie, bei der BPA nicht absichtlich zugesetzt wird (BPANI = BPA Non-Intent). BPANI bedeutet keinen absichtlich zugesetzten BPA-Zusatz, garantiert jedoch keine absolute BPA-Freiheit. Sie bildet eine zuverlässige Schutzbarriere zwischen Getränk und Aluminium und bewahrt die Qualität des Quellwassers.
+                    {t("technology.bpaniAnswer", "Unsere moderne BPANI-Beschichtung ist eine fortschrittliche Polymertechnologie, bei der BPA nicht absichtlich zugesetzt wird (BPANI = BPA Non-Intent). BPANI bedeutet keinen absichtlich zugesetzten BPA-Zusatz, garantiert jedoch keine absolute BPA-Freiheit. Sie bildet eine zuverlässige Schutzbarriere zwischen Getränk und Aluminium und bewahrt die Qualität des Quellwassers.")}
                   </div>
                 )}
               </div>
@@ -823,7 +825,7 @@ export default function TechnologyGraphic() {
                   onClick={() => setOpenBpaAccordion((prev) => !prev)}
                   className="w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#0A1C3A] hover:bg-sky-50/50 transition cursor-pointer"
                 >
-                  <span>BPA – was ist das?</span>
+                  <span>{t("technology.bpaQuestion", "BPA – was ist das?")}</span>
                   {openBpaAccordion ? (
                     <ChevronUp className="w-4 h-4 text-[#D4AF37] shrink-0" />
                   ) : (
@@ -832,14 +834,14 @@ export default function TechnologyGraphic() {
                 </button>
                 {openBpaAccordion && (
                   <div className="p-3.5 pt-0 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 font-medium">
-                    BPA steht für Bisphenol A. Der Stoff wurde unter anderem zur Herstellung bestimmter Doseninnenbeschichtungen verwendet. Rückstände können aus dem Material in Lebensmittel oder Getränke übergehen. Deshalb setzt unsere Beschichtung laut Hersteller auf eine Rezeptur ohne bewusst eingesetztes BPA.{" "}
+                    {t("technology.bpaAnswer", "BPA steht für Bisphenol A. Der Stoff wurde unter anderem zur Herstellung bestimmter Doseninnenbeschichtungen verwendet. Rückstände können aus dem Material in Lebensmittel oder Getränke übergehen. Deshalb setzt unsere Beschichtung laut Hersteller auf eine Rezeptur ohne bewusst eingesetztes BPA.")}{" "}
                     <a
                       href="https://www.bfr.bund.de/de/fragen_und_antworten_zu_bisphenol_a_in_papier_und_karton_sowie_in_konservendosen-194098.html"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline text-sky-700 hover:text-sky-900 font-bold inline-flex items-center gap-1"
                     >
-                      Mehr über BPA beim BfR
+                      {t("technology.bfrLink", "Mehr über BPA beim BfR")}
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -852,7 +854,7 @@ export default function TechnologyGraphic() {
 
       {/* SECTION BOTTOM DISCLAIMER */}
       <p className="text-center text-xs text-slate-500 font-medium pt-2">
-        Diese Animation dient ausschließlich der Veranschaulichung.
+        {t("technology.disclaimer", "Diese Animation dient ausschließlich der Veranschaulichung.")}
       </p>
 
       {/* ================= 3. TRANSPARENZ SECTION IMMEDIATELY BELOW BOTH ANIMATIONS ================= */}
@@ -860,13 +862,13 @@ export default function TechnologyGraphic() {
         {/* Transparenz Header */}
         <div className="text-center space-y-2.5 max-w-2xl mx-auto">
           <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-2xs">
-            Transparenz
+            {t("technology.transparency.badge", "Transparenz")}
           </span>
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A1C3A] tracking-tight">
-            Qualität, die sich nachvollziehen lässt.
+            {t("technology.transparency.title", "Qualität, die sich nachvollziehen lässt.")}
           </h3>
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
-            Wer unser Wasser trinkt, soll wissen, woher es stammt, wie es geprüft wurde und welche Messwerte dokumentiert sind.
+            {t("technology.transparency.intro", "Wer unser Wasser trinkt, soll wissen, woher es stammt, wie es geprüft wurde und welche Messwerte dokumentiert sind.")}
           </p>
         </div>
 
@@ -876,13 +878,13 @@ export default function TechnologyGraphic() {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-                Wasseranalyse
+                {t("technology.transparency.waterBadge", "Wasseranalyse")}
               </span>
               <h4 className="text-lg font-black text-[#0A1C3A]">
                 Středočeské vodárny, a.s.
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                Analyse der Wasserzusammensetzung und Mineralstoffwerte.
+                {t("technology.transparency.waterText", "Analyse der Wasserzusammensetzung und Mineralstoffwerte.")}
               </p>
             </div>
             <div className="pt-3 border-t border-slate-100">
@@ -890,7 +892,7 @@ export default function TechnologyGraphic() {
                 href="#quelle"
                 className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
               >
-                <span>Mineralstoffprofil ansehen</span>
+                <span>{t("technology.transparency.waterLink", "Mineralstoffprofil ansehen")}</span>
                 <span className="group-hover:translate-x-0.5 transition-transform">→</span>
               </a>
             </div>
@@ -900,13 +902,13 @@ export default function TechnologyGraphic() {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-                H₂-Konzentration &amp; Stabilität
+                {t("technology.transparency.h2Badge", "H₂-Konzentration & Stabilität")}
               </span>
               <h4 className="text-lg font-black text-[#0A1C3A]">
-                Dokumentierte Messreihe
+                {t("technology.transparency.h2Title", "Dokumentierte Messreihe")}
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                Messung des gelösten Wasserstoffs sowie seines Verlaufs nach dem Öffnen und während der Lagerung.
+                {t("technology.transparency.h2Text", "Messung des gelösten Wasserstoffs sowie seines Verlaufs nach dem Öffnen und während der Lagerung.")}
               </p>
             </div>
             <div className="pt-3 border-t border-slate-100">
@@ -914,7 +916,7 @@ export default function TechnologyGraphic() {
                 href="#technologie"
                 className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
               >
-                <span>Stabilitätskurve ansehen</span>
+                <span>{t("technology.transparency.h2Link", "Stabilitätskurve ansehen")}</span>
                 <span className="group-hover:translate-x-0.5 transition-transform">→</span>
               </a>
             </div>
@@ -924,13 +926,13 @@ export default function TechnologyGraphic() {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-                Gasreinheit
+                {t("technology.transparency.gasBadge", "Gasreinheit")}
               </span>
               <h4 className="text-lg font-black text-[#0A1C3A]">
                 LINDE Hydrogen 4.0
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                Dokumentation der Reinheit des verwendeten H₂-Gases (≥ 99,99 %).
+                {t("technology.transparency.gasText", "Dokumentation der Reinheit des verwendeten H₂-Gases (≥ 99,99 %).")}
               </p>
             </div>
             <div className="pt-3 border-t border-slate-100">
@@ -940,7 +942,7 @@ export default function TechnologyGraphic() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
               >
-                <span>Prüfdokumentation</span>
+                <span>{t("technology.testDocs", "Prüfdokumentation")}</span>
                 <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
               </a>
             </div>
@@ -951,17 +953,17 @@ export default function TechnologyGraphic() {
         <div className="bg-gradient-to-r from-sky-50 via-white to-blue-50 border border-sky-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A] tracking-tight">
-              Qualität kennenlernen.
+              {t("technology.banner.title", "Qualität kennenlernen.")}
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Wähle dein passendes H₂-Wasser-Paket.
+              {t("technology.banner.text", "Wähle dein passendes H₂-Wasser-Paket.")}
             </p>
           </div>
           <a
             href="#dein-tag-dein-wasser"
             className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-black text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md transition shrink-0"
           >
-            <span>Zu den Paketen</span>
+            <span>{t("technology.banner.button", "Zu den Paketen")}</span>
             <span>→</span>
           </a>
         </div>

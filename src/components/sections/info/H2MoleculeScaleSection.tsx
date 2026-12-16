@@ -1,32 +1,34 @@
 import { Zap, Share2, Layers } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function H2MoleculeScaleSection() {
+  const { t } = useLanguage();
   return (
     <section className="py-10 sm:py-16 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-12">
         {/* Header Block with Pill Badge */}
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
-            MOLEKULARER WASSERSTOFF
+            {t("molecule.badge", "MOLEKULARER WASSERSTOFF")}
           </span>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
-            Ein winziges Molekül. <br />
-            Ein großes wissenschaftliches Rätsel.
+            {t("molecule.titleLine1", "Ein winziges Molekül.")} <br />
+            {t("molecule.titleLine2", "Ein großes wissenschaftliches Rätsel.")}
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base font-semibold leading-relaxed">
-            Zwei Atome. Eine außergewöhnlich starke Verbindung. Ein kinetischer Durchmesser von nur 0,289 Nanometern.
+            {t("molecule.lead", "Zwei Atome. Eine außergewöhnlich starke Verbindung. Ein kinetischer Durchmesser von nur 0,289 Nanometern.")}
           </p>
         </div>
 
         {/* Was ist H2-Wasser? Subtext Block */}
         <div className="text-center space-y-2 max-w-2xl mx-auto">
           <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
-            Was ist H₂-Wasser?
+            {t("molecule.whatTitle", "Was ist H₂-Wasser?")}
           </h3>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
-            Molekularer Wasserstoff (H₂) ist das kleinste Molekül der Welt. Gelöst in natürlichem Quellwasser, fasziniert er durch seine physikalischen Eigenschaften und die wissenschaftlich untersuchten biologischen Zusammenhänge.
+            {t("molecule.whatText", "Molekularer Wasserstoff (H₂) ist das kleinste Molekül der Welt. Gelöst in natürlichem Quellwasser, fasziniert er durch seine physikalischen Eigenschaften und die wissenschaftlich untersuchten biologischen Zusammenhänge.")}
           </p>
         </div>
 
@@ -75,7 +77,7 @@ export default function H2MoleculeScaleSection() {
             </div>
 
             <p className="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide">
-              Schematische Darstellung zur Veranschaulichung.
+              {t("molecule.schematic", "Schematische Darstellung zur Veranschaulichung.")}
             </p>
           </div>
         </div>
@@ -90,13 +92,13 @@ export default function H2MoleculeScaleSection() {
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-black text-[#E5C158] tracking-tight">
-                  0,289
+                  {t("molecule.diameterValue", "0,289")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
-                  Nanometer
+                  {t("molecule.nanometres", "Nanometer")}
                 </div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">
-                  Kinetischer Durchmesser
+                  {t("molecule.diameterLabel", "Kinetischer Durchmesser")}
                 </div>
               </div>
             </div>
@@ -108,13 +110,13 @@ export default function H2MoleculeScaleSection() {
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-black text-[#E5C158] tracking-tight">
-                  ≈ 240.000
+                  {t("molecule.countValue", "≈ 240.000")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
-                  H₂-Moleküle
+                  {t("molecule.countUnit", "H₂-Moleküle")}
                 </div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">
-                  Rechnerisch über eine Haarbreite
+                  {t("molecule.countLabel", "Rechnerisch über eine Haarbreite")}
                 </div>
               </div>
             </div>
@@ -132,7 +134,7 @@ export default function H2MoleculeScaleSection() {
                   kJ/mol
                 </div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">
-                  H–H-Bindungsenergie (Näherungswert)
+                  {t("molecule.bondLabel", "H–H-Bindungsenergie (Näherungswert)")}
                 </div>
               </div>
             </div>
@@ -150,7 +152,7 @@ export default function H2MoleculeScaleSection() {
                 <div className="relative h-12 sm:h-14 w-full rounded-full bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 shadow-inner border border-amber-900 overflow-hidden flex items-center justify-center">
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-400/20 via-transparent to-transparent pointer-events-none" />
                   <span className="relative z-10 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-sm px-3 py-1 bg-black/30 rounded-full backdrop-blur-xs">
-                    Ein Haar: ca. 70.000 nm
+                    {t("molecule.hair", "Ein Haar: ca. 70.000 nm")}
                   </span>
                 </div>
 
@@ -167,7 +169,7 @@ export default function H2MoleculeScaleSection() {
                     <div
                       key={i}
                       className="w-3 h-3 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 shadow-xs shrink-0 border border-amber-200"
-                      title="H₂ Molekül"
+                      title={t("molecule.moleculeTitle", "H₂ Molekül")}
                     />
                   ))}
                 </div>
@@ -177,13 +179,13 @@ export default function H2MoleculeScaleSection() {
             {/* Right Text */}
             <div className="space-y-3 border-t md:border-t-0 md:border-l border-sky-200/60 pt-6 md:pt-0 md:pl-8">
               <h4 className="text-xl sm:text-2xl font-black text-[#0A1C3A]">
-                So klein ist H₂:
+                {t("molecule.howSmallTitle", "So klein ist H₂:")}
               </h4>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                Rechnerisch entsprechen einer Haarbreite von 70.000 Nanometern rund 240.000 Wasserstoffmoleküle, bezogen auf ihren kinetischen Durchmesser.
+                {t("molecule.howSmallText", "Rechnerisch entsprechen einer Haarbreite von 70.000 Nanometern rund 240.000 Wasserstoffmoleküle, bezogen auf ihren kinetischen Durchmesser.")}
               </p>
               <p className="text-[11px] text-slate-400 font-medium">
-                Schematische Darstellung zur Veranschaulichung.
+                {t("molecule.schematic", "Schematische Darstellung zur Veranschaulichung.")}
               </p>
             </div>
           </div>

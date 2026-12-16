@@ -4,6 +4,7 @@ import { Globe2, MapPin, ArrowRight, Compass } from "lucide-react";
 import * as THREE from "three";
 import { mountShaderStage } from "@/components/kit/shaderStage";
 import { resolveColor } from "@/components/ui/resolveColor";
+import { useLanguage } from "@/context/LanguageContext";
 import landMask from "./geo/landMask.json";
 
 export type PinCategory = "standort" | "bekanntheit" | "zielmarkt";
@@ -314,6 +315,7 @@ interface GlobeCanvasProps {
 }
 
 function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
+  const { t } = useLanguage();
   const hostRef = useRef<HTMLDivElement>(null);
   const initialLng = locations[activeIndex]?.lng ?? 0;
   const initialLat = locations[activeIndex]?.lat ?? 0;
@@ -460,13 +462,14 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
     <div
       ref={hostRef}
       role="img"
-      aria-label="Interaktive 3D Erdkugel mit FONTES VITAE Standorten"
+      aria-label={t("worldmap.globeLabel", "Interaktive 3D Erdkugel mit FONTES VITAE Standorten")}
       className="relative aspect-square w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
     />
   );
 }
 
 export default function WorldMapSection() {
+  const { t } = useLanguage();
   const uid = useId();
   const tabsRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -491,20 +494,20 @@ export default function WorldMapSection() {
   };
 
   return (
-    <section aria-label="Internationale Präsenz und Standorte" className="w-full bg-slate-50/70 py-12 sm:py-16 text-[#0A1C3A]">
+    <section aria-label={t("worldmap.sectionLabel", "Internationale Präsenz und Standorte")} className="w-full bg-slate-50/70 py-12 sm:py-16 text-[#0A1C3A]">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Section Header */}
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-100/90 px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-sky-900 shadow-xs">
             <Globe2 className="w-3.5 h-3.5 text-sky-700" />
-            <span>Globale Vertriebsnetze &amp; Standorte</span>
+            <span>{t("worldmap.eyebrow", "Globale Vertriebsnetze & Standorte")}</span>
           </span>
           <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-            INTERNATIONALE PRÄSENZ
+            {t("worldmap.title", "INTERNATIONALE PRÄSENZ")}
           </h2>
           <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed font-medium">
-            Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und unsere zukünftige Zielmärkte in Europa. Wählen Sie einen Standort aus, um Details zu erfahren.
+            {t("worldmap.intro", "Unsere Standorte, Produktionsstätten, Bekanntheitsregionen und unsere zukünftige Zielmärkte in Europa. Wählen Sie einen Standort aus, um Details zu erfahren.")}
           </p>
         </div>
 
@@ -518,7 +521,7 @@ export default function WorldMapSection() {
             <div
               ref={tabsRef}
               role="tablist"
-              aria-label="Standorte"
+              aria-label={t("worldmap.tablist", "Standorte")}
               onKeyDown={onTabKey}
               className="mb-6 flex w-full flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/80 p-1.5 min-[992px]:mb-auto"
             >
@@ -539,7 +542,7 @@ export default function WorldMapSection() {
                   }`}
                 >
                   <span className="text-sm">{loc.flag}</span>
-                  <span>{loc.label}</span>
+                  <span>{t(`worldmap.${loc.id}.label`, loc.label)}</span>
                 </button>
               ))}
             </div>
@@ -557,20 +560,20 @@ export default function WorldMapSection() {
               {/* Category Badge */}
               <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3.5 py-1 text-xs font-extrabold text-[#0A1C3A]">
                 <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                <span>{current.badge}</span>
+                <span>{t(`worldmap.${current.id}.badge`, current.badge)}</span>
               </div>
 
               {/* Title */}
               <h3 className="mt-3 text-2xl sm:text-3xl font-black uppercase text-[#0A1C3A] leading-snug tracking-tight">
-                {current.title}
+                {t(`worldmap.${current.id}.title`, current.title)}
               </h3>
 
               {/* Description Lines */}
               {!!current.lines?.length && (
                 <div className="mt-4 flex flex-col space-y-2">
-                  {current.lines.map((line) => (
+                  {current.lines.map((line, i) => (
                     <p key={line} className="text-xs sm:text-sm leading-relaxed text-[#0A1C3A]/90 font-medium">
-                      {line}
+                      {t(`worldmap.${current.id}.lines.${i}`, line)}
                     </p>
                   ))}
                 </div>
@@ -579,10 +582,10 @@ export default function WorldMapSection() {
               {/* Key Specs Grid */}
               {!!current.rows?.length && (
                 <dl className="mt-6 grid w-full grid-cols-[7rem_1fr] gap-x-4 gap-y-2.5 border-t border-slate-200 pt-6 text-xs sm:text-sm">
-                  {current.rows.map((r) => (
+                  {current.rows.map((r, i) => (
                     <div key={r.label} className="contents">
-                      <dt className="font-extrabold uppercase text-slate-500">{r.label}</dt>
-                      <dd className="min-w-0 break-words font-semibold text-[#0A1C3A]">{r.value}</dd>
+                      <dt className="font-extrabold uppercase text-slate-500">{t(`worldmap.${current.id}.rows.${i}.label`, r.label)}</dt>
+                      <dd className="min-w-0 break-words font-semibold text-[#0A1C3A]">{t(`worldmap.${current.id}.rows.${i}.value`, r.value)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -594,7 +597,7 @@ export default function WorldMapSection() {
               to={current.href}
               className="mt-8 inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0A1C3A] hover:bg-[#12284c] px-6 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition transform hover:scale-[1.02] cursor-pointer min-[992px]:mt-auto"
             >
-              <span>B2B-Anfrage stellen</span>
+              <span>{t("worldmap.cta", "B2B-Anfrage stellen")}</span>
               <ArrowRight className="w-4 h-4 text-sky-400" />
             </Link>
           </div>
@@ -611,7 +614,7 @@ export default function WorldMapSection() {
             {/* Touch / Drag Guidance Indicator */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-center gap-2 rounded-full border border-sky-400/30 bg-[#0A1C3A]/80 px-4 py-1.5 text-[11px] font-bold text-sky-200 backdrop-blur-md shadow-md">
               <Compass className="w-3.5 h-3.5 text-amber-400 animate-spin" style={{ animationDuration: '10s' }} />
-              <span>Mit Maus oder Touch frei drehbar</span>
+              <span>{t("worldmap.dragHint", "Mit Maus oder Touch frei drehbar")}</span>
             </div>
           </div>
         </div>

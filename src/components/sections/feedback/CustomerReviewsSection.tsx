@@ -2,6 +2,24 @@ import { useState, useEffect, useRef } from "react";
 import { Star, ShoppingBag, ZoomIn, X, CheckCircle2, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { getApprovedReviews, type Review } from "@/utils/feedbackStore";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
+
+const PRODUCT_KEYS: Record<string, string> = {
+  "FONTES VITAE H2 (250 ml)": "h2-water",
+  "FONTES VITAE Blaubeere (Blueberry)": "juice-blaubeere",
+  "FONTES VITAE Traube (Grape)": "juice-traube",
+  "FONTES VITAE Himbeere (Raspberry)": "juice-himbeere",
+  "FONTES VITAE Ingwer (Ginger Tonic)": "juice-ingwer",
+  "FONTES VITAE Apfel Limette (Apple Lime)": "juice-apfel-limette",
+  "FONTES VITAE Apfel Ingwer (Apple Ginger)": "juice-apfel-ingwer",
+  "Kinderserie - Gingerix (Ingwer Tonic)": "kids-gingerix",
+  "Kinderserie - Limetix (Limette mit Apfel)": "kids-limetix",
+  "Kinderserie - Heidelberix (Heidelbeere)": "kids-heidelberix",
+  "Kinderserie - Himbeerixa (Himbeere)": "kids-himbeerixa",
+  "Kinderserie - Apfelrix (Apfel)": "kids-apfelrix",
+};
+
+const SEEDED_IDS = ["rev-1", "rev-2", "rev-3", "rev-4"];
 
 interface CustomerReviewsSectionProps {
   title?: string;
@@ -11,11 +29,15 @@ interface CustomerReviewsSectionProps {
 }
 
 export default function CustomerReviewsSection({
-  title = "Freigegebene Kundenbewertungen",
-  subtitle = "Echte Erfahrungen und Geschmacksprofile unserer Kundinnen und Kunden.",
+  title,
+  subtitle,
   showOrderButton = true,
   className = "",
 }: CustomerReviewsSectionProps) {
+  const { t, locale } = useLanguage();
+  const heading = title ?? t("reviews.title", "Freigegebene Kundenbewertungen");
+  const intro = subtitle ?? t("reviews.subtitle", "Echte Erfahrungen und Geschmacksprofile unserer Kundinnen und Kunden.");
+  const productLabel = (name: string) => (PRODUCT_KEYS[name] ? t(`reviews.product.${PRODUCT_KEYS[name]}`, name) : name);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [activePhoto, setActivePhoto] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -51,14 +73,14 @@ export default function CustomerReviewsSection({
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-sky-50 text-[#0A1C3A] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full border border-sky-200">
               <CheckCircle2 className="w-4 h-4 text-sky-600" />
-              <span>Geprüfte Kundenbewertungen</span>
+              <span>{t("reviews.badge", "Geprüfte Kundenbewertungen")}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
-              {title}
+              {heading}
             </h2>
-            {subtitle && (
+            {intro && (
               <p className="text-xs sm:text-sm text-[#0A1C3A] leading-relaxed">
-                {subtitle}
+                {intro}
               </p>
             )}
           </div>
@@ -68,14 +90,14 @@ export default function CustomerReviewsSection({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={scrollLeft}
-                aria-label="Vorherige Bewertung"
+                aria-label={t("reviews.prev", "Vorherige Bewertung")}
                 className="w-11 h-11 bg-white hover:bg-[#0A1C3A] hover:text-white text-[#0A1C3A] border border-slate-300 rounded-full flex items-center justify-center shadow-md transition transform active:scale-95 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={scrollRight}
-                aria-label="Nächste Bewertung"
+                aria-label={t("reviews.next", "Nächste Bewertung")}
                 className="w-11 h-11 bg-white hover:bg-[#0A1C3A] hover:text-white text-[#0A1C3A] border border-slate-300 rounded-full flex items-center justify-center shadow-md transition transform active:scale-95 cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -87,8 +109,8 @@ export default function CustomerReviewsSection({
         {/* Horizontal Reviews Carousel Container (Scrollbar hidden) */}
         {reviews.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
-            <p className="text-sm font-semibold text-[#0A1C3A]">Noch keine freigegebenen Kundenbewertungen vorhanden.</p>
-            <p className="text-xs text-[#0A1C3A] mt-1">Seien Sie der Erste und reichen Sie Ihre Bewertung ein!</p>
+            <p className="text-sm font-semibold text-[#0A1C3A]">{t("reviews.emptyTitle", "Noch keine freigegebenen Kundenbewertungen vorhanden.")}</p>
+            <p className="text-xs text-[#0A1C3A] mt-1">{t("reviews.emptyText", "Seien Sie der Erste und reichen Sie Ihre Bewertung ein!")}</p>
           </div>
         ) : (
           <div
@@ -107,7 +129,7 @@ export default function CustomerReviewsSection({
                     <div className="relative h-48 w-full overflow-hidden bg-slate-50 border-b border-slate-100 flex items-center justify-center p-4">
                       <Media
                         src={rev.productImage}
-                        alt={`Produktbild zu ${rev.product}`}
+                        alt={t("reviews.productImageAlt", "Produktbild zu {product}", { product: productLabel(rev.product) })}
                         className="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500 cursor-pointer"
                         onClick={() => setActivePhoto(rev.productImage || null)}
                       />
@@ -115,7 +137,7 @@ export default function CustomerReviewsSection({
                       <button
                         onClick={() => setActivePhoto(rev.productImage || null)}
                         className="absolute top-3 right-3 bg-[#0A1C3A]/80 hover:bg-[#0A1C3A] text-white p-1.5 rounded-full backdrop-blur-md transition shadow-md cursor-pointer"
-                        title="Bild vergrößern"
+                        title={t("reviews.zoom", "Bild vergrößern")}
                       >
                         <ZoomIn className="w-3.5 h-3.5" />
                       </button>
@@ -129,7 +151,7 @@ export default function CustomerReviewsSection({
                       <div>
                         <h3 className="text-base font-black text-[#0A1C3A] tracking-tight">{rev.firstName}</h3>
                         <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#0A1C3A] bg-slate-100 px-2 py-0.5 rounded border border-slate-200 mt-1">
-                          {rev.product}
+                          {productLabel(rev.product)}
                         </span>
                         {(rev.instagram || rev.tiktok) && (
                           <div className="flex gap-2 text-[10px] text-slate-400 mt-1 font-mono">
@@ -155,12 +177,12 @@ export default function CustomerReviewsSection({
                     {/* Taste Ratings Breakdown (Süße, Säure, Herbheit, Geschmacksintensität) */}
                     <div className="bg-[#f8fafc] p-3 rounded-xl border border-slate-200 space-y-2">
                       <div className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
-                        <Award className="w-3 h-3 text-[#0A1C3A]" /> Geschmacksprofil
+                        <Award className="w-3 h-3 text-[#0A1C3A]" /> {t("reviews.tasteProfile", "Geschmacksprofil")}
                       </div>
                       <div className="space-y-1.5 text-[11px] font-semibold text-slate-700">
                         {/* Süße */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Süße:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">{t("reviews.sweetness", "Süße:")}</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
                               className="bg-[#0A1C3A] h-full rounded-full"
@@ -171,7 +193,7 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Säure */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Säure:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">{t("reviews.acidity", "Säure:")}</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
                               className="bg-[#0A1C3A] h-full rounded-full"
@@ -182,7 +204,7 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Herbheit */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Herbheit:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">{t("reviews.tartness", "Herbheit:")}</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
                               className="bg-[#0A1C3A] h-full rounded-full"
@@ -193,7 +215,7 @@ export default function CustomerReviewsSection({
                         </div>
                         {/* Geschmacksintensität */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">Intensität:</span>
+                          <span className="w-20 shrink-0 text-[#0A1C3A] font-bold">{t("reviews.intensity", "Intensität:")}</span>
                           <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
                             <div
                               className="bg-[#0A1C3A] h-full rounded-full"
@@ -207,15 +229,15 @@ export default function CustomerReviewsSection({
 
                     {/* Written Comment */}
                     <p className="text-xs text-[#0A1C3A] leading-relaxed italic line-clamp-4">
-                      "{rev.comment}"
+                      "{SEEDED_IDS.includes(rev.id) ? t(`reviews.seed.${rev.id}`, rev.comment) : rev.comment}"
                     </p>
                   </div>
                 </div>
 
                 {/* Footer metadata */}
                 <div className="px-5 pb-4 text-[10px] text-[#0A1C3A] font-mono flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span>Verifizierte Bewertung</span>
-                  <span>{new Date(rev.submittedAt).toLocaleDateString("de-DE")}</span>
+                  <span>{t("reviews.verified", "Verifizierte Bewertung")}</span>
+                  <span>{new Date(rev.submittedAt).toLocaleDateString(locale)}</span>
                 </div>
               </div>
             ))}
@@ -232,7 +254,7 @@ export default function CustomerReviewsSection({
               className="inline-flex items-center justify-center gap-2.5 bg-[#0A1C3A] hover:bg-[#12284c] text-white px-8 py-3.5 rounded-xl font-black uppercase tracking-wider text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition duration-300 border border-slate-700"
             >
               <ShoppingBag className="w-4 h-4 text-sky-400" />
-              <span>Jetzt bestellen</span>
+              <span>{t("reviews.order", "Jetzt bestellen")}</span>
             </a>
           )}
         </div>
@@ -253,7 +275,7 @@ export default function CustomerReviewsSection({
             </button>
             <Media
               src={activePhoto}
-              alt="Vergrößertes Produktbild"
+              alt={t("reviews.zoomedAlt", "Vergrößertes Produktbild")}
               className="max-h-[75vh] w-auto object-contain mx-auto"
             />
           </div>

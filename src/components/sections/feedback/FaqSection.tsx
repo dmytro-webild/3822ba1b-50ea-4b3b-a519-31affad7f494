@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface FaqItem {
   question: string;
@@ -35,6 +36,7 @@ const FAQS: FaqItem[] = [
 
 export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const { t } = useLanguage();
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
@@ -45,13 +47,13 @@ export default function FaqSection() {
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-2 bg-[#0A1C3A] text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
           <HelpCircle className="w-4 h-4 text-sky-400" />
-          <span>Häufig Gestellte Fragen</span>
+          <span>{t("faq.badge", "Häufig Gestellte Fragen")}</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-          FAQ
+          {t("faq.title", "FAQ")}
         </h2>
         <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto">
-          Alles, was Sie über FONTES VITAE®, Produktbewertungen, Verpackungen und den Versand wissen müssen.
+          {t("faq.subtitle", "Alles, was Sie über FONTES VITAE®, Produktbewertungen, Verpackungen und den Versand wissen müssen.")}
         </p>
       </div>
 
@@ -67,7 +69,7 @@ export default function FaqSection() {
                 onClick={() => toggle(idx)}
                 className="w-full text-left p-5 font-bold text-sm sm:text-base text-[#0A1C3A] flex items-center justify-between gap-4 cursor-pointer"
               >
-                <span>{faq.question}</span>
+                <span>{t(`faq.q${idx + 1}`, faq.question)}</span>
                 <div
                   className={`w-8 h-8 rounded-full bg-white border border-slate-300 flex items-center justify-center shrink-0 transition transform ${
                     isOpen ? "rotate-180 bg-[#0A1C3A] text-white border-[#0A1C3A]" : "text-[#0A1C3A]"
@@ -78,7 +80,7 @@ export default function FaqSection() {
               </button>
               {isOpen && (
                 <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#0A1C3A] leading-relaxed border-t border-slate-200/60 bg-white">
-                  {faq.answer}
+                  {t(`faq.a${idx + 1}`, faq.answer)}
                 </div>
               )}
             </div>

@@ -7,10 +7,12 @@ import CustomerReviewsSection from "@/components/sections/feedback/CustomerRevie
 import CompactB2bSection from "@/components/sections/b2b/CompactB2bSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import WaterDropIntro from "@/components/loaders/WaterDropIntro";
+import { useLanguage } from "@/context/LanguageContext";
 
 const HERO_PRODUCT_IMAGE_URL = "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796400334508-ectq7xri.png";
 
 export default function HomePage() {
+  const { t } = useLanguage();
   return (
     <>
       <ScrollToneBackdrop />
@@ -22,31 +24,31 @@ export default function HomePage() {
         <HeroWordmarkProduct
           media="image"
           productImageSrc={HERO_PRODUCT_IMAGE_URL}
-          productImageAlt="FONTES VITAE H2 Wasserstoff Dose"
+          productImageAlt={t("hero.productImageAlt", "FONTES VITAE H2 Wasserstoff Dose")}
           brand=""
           title="H2 - HYDROGEN WATER"
-          subtitle="CLEAN & PURE – HYDRATION EINER NEUEN GENERATION"
-          description="Reines Quellwasser, angereichert mit 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt."
-          tagline="Ohne Zucker · Ohne Koffein · Ohne Stimulanzien"
+          subtitle={t("hero.subtitle", "CLEAN & PURE – HYDRATION EINER NEUEN GENERATION")}
+          description={t("hero.description", "Reines Quellwasser, angereichert mit 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
+          tagline={t("hero.tagline", "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien")}
           primaryButton={{
-            text: "Jetzt Shop entdecken",
+            text: t("hero.primaryButton", "Jetzt Shop entdecken"),
             href: "https://shop.fontes-vitae.com"
           }}
           items={[
             {
               value: "2.8",
               unit: "mg/L",
-              title: "Gelöster Wasserstoff"
+              title: t("hero.stat.hydrogen", "Gelöster Wasserstoff")
             },
             {
               value: "0",
               unit: "kcal",
-              title: "Zucker & Kalorien"
+              title: t("hero.stat.sugar", "Zucker & Kalorien")
             },
             {
               value: "100",
               unit: "%",
-              title: "BPA-Frei & Rein"
+              title: t("hero.stat.bpa", "BPA-Frei & Rein")
             }
           ]}
           introDelay={1.4}
@@ -70,13 +72,13 @@ export default function HomePage() {
             {/* Header */}
             <div className="text-center space-y-2">
               <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
-                TECHNOLOGIE &amp; INNOVATION
+                {t("home.tech.badge", "TECHNOLOGIE & INNOVATION")}
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
-                Was unser Wasser besonders macht.
+                {t("home.tech.title", "Was unser Wasser besonders macht.")}
               </h2>
               <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
-                Natürliches Quellwasser, hochreiner Wasserstoff und eine abgestimmte Verpackungstechnologie.
+                {t("home.tech.subtitle", "Natürliches Quellwasser, hochreiner Wasserstoff und eine abgestimmte Verpackungstechnologie.")}
               </p>
             </div>
 
@@ -99,8 +101,8 @@ export default function HomePage() {
       {/* 4. VITAE COMMUNITY & FREIGEGEBENE KUNDENBEWERTUNGEN */}
       <div id="kundenbewertungen" data-webild-section="CustomerReviews" data-section="reviews">
         <CustomerReviewsSection
-          title="Echte Erfahrungen aus der FONTES VITAE Community"
-          subtitle="Entdecken Sie, was unsere Kundinnen und Kunden über Geschmack und das Wasserstoff-Erlebnis berichten."
+          title={t("home.reviews.title", "Echte Erfahrungen aus der FONTES VITAE Community")}
+          subtitle={t("home.reviews.subtitle", "Entdecken Sie, was unsere Kundinnen und Kunden über Geschmack und das Wasserstoff-Erlebnis berichten.")}
           showOrderButton={true}
         />
       </div>

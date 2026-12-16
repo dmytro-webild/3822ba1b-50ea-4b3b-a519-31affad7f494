@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp, ShieldCheck, Mountain, MapPin } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface MineralRow {
   parameter: string;
@@ -24,6 +25,8 @@ const WATER_ANALYSIS_DATA: MineralRow[] = [
 
 export default function WaterSourceSection() {
   const [isTableOpen, setIsTableOpen] = useState(true);
+  const { t, language } = useLanguage();
+  const num = (v: string) => (language === "en" ? v.replace(/,/g, ".") : v);
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
@@ -31,10 +34,10 @@ export default function WaterSourceSection() {
         {/* Section Header */}
         <div className="text-center space-y-2 max-w-3xl mx-auto">
           <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
-            Die Herkunft unseres Wassers
+            {t("watersource.badge", "Die Herkunft unseres Wassers")}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
-            Unser natürliches Quellwasser aus 136 Metern Tiefe.
+            {t("watersource.title", "Unser natürliches Quellwasser aus 136 Metern Tiefe.")}
           </h2>
         </div>
 
@@ -50,21 +53,21 @@ export default function WaterSourceSection() {
               {/* Badge: Schematische Darstellung */}
               <div className="absolute top-3 right-3 z-20">
                 <span className="text-[10px] sm:text-xs font-bold text-slate-600 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-md border border-slate-300 shadow-xs">
-                  Schematische Darstellung
+                  {t("watersource.schematic", "Schematische Darstellung")}
                 </span>
               </div>
 
               {/* Graphic Title */}
               <div className="mb-2 pl-1">
                 <span className="text-[11px] font-extrabold text-[#0A1C3A] uppercase tracking-wider flex items-center gap-1.5">
-                  <Mountain className="w-3.5 h-3.5 text-sky-600" /> Height &amp; Depth Comparison
+                  <Mountain className="w-3.5 h-3.5 text-sky-600" /> {t("watersource.compareTitle", "Height & Depth Comparison")}
                 </span>
               </div>
 
               {/* Download (3) Graphic Diagram Image */}
               <img
                 src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797414446074-qcth7h66.png"
-                alt="Geologische Schnittzeichnung der 136m Tiefenquelle und Vergleich mit dem Gallileo Hochhaus Frankfurt"
+                alt={t("watersource.imageAlt", "Geologische Schnittzeichnung der 136m Tiefenquelle und Vergleich mit dem Gallileo Hochhaus Frankfurt")}
                 className="w-full h-auto rounded-xl border border-slate-200 shadow-xs bg-white object-contain"
               />
             </div>
@@ -73,10 +76,10 @@ export default function WaterSourceSection() {
             <div className="space-y-3 pt-2">
               <h3 className="text-xl font-black text-[#0A1C3A] tracking-tight flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-sky-600 shrink-0" />
-                „Von der Quelle bis zur Dose“
+                {t("watersource.storyTitle", "„Von der Quelle bis zur Dose“")}
               </h3>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-medium">
-                Die Quelle befindet sich nach vorliegender Standortangabe in Böhmental, Tschechien. Das Wasser stammt aus 136 m Tiefe – nahezu so tief, wie das bekannte Gallileo-Hochhaus in Frankfurt hoch ist. Auf seinem Weg durch das Gestein nimmt das Wasser natürliche Mineralstoffe auf.
+                {t("watersource.storyText", "Die Quelle befindet sich nach vorliegender Standortangabe in Böhmental, Tschechien. Das Wasser stammt aus 136 m Tiefe – nahezu so tief, wie das bekannte Gallileo-Hochhaus in Frankfurt hoch ist. Auf seinem Weg durch das Gestein nimmt das Wasser natürliche Mineralstoffe auf.")}
               </p>
             </div>
 
@@ -87,16 +90,16 @@ export default function WaterSourceSection() {
                   136 m
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-600 uppercase tracking-wider mt-0.5">
-                  Quelltiefe
+                  {t("watersource.statDepth", "Quelltiefe")}
                 </div>
               </div>
 
               <div className="bg-sky-50/80 border border-sky-200/80 p-3 rounded-2xl text-center shadow-xs">
                 <div className="text-lg sm:text-2xl font-black text-[#0A1C3A] tracking-tight">
-                  7,3
+                  {num("7,3")}
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-600 uppercase tracking-wider mt-0.5">
-                  pH-Messwert*
+                  {t("watersource.statPh", "pH-Messwert*")}
                 </div>
               </div>
 
@@ -105,13 +108,13 @@ export default function WaterSourceSection() {
                   109 <span className="text-xs font-bold">mg/L</span>
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-600 uppercase tracking-wider mt-0.5">
-                  Calcium*
+                  {t("watersource.statCalcium", "Calcium*")}
                 </div>
               </div>
             </div>
 
             <p className="text-[10px] sm:text-xs text-slate-500 font-medium italic pt-1">
-              * Gemäß vorliegender Labor- und Wasseranalyse (Středočeské vodárny, a.s.).
+              {t("watersource.footnote", "* Gemäß vorliegender Labor- und Wasseranalyse (Středočeské vodárny, a.s.).")}
             </p>
           </div>
 
@@ -128,15 +131,15 @@ export default function WaterSourceSection() {
               <div>
                 <h3 className="text-base sm:text-lg font-black uppercase tracking-tight flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0" />
-                  Mineralstoffprofil &amp; Wasseranalyse
+                  {t("watersource.tableTitle", "Mineralstoffprofil & Wasseranalyse")}
                 </h3>
                 <p className="text-xs text-slate-300 mt-0.5 font-normal">
-                  Chemische Messwerte &amp; Referenzwerte
+                  {t("watersource.tableSubtitle", "Chemische Messwerte & Referenzwerte")}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-[10px] font-extrabold uppercase bg-sky-500/20 text-sky-300 border border-sky-400/30 px-2.5 py-1 rounded-full hidden xs:inline-block">
-                  {isTableOpen ? "Einklappen" : "Ausklappen"}
+                  {isTableOpen ? t("watersource.collapse", "Einklappen") : t("watersource.expand", "Ausklappen")}
                 </span>
                 <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white">
                   {isTableOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
@@ -151,19 +154,19 @@ export default function WaterSourceSection() {
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-[#f4f6f8] text-[#0A1C3A] uppercase font-black tracking-wider border-b border-slate-200">
-                        <th className="py-2.5 px-3.5">Parameter</th>
-                        <th className="py-2.5 px-3">Symbol</th>
-                        <th className="py-2.5 px-3 text-right sm:text-left">Messwert</th>
-                        <th className="py-2.5 px-3 text-right">Referenz</th>
+                        <th className="py-2.5 px-3.5">{t("watersource.thParameter", "Parameter")}</th>
+                        <th className="py-2.5 px-3">{t("watersource.thSymbol", "Symbol")}</th>
+                        <th className="py-2.5 px-3 text-right sm:text-left">{t("watersource.thValue", "Messwert")}</th>
+                        <th className="py-2.5 px-3 text-right">{t("watersource.thReference", "Referenz")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-slate-800 font-medium">
                       {WATER_ANALYSIS_DATA.map((row) => (
                         <tr key={row.parameter} className="hover:bg-sky-50/50 transition">
-                          <td className="py-2.5 px-3.5 font-bold text-[#0A1C3A]">{row.parameter}</td>
+                          <td className="py-2.5 px-3.5 font-bold text-[#0A1C3A]">{t(`watersource.param.${row.parameter}`, row.parameter)}</td>
                           <td className="py-2.5 px-3 font-mono text-slate-500 text-[11px]">{row.symbol}</td>
-                          <td className="py-2.5 px-3 font-extrabold text-[#0A1C3A] text-right sm:text-left">{row.value}</td>
-                          <td className="py-2.5 px-3 text-right text-slate-500">{row.reference}</td>
+                          <td className="py-2.5 px-3 font-extrabold text-[#0A1C3A] text-right sm:text-left">{num(row.value)}</td>
+                          <td className="py-2.5 px-3 text-right text-slate-500">{num(row.reference)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -173,10 +176,10 @@ export default function WaterSourceSection() {
                 {/* Source Note */}
                 <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                   <span className="font-semibold text-slate-700">
-                    Quelle: H₂ Passport, Středočeské vodárny, a.s.
+                    {t("watersource.source", "Quelle: H₂ Passport, Středočeské vodárny, a.s.")}
                   </span>
                   <span className="text-[10px] text-slate-400">
-                    Geprüft nach SR/EU-Trinkwasserstandards
+                    {t("watersource.tested", "Geprüft nach SR/EU-Trinkwasserstandards")}
                   </span>
                 </div>
               </div>

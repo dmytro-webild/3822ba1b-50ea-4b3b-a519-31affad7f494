@@ -9,6 +9,7 @@ import useMenuDialog from "@/components/kit/useMenuDialog";
 import HeaderSearch from "@/components/search/HeaderSearch";
 import LanguageSelector from "@/components/navbars/LanguageSelector";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -47,8 +48,9 @@ export default function NavbarPillLinks({
   ],
   primaryButton = { text: "Zum Shop", href: "https://shop.fontes-vitae.com" },
   socials = [],
-  menuText = "Menü",
+  menuText,
 }: NavbarPillLinksProps) {
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -143,7 +145,7 @@ export default function NavbarPillLinks({
   return (
     <>
       <motion.nav
-        aria-label="Main"
+        aria-label={t("navbar.mainLabel", "Main")}
         style={{ y: shift }}
         className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-[clamp(1rem,2.2vw,2rem)] font-sans"
       >
@@ -157,7 +159,7 @@ export default function NavbarPillLinks({
             >
               <Media
                 src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797420843314-6ty82xzz.png"
-                alt="FONTES VITAE Logo"
+                alt={t("navbar.logoAlt", "FONTES VITAE Logo")}
                 className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-md"
               />
             </Link>
@@ -237,8 +239,8 @@ export default function NavbarPillLinks({
                 {primaryButton.href.startsWith("http") ? (
                   <a
                     href={primaryButton.href}
-                    title="Shop"
-                    aria-label="Shop"
+                    title={t("navbar.shop", "Shop")}
+                    aria-label={t("navbar.shop", "Shop")}
                     className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
                     <ShoppingCart className="w-4 h-4 text-amber-300" />
@@ -246,8 +248,8 @@ export default function NavbarPillLinks({
                 ) : (
                   <Link
                     to={primaryButton.href}
-                    title="Shop"
-                    aria-label="Shop"
+                    title={t("navbar.shop", "Shop")}
+                    aria-label={t("navbar.shop", "Shop")}
                     className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
                     <ShoppingCart className="w-4 h-4 text-amber-300" />
@@ -265,7 +267,7 @@ export default function NavbarPillLinks({
                   ? "bg-[#EA580C] text-white border border-orange-400/40 hover:bg-[#C2410C]"
                   : "bg-[#0A1C3A] text-white border border-sky-400/40 hover:bg-[#12284c]"
               }`}
-              aria-label={open ? "Menü schließen" : "Menü öffnen"}
+              aria-label={open ? t("navbar.closeMenu", "Menü schließen") : t("navbar.openMenu", "Menü öffnen")}
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -281,7 +283,7 @@ export default function NavbarPillLinks({
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label={menuText}
+            aria-label={menuText ?? t("navbar.menu", "Menü")}
             initial={reduce ? { opacity: 0 } : { y: "-100%" }}
             animate={reduce ? { opacity: 1 } : { y: "0%" }}
             exit={reduce ? { opacity: 0 } : { y: "-100%" }}
@@ -320,7 +322,7 @@ export default function NavbarPillLinks({
             </ul>
 
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-sky-400">Sprache / Language</span>
+              <span className="text-xs font-bold uppercase text-sky-400">{t("navbar.language", "Sprache / Language")}</span>
               <LanguageSelector compact />
             </div>
 

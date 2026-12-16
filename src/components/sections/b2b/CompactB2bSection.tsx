@@ -17,6 +17,7 @@ import {
   type LucideIcon
 } from "lucide-react";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 
 export interface CategoryItem {
   id: string;
@@ -142,6 +143,9 @@ export default function CompactB2bSection() {
 
   const currentCategory = CATEGORIES[selectedCategoryIndex];
   const currentSolution = SUPPLY_SOLUTIONS.find((s) => s.id === selectedSolutionId) || SUPPLY_SOLUTIONS[0];
+  const { t } = useLanguage();
+  const catTitle = (c: CategoryItem) => t(`b2b.cat.${c.id}.title`, c.title);
+  const solTitle = (s: SupplySolutionItem) => t(`b2b.sol.${s.id}.title`, s.title);
 
   const handlePrevCategory = () => {
     setSelectedCategoryIndex((prev) => (prev === 0 ? CATEGORIES.length - 1 : prev - 1));
@@ -164,13 +168,13 @@ export default function CompactB2bSection() {
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-white text-[#0A1C3A] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full border border-sky-200 shadow-xs">
             <Building2 className="w-4 h-4 text-sky-600" />
-            <span>Gewerbliche Getränkeversorgung</span>
+            <span>{t("b2b.badge", "Gewerbliche Getränkeversorgung")}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
-            ANWENDUNGSBEREICH
+            {t("b2b.title", "ANWENDUNGSBEREICH")}
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
-            Zuverlässige Getränkeversorgung für Mitarbeiter, Kunden, Gäste und Einsatzkräfte. Entdecke unsere individuellen Lösungen für unterschiedliche Branchen.
+            {t("b2b.intro", "Zuverlässige Getränkeversorgung für Mitarbeiter, Kunden, Gäste und Einsatzkräfte. Entdecke unsere individuellen Lösungen für unterschiedliche Branchen.")}
           </p>
         </div>
 
@@ -184,7 +188,7 @@ export default function CompactB2bSection() {
                 01
               </span>
               <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-[#0A1C3A]">
-                h2 Wasser kann man in allen anwendungsbereichen optimal verwenden und integrieren
+                {t("b2b.areasHeading", "h2 Wasser kann man in allen anwendungsbereichen optimal verwenden und integrieren")}
               </h3>
             </div>
             
@@ -212,7 +216,7 @@ export default function CompactB2bSection() {
                   }`}
                 >
                   <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-[#E5B842]" : "text-slate-500"}`} />
-                  <span>{cat.title}</span>
+                  <span>{catTitle(cat)}</span>
                 </button>
               );
             })}
@@ -228,7 +232,7 @@ export default function CompactB2bSection() {
               <div className="md:col-span-5 relative h-56 sm:h-64 rounded-xl overflow-hidden border border-slate-200 shadow-md bg-slate-200 group">
                 <Media
                   src={currentCategory.image}
-                  alt={currentCategory.title}
+                  alt={catTitle(currentCategory)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A]/90 via-[#0A1C3A]/30 to-transparent" />
@@ -240,7 +244,7 @@ export default function CompactB2bSection() {
                       {<currentCategory.icon className="w-4 h-4" />}
                     </div>
                     <span className="text-base font-black uppercase tracking-wide">
-                      {currentCategory.title}
+                      {catTitle(currentCategory)}
                     </span>
                   </div>
                 </div>
@@ -251,21 +255,21 @@ export default function CompactB2bSection() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full border border-sky-200">
-                      Branche {selectedCategoryIndex + 1} von {CATEGORIES.length}
+                      {t("b2b.industryCount", "Branche {n} von {total}", { n: selectedCategoryIndex + 1, total: CATEGORIES.length })}
                     </span>
 
                     {/* Desktop Arrows */}
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handlePrevCategory}
-                        aria-label="Vorherige Branche"
+                        aria-label={t("b2b.prevIndustry", "Vorherige Branche")}
                         className="w-8 h-8 rounded-full bg-white hover:bg-[#0A1C3A] hover:text-white text-[#0A1C3A] border border-slate-300 flex items-center justify-center shadow-xs transition cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         onClick={handleNextCategory}
-                        aria-label="Nächste Branche"
+                        aria-label={t("b2b.nextIndustry", "Nächste Branche")}
                         className="w-8 h-8 rounded-full bg-white hover:bg-[#0A1C3A] hover:text-white text-[#0A1C3A] border border-slate-300 flex items-center justify-center shadow-xs transition cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -274,18 +278,18 @@ export default function CompactB2bSection() {
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                    {currentCategory.title}
+                    {catTitle(currentCategory)}
                   </h3>
 
                   <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                    {currentCategory.description}
+                    {t(`b2b.cat.${currentCategory.id}.desc`, currentCategory.description)}
                   </p>
                 </div>
 
                 {/* 4 Subcategories List */}
                 <div className="space-y-2 pt-2">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A1C3A] block">
-                    Unterbereiche &amp; Einsatzgebiete:
+                    {t("b2b.subareas", "Unterbereiche & Einsatzgebiete:")}
                   </span>
                   <div className="grid grid-cols-2 gap-2">
                     {currentCategory.subcategories.map((sub, sIdx) => (
@@ -294,7 +298,7 @@ export default function CompactB2bSection() {
                         className="bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-2xs flex items-center gap-2 text-xs font-bold text-[#0A1C3A]"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#E5B842] shrink-0" />
-                        <span className="truncate">{sub}</span>
+                        <span className="truncate">{t(`b2b.cat.${currentCategory.id}.sub${sIdx}`, sub)}</span>
                       </div>
                     ))}
                   </div>
@@ -302,9 +306,9 @@ export default function CompactB2bSection() {
 
                 {/* Industry Selection Sync Bar */}
                 <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-200/80">
-                  <span className="font-semibold">Ausgewählte Branche:</span>
+                  <span className="font-semibold">{t("b2b.selectedIndustry", "Ausgewählte Branche:")}</span>
                   <span className="font-extrabold text-[#0A1C3A] bg-amber-100 px-2.5 py-0.5 rounded border border-amber-300">
-                    {currentCategory.title}
+                    {catTitle(currentCategory)}
                   </span>
                 </div>
               </div>
@@ -324,11 +328,11 @@ export default function CompactB2bSection() {
                 02
               </span>
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                Unsere Versorgungslösungen
+                {t("b2b.solutionsEyebrow", "Unsere Versorgungslösungen")}
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-              Welche Getränkelösung passt zu deinem Unternehmen?
+              {t("b2b.solutionsTitle", "Welche Getränkelösung passt zu deinem Unternehmen?")}
             </h3>
           </div>
 
@@ -358,27 +362,27 @@ export default function CompactB2bSection() {
                     <div className="h-28 w-full rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-2 overflow-hidden group-hover:scale-[1.02] transition-transform">
                       <Media
                         src={sol.image}
-                        alt={sol.title}
+                        alt={solTitle(sol)}
                         className="max-h-full max-w-full object-contain filter drop-shadow-sm"
                       />
                     </div>
 
                     <div>
                       <span className="text-[10px] font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200 inline-block mb-1">
-                        {sol.subtitle}
+                        {t(`b2b.sol.${sol.id}.subtitle`, sol.subtitle)}
                       </span>
                       <h4 className="text-sm font-black text-[#0A1C3A] leading-snug">
-                        {sol.title}
+                        {solTitle(sol)}
                       </h4>
                       <p className="text-xs text-slate-600 font-medium leading-relaxed mt-1">
-                        {sol.description}
+                        {t(`b2b.sol.${sol.id}.desc`, sol.description)}
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
                     <span className={isSelected ? "text-[#0A1C3A]" : "text-slate-500"}>
-                      {isSelected ? "Ausgewählt" : "Auswählen"}
+                      {isSelected ? t("b2b.selected", "Ausgewählt") : t("b2b.select", "Auswählen")}
                     </span>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center ${
@@ -405,19 +409,19 @@ export default function CompactB2bSection() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-black uppercase tracking-wider bg-rose-100 text-rose-700 border border-rose-300 px-3 py-1 rounded-full flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
-                  In Entwicklung – derzeit nicht erhältlich.
+                  {t("b2b.inDevelopment", "In Entwicklung – derzeit nicht erhältlich.")}
                 </span>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 bg-white border border-slate-200 px-3 py-1 rounded-full">
-                  Zukunftskonzept
+                  {t("b2b.futureConcept", "Zukunftskonzept")}
                 </span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] uppercase tracking-tight pt-1">
-                In Zukunft: Getränke-Kegs &amp; Fässer
+                {t("b2b.futureTitle", "In Zukunft: Getränke-Kegs & Fässer")}
               </h3>
 
               <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                Getränkelösungen mit größeren Füllmengen für Gastronomie, Unternehmen und professionelle Versorgung.
+                {t("b2b.futureText", "Getränkelösungen mit größeren Füllmengen für Gastronomie, Unternehmen und professionelle Versorgung.")}
               </p>
             </div>
 
@@ -427,7 +431,7 @@ export default function CompactB2bSection() {
               className="w-full sm:w-auto bg-[#0A1C3A] hover:bg-[#12284c] text-white px-8 py-4 rounded-full font-black uppercase text-xs sm:text-sm tracking-wider shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2.5 shrink-0 border border-slate-800"
             >
               <Sparkles className="w-4 h-4 text-[#E5B842]" />
-              <span>Individuelles Angebot anfragen</span>
+              <span>{t("b2b.requestOffer", "Individuelles Angebot anfragen")}</span>
               <ArrowRight className="w-4 h-4 text-sky-400" />
             </Link>
 
@@ -438,14 +442,14 @@ export default function CompactB2bSection() {
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
               <span>
-                Aktuelle Auswahl für dein Angebot: <strong className="text-[#0A1C3A] font-extrabold">{currentCategory.title}</strong> &amp; <strong className="text-[#0A1C3A] font-extrabold">{currentSolution.title}</strong>
+                {t("b2b.currentSelection", "Aktuelle Auswahl für dein Angebot:")} <strong className="text-[#0A1C3A] font-extrabold">{catTitle(currentCategory)}</strong> &amp; <strong className="text-[#0A1C3A] font-extrabold">{solTitle(currentSolution)}</strong>
               </span>
             </div>
             <Link
               to={inquiryLink}
               className="text-[#0A1C3A] font-extrabold hover:underline flex items-center gap-1 text-[11px] uppercase tracking-wide"
             >
-              <span>Direkt zum Formular</span>
+              <span>{t("b2b.toForm", "Direkt zum Formular")}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
