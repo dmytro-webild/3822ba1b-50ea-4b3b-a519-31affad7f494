@@ -48,7 +48,7 @@ export default function FaqSection() {
           <span>Häufig Gestellte Fragen</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A1C3A]">
-          Integrierte FAQ-Sektion
+          FAQ
         </h2>
         <p className="text-xs sm:text-sm text-[#0A1C3A] max-w-xl mx-auto">
           Alles, was Sie über FONTES VITAE®, Produktbewertungen, Verpackungen und den Versand wissen müssen.
