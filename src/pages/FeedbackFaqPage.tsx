@@ -32,24 +32,24 @@ export default function FeedbackFaqPage() {
         {/* Admin Panel (If open) */}
         {showAdmin && <AdminModerationPanel />}
 
-      {/* 1. Customer Feedback Submission Form */}
-      <section id="bewertung-einreichen">
-        <FeedbackForm />
-      </section>
+        {/* 1. Integrated FAQ Section */}
+        <section id="faq">
+          <FaqSection />
+        </section>
 
-      {/* 2. Approved Public Customer Reviews Carousel */}
-      <section id="bewertungen">
-        <CustomerReviewsSection
-          title="Freigegebene Kundenbewertungen"
-          subtitle="Erfahrungen und Geschmacksprofile aller Kundinnen und Kunden auf einen Blick."
-          showOrderButton={true}
-        />
-      </section>
+        {/* 2. Customer Feedback Submission Form */}
+        <section id="bewertung-einreichen">
+          <FeedbackForm />
+        </section>
 
-      {/* 3. Integrated FAQ Section */}
-      <section id="faq">
-        <FaqSection />
-      </section>
+        {/* 3. Approved Public Customer Reviews Carousel */}
+        <section id="bewertungen">
+          <CustomerReviewsSection
+            title="Freigegebene Kundenbewertungen"
+            subtitle="Erfahrungen und Geschmacksprofile aller Kundinnen und Kunden auf einen Blick."
+            showOrderButton={true}
+          />
+        </section>
       </div>
     </div>
   );
