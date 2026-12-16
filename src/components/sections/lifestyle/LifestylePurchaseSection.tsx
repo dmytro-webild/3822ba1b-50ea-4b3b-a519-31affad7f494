@@ -37,15 +37,15 @@ const LIFESTYLE_ITEMS: LifestyleItem[] = [
     id: "beim-sport",
     title: "Beim Sport",
     description: "Zelluläre Erfrischung vor, während & nach dem Workout. Unterstützt Ausdauer und eine effiziente Erholung.",
-    image: "photo://person drinking water during workout or sports activity",
-    imageAlt: "Beim Sport Hydration mit FONTES VITAE Wasserstoffwasser"
+    image: "https://img.b2bpic.net/free-photo/side-view-woman-drinking-water_23-2149436762.jpg",
+    imageAlt: "Side view woman drinking water"
   },
   {
     id: "am-abend",
     title: "Am Abend",
     description: "Reiner Genuss für unterwegs, Reisen & entspannte Abende. Natürliches H₂-Quellwasser in seiner reinsten Form.",
-    image: "photo://person relaxing in evening holding water glass",
-    imageAlt: "Am Abend entspannte Erfrischung mit FONTES VITAE Wasser"
+    image: "https://img.b2bpic.net/free-photo/front-view-girl-with-champagne-glass_23-2148270843.jpg",
+    imageAlt: "Front view girl with champagne glass"
   }
 ];
 
