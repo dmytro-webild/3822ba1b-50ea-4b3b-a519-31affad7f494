@@ -13,7 +13,7 @@ export default function FeedbackFaqPage() {
     <div className="bg-transparent min-h-screen text-[#0A1C3A] font-sans pb-16 space-y-8 sm:space-y-10">
       {/* Hero Header Banner */}
       <HeaderBanner
-        title="FEEDBACK & FAQ"
+        title="FAQ & FEEDBACK"
         subtitle="Erfahren Sie, was unsere Kunden über FONTES VITAE® berichten, geben Sie Ihre eigene Produktbewertung mit Geschmacksprofil ab oder finden Sie Antworten in unserer FAQ-Sektion."
         badge="Kundenmeinungen & Community"
       >
