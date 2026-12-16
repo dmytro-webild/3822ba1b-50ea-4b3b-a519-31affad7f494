@@ -720,7 +720,7 @@ export default function H2FocusSection() {
             {/* Top Badge & Subterm */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <span className="text-xs font-black tracking-wider uppercase text-[#0A1C3A] bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
-                STATION {activeTopic.number} / 11
+                11 FUNKTIONEN
               </span>
               <span className="text-xs sm:text-sm text-slate-500 font-bold tracking-wide">
                 {activeTopic.subterm}
