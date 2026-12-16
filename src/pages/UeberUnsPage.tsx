@@ -122,7 +122,7 @@ export default function UeberUnsPage() {
                 {t("about.pnd.p2.title", "2. Premium-Fruchtsäfte")}
               </h3>
               <p className="text-xs text-[#0A1C3A] leading-relaxed font-normal">
-                {t("about.pnd.p2.text", "Naturbelassene Direktsäfte aus schonend gepressten Früchten – wie Himbeere, Heidelbeere, Traube, knackiger Apfel, feiner Ingwer und spritzige Limette. Maximal 60 Minuten von der Pressung bis zur Pasteurisierung für vollen Fruchtgeschmack.")}
+                {t("about.pnd.p2.text", "Naturbelassene Direktsäfte aus schonend gepressten Früchten – wie Himbeere, Matcha, Traube, knackiger Apfel, feiner Ingwer und spritzige Limette. Maximal 60 Minuten von der Pressung bis zur Pasteurisierung für vollen Fruchtgeschmack.")}
               </p>
             </div>
 

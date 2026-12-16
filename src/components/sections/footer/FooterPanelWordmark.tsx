@@ -95,10 +95,10 @@ const SORTIMENT_ITEMS = [
     isLineup: false,
   },
   {
-    title: "Blaubeere (Blueberry)",
-    subtitle: "Köstlicher Direktsaft aus sonnengereiften Blaubeeren",
-    badge: "100% Fruchtsaft",
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384024-101x5eut.png",
+    title: "Matchina (Matcha)",
+    subtitle: "Erfrischender Matcha-Tee mit feinherber Grünteenote",
+    badge: "Bio Infusion",
+    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435247023-b987f705.png",
     isLineup: false,
   },
 ];

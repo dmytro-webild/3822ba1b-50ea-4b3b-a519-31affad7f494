@@ -12,9 +12,6 @@ import {
   Info,
   X,
   Award,
-  Zap,
-  Heart,
-  Trees,
   Citrus,
   Timer,
   Sprout,
@@ -25,13 +22,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Target,
-  Droplets,
-  Mountain,
   type LucideIcon
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 import { useLanguage } from "@/context/LanguageContext";
 import { TeamSpatialCardSlider } from "@/components/showcase/TeamSpatialCardSlider";
+import { getStoredBeverages, BEVERAGE_UPDATED_EVENT, type BeverageProduct } from "@/utils/beverageStore";
 
 // ─── DATA DEFINITIONS ────────────────────────────────────────────────────────
 
@@ -371,301 +367,6 @@ const PRODUCTION_STATIONS: Station[] = [
   },
 ];
 
-// Section 5: Unsere Getränke im Detail (6 final products: Apple & Ginger, Apple & Lime, Raspberry, Grape, Ginger Tonic, Matcha)
-interface JuiceProduct {
-  id: string;
-  name: string;
-  flavor: string;
-  tagline: string;
-  categoryBadge: string;
-  description: string;
-  colorTheme: {
-    bg: string;
-    border: string;
-    text: string;
-    accent: string;
-    buttonBg: string;
-    badgeBg: string;
-    barColor: string;
-  };
-  image: string;
-  canVolume: string; // 250 ml (shown ONLY ONCE per card)
-  tasteProfile: {
-    sweetness: number;
-    acidity: number;
-    bitterness: number;
-    intensity: number;
-  };
-  highlights: { title: string; desc: string; icon: LucideIcon }[];
-  ingredients: string;
-  nutrition: {
-    energy: string;
-    fat: string;
-    fatSat: string;
-    carbs: string;
-    sugar: string;
-    protein: string;
-    salt: string;
-    vitaminC?: string;
-  };
-}
-
-const PREMIUM_JUICES: JuiceProduct[] = [
-  {
-    id: "apple-ginger",
-    name: "Apple & Ginger",
-    flavor: "Apfel & Ingwer",
-    tagline: "Fruchtig-Würziger Charakter",
-    categoryBadge: "96 % Apfel & 4 % Ingwer",
-    description:
-      "96 % kaltgepresster Apfelsaft aus den eigenen Obstgärten des Herstellers vereinen sich mit 4 % natürlichem, kaltgepresstem Ingwersaft. Die angenehme Apfelsüße wird durch die charakteristische Schärfe des Ingwers ergänzt. Ohne Wasserzusatz, zugesetzten Zucker, künstliche Aromen oder Konservierungsstoffe.",
-    colorTheme: {
-      bg: "bg-amber-900/10 hover:bg-amber-900/15",
-      border: "border-amber-300/50",
-      text: "text-amber-950",
-      accent: "text-amber-700",
-      buttonBg: "bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-amber-900/20",
-      badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
-      barColor: "bg-[#EA580C]",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 4,
-      acidity: 2,
-      bitterness: 3,
-      intensity: 4,
-    },
-    highlights: [
-      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
-      { title: "4 % Ingwersaft", desc: "Kaltgepresste, feurige Schärfe", icon: Leaf },
-      { title: "Fruchtig-Würzig", desc: "Belebender Naturgenuss", icon: Heart },
-    ],
-    ingredients: "96 % kaltgepresster Apfelsaft, 4 % kaltgepresster Ingwersaft. Ohne Zuckerzusatz, ohne künstliche Süßstoffe.",
-    nutrition: {
-      energy: "195 kJ / 46 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "10,8 g",
-      sugar: "9,9 g",
-      protein: "0,2 g",
-      salt: "< 0,01 g",
-    },
-  },
-  {
-    id: "apple-lime",
-    name: "Apple & Lime",
-    flavor: "Apfel & Limette",
-    tagline: "Frisch & Spritzig",
-    categoryBadge: "100 % Fruchtsaft (Kaltgepresst)",
-    description:
-      "Ausgewählte Äpfel aus den eigenen Obstgärten des Herstellers treffen auf natürlichen Limettensaft. Durch schonende Kaltpressung entsteht eine harmonische Verbindung aus fruchtiger Apfelsüße und erfrischender Zitrussäure. 100 % Fruchtsaft ohne Wasserzusatz, Farbstoffe oder Konservierungsstoffe.",
-    colorTheme: {
-      bg: "bg-lime-900/10 hover:bg-lime-900/15",
-      border: "border-lime-300/50",
-      text: "text-lime-950",
-      accent: "text-lime-700",
-      buttonBg: "bg-[#15803D] hover:bg-[#166534] text-white shadow-lime-900/20",
-      badgeBg: "bg-lime-100 text-lime-900 border-lime-300",
-      barColor: "bg-[#15803D]",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134219308-nr3iwk4m.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 3,
-      acidity: 4,
-      bitterness: 2,
-      intensity: 4,
-    },
-    highlights: [
-      { title: "100 % Fruchtsaft", desc: "Schonend kaltgepresster Genuss", icon: Zap },
-      { title: "Eigene Obstgärten", desc: "Äpfel aus eigenem Anbau des Herstellers", icon: Trees },
-      { title: "Natürliche Limette", desc: "Spritzige Frische im Abgang", icon: Sparkles },
-    ],
-    ingredients: "100 % Fruchtsaft (kaltgepresster Apfelsaft aus eigenen Obstgärten des Herstellers, Limettensaft).",
-    nutrition: {
-      energy: "188 kJ / 45 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "10,2 g",
-      sugar: "9,4 g",
-      protein: "0,2 g",
-      salt: "< 0,01 g",
-    },
-  },
-  {
-    id: "raspberry",
-    name: "Raspberry",
-    flavor: "Himbeere",
-    tagline: "Intensiv & Belebend",
-    categoryBadge: "30 % Himbeersaft & 70 % Quellwasser",
-    description:
-      "Eine erfrischende Kombination aus 30 % natürlichem Himbeersaft und 70 % Quellwasser. Die feinperlige Kohlensäure unterstreicht das intensive Himbeeraroma und sorgt für einen angenehm spritzigen Genuss. Ohne Zuckerzusatz, künstliche Aromen, Farbstoffe oder Konservierungsstoffe.",
-    colorTheme: {
-      bg: "bg-rose-900/10 hover:bg-rose-900/15",
-      border: "border-rose-300/50",
-      text: "text-rose-950",
-      accent: "text-rose-700",
-      buttonBg: "bg-[#D81B60] hover:bg-[#C2185B] text-white shadow-rose-900/20",
-      badgeBg: "bg-rose-100 text-rose-900 border-rose-300",
-      barColor: "bg-[#D81B60]",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134073186-opauqy4r.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 3,
-      acidity: 4,
-      bitterness: 1,
-      intensity: 5,
-    },
-    highlights: [
-      { title: "30 % Natürlicher Himbeersaft", desc: "Aromatischer Fruchtgenuss", icon: Zap },
-      { title: "70 % Natürliches Quellwasser", desc: "Reines Quellwasser für leichte Frische", icon: Droplets },
-      { title: "Leicht Kohlensäurehaltig", desc: "Spritzig & erfrischend lecker", icon: Sparkles },
-    ],
-    ingredients: "70 % Quellwasser, 30 % natürlicher Himbeersaft, Kohlensäure. Ohne Zuckerzusatz.",
-    nutrition: {
-      energy: "185 kJ / 44 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "9,5 g",
-      sugar: "8,2 g",
-      protein: "0,6 g",
-      salt: "< 0,01 g",
-      vitaminC: "25 mg (31% NRV)",
-    },
-  },
-  {
-    id: "grape",
-    name: "Grape",
-    flavor: "Traube",
-    tagline: "Der Klassiker",
-    categoryBadge: "100 % Natürlicher Traubensaft",
-    description:
-      "Hergestellt aus 100 % natürlichem Traubensaft ausgewählter Trauben. Die dezente Kohlensäure verleiht dem Getränk einen lebendigen und erfrischenden Charakter. Die natürliche Süße stammt ausschließlich aus den Trauben. Ohne Wasserzusatz, zugesetzten Zucker, Aromen oder Konservierungsstoffe.",
-    colorTheme: {
-      bg: "bg-emerald-900/10 hover:bg-emerald-900/15",
-      border: "border-emerald-300/50",
-      text: "text-emerald-950",
-      accent: "text-emerald-700",
-      buttonBg: "bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-900/20",
-      badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
-      barColor: "bg-emerald-600",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1794874862677-cd34mdsd.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 5,
-      acidity: 2,
-      bitterness: 1,
-      intensity: 4,
-    },
-    highlights: [
-      { title: "100 % Traubensaft", desc: "Aus besten Weintrauben", icon: Leaf },
-      { title: "Ohne Wasserzusatz", desc: "Purer Fruchtgeschmack", icon: Heart },
-      { title: "Feinperlige Kohlensäure", desc: "Prickelnde Erfrischung", icon: Award },
-    ],
-    ingredients: "100 % natürlicher Traubensaft, Kohlensäure. Ohne Wasserzusatz.",
-    nutrition: {
-      energy: "280 kJ / 66 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "16,0 g",
-      sugar: "15,5 g",
-      protein: "0,3 g",
-      salt: "< 0,01 g",
-    },
-  },
-  {
-    id: "tonic-ginger",
-    name: "Ginger Tonic",
-    flavor: "Botanical Tonic",
-    tagline: "Exklusive Kräuterrezeptur",
-    categoryBadge: "Kräuter- & Ingwerspezialität",
-    description:
-      "Ein außergewöhnliches alkoholfreies Tonic nach einer individuellen Rezeptur aus natürlichen Zutaten, Ingwer und Kräutern. Mazeriert in isländischem Gletscherwasser zur vollen Aromafreisetzung. Abgerundet mit 4 % Apfelsaft und 4 % Limettensaft.",
-    colorTheme: {
-      bg: "bg-amber-900/10 hover:bg-amber-900/15",
-      border: "border-amber-300/50",
-      text: "text-amber-950",
-      accent: "text-amber-700",
-      buttonBg: "bg-[#D97706] hover:bg-[#B45309] text-white shadow-amber-900/20",
-      badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
-      barColor: "bg-[#D97706]",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133989332-pq9c0ikc.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 2,
-      acidity: 3,
-      bitterness: 4,
-      intensity: 5,
-    },
-    highlights: [
-      { title: "Isländisches Gletscherwasser", desc: "Kräutermazeration in Gletscherwasser", icon: Mountain },
-      { title: "Je 4 % Apfel & Limette", desc: "Fruchtig balanciertes Aroma", icon: Sparkles },
-      { title: "Pur oder als Mixer", desc: "Mit Chinin & Invertzuckersirup", icon: CheckCircle2 },
-    ],
-    ingredients: "Isländisches Gletscherwasser, Ingwer- & Kräutermazerat, 4 % Apfelsaft, 4 % Limettensaft, Invertzuckersirup, Kohlensäure, Chinin.",
-    nutrition: {
-      energy: "160 kJ / 38 kcal",
-      fat: "< 0,5 g",
-      fatSat: "< 0,1 g",
-      carbs: "8,8 g",
-      sugar: "7,5 g",
-      protein: "0,4 g",
-      salt: "< 0,01 g",
-    },
-  },
-  {
-    id: "matcha",
-    name: "Matcha",
-    flavor: "Matcha Tee & Zitrone",
-    tagline: "Belebend & Harmonisch",
-    categoryBadge: "Bio Matcha Infusion",
-    description:
-      "Feinster zeremonieller Matcha-Grüntee sanft aufgebrüht und mit einem Hauch natürlicher Zitrone verfeinert. Bietet sanfte Energie und ein unverwechselbar feinherbes Aroma ohne künstliche Zusätze. Perfekt für fokusreiche Genussmomente.",
-    colorTheme: {
-      bg: "bg-teal-900/10 hover:bg-teal-900/15",
-      border: "border-teal-300/50",
-      text: "text-teal-950",
-      accent: "text-teal-700",
-      buttonBg: "bg-teal-700 hover:bg-teal-800 text-white shadow-teal-900/20",
-      badgeBg: "bg-teal-100 text-teal-900 border-teal-300",
-      barColor: "bg-teal-600",
-    },
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435247023-b987f705.png",
-    canVolume: "250 ml",
-    tasteProfile: {
-      sweetness: 2,
-      acidity: 1,
-      bitterness: 3,
-      intensity: 4,
-    },
-    highlights: [
-      { title: "Zeremonieller Matcha", desc: "Hochwertiger Matcha Grüntee", icon: Leaf },
-      { title: "Sanfte Energie", desc: "Natürlich belebend & fokussiert", icon: Zap },
-      { title: "Spritzer Zitrone", desc: "Abgerundet mit frischer Zitrone", icon: Sparkles },
-    ],
-    ingredients: "Aufgebrühter Grüntee (Wasser, Bio-Matcha-Pulver), Zitronensaft, Kohlensäure. Ohne Zuckerzusatz.",
-    nutrition: {
-      energy: "75 kJ / 18 kcal",
-      fat: "< 0,1 g",
-      fatSat: "< 0,1 g",
-      carbs: "4,2 g",
-      sugar: "3,8 g",
-      protein: "0,2 g",
-      salt: "< 0,01 g",
-    },
-  },
-];
-
 const SAFTE_SHOP_URL = "https://shop.fontes-vitae.com/collections/safte";
 const TEAM_SPRITE_IMAGE =
   "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424295080-z8wnhh9j.png";
@@ -683,6 +384,16 @@ export default function SaeftePage() {
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
   const [activeTeamMember, setActiveTeamMember] = useState<TeamMember | null>(null);
   const [activeJuiceBubble, setActiveJuiceBubble] = useState<JuiceBubbleItem | null>(null);
+  const [beverageProducts, setBeverageProducts] = useState<BeverageProduct[]>(getStoredBeverages());
+
+  useEffect(() => {
+    setBeverageProducts(getStoredBeverages());
+    const handleBevUpdate = () => {
+      setBeverageProducts(getStoredBeverages());
+    };
+    window.addEventListener(BEVERAGE_UPDATED_EVENT, handleBevUpdate);
+    return () => window.removeEventListener(BEVERAGE_UPDATED_EVENT, handleBevUpdate);
+  }, []);
 
   // Production center state
   const [activeStationId, setActiveStationId] = useState<number>(2); // Default 2: Ernte & Auswahl (as in ref-5)
@@ -1110,7 +821,7 @@ export default function SaeftePage() {
 
         {/* List of 6 Juices */}
         <div className="space-y-8">
-          {PREMIUM_JUICES.map((juice, idx) => {
+          {beverageProducts.map((juice, idx) => {
             const isAccordionOpen = openAccordion === juice.id;
             const isDescExpanded = !!expandedDescriptions[juice.id];
 
@@ -1132,7 +843,7 @@ export default function SaeftePage() {
                       <div className="relative flex items-center justify-center py-2">
                         <Media
                           src={juice.image}
-                          alt={t("saefte.juiceAlt", "FONTES VITAE {name} {flavor} Dose", { name: juice.name, flavor: t(`saefte.juice.${juice.id}.flavor`, juice.flavor) })}
+                          alt={t("saefte.juiceAlt", "FONTES VITAE {name} {flavor} Dose", { name: juice.name, flavor: juice.flavor })}
                           className="h-64 sm:h-72 w-auto object-contain filter drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
@@ -1146,18 +857,18 @@ export default function SaeftePage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span className={`px-3 py-0.5 rounded-full text-xs font-extrabold border ${juice.colorTheme.badgeBg}`}>
-                          {t(`saefte.juice.${juice.id}.flavor`, juice.flavor)}
+                          {juice.flavor}
                         </span>
                         <span className="text-xs font-extrabold text-[#0A1C3A] bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-                          {t(`saefte.juice.${juice.id}.badge`, juice.categoryBadge)}
+                          {juice.categoryBadge}
                         </span>
                       </div>
 
                       <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
-                        {juice.name} <span className="font-normal text-slate-700">– {t(`saefte.juice.${juice.id}.flavor`, juice.flavor)}</span>
+                        {juice.name} <span className="font-normal text-slate-700">– {juice.flavor}</span>
                       </h3>
                       <p className={`text-xs sm:text-sm font-bold ${juice.colorTheme.accent} mt-0.5 italic`}>
-                        {t(`saefte.juice.${juice.id}.tagline`, juice.tagline)}
+                        {juice.tagline}
                       </p>
                       
                       {/* Description */}
@@ -1165,7 +876,7 @@ export default function SaeftePage() {
                         <p className={`text-slate-800 text-xs sm:text-sm font-medium leading-relaxed ${
                           !isDescExpanded ? "line-clamp-3 sm:line-clamp-none" : ""
                         }`}>
-                          {t(`saefte.juice.${juice.id}.description`, juice.description)}
+                          {juice.description}
                         </p>
                         <button
                           type="button"
@@ -1190,7 +901,7 @@ export default function SaeftePage() {
                     {/* Highlights Grid (3 pills) */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {juice.highlights.map((hl, hIdx) => {
-                        const Icon = hl.icon;
+                        const Icon = hIdx === 0 ? Leaf : hIdx === 1 ? Sparkles : CheckCircle2;
                         return (
                           <div
                             key={hIdx}
@@ -1200,8 +911,8 @@ export default function SaeftePage() {
                               <Icon className="w-4 h-4" />
                             </div>
                             <div>
-                              <p className="text-xs font-extrabold text-[#0A1C3A]">{t(`saefte.juice.${juice.id}.hl${hIdx}.title`, hl.title)}</p>
-                              <p className="text-[11px] text-slate-700 leading-tight mt-0.5 font-medium">{t(`saefte.juice.${juice.id}.hl${hIdx}.desc`, hl.desc)}</p>
+                              <p className="text-xs font-extrabold text-[#0A1C3A]">{hl.title}</p>
+                              <p className="text-[11px] text-slate-700 leading-tight mt-0.5 font-medium">{hl.desc}</p>
                             </div>
                           </div>
                         );
@@ -1308,7 +1019,7 @@ export default function SaeftePage() {
                       </div>
                     </div>
 
-                    {/* Accordion Content (Zutaten & Nährwerte) */}
+                    {/* Accordion Content (Zutaten, Lagerung, Allergene & Nährwerte) */}
                     <AnimatePresence>
                       {isAccordionOpen && (
                         <motion.div
@@ -1320,61 +1031,82 @@ export default function SaeftePage() {
                         >
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-800">
                             
-                            {/* Zutaten */}
-                            <div>
-                              <h5 className="font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-2 flex items-center gap-1.5 text-xs">
-                                <Leaf className="w-4 h-4 text-emerald-600" />
-                                {t("saefte.ingredients", "Zutaten")}
-                              </h5>
-                              <p className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 leading-relaxed text-slate-700 font-medium">
-                                {t(`saefte.juice.${juice.id}.ingredients`, juice.ingredients)}
-                              </p>
-                              <p className="mt-2 text-[11px] text-slate-600 italic font-medium">
-                                {t("saefte.ingredientsNote", "* Ohne künstliche Zusätze, ohne Aspartam, ohne Konservierungsstoffe.")}
-                              </p>
+                            {/* Left Column: Zutaten, Lagerung & Allergene */}
+                            <div className="space-y-4">
+                              <div>
+                                <h5 className="font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-2 flex items-center gap-1.5 text-xs">
+                                  <Leaf className="w-4 h-4 text-emerald-600" />
+                                  <span>{t("saefte.ingredients", "Zutaten")}</span>
+                                </h5>
+                                <p className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 leading-relaxed text-slate-700 font-medium">
+                                  {juice.ingredients}
+                                </p>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                  <h6 className="font-extrabold uppercase text-[11px] text-[#0A1C3A] mb-1 flex items-center gap-1">
+                                    <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+                                    <span>Lagerung</span>
+                                  </h6>
+                                  <p className="text-[11px] text-slate-700 font-medium">{juice.storageInfo}</p>
+                                </div>
+
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                  <h6 className="font-extrabold uppercase text-[11px] text-[#0A1C3A] mb-1 flex items-center gap-1">
+                                    <Info className="w-3.5 h-3.5 text-amber-600" />
+                                    <span>Hinweis & Allergene</span>
+                                  </h6>
+                                  <p className="text-[11px] text-slate-700 font-medium">{juice.allergenInfo}</p>
+                                </div>
+                              </div>
+
+                              {juice.showWithoutSugarBadge && (
+                                <p className="text-[11px] text-slate-600 italic font-medium pt-1">
+                                  * Ohne Zuckerzusatz. Enthält von Natur aus Zucker.
+                                </p>
+                              )}
                             </div>
 
-                            {/* Nährwertangaben pro 100 ml */}
+                            {/* Right Column: Nährwertangaben pro 100 ml (Exact 8 items in requested order) */}
                             <div>
                               <h5 className="font-extrabold uppercase tracking-wider text-[#0A1C3A] mb-2 flex items-center gap-1.5 text-xs">
                                 <Sparkles className="w-4 h-4 text-amber-500" />
-                                {t("saefte.nutrition.title", "Nährwerte pro 100 ml")}
+                                <span>{t("saefte.nutrition.title", "Nährwerte pro 100 ml")}</span>
                               </h5>
                               <div className="bg-slate-50 rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60">
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.energy", "Brennwert:")}</span>
+                                  <span className="font-semibold text-slate-600">1. Energie (kJ/kcal):</span>
                                   <span className="font-bold text-slate-900">{num(juice.nutrition.energy)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.fat", "Fett:")}</span>
+                                  <span className="font-semibold text-slate-600">2. Fett:</span>
                                   <span className="font-bold text-slate-900">{num(juice.nutrition.fat)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5 pl-5 text-[11px]">
-                                  <span className="text-slate-500">{t("saefte.nutrition.fatSat", "davon gesättigte Fettsäuren:")}</span>
+                                  <span className="text-slate-500">3. davon gesättigte Fettsäuren:</span>
                                   <span className="font-semibold text-slate-800">{num(juice.nutrition.fatSat)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.carbs", "Kohlenhydrate:")}</span>
+                                  <span className="font-semibold text-slate-600">4. Kohlenhydrate:</span>
                                   <span className="font-bold text-slate-900">{num(juice.nutrition.carbs)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5 pl-5 text-[11px]">
-                                  <span className="text-slate-500">{t("saefte.nutrition.sugar", "davon fruchteigener Zucker:")}</span>
+                                  <span className="text-slate-500">5. davon Zucker:</span>
                                   <span className="font-semibold text-slate-800">{num(juice.nutrition.sugar)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.protein", "Eiweiß:")}</span>
+                                  <span className="font-semibold text-slate-600">6. Ballaststoffe:</span>
+                                  <span className="font-bold text-slate-900">{num(juice.nutrition.fiber)}</span>
+                                </div>
+                                <div className="flex justify-between px-3 py-1.5">
+                                  <span className="font-semibold text-slate-600">7. Eiweiß:</span>
                                   <span className="font-bold text-slate-900">{num(juice.nutrition.protein)}</span>
                                 </div>
                                 <div className="flex justify-between px-3 py-1.5">
-                                  <span className="font-semibold text-slate-600">{t("saefte.nutrition.salt", "Salz:")}</span>
+                                  <span className="font-semibold text-slate-600">8. Salz:</span>
                                   <span className="font-bold text-slate-900">{num(juice.nutrition.salt)}</span>
                                 </div>
-                                {juice.nutrition.vitaminC && (
-                                  <div className="flex justify-between px-3 py-1.5 bg-amber-50 text-amber-900">
-                                    <span className="font-extrabold">{t("saefte.nutrition.vitaminC", "Vitamin C:")}</span>
-                                    <span className="font-extrabold">{t(`saefte.juice.${juice.id}.vitaminC`, juice.nutrition.vitaminC)}</span>
-                                  </div>
-                                )}
                               </div>
                             </div>
 

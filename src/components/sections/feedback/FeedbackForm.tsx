@@ -20,8 +20,8 @@ const ALL_PRODUCTS: ProductChoice[] = [
     category: "h2",
   },
   {
-    id: "juice-blaubeere",
-    name: "FONTES VITAE Blaubeere (Blueberry)",
+    id: "juice-matcha",
+    name: "FONTES VITAE Matchina (Matcha)",
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435247023-b987f705.png",
     category: "juice",
   },
@@ -65,12 +65,6 @@ const ALL_PRODUCTS: ProductChoice[] = [
     id: "kids-limetix",
     name: "Kinderserie - Limetix (Limette mit Apfel)",
     image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133216742-q4yi2mw1.png",
-    category: "kids",
-  },
-  {
-    id: "kids-heidelberix",
-    name: "Kinderserie - Heidelberix (Heidelbeere)",
-    image: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795133216738-2s53ficu.png",
     category: "kids",
   },
   {
