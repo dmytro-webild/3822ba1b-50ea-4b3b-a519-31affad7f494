@@ -72,7 +72,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "unternehmen",
     title: "Unternehmen",
     icon: Building2,
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=compress&w=800&q=80",
+    image: "https://images.pexels.com/photos/32845687/pexels-photo-32845687.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=32845687",
     subcategories: ["Büros & Verwaltung", "Produktion & Industrie", "Mitarbeiter & Besucher", "Kantinen & Mensen"],
     description: "Geistige Frische bei der Arbeit & verlässliche Mitarbeiterversorgung in Konferenzräumen, Büros & Produktion."
   },
