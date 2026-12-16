@@ -334,6 +334,19 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
       targetSpinRef.current = -loc.lng * RAD;
       targetTiltRef.current = THREE.MathUtils.clamp(loc.lat * RAD * 0.45, -0.7, 0.7);
     }
+    const geom = dotGeometryRef.current;
+    if (geom) {
+      const attr = geom.getAttribute("aMark") as THREE.BufferAttribute | undefined;
+      if (attr) {
+        const totalVerts = attr.count;
+        const locCount = locations.length;
+        const startIdx = totalVerts - locCount;
+        for (let i = 0; i < locCount; i++) {
+          attr.setZ(startIdx + i, i === activeIndex ? 1.0 : 0.0);
+        }
+        attr.needsUpdate = true;
+      }
+    }
   }, [activeIndex, locations]);
 
   useEffect(() => {
@@ -380,7 +393,7 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
       depthWrite: false
     });
 
-    const dotGeometry = buildDots(total, locations, activeIndex);
+    const dotGeometry = buildDots(total, locations, 0);
     dotGeometryRef.current = dotGeometry;
     const dotMaterial = new THREE.ShaderMaterial({
       vertexShader: DOT_VERTEX,
@@ -457,7 +470,7 @@ function GlobeCanvas({ locations, activeIndex }: GlobeCanvasProps) {
       dotGeometry.dispose();
       dotMaterial.dispose();
     };
-  }, [locations, activeIndex]);
+  }, [locations]);
 
   return (
     <div
