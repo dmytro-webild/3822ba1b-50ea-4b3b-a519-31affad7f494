@@ -824,7 +824,7 @@ export default function SaeftePage() {
             <div className="lg:col-span-4 flex justify-center py-2 relative group">
               <div className="absolute inset-0 bg-amber-200/40 blur-3xl rounded-full scale-90 pointer-events-none" />
               <img
-                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1796139880310-b9wf8z2x.png"
+                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797435789661-de5ubck9.png"
                 alt="FONTES VITAE Apple & Ginger Premium Cans"
                 className="h-64 sm:h-80 lg:h-96 w-auto object-contain filter drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
               />
