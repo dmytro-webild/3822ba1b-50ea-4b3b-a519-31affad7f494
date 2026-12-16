@@ -56,7 +56,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Wissenschaft & Forschung",
     publishDate: "Frontiers in Nutrition (2024)",
     authorOrJournal: "ZHOU, K.; YUAN, C.; ZHANG, X. et al. / Frontiers in Nutrition",
-    imageSrc: "https://images.pexels.com/photos/3938022/pexels-photo-3938022.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/corporate-employee-focused-strategic-planning-green-screen_482257-125671.jpg",
     shortDescription: "Umfangreiche Metaanalyse von 27 Studien (597 Probanden): Molekularer Wasserstoff verbessert die Explosivkraft der unteren Extremitäten, senkt den Blutlaktatspiegel und verringert das subjektive Belastungsempfinden (RPE).",
     fullContent: {
       introduction: "Diese umfassende systematische Übersichtsarbeit und Metaanalyse fasste 27 klinische Studien mit insgesamt 597 gesunden Erwachsenen und Leistungssportlern zusammen, um evidenzbasierte Aussagen zum Potenzial von molekularem Wasserstoff zu treffen.",
@@ -81,7 +81,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Sport & Leistung",
     publishDate: "Medical Gas Research (2012)",
     authorOrJournal: "AOKI, Kosuke; NAKAO, Atsunori; ADACHI, T. et al. / Univ. of Tsukuba",
-    imageSrc: "https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/handsome-man-training-summer-park_1157-26941.jpg",
     shortDescription: "Wegweisende Pilotstudie der Universität Tsukuba: Der Konsum von wasserstoffreichem Wasser vor intensiver Belastung verhinderte bei Elite-Fußballspielern einen übermäßigen Anstieg des Blutlaktats und schützte das Drehmoment bei Kniestreckungen.",
     fullContent: {
       introduction: "Im Jahr 2012 führten Forscher der Universität Tsukuba unter der Leitung von Kosuke Aoki die erste klinische Studie zur Anwendung von Wasserstoffwasser im Profifußball durch. Es wurde untersucht, wie sich die H₂-Zufuhr auf die Muskelermüdung bei maximalen Kniestreckungen auswirkt.",
@@ -105,7 +105,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Sport & Leistung",
     publishDate: "J. Strength Cond. Res. (2022)",
     authorOrJournal: "BOTEK, Michal; KREJČÍ, J.; MCKUNE, A. et al. / Palacký University",
-    imageSrc: "https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/bodybuilding-concept-with-man-gym-lifting-barbell_23-2147675187.jpg",
     shortDescription: "Der Konsum von 1.260 ml H₂-Wasser während des Krafttrainings senkte die Blutlaktatkonzentration von 6,3 auf 5,1 mmol/l (-19 %) und reduzierte den verzögert auftretenden Muskelkater (DOMS nach 24h) von 41 auf 26 mm (-36,6 %).",
     fullContent: {
       introduction: "Diese Studie der Palacký-Universität Olomouc untersuchte die Wirkung von 1.260 ml wasserstoffreichem Wasser während eines anspruchsvollen Krafttrainings der unteren Extremitäten.",
@@ -129,7 +129,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Sport & Leistung",
     publishDate: "Nutrients (2022)",
     authorOrJournal: "BOTEK, Michal; KHANNA, D.; VALENTA, M. et al. / Nutrients",
-    imageSrc: "https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1180.jpg",
     shortDescription: "Eine einmalige Einnahme von 1.260 ml H₂-Wasser vor 15 × 30-m-Sprints verringerte den Leistungsabfall: In den verbleibenden Sprints waren die Fußballer 1,9 % bis 3,4 % schneller als unter Placebo.",
     fullContent: {
       introduction: "Im Profifußball entscheidet der Erhalt der Sprintgeschwindigkeit in den Schlussminuten über Sieg oder Niederlage. Prof. Michal Botek und sein Team untersuchten 15 × 30-Meter-Sprints mit nur 20 Sekunden Pause.",
@@ -153,7 +153,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Wissenschaft & Forschung",
     publishDate: "PLOS ONE (2022)",
     authorOrJournal: "VALENTA, Michal; BOTEK, Michal; KREJČÍ, J. et al. / PLOS ONE",
-    imageSrc: "https://images.pexels.com/photos/2402777/pexels-photo-2402777.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-sprinting-rooftop-rainy-day_23-2147618030.jpg",
     shortDescription: "Transparente Wissenschaft: Einmalige H₂-Einnahme vor dem Laufen verlängerte bei kontinuierlichem Ausdauerlauf mit maximaler aerober Geschwindigkeit (MAS) weder die Zeit bis zur Erschöpfung noch beeinflusste sie die VO₂max.",
     fullContent: {
       introduction: "Ehrliche Wissenschaft benennt auch klare Grenzen. Diese Studie untersuchte, ob eine akute Einzeldosis von H₂-Wasser kontinuierliche Ausdauerleistungen auf dem Laufband bei maximaler aerober Geschwindigkeit (MAS) steigern kann.",
@@ -177,7 +177,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Regeneration",
     publishDate: "Frontiers in Physiology (2024)",
     authorOrJournal: "SLÁDEČKOVÁ, Barbora; BOTEK, Michal et al. / Frontiers in Physiology",
-    imageSrc: "https://images.pexels.com/photos/863988/pexels-photo-863988.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/young-woman-activewear-relaxing-stairs-after-workout_651396-327.jpg",
     shortDescription: "Viertägiges H₂-Protokoll beschleunigte bei Elite-Flossenschwimmern die Erholung zwischen zwei harten Einheiten am selben Tag: Kreatinkinase sank von 190 auf 156 U/l (-17,9 %), Muskelkater sank um 19 % und die Sprunghöhe stieg um +3 %.",
     fullContent: {
       introduction: "Kaderathleten trainieren während Wettkampfvorbereitungen häufig zweimal täglich. Barbora Sládečková und Kollegen analysierten die muskuläre Wiederherstellung bei Elite-Flossenschwimmern.",
@@ -225,7 +225,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Sport & Leistung",
     publishDate: "PubMed / Clinical Sports Medicine (2025)",
     authorOrJournal: "Klinisches Forschungsteam / PubMed Central",
-    imageSrc: "https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/athletic-brunette-woman-sexy-sportswear-doing-exercises-biceps-with-barbell_613910-6884.jpg",
     shortDescription: "Längerfristige H₂-Anwendung bei 22 Elite-Athletinnen: Steigerung der Kraftausdauer, signifikante Reduktion der Kreatinkinase-Werte im Blut und positive Regulierung entzündlicher Marker.",
     fullContent: {
       introduction: "Diese 2025 veröffentlichte Studie untersuchte 22 hochklassige Athletinnen aus den Sportarten Handball und Skeleton im Hinblick auf Muskelzellschäden und Leistungsdauer.",
@@ -249,7 +249,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
     category: "Regeneration",
     publishDate: "Int. Journal of Sports Med. (2026)",
     authorOrJournal: "CHEN, Z.; CHI, M.; LIU, R.; MA, L. & SHEN, Y.",
-    imageSrc: "https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-fitness-woman-earphones_171337-13442.jpg",
     shortDescription: "Aktuellste Studie (2026): H₂-Wasser beschleunigt nach hochintensiven Sprints die Erholung des autonomen Nervensystems (gemessen an der Herzfrequenzvariabilität HRV) und fördert den Laktatabbau.",
     fullContent: {
       introduction: "Das autonome Nervensystem steuert den Wechsel zwischen Sympathikus (Belastung) und Parasympathikus (Erholung). Chen et al. erforschten die HRV-Modulation durch molekularen Wasserstoff.",
