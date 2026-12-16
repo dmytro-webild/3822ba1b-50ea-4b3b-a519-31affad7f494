@@ -23,6 +23,7 @@ interface LifestyleCard {
   bgImage: string;
   icon: typeof Sun;
   badgeColor: string;
+  hasIntegratedCan?: boolean;
 }
 
 const LIFESTYLE_CARDS: LifestyleCard[] = [
@@ -31,36 +32,40 @@ const LIFESTYLE_CARDS: LifestyleCard[] = [
     tag: "07:00 UHR",
     title: "Morgens",
     description: "Der ideale Frische-Start in den Tag. Spürbare zelluläre Hydration & Klarheit direkt nach dem Aufstehen.",
-    bgImage: "https://img.b2bpic.net/free-photo/smiling-woman-with-water-bottle_23-2147765091.jpg",
+    bgImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797383876410-v4xnzh1x.png",
     icon: Sun,
     badgeColor: "bg-amber-500/20 text-amber-300 border-amber-400/30",
+    hasIntegratedCan: true,
   },
   {
     id: "im-beruf",
     tag: "13:00 UHR",
     title: "Im Beruf",
-    description: "Fokus und geistige Schärfe bei intensiver Bildschirmarbeit – dauerhafte Frische ganz ohne Nachmittagstief.",
-    bgImage: "https://img.b2bpic.net/free-photo/portrait-smiling-healthy-woman-holding-glass-with-water_171337-11804.jpg",
+    description: "Fokus und geistige Schärfe bei intensiver Forschung & Bildschirmarbeit – Frische ohne Nachmittagstief.",
+    bgImage: "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797383876409-xx5z6vyg.png",
     icon: Briefcase,
     badgeColor: "bg-sky-500/20 text-sky-300 border-sky-400/30",
+    hasIntegratedCan: true,
   },
   {
     id: "beim-sport",
     tag: "17:00 UHR",
     title: "Beim Sport",
     description: "Zelluläre Erfrischung vor, während & nach dem Workout. Unterstützt Ausdauer und eine effiziente Erholung.",
-    bgImage: "https://img.b2bpic.net/free-photo/portrait-young-woman-drinking-water-after-running_1301-4186.jpg",
+    bgImage: "photo://athletic person drinking fresh water during fitness sports workout",
     icon: Dumbbell,
     badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
+    hasIntegratedCan: false,
   },
   {
     id: "in-der-freizeit",
     tag: "20:00 UHR",
     title: "In der Freizeit",
     description: "Reiner Genuss für unterwegs, Reisen & entspannte Abende. Natürliches H₂-Quellwasser in seiner reinsten Form.",
-    bgImage: "https://img.b2bpic.net/free-photo/man-using-laptop-park_23-2148022809.jpg",
+    bgImage: "photo://relaxed person enjoying sunny outdoor day drinking fresh hydrogen water",
     icon: Sparkles,
     badgeColor: "bg-purple-500/20 text-purple-300 border-purple-400/30",
+    hasIntegratedCan: false,
   },
 ];
 
@@ -183,14 +188,16 @@ export default function LifestylePurchaseSection() {
                         </span>
                       </div>
 
-                      {/* Integrated Original H2 Can Overlay */}
-                      <div className="absolute bottom-24 right-3 z-10 w-24 sm:w-28 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)] group-hover/card:translate-y-[-4px] transition-transform duration-500">
-                        <Media
-                          src={CAN_IMAGE_URL}
-                          alt="FONTES VITAE H2 Dose"
-                          className="w-full h-auto object-contain filter drop-shadow(0 10px 10px rgba(0,0,0,0.5))"
-                        />
-                      </div>
+                      {/* Integrated Original H2 Can Overlay (for cards without built-in can in the image) */}
+                      {!card.hasIntegratedCan && (
+                        <div className="absolute bottom-24 right-3 z-10 w-24 sm:w-28 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)] group-hover/card:translate-y-[-4px] transition-transform duration-500">
+                          <Media
+                            src={CAN_IMAGE_URL}
+                            alt="FONTES VITAE H2 Dose"
+                            className="w-full h-auto object-contain filter drop-shadow(0 10px 10px rgba(0,0,0,0.5))"
+                          />
+                        </div>
+                      )}
 
                       {/* Bottom Text Content */}
                       <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 space-y-1.5 text-white">
