@@ -12,9 +12,6 @@ import {
   Info,
   X,
   Award,
-  Citrus,
-  Timer,
-  Sprout,
   Layers,
   Play,
   Pause,
@@ -64,7 +61,7 @@ const QUALITY_CARDS_6: QualityCardItem[] = [
   },
 ];
 
-// Section 3: Premium Fruchtgenuss Info Cards & Pop-ups (8 compact cards)
+// Premium Editorial Section: 3 Interactive Information Bubbles
 interface JuiceBubbleItem {
   id: string;
   title: string;
@@ -73,41 +70,14 @@ interface JuiceBubbleItem {
   icon: LucideIcon;
 }
 
-const LEFT_INFO_CARDS: JuiceBubbleItem[] = [
+const THREE_PREMIUM_BUBBLES: JuiceBubbleItem[] = [
   {
     id: "natuerlicher-genuss",
-    title: "Natürlicher Fruchtgenuss",
+    title: "100 % Direktsaft",
     subtitle: "Ausgewählte Früchte",
     popupContent:
       "Unsere Fruchtgetränke werden aus sorgfältig ausgewählten Früchten hergestellt. Je nach Sorte genießen Sie reinen Fruchtsaft oder eine erfrischende Kombination aus Fruchtsaft und natürlichem Quellwasser.",
     icon: Leaf,
-  },
-  {
-    id: "schonende-pressung",
-    title: "Schonende Pressung",
-    subtitle: "Direkt aus der Frucht",
-    popupContent:
-      "Durch schonende Kaltpressung wird der Saft direkt aus den Früchten gewonnen. Dabei steht der natürliche, unverfälschte Fruchtgeschmack und der Erhalt wertvoller Inhaltsstoffe im Mittelpunkt.",
-    icon: Citrus,
-  },
-  {
-    id: "max-60-minuten",
-    title: "Maximal 60 Minuten",
-    subtitle: "Bei ausgewählten Getränken",
-    popupContent:
-      "Zwischen der Pressung und der Abfüllung liegen laut Herstellernachweis maximal 60 Minuten. Gilt speziell für die Sorten Apfel & Ingwer, Apfel & Limette sowie Himbeere.",
-    icon: Timer,
-  },
-];
-
-const RIGHT_INFO_CARDS: JuiceBubbleItem[] = [
-  {
-    id: "vegan",
-    title: "Vegan",
-    subtitle: "Bei ausgewählten Getränken",
-    popupContent:
-      "Unsere Fruchtgetränke Apfel & Ingwer, Apfel & Limette, Himbeere sowie Traube sind rein pflanzlich und für Veganer geeignet. Matcha und Ingwer Tonic sind von der Vegan-Auszeichnung ausgeschlossen.",
-    icon: Sprout,
   },
   {
     id: "ohne-kuenstliche-suessstoffe",
@@ -124,25 +94,6 @@ const RIGHT_INFO_CARDS: JuiceBubbleItem[] = [
     popupContent:
       "Modernste Innenbeschichtung (BPA-NI = BPA Non-Intent) ohne absichtlichen BPA-Zusatz schützt den Inhalt perfekt und garantiert unverfälschten Fruchtgeschmack.",
     icon: Layers,
-  },
-];
-
-const BOTTOM_INFO_CARDS: JuiceBubbleItem[] = [
-  {
-    id: "ohne-zuckersirupe",
-    title: "Ohne Zuckersirupe",
-    subtitle: "Ohne Invert- und Glukosesirup",
-    popupContent:
-      "Kein Invertzuckersirup, Glukosesirup oder zugesetzter Industriezucker (ausgenommen das traditionelle Botanical Tonic). Reine Fruchtsüße für natürlichen Genuss.",
-    icon: ShieldCheck,
-  },
-  {
-    id: "ohne-stabilisatoren",
-    title: "Ohne Stabilisatoren",
-    subtitle: "Für alle sechs Getränke",
-    popupContent:
-      "Alle sechs Getränke unseres Sortiments kommen komplett ohne künstliche Stabilisatoren, Emulgatoren, Farbstoffe oder chemische Dickungsmittel aus.",
-    icon: Leaf,
   },
 ];
 
@@ -573,43 +524,11 @@ export default function SaeftePage() {
         </motion.div>
       </section>
 
-      {/* ─── 2. HERKUNFT & QUALITÄTSVERSPRECHEN ─────────────────────────────── */}
-      <section className="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A1C3A] tracking-tight">
-            {t("saefte.origin.title", "Herkunft & Qualitätsversprechen")}
-          </h2>
-        </div>
-
-        {/* Compact 3x2 Grid Directly Below Banner */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-w-6xl mx-auto">
-          {QUALITY_CARDS_6.map((card, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              className="bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-amber-200/90 shadow-sm hover:shadow-md transition flex items-start gap-3.5"
-            >
-              <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/80">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <p className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
-                {t(`saefte.origin.p${idx + 1}`, card.title)}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-        <p className="text-[11px] text-slate-600 font-medium text-center mt-3 italic">
-          {t("saefte.origin.note", "Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.")}
-        </p>
-      </section>
-
-      {/* ─── 3. PREMIUM FRUCHTGENUSS ─────────────────────────────────────────── */}
+      {/* ─── 2. PREMIUM EDITORIAL: HERKUNFT & PREMIUM FRUCHTGENUSS ───────────────────────── */}
       <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-800 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-2">
+        {/* 1. Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-900 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-3 shadow-xs">
             PREMIUM JUICE · NATURE PURE
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
@@ -620,110 +539,137 @@ export default function SaeftePage() {
           </p>
         </div>
 
-        {/* Central Can Presentation & 8 Compact Cards */}
-        <div className="max-w-6xl mx-auto mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        {/* 2. Two-Column Editorial Layout (Left 40%, Right 60%) */}
+        <div className="max-w-6xl mx-auto bg-white/60 backdrop-blur-md rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-300/80 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            {/* Left Column Cards (3 cards) */}
-            <div className="lg:col-span-4 flex flex-col gap-3">
-              {LEFT_INFO_CARDS.map((card) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => setActiveJuiceBubble(card)}
-                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
-                      <card.icon className="w-4 h-4" />
+            {/* LEFT COLUMN (40% -> lg:col-span-5): Cans + 3 Information Bubbles */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+              {/* Can Image (Slightly larger) */}
+              <div className="relative group flex justify-center py-2 w-full">
+                <div className="absolute inset-0 bg-amber-200/40 blur-3xl rounded-full scale-90 pointer-events-none" />
+                <img
+                  src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png"
+                  alt="FONTES VITAE Apple & Ginger Premium Cans"
+                  className="h-72 sm:h-88 lg:h-[420px] w-auto object-contain filter drop-shadow-2xl transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Exactly 3 Interactive Information Bubbles */}
+              <div className="w-full flex flex-col gap-3 mt-4">
+                {THREE_PREMIUM_BUBBLES.map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setActiveJuiceBubble(card)}
+                    className="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer w-full"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition border border-emerald-300/60">
+                        <card.icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
+                          {t(`saefte.bubble.${card.id}.title`, card.title)}
+                        </h4>
+                        <p className="text-[11px] text-slate-600 font-medium mt-0.5">
+                          {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                        {t(`saefte.bubble.${card.id}.title`, card.title)}
-                      </h4>
-                      <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                        {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
-                    +
-                  </span>
-                </button>
-              ))}
+                    <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
+                      +
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Central Can Presentation (Apple & Ginger Front & Side Cans) */}
-            <div className="lg:col-span-4 flex justify-center py-2 relative group">
-              <div className="absolute inset-0 bg-amber-200/40 blur-3xl rounded-full scale-90 pointer-events-none" />
-              <img
-                src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795134384023-6vwzgda1.png"
-                alt="FONTES VITAE Apple & Ginger Premium Cans"
-                className="h-64 sm:h-80 lg:h-96 w-auto object-contain filter drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-
-            {/* Right Column Cards (3 cards) */}
-            <div className="lg:col-span-4 flex flex-col gap-3">
-              {RIGHT_INFO_CARDS.map((card) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => setActiveJuiceBubble(card)}
-                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
-                      <card.icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                        {t(`saefte.bubble.${card.id}.title`, card.title)}
-                      </h4>
-                      <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                        {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
-                    +
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Below Cans Cards (2 cards) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto mt-4">
-            {BOTTOM_INFO_CARDS.map((card) => (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => setActiveJuiceBubble(card)}
-                className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-md hover:shadow-lg hover:border-amber-500 transition-all text-left flex items-center justify-between group cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-500/15 text-amber-800 group-hover:bg-[#0A1C3A] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition">
-                    <card.icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-extrabold text-[#0A1C3A]">
-                      {t(`saefte.bubble.${card.id}.title`, card.title)}
-                    </h4>
-                    <p className="text-[11px] text-slate-600 font-medium mt-0.5">
-                      {t(`saefte.bubble.${card.id}.subtitle`, card.subtitle)}
-                    </p>
-                  </div>
-                </div>
-                <span className="text-amber-700 group-hover:text-[#0A1C3A] font-bold text-base px-2">
-                  +
+            {/* RIGHT COLUMN (60% -> lg:col-span-7): Editorial Storytelling */}
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+              <div>
+                <span className="text-[11px] font-extrabold tracking-widest uppercase text-amber-900 bg-amber-100/90 border border-amber-300 px-3.5 py-1 rounded-full inline-block mb-3 shadow-xs">
+                  {t("saefte.premium.eyebrow", "Unser Verständnis von Premium")}
                 </span>
-              </button>
-            ))}
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight mb-3">
+                  {t("saefte.premium.headline1", "Das Besondere beginnt mit der Herkunft.")}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium mb-3">
+                  {t(
+                    "saefte.premium.body1_1",
+                    "Ein außergewöhnliches Getränk entsteht nicht erst bei der Abfüllung. Es beginnt mit der Auswahl seiner Rohstoffe, dem richtigen Reifegrad und dem natürlichen Aroma seiner Zutaten."
+                  )}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                  {t(
+                    "saefte.premium.body1_2",
+                    "Die Äpfel aus den eigenen Obstgärten unseres Herstellers bilden die Grundlage unserer Apfel-Direktsäfte. In Verbindung mit ausgewählten Früchten, Wurzeln und pflanzlichen Zutaten entstehen charaktervolle Getränkekompositionen."
+                  )}
+                </p>
+              </div>
+
+              {/* Subtle Golden Separator */}
+              <div className="w-full h-px bg-gradient-to-r from-amber-300/90 via-amber-400/50 to-transparent" />
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] tracking-tight mb-3">
+                  {t("saefte.premium.headline2", "Tradition trifft moderne Technologie.")}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium mb-3">
+                  {t(
+                    "saefte.premium.body2_1",
+                    "Wir verbinden traditionelle Fruchtverarbeitung mit modernen Herstellungsverfahren. Schonende Pressung, kurze Verarbeitungszeiten und kontrollierte Produktionsbedingungen bilden die Grundlage unseres Qualitätsanspruchs."
+                  )}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                  {t(
+                    "saefte.premium.body2_2",
+                    "Dabei geht es nicht um einen einheitlichen Geschmack, sondern um die individuellen Eigenschaften jeder einzelnen Zutat."
+                  )}
+                </p>
+              </div>
+            </div>
+
           </div>
 
-          {/* Button: Unsere Getränke entdecken → */}
-          <div className="mt-8 text-center">
+          {/* 3. Below Both Columns: Herkunft & Qualitätsversprechen 3x2 Grid */}
+          <div className="mt-10 sm:mt-12 pt-8 border-t border-amber-300/60">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1C3A] text-center tracking-tight mb-6">
+              {t("saefte.origin.title", "Herkunft & Qualitätsversprechen")}
+            </h3>
+
+            {/* Static Compact 3x2 Grid with small green icons & subtle golden borders */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-w-5xl mx-auto">
+              {QUALITY_CARDS_6.map((card, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-amber-300/80 shadow-sm flex items-start gap-3.5 hover:border-amber-400 transition"
+                >
+                  <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-300/80">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
+                  <p className="text-xs sm:text-sm font-bold text-[#0A1C3A] leading-snug">
+                    {t(`saefte.origin.p${idx + 1}`, card.title)}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-[11px] text-slate-600 font-medium text-center mt-4 italic">
+              {t("saefte.origin.note", "Angaben beziehen sich auf die jeweiligen Produkte und die Herstellernachweise.")}
+            </p>
+          </div>
+
+          {/* 4. Closing Section */}
+          <div className="mt-10 sm:mt-12 text-center max-w-2xl mx-auto border-t border-amber-300/60 pt-8">
+            <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] tracking-tight mb-2">
+              {t("saefte.closing.title", "Sechs Getränke. Sechs Charaktere.")}
+            </h3>
+            <p className="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed mb-6">
+              {t(
+                "saefte.closing.subtitle",
+                "Von fruchtig-süß über erfrischend spritzig bis würzig und feinherb. Unsere Getränkewelt verbindet individuelle Geschmackserlebnisse mit einem gemeinsamen Qualitätsanspruch."
+              )}
+            </p>
             <button
               type="button"
               onClick={() => scrollToSection("unsere-getraenke")}
@@ -733,6 +679,7 @@ export default function SaeftePage() {
               <ArrowRight className="w-4 h-4 text-amber-400" />
             </button>
           </div>
+
         </div>
       </section>
 
