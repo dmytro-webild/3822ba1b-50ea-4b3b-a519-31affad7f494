@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
-import H2MoleculeScaleSection from "@/components/sections/info/H2MoleculeScaleSection";
+import WaterSourceSection from "@/components/sections/info/WaterSourceSection";
 import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import LifestylePurchaseSection from "@/components/sections/lifestyle/LifestylePurchaseSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
@@ -10,13 +10,10 @@ import WaterDropIntro from "@/components/loaders/WaterDropIntro";
 import {
   Briefcase,
   Dumbbell,
-  Droplets,
-  ShieldCheck,
   Trophy,
   Activity,
   Target,
   Compass,
-  Building2,
   Flame,
   Zap,
   Users,
@@ -232,9 +229,9 @@ export default function HomePage() {
         />
       </div>
 
-      {/* MOLEKULARER WASSERSTOFF - GROSSES WISSENSCHAFTLICHES RÄTSEL */}
-      <div id="h2-molekuel" data-webild-section="H2MoleculeScaleSection" data-webild-section-id="H2MoleculeScaleSection-1" data-section="h2-molekuel">
-        <H2MoleculeScaleSection />
+      {/* DIE HERKUNFT UNSERES WASSERS (Direkt nach dem Dr. Tyler W. LeBaron Zitat) */}
+      <div id="quelle" data-webild-section="WaterSourceSection" data-webild-section-id="WaterSourceSection-1" data-section="source">
+        <WaterSourceSection />
       </div>
 
       {/* H2 IM FOKUS DER WISSENSCHAFT */}
@@ -263,167 +260,6 @@ export default function HomePage() {
 
             {/* Combined Stability Chart & Can Animation Section */}
             <TechnologyGraphic />
-          </div>
-        </section>
-      </div>
-
-      {/* 3. DAS QUELLWASSER (inkl. Mineralstoff- & Trinkwasseranalyse) */}
-      <div id="quelle" data-webild-section="WaterSourceMinerals" data-webild-section-id="WaterSourceMinerals-1" data-section="source">
-        <section className="py-8 sm:py-10 px-4 sm:px-6 bg-transparent font-sans text-[#0A1C3A]">
-          <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
-            <div className="text-center space-y-2">
-              <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-[#f4f6f8] px-4 py-1.5 rounded-full inline-block border border-slate-300">
-                Natürliche Herkunft &amp; Reinheit
-              </span>
-              <h2 className="text-4xl lg:text-5xl font-black text-[#0A1C3A] uppercase tracking-tight">
-                DAS QUELLWASSER
-              </h2>
-              <p className="text-slate-700 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed font-medium">
-                Das Quellwasser entspricht höchsten Reinheitsstandards und wird aus einer tiefliegenden unterirdischen Quelle (136 Meter) gewonnen. Durch jahrtausendealte Gesteinsschichten naturally gefiltert, bietet es ein ausgewogenes Mineralienprofil. FONTES VITAE bringt als spezialisierter Vertriebspartner dieses edle Wasserstoff-Wasser in höchster Qualität direkt zu Ihnen.
-              </p>
-            </div>
-
-            {/* Depth visual & features banner */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-[#f8fafc] p-4 sm:p-5 rounded-2xl border border-slate-300 shadow-sm flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
-                  <Droplets className="w-5 h-5 text-sky-400" />
-                </div>
-                <div>
-                  <h3 className="text-base font-black uppercase text-[#0A1C3A]">136 Meter Tiefe</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">Geschützte unterirdische Tiefenquelle für dauerhaft stabile Mineralzusammensetzung.</p>
-                </div>
-              </div>
-
-              <div className="bg-[#f8fafc] p-4 sm:p-5 rounded-2xl border border-slate-300 shadow-sm flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-sky-400" />
-                </div>
-                <div>
-                  <h3 className="text-base font-black uppercase text-[#0A1C3A]">Geologische Filterung</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">Natürlich durch Gesteinsschichten gereinigt, frei von Umwelt- und Oberflächenbelastungen.</p>
-                </div>
-              </div>
-
-              <div className="bg-[#f8fafc] p-4 sm:p-5 rounded-2xl border border-slate-300 shadow-sm flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0A1C3A] text-white flex items-center justify-center shrink-0">
-                  <Building2 className="w-5 h-5 text-sky-400" />
-                </div>
-                <div>
-                  <h3 className="text-base font-black uppercase text-[#0A1C3A]">Zertifizierte Abfüllung</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">Geprüfte Abfüllung durch akkreditierte Partnerunternehmen nach strengsten EU-Richtlinien.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Complete Laboratory Mineral & Water Quality Table */}
-            <div className="bg-white rounded-2xl border border-slate-300 shadow-xl overflow-hidden">
-              <div className="bg-[#0A1C3A] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#0A1C3A]">
-                <div>
-                  <h3 className="text-xl font-bold uppercase tracking-tight">Trinkwasserqualität &amp; Laboranalyse</h3>
-                  <p className="text-xs text-slate-300">Ausgewählte chemische Parameter gemäß EU-/SR-Trinkwasservorschriften (Messung: Středočeské vodárny, a.s.)</p>
-                </div>
-                <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
-                  Alle Parameter Konform
-                </span>
-              </div>
-
-              <div className="overflow-x-auto scrollbar-thin">
-                <table className="w-full text-left border-collapse min-w-[480px]">
-                  <thead>
-                    <tr className="bg-[#f4f6f8] text-[#0A1C3A] text-xs uppercase font-black tracking-wider border-b border-slate-300">
-                      <th className="py-3.5 px-6">Parameter</th>
-                      <th className="py-3.5 px-6">Gemessener Wert</th>
-                      <th className="py-3.5 px-6">Grenzwert (SR/EU)</th>
-                      <th className="py-3.5 px-6 text-right">Bewertung</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-xs text-slate-800 font-medium">
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">pH-Wert</td>
-                      <td className="py-3.5 px-6 font-semibold">7.3</td>
-                      <td className="py-3.5 px-6 text-slate-600">6.5 – 9.5</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Calcium (Ca)</td>
-                      <td className="py-3.5 px-6 font-semibold">109 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-400">—</td>
-                      <td className="py-3.5 px-6 text-right text-slate-400">—</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Magnesium (Mg)</td>
-                      <td className="py-3.5 px-6 font-semibold">14 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-400">—</td>
-                      <td className="py-3.5 px-6 text-right text-slate-400">—</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Natrium (Na)</td>
-                      <td className="py-3.5 px-6 font-semibold">7.5 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">200 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Kalium (K)</td>
-                      <td className="py-3.5 px-6 font-semibold">3.3 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-400">—</td>
-                      <td className="py-3.5 px-6 text-right text-slate-400">—</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Nitrat (NO₃⁻)</td>
-                      <td className="py-3.5 px-6 font-semibold">12.7 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">50 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Nitrit (NO₂⁻)</td>
-                      <td className="py-3.5 px-6 font-semibold">&lt;0.05 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">0.50 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Chlorid (Cl⁻)</td>
-                      <td className="py-3.5 px-6 font-semibold">17.7 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">250 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Sulfat (SO₄²⁻)</td>
-                      <td className="py-3.5 px-6 font-semibold">66.4 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">250 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Eisen (Fe)</td>
-                      <td className="py-3.5 px-6 font-semibold">0.04 mg/L</td>
-                      <td className="py-3.5 px-6 text-slate-600">0.20 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-6 font-bold text-[#0A1C3A]">Mangan (Mn)</td>
-                      <td className="py-3.5 px-6 font-semibold">0.00 mg/L</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Konform</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
           </div>
         </section>
       </div>
