@@ -85,7 +85,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "laborgeprueft",
     title: "Unabhänges prüflabor",
-    subtitle: "VŠCHT – Universität für Chemie und Technologie Prag",
+    subtitle: "Vom Produzenten unabhängig: VŠCHT – Universität für Chemie und Technologie Prag Kralupy.",
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
     icon: CheckCircle2,
@@ -94,7 +94,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "reinheit",
     title: "H₂-PASSPort ",
-    subtitle: 'Die Geburtsurkunde jeder Dose – transparente und rückverfolgbare Qualitätsdaten.',
+    subtitle: 'Die „Geburtsurkunde“ jeder Dose – mit dem dort erstellten Prüfbericht, direkt per QR-Code abrufbar; transparente und rückverfolgbare Qualitätsdaten.',
     popupContent:
       "Erfrischung pur – 100 % frei von Zucker, Kalorien, Koffein und synthetischen Stimulanzien.",
     icon: Flame,
