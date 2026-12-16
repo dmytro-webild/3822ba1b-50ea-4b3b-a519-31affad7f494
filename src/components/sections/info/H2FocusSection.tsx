@@ -432,7 +432,7 @@ export default function H2FocusSection() {
           <div className="space-y-2 text-center sm:text-left">
             <div className="inline-flex items-center gap-2 bg-sky-200/70 text-[#0A1C3A] border border-sky-300 text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">
               <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-              News &amp; Studien
+              WISSENCHECK
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
               Erfahre mehr über die wissenschaftliche Entdeckungen über das H2 Moleküls
