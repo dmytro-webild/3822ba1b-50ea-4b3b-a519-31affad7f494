@@ -27,8 +27,8 @@ export default function HomePage() {
           productImageAlt={t("hero.productImageAlt", "FONTES VITAE H2 Wasserstoff Dose")}
           brand=""
           title="H2 - HYDROGEN WATER"
-          subtitle={t("hero.subtitle", "CLEAN & PURE – HYDRATION EINER NEUEN GENERATION")}
-          description={t("hero.description", "Reines Quellwasser, angereichert mit 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
+          subtitle={t("hero.subtitle", "HYDRATION EINER NEUEN GENERATION")}
+          description={t("hero.description", "Reines Quellwasser, angereichert mit min. 2,8 mg/L molekularem Wasserstoff. Inspiriert von der Natur, wissenschaftlich erforscht und durch innovative Verpackungstechnologie geschützt.")}
           tagline={t("hero.tagline", "Ohne Zucker · Ohne Koffein · Ohne Stimulanzien")}
           primaryButton={{
             text: t("hero.primaryButton", "Jetzt Shop entdecken"),
