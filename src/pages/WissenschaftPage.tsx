@@ -421,19 +421,19 @@ export default function WissenschaftPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-4 left-4 right-4 bg-[#0A1C3A]/90 backdrop-blur-md p-4 rounded-xl border border-white/15">
-                    <div className="grid grid-cols-3 text-center divide-x divide-white/10">
-                      <div>
-                        <span className="text-lg font-black text-sky-400 block">27</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Studien</span>
+                  <div className="absolute bottom-4 left-4 right-4 bg-[#0A1C3A]/90 backdrop-blur-md p-3.5 sm:p-4 rounded-xl border border-white/15">
+                    <div className="grid grid-cols-3 text-center divide-x divide-white/15">
+                      <div className="px-2">
+                        <span className="text-base sm:text-lg lg:text-xl font-black text-sky-400 block leading-tight">27</span>
+                        <span className="text-[11px] sm:text-[12px] text-slate-200 uppercase font-bold mt-0.5 block">Publikationen</span>
                       </div>
-                      <div>
-                        <span className="text-lg font-black text-sky-400 block">597</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Athleten</span>
+                      <div className="px-2">
+                        <span className="text-base sm:text-lg lg:text-xl font-black text-sky-400 block leading-tight">597</span>
+                        <span className="text-[11px] sm:text-[12px] text-slate-200 uppercase font-bold mt-0.5 block">Athleten</span>
                       </div>
-                      <div>
-                        <span className="text-lg font-black text-emerald-400 block">−36,6%</span>
-                        <span className="text-[10px] text-slate-300 uppercase font-bold">Muskelkater</span>
+                      <div className="px-2">
+                        <span className="text-base sm:text-lg lg:text-xl font-black text-emerald-400 block leading-tight">−36,6%</span>
+                        <span className="text-[11px] sm:text-[12px] text-slate-200 uppercase font-bold mt-0.5 block">Muskelkater</span>
                       </div>
                     </div>
                   </div>
