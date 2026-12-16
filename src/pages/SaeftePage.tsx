@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import Media from "@/components/kit/Media";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeamSpatialCardSlider } from "@/components/showcase/TeamSpatialCardSlider";
 
 // ─── DATA DEFINITIONS ────────────────────────────────────────────────────────
 
@@ -227,6 +228,8 @@ const TEAM_MEMBERS: TeamMember[] = [
       intensity: 0,
     },
     cardIndex: 2,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611088-8j9sood2.png",
   },
   {
     id: "ingwerix",
@@ -246,7 +249,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
     cardIndex: 3,
     fullBodyImage:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424321013-ng4pazjg.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611092-qdpt3r9c.png",
   },
   {
     id: "traubixa",
@@ -265,6 +268,8 @@ const TEAM_MEMBERS: TeamMember[] = [
       intensity: 4,
     },
     cardIndex: 4,
+    fullBodyImage:
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611090-2yh7137q.png",
   },
   {
     id: "matchina",
@@ -284,7 +289,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
     cardIndex: 5,
     fullBodyImage:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424312685-emejux1v.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611091-t4hlzimp.png",
   },
   {
     id: "himbella",
@@ -304,7 +309,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
     cardIndex: 6,
     fullBodyImage:
-      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424185957-wht6qcfk.png",
+      "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797447611093-t5w279cq.png",
   },
 ];
 
@@ -916,57 +921,12 @@ export default function SaeftePage() {
           </p>
         </div>
 
-        {/* 7 Closed Character Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5 sm:gap-4 mb-12">
-          {TEAM_MEMBERS.map((member) => (
-            <motion.div
-              key={member.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: member.cardIndex * 0.05 }}
-              className="bg-amber-50/80 hover:bg-white backdrop-blur-md rounded-2xl border border-amber-300/80 shadow-md hover:shadow-lg transition flex flex-col justify-between overflow-hidden group"
-            >
-              <div>
-                {/* Upper Body Character Portrait Sprite from ref-2 */}
-                <div className="w-full h-40 sm:h-44 overflow-hidden relative rounded-t-xl bg-amber-100/50">
-                  <img
-                    src={TEAM_SPRITE_IMAGE}
-                    alt={t("saefte.member.portraitAlt", "{prefix} {name} Portrait", { prefix: member.titlePrefix && t(`saefte.member.${member.id}.prefix`, member.titlePrefix), name: member.name })}
-                    className="absolute top-0 max-w-none h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    style={{
-                      width: "700%",
-                      left: `-${member.cardIndex * 100}%`,
-                    }}
-                  />
-                </div>
-
-                <div className="p-3 text-center">
-                  <p className="text-[11px] font-bold text-slate-700 leading-none">
-                    {member.titlePrefix && t(`saefte.member.${member.id}.prefix`, member.titlePrefix)}
-                  </p>
-                  <h3 className="text-sm sm:text-base font-black text-[#0A1C3A] mt-0.5">
-                    {member.name}
-                  </h3>
-                  <p className="text-[11px] font-bold text-amber-900 mt-1 leading-snug">
-                    {t(`saefte.member.${member.id}.role`, member.role)}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3 pt-0 text-center">
-                <button
-                  type="button"
-                  onClick={() => setActiveTeamMember(member)}
-                  className="w-full py-1.5 px-2 rounded-lg bg-white border border-amber-300 text-amber-950 font-extrabold text-[11px] hover:bg-[#0A1C3A] hover:text-amber-300 transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
-                >
-                  <span>{t("saefte.team.viewProfile", "Profil ansehen")}</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {/* 7 Closed Character Cards in a 3D Spatial Curved Ring Slider */}
+        <TeamSpatialCardSlider
+          members={TEAM_MEMBERS}
+          onSelectMember={(member) => setActiveTeamMember(member as TeamMember)}
+          t={t}
+        />
 
         {/* Part B: Forschungs- und Produktionszentrum (directly below team) */}
         <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-amber-300/80 shadow-xl space-y-6">
