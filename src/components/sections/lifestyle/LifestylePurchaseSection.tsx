@@ -324,7 +324,7 @@ export default function LifestylePurchaseSection() {
             </div>
 
             <a
-              href="https://shop.fontes-vitae.com"
+              href="https://fontes-vitea.com/saefte"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#0A1C3A] text-white hover:bg-[#122B54] transition-all font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-md shrink-0 cursor-pointer"
