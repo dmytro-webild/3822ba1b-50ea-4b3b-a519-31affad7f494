@@ -266,7 +266,7 @@ export default function UeberUnsPage() {
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Globe2 className="w-7 h-7 text-[#0A1C3A]" />
               <h3 className="text-base font-bold text-[#0A1C3A] uppercase">DACH-Logistik</h3>
-              <p className="text-xs text-[#0A1C3A]">Schnelle Palette- und Kartonlieferungen in DE, AT &amp; CH.</p>
+              <p className="text-xs text-[#0A1C3A]">Schnelle Palette- und Kartonlieferungen in DE</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
