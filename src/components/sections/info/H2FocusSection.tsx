@@ -820,7 +820,7 @@ export default function H2FocusSection() {
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-300 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-4 sm:gap-5 text-center sm:text-left">
             <img
-              src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797418558642-7rxc7rig.png"
+              src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795659130409-bbngba3h.avif"
               alt="Buch Cover: Molekularer Wasserstoff"
               className="h-20 sm:h-24 w-auto object-contain rounded-lg shadow-sm border border-slate-200 shrink-0"
             />
