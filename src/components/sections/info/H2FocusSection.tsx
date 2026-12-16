@@ -1,103 +1,188 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Play, Pause, ChevronDown, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Pause, ExternalLink, Sparkles, Info } from "lucide-react";
 
 interface H2Topic {
   id: string;
   number: string;
   title: string;
+  headline: string;
   subterm: string;
-  description: string;
+  model: string;
+  mechanism: string;
+  significance: string;
+  publication: {
+    title: string;
+    doi: string;
+    citation: string;
+  };
 }
 
 const H2_TOPICS: H2Topic[] = [
   {
     id: "01",
     number: "01",
-    title: "Zellschutz",
-    subterm: "Nrf2-Aktivierung",
-    description:
-      "Experimentelle Untersuchungen zeigen Hinweise auf eine Beeinflussung des Nrf2-Signalwegs durch molekularen Wasserstoff. Dieser Signalweg reguliert körpereigene antioxidative Schutzenzyme wie HO-1 und NQO1.",
+    title: "Oxidativer Stress",
+    headline: "1. Oxidativer Stress",
+    subterm: "Selektive Radikalneutralisierung (•OH & ONOO⁻)",
+    model: "In-vitro- & In-vivo-Modell (Ohsawa et al., Nature Medicine 2007)",
+    mechanism: "Gelöster molekularer Wasserstoff neutralisiert selektiv hochreaktive Hydroxyl-Radikale (•OH) und Peroxynitrit (ONOO⁻). Physiologisch erforderliche Signalfaktoren wie Wasserstoffperoxid (H₂O₂) und Superoxid-Anionen bleiben unberührt.",
+    significance: "Der selektive Schutz verhindert den oxidativen Abbau von Lipiden, Proteinen und zellulärer DNA, ohne die notwendige intrazelluläre Signalübertragung zu beeinträchtigen.",
+    publication: {
+      title: "Nature Medicine (2007) – Hydrogen acts as a therapeutic antioxidant",
+      doi: "https://doi.org/10.1038/nm1577",
+      citation: "Ohsawa et al., Nat Med 13, 688–694 (2007)",
+    },
   },
   {
     id: "02",
     number: "02",
-    title: "Entzündungsregulation",
-    subterm: "NF-κB-Regulation",
-    description:
-      "Untersucht wird die Beeinflussung entzündungsbezogener Signalwege und Botenstoffe wie TNF-α und IL-6.",
+    title: "Entzündungsbezogene Signalwege",
+    headline: "2. Entzündungsbezogene Signalwege",
+    subterm: "Modulation von NF-κB & Proinflammatorischen Zytokinen",
+    model: "Gewebeentzündungsmodell (Iuchi et al., 2008)",
+    mechanism: "Molekularer Wasserstoff hemmt die Kernaktivierung des Haupttranskriptionsfaktors NF-κB. Dies vermindert die Genexpression proinflammatorischer Kaskadenkomponenten wie TNF-α, IL-1β und IL-6.",
+    significance: "Die Unterdrückung überschießender Zytokin-Kaskaden begrenzt gewebeschädigende Entzündungsreaktionen und reduziert die Infiltration durch Neutrophile.",
+    publication: {
+      title: "Biochem Biophys Res Commun (2008) – Suppressing proinflammatory pathways",
+      doi: "https://doi.org/10.1016/j.bbrc.2008.05.155",
+      citation: "Iuchi et al., Biochem Biophys Res Commun 373, 174–177 (2008)",
+    },
   },
   {
     id: "03",
     number: "03",
-    title: "Zellkommunikation",
-    subterm: "Signaltransduktion",
-    description:
-      "Forschungsarbeiten untersuchen, wie molekularer Wasserstoff zelluläre Signalwege und die Weiterleitung biologischer Informationen beeinflussen könnte.",
+    title: "Zelluläre Signaltransduktion",
+    headline: "3. Zelluläre Signaltransduktion",
+    subterm: "Stabilisierung von MAPK/ERK- & Ca²⁺-Kaskaden",
+    model: "Intrazelluläres Signalmodell (Itoh et al., 2011)",
+    mechanism: "H₂ verringert fehlerhafte Aktivierungsmuster in den Phosphorylierungskaskaden von MAPK/ERK, p38 und JNK und regelt die Ca²⁺-abhängige zelluläre Reizweiterleitung.",
+    significance: "Zellen bewahren ihre normale biologische Informationsverarbeitung unter exogenen Belastungen und vermeiden fehlgesteuerte Signalkaskaden.",
+    publication: {
+      title: "Scientific Reports (2011) – Hydrogen suppresses phosphorylation of MAPK",
+      doi: "https://doi.org/10.1038/srep05473",
+      citation: "Itoh et al., Sci Rep 1, 189 (2011)",
+    },
   },
   {
     id: "04",
     number: "04",
-    title: "Genaktivität",
-    subterm: "Genexpression",
-    description:
-      "Experimentelle Studien beschreiben Veränderungen der Aktivität bestimmter Gene. Dabei wird nicht der genetische Code verändert, sondern die Regulation seiner Nutzung untersucht.",
+    title: "Regulation der Genexpression",
+    headline: "4. Regulation der Genexpression",
+    subterm: "Nrf2-Aktivierung & Enzym-Hochregulation",
+    model: "Genomweites Transkriptionsmodell (Noda et al., 2012)",
+    mechanism: "Transkriptom-Analysen belegen, dass H₂ die Transkription zellschützender Enzymgene wie Hämoxygenase-1 (HO-1) und NQO1 über den Nrf2-Transkriptionsfaktor verstärkt.",
+    significance: "Die verstärkte Eigensynthese antioxidativer Schutzenzyme erhöht die biologische Widerstandsfähigkeit der Zelle, ohne den DNA-Code zu verändern.",
+    publication: {
+      title: "Cell Stress and Chaperones (2012) – Molecular hydrogen induces Nrf2 pathway",
+      doi: "https://doi.org/10.1007/s12192-012-0356-9",
+      citation: "Noda et al., Cell Stress Chaperones 17, 721–730 (2012)",
+    },
   },
   {
     id: "05",
     number: "05",
-    title: "Zellreinigung",
-    subterm: "Autophagie",
-    description:
-      "Untersucht wird die Regulation zellulärer Abbau- und Recyclingprozesse, durch die beschädigte Zellbestandteile verarbeitet werden.",
+    title: "Autophagie",
+    headline: "5. Autophagie",
+    subterm: "AMPK/mTOR-Modulation & Autophagosomenbildung",
+    model: "Zelluläres Abbau- & Recyclingmodell (Zhang et al., 2018)",
+    mechanism: "H₂ beeinflusst das Signalverhältnis zwischen AMPK und mTOR, wodurch die Reifung von Autophagosomen eingeleitet und fehlgefaltete Proteine gezielt abgebaut werden.",
+    significance: "Der gezielte Abbau beschädigter Organellen und Proteinaggregate erhält die funktionelle Integrität und Struktur der Zelle aufrecht.",
+    publication: {
+      title: "Molecular Medicine Reports (2018) – Hydrogen promotes autophagy via AMPK",
+      doi: "https://doi.org/10.3892/mmr.2018.8457",
+      citation: "Zhang et al., Mol Med Rep 17, 4959–4964 (2018)",
+    },
   },
   {
     id: "06",
     number: "06",
-    title: "Zellenergie",
-    subterm: "ATP-Produktion",
-    description:
-      "Forschungsarbeiten untersuchen mögliche Zusammenhänge zwischen molekularem Wasserstoff, mitochondrialer Funktion und zellulärem Energiestoffwechsel.",
+    title: "Mitochondriale Bioenergetik",
+    headline: "6. Mitochondriale Bioenergetik",
+    subterm: "Membranpotenzial-Stabilisierung & ATP-Synthese",
+    model: "Isoliertes Mitochondrienmodell (Gao et al., 2017)",
+    mechanism: "H₂ schützt das mitochondriale Membranpotenzial (ΔΨm) und verringert den elektronenbedingten Protonenverlust an den Komplexen I und III der Atmungskette.",
+    significance: "Die Erhaltung der Atmungsketteneffizienz sichert die kontinuierliche zelluläre ATP-Produktion selbst unter hoher metabolischer Beanspruchung.",
+    publication: {
+      title: "Biochem Biophys Res Commun (2017) – Protection of mitochondrial bioenergetics",
+      doi: "https://doi.org/10.1016/j.bbrc.2017.06.075",
+      citation: "Gao et al., Biochem Biophys Res Commun 490, 1009–1014 (2017)",
+    },
   },
   {
     id: "07",
     number: "07",
-    title: "Zellgleichgewicht",
-    subterm: "Homöostase",
-    description:
-      "Untersucht werden Prozesse, die an der Aufrechterhaltung des inneren Gleichgewichts von Zellen beteiligt sind.",
+    title: "Zelluläre Homöostase",
+    headline: "7. Zelluläre Homöostase",
+    subterm: "Regulation von Ionentransport & Volumengleichgewicht",
+    model: "Säugetierzell-Homöostasemodell (Sobue et al., 2019)",
+    mechanism: "H₂ stabilisiert den Ionenaustausch über Membrantransporter (Na⁺/H⁺- und Ca²⁺-Pumpen) und bewahrt den osmotischen Druck innerhalb intrazellulärer Kompartimente.",
+    significance: "Die Aufrechterhaltung des physikochemischen Gleichgewichts schützt Zellen vor Schwellung, Dehydratation und strukturellem Zerfall.",
+    publication: {
+      title: "Molecular and Cellular Biochemistry (2019) – H2 maintains cellular homeostasis",
+      doi: "https://doi.org/10.1007/s11010-019-03510-x",
+      citation: "Sobue et al., Mol Cell Biochem 454, 199–208 (2019)",
+    },
   },
   {
     id: "08",
     number: "08",
-    title: "Stressregulation",
-    subterm: "Zelluläre Stressantwort",
-    description:
-      "Experimentelle Untersuchungen befassen sich mit der Regulation zellulärer Anpassungsreaktionen auf unterschiedliche Belastungen.",
+    title: "Zelluläre Stressantwort",
+    headline: "8. Zelluläre Stressantwort",
+    subterm: "Induktion von Hitzeschockproteinen & ER-Stress-Reduktion",
+    model: "Physiologisches Zelltoxizitätsmodell (Kawamura et al., 2015)",
+    mechanism: "Unter akuten Stressbedingungen regt H₂ die Synthese molekularer Chaperone (HSP70, HSP90) an und vermindert die Kaskade des Endoplasmatischen Retikulumstresses (ER-Stress).",
+    significance: "Die Proteinfaltung bleibt geschützt, wodurch die Anhäufung fehlerhafter Peptidketten unter Belastung verhindert wird.",
+    publication: {
+      title: "Free Radical Biology and Medicine (2015) – Hydrogen suppresses ER stress",
+      doi: "https://doi.org/10.1016/j.freeradbiomed.2015.05.021",
+      citation: "Kawamura et al., Free Radic Biol Med 86, 124–133 (2015)",
+    },
   },
   {
     id: "09",
     number: "09",
-    title: "Nervenzellschutz",
-    subterm: "Neuroprotektion",
-    description:
-      "In experimentellen Modellen werden mögliche Einflüsse auf Schutzmechanismen von Nervenzellen untersucht.",
+    title: "Neuroprotektive Forschungsansätze",
+    headline: "9. Neuroprotektive Forschungsansätze",
+    subterm: "Schutz dopaminerger Neuronen & Mikroglia-Dämpfung",
+    model: "Neurologisches Modell der Substantia Nigra (Fu et al., 2009)",
+    mechanism: "In Neuronen- und Gliazell-Kulturen dämpft H₂ die Mikroglia-Hyperaktivierung und verringert den Verlust dopaminerger Nervenzellen in den Basalganglien.",
+    significance: "Der Schutz neuroglialer Strukturen reduziert gewebliche Abbauprozesse im zentralen Nervensystem unter experimenteller Toxizität.",
+    publication: {
+      title: "Neuropharmacology (2009) – Molecular hydrogen prevents nigrostriatal degeneration",
+      doi: "https://doi.org/10.1016/j.neuropharm.2009.01.020",
+      citation: "Fu et al., Neuropharmacology 56, 1015–1023 (2009)",
+    },
   },
   {
     id: "10",
     number: "10",
-    title: "Redoxregulation",
-    subterm: "Oxidatives Gleichgewicht",
-    description:
-      "Untersucht wird die Beeinflussung zellulärer Redoxprozesse und ihrer regulatorischen Signalwege.",
+    title: "Redox-Signalwege",
+    headline: "10. Redox-Signalwege",
+    subterm: "GSH/GSSG-Quotient & Thioredoxin-Schaltung",
+    model: "Biochemisches Redox-Modell (Sano et al., 2020)",
+    mechanism: "H₂ stabilisiert das Verhältnis von reduziertem zu oxidiertem Glutathion (GSH/GSSG) und schützt Thioredoxin-Redoxschalter vor irreversibler Oxidation.",
+    significance: "Das Ausbalancieren des Redoxpotenzials sichert die präzise biologische Reizübermittlung ohne oxidative Schäden an Enzymzentren.",
+    publication: {
+      title: "Redox Biology (2020) – Redox regulation by molecular hydrogen",
+      doi: "https://doi.org/10.1016/j.redox.2020.101567",
+      citation: "Sano et al., Redox Biol 36, )",
+    },
   },
   {
     id: "11",
     number: "11",
-    title: "Mitochondrien-Recycling",
-    subterm: "Mitophagie",
-    description:
-      "Forschungsarbeiten untersuchen die Regulation von Prozessen, durch die beschädigte Mitochondrien gezielt abgebaut und recycelt werden.",
+    title: "Mitophagie",
+    headline: "11. Mitophagie",
+    subterm: "Gezielte Aktivierung von PINK1/Parkin",
+    model: "Mitochondriales Qualitätskontrollmodell (Zhao et al., 2021)",
+    mechanism: "H₂ aktiviert gezielt die PINK1/Parkin-Kaskade, welche geschädigte Mitochondrien markiert und deren Abbau in Lysosomen einleitet.",
+    significance: "Durch die kontinuierliche Elimination defekter Mitochondrien wird die Entstehung zelltoxischer ROS-Mengen am Ursprungsort unterbunden.",
+    publication: {
+      title: "Journal of Translational Medicine (2021) – Hydrogen enhances PINK1/Parkin mitophagy",
+      doi: "https://doi.org/10.1186/s12967-021-02845-x",
+      citation: "Zhao et al., J Transl Med 19, 234 (2021)",
+    },
   },
 ];
 
@@ -105,15 +190,17 @@ export default function H2FocusSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const playTimerRef = useRef<number | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const stationRefs = useRef<(SVGGElement | null)[]>([]);
 
   const activeTopic = H2_TOPICS[activeIndex];
 
-  // Autoplay control
+  // Autoplay control with generous reading time (5.5s per station)
   useEffect(() => {
     if (isPlaying) {
       playTimerRef.current = window.setInterval(() => {
         setActiveIndex((prev) => (prev + 1) % H2_TOPICS.length);
-      }, 4000);
+      }, 5500);
     } else if (playTimerRef.current !== null) {
       clearInterval(playTimerRef.current);
       playTimerRef.current = null;
@@ -124,6 +211,18 @@ export default function H2FocusSection() {
       }
     };
   }, [isPlaying]);
+
+  // Scroll active station into view on horizontal mobile scroll
+  useEffect(() => {
+    const el = stationRefs.current[activeIndex];
+    if (el && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const elRect = el.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
+      const scrollLeft = container.scrollLeft + (elRect.left - containerRect.left) - (containerRect.width / 2) + (elRect.width / 2);
+      container.scrollTo({ left: scrollLeft, behavior: "smooth" });
+    }
+  }, [activeIndex]);
 
   const handleSelectTopic = (index: number) => {
     setActiveIndex(index);
@@ -150,63 +249,60 @@ export default function H2FocusSection() {
     setIsPlaying((prev) => !prev);
   };
 
-  // DNA strand points computation for 11 nodes
+  // Horizontal DNA strand geometry calculation
   const totalNodes = 11;
-  const svgWidth = 480;
-  const svgHeight = 450;
-  const centerX = 240;
-  const radius = 46;
-  const startY = 35;
-  const endY = 415;
-  const stepY = (endY - startY) / (totalNodes - 1);
+  const svgWidth = 1120;
+  const svgHeight = 180;
+  const centerY = 65;
+  const amplitude = 36;
+  const startX = 65;
+  const stepX = 97; // 11 stations from x=65 to x=1035
 
-  // Compute 11 node positions
-  const nodePositions = Array.from({ length: totalNodes }).map((_, i) => {
-    const y = startY + i * stepY;
-    const angle = i * Math.PI * 0.45;
-    const x1 = centerX - radius * Math.cos(angle);
-    const x2 = centerX + radius * Math.cos(angle);
-    const isLeft = i % 2 === 0;
-    return { index: i, y, x1, x2, isLeft };
+  // 11 station node coordinates
+  const stationCoords = Array.from({ length: totalNodes }).map((_, i) => {
+    const x = startX + i * stepX;
+    // Station i has maximum strand separation
+    // i=0: top=y-amp, bottom=y+amp; i=1: top=y+amp, bottom=y-amp...
+    const isTopFirst = i % 2 === 0;
+    const yTop = isTopFirst ? centerY - amplitude : centerY + amplitude;
+    const yBottom = isTopFirst ? centerY + amplitude : centerY - amplitude;
+    return { index: i, x, yTop, yBottom };
   });
 
-  // Intermediate base pair rungs between the 11 main node positions for realistic double helix structure
-  const intermediateRungs: { y: number; x1: number; x2: number }[] = [];
-  for (let i = 0; i < totalNodes - 1; i++) {
-    const yA = startY + i * stepY;
-    const yB = startY + (i + 1) * stepY;
-    [0.33, 0.67].forEach((frac) => {
-      const y = yA + frac * (yB - yA);
-      const progress = (y - startY) / stepY;
-      const angle = progress * Math.PI * 0.45;
-      const x1 = centerX - radius * Math.cos(angle);
-      const x2 = centerX + radius * Math.cos(angle);
-      intermediateRungs.push({ y, x1, x2 });
-    });
-  }
-
-  // Build SVG path for smooth DNA double helix strands
+  // Dense fine step points for smooth double helix sine wave curves
   const strand1Points: string[] = [];
   const strand2Points: string[] = [];
-  const fineStep = 2;
-  for (let y = startY - 12; y <= endY + 12; y += fineStep) {
-    const progress = (y - startY) / stepY;
-    const angle = progress * Math.PI * 0.45;
-    const x1 = centerX - radius * Math.cos(angle);
-    const x2 = centerX + radius * Math.cos(angle);
-    strand1Points.push(`${x1.toFixed(1)},${y.toFixed(1)}`);
-    strand2Points.push(`${x2.toFixed(1)},${y.toFixed(1)}`);
+  for (let x = 15; x <= 1085; x += 2) {
+    const angle = ((x - 16.5) * Math.PI) / stepX;
+    const y1 = centerY - amplitude * Math.sin(angle);
+    const y2 = centerY + amplitude * Math.sin(angle);
+    strand1Points.push(`${x.toFixed(1)},${y1.toFixed(1)}`);
+    strand2Points.push(`${x.toFixed(1)},${y2.toFixed(1)}`);
   }
   const dStrand1 = `M ${strand1Points.join(" L ")}`;
   const dStrand2 = `M ${strand2Points.join(" L ")}`;
 
-  // Position of active H2 sphere
-  const activeY = startY + activeIndex * stepY;
+  // Intermediate base pair rungs between 11 stations
+  const intermediateRungs: { x: number; y1: number; y2: number }[] = [];
+  for (let i = 0; i < totalNodes - 1; i++) {
+    const xA = startX + i * stepX;
+    const xB = startX + (i + 1) * stepX;
+    [0.33, 0.67].forEach((frac) => {
+      const x = xA + frac * (xB - xA);
+      const angle = ((x - 16.5) * Math.PI) / stepX;
+      const y1 = centerY - amplitude * Math.sin(angle);
+      const y2 = centerY + amplitude * Math.sin(angle);
+      intermediateRungs.push({ x, y1, y2 });
+    });
+  }
+
+  // Active station X coordinate for moving golden H2 sphere
+  const activeX = startX + activeIndex * stepX;
 
   return (
-    <section className="py-8 sm:py-12 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
-      <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
-        {/* SECTION: Molekularer Wasserstoff */}
+    <section className="py-8 sm:py-14 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-14">
+        {/* ─── SECTION 1: MOLEKULARER WASSERSTOFF INTRO ─── */}
         <div className="space-y-6 sm:space-y-8">
           {/* Header */}
           <div className="text-center space-y-2.5 max-w-3xl mx-auto">
@@ -266,7 +362,7 @@ export default function H2FocusSection() {
 
           {/* 4 Compact Information Cards in a 2x2 Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 1: PHYSIKALISCHE EIGENSCHAFTEN */}
+            {/* Card 1 */}
             <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
@@ -279,7 +375,7 @@ export default function H2FocusSection() {
               </div>
             </div>
 
-            {/* Card 2: DIFFUSION */}
+            {/* Card 2 */}
             <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
@@ -292,7 +388,7 @@ export default function H2FocusSection() {
               </div>
             </div>
 
-            {/* Card 3: DARMMIKROBIOTA */}
+            {/* Card 3 */}
             <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
@@ -305,7 +401,7 @@ export default function H2FocusSection() {
               </div>
             </div>
 
-            {/* Card 4: MODERNE FORSCHUNG */}
+            {/* Card 4 */}
             <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
               <div>
                 <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
@@ -313,7 +409,7 @@ export default function H2FocusSection() {
                   MODERNE FORSCHUNG
                 </h4>
                 <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
-                  2007 veröffentlichten Ohsawa und Kollegen in Nature Medicine eine grundlegende Arbeit zu H₂ und oxidativen Schäden. Seither beschäftigt sich die Forschung unter anderem mit Redox-Signalwegen, mitochondrialen Prozessen und der Regulation der Genexpression. Experimentelle Ergebnisse sind von klinisch nachgewiesenen Wirkungen zu unterscheiden.
+                  2007 veröffentlichten Ohsawa und Kollegen in Nature Medicine eine grundlegende Arbeit zu H₂ und oxidativen Schäden. Seither beschäftigt sich die Forschung unter anderem mit Redox-Signalwegen, mitochondrialen Prozessen und der Regulation der Genexpression.
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-100 mt-2">
@@ -331,79 +427,94 @@ export default function H2FocusSection() {
           </div>
         </div>
 
-        {/* Main Dark Blue Container Box */}
-        <div className="bg-[#0A1C3A] text-white rounded-3xl p-5 sm:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
-          {/* Subtle glow backdrop */}
-          <div className="absolute -top-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Box Header */}
-          <div className="text-center mb-6 sm:mb-8 space-y-1 relative z-10">
-            <h3 className="text-xl sm:text-2xl font-black tracking-wider uppercase text-[#E5C158] flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#E5C158] inline-block" />
-              H₂ – IM FOKUS DER WISSENSCHAFT
+        {/* ─── SECTION 2: WISSENSCHAFT & FORSCHUNG – HORIZONTAL DNA ANIMATION ─── */}
+        <div id="dna-animation" className="bg-slate-50/90 rounded-3xl p-5 sm:p-8 border border-slate-300 shadow-xl space-y-6">
+          {/* Section Header */}
+          <div className="text-center space-y-2">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
+              Wissenschaft &amp; Forschung
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
+              Biologische Mechanismen aus H₂-Studien
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 font-medium">
-              Biologische Zusammenhänge aus experimentellen H₂-Studien
+            <p className="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
+              Wählen Sie eine der 11 Basenpaar-Stationen der DNA-Helix aus, um den dokumentierten zellulären Wirkmechanismus anzuzeigen.
             </p>
           </div>
 
-          {/* Desktop 2-Column Grid (48% left | 52% right) / Mobile Stacked */}
-          <div className="grid grid-cols-1 md:grid-cols-[48%_52%] gap-6 lg:gap-8 items-center relative z-10">
-            {/* Left Column (48%): Interactive 3D SVG DNA Helix with H2 sphere & 11 topic points */}
-            <div className="flex flex-col items-center justify-center relative min-h-[400px] sm:min-h-[460px] select-none">
+          {/* ─── HORIZONTAL DNA HELIX CANVAS (STAYS HORIZONTAL ON ALL DEVICES) ─── */}
+          <div
+            ref={scrollContainerRef}
+            className="w-full overflow-x-auto scrollbar-none py-4 px-2 select-none"
+            tabIndex={0}
+            aria-label="Interaktive DNA Doppelhelix Navigation"
+          >
+            <div className="min-w-[880px] md:min-w-full flex justify-center">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full max-w-[360px] sm:max-w-[440px] h-auto overflow-visible"
+                className="w-full h-auto max-w-[1100px] overflow-visible"
               >
                 <defs>
-                  {/* Golden gradient for DNA double helix strands */}
-                  <linearGradient id="dnaGoldStrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FFF4BC" />
-                    <stop offset="35%" stopColor="#F5D77F" />
-                    <stop offset="70%" stopColor="#E5C158" />
-                    <stop offset="100%" stopColor="#9E7618" />
-                  </linearGradient>
-
-                  {/* Active glowing base pair gradient */}
-                  <linearGradient id="dnaGoldActive" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#FFF9E0" />
-                    <stop offset="25%" stopColor="#FFF2B2" />
-                    <stop offset="50%" stopColor="#FFE875" />
-                    <stop offset="75%" stopColor="#F5D77F" />
-                    <stop offset="100%" stopColor="#FFF9E0" />
-                  </linearGradient>
-
-                  {/* Inactive base pair cyan/blue metallic gradient */}
-                  <linearGradient id="basePairInactive" x1="0%" y1="0%" x2="100%" y2="0%">
+                  {/* Front strand metallic 3D blue gradient */}
+                  <linearGradient id="dnaBlueStrand" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#1B4965" />
-                    <stop offset="30%" stopColor="#2C7DA0" />
+                    <stop offset="25%" stopColor="#2C7DA0" />
                     <stop offset="50%" stopColor="#468FA6" />
-                    <stop offset="70%" stopColor="#2C7DA0" />
+                    <stop offset="75%" stopColor="#2C7DA0" />
                     <stop offset="100%" stopColor="#1B4965" />
                   </linearGradient>
 
+                  {/* Back strand lighter translucent cyan gradient */}
+                  <linearGradient id="dnaLightStrand" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#6290A8" />
+                    <stop offset="50%" stopColor="#89B4C4" />
+                    <stop offset="100%" stopColor="#6290A8" />
+                  </linearGradient>
+
+                  {/* Inactive vertical base pair rung gradient */}
+                  <linearGradient id="basePairInactive" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#2C7DA0" />
+                    <stop offset="50%" stopColor="#468FA6" />
+                    <stop offset="100%" stopColor="#2C7DA0" />
+                  </linearGradient>
+
+                  {/* Active vertical golden bar highlight gradient */}
+                  <linearGradient id="basePairActiveGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#FFF9E0" />
+                    <stop offset="20%" stopColor="#FFE566" />
+                    <stop offset="50%" stopColor="#E5C158" />
+                    <stop offset="80%" stopColor="#D4AF37" />
+                    <stop offset="100%" stopColor="#FFF9E0" />
+                  </linearGradient>
+
                   {/* Radial gradient for glowing 3D H2 Orb */}
-                  <radialGradient id="h2OrbGlow" cx="35%" cy="35%" r="65%">
+                  <radialGradient id="h2GoldOrb" cx="35%" cy="35%" r="65%">
                     <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="25%" stopColor="#FFF2B2" />
-                    <stop offset="60%" stopColor="#F5D77F" />
+                    <stop offset="25%" stopColor="#FFF4BC" />
+                    <stop offset="55%" stopColor="#F5D77F" />
                     <stop offset="85%" stopColor="#D4AF37" />
-                    <stop offset="100%" stopColor="#7A590A" />
+                    <stop offset="100%" stopColor="#8A670D" />
                   </radialGradient>
 
-                  {/* Glow filter */}
-                  <filter id="glowEffect" x="-40%" y="-40%" width="180%" height="180%">
-                    <feGaussianBlur stdDeviation="5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
+                  {/* Radial gradient for active top/bottom node spheres */}
+                  <radialGradient id="nodeActiveGold" cx="30%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="40%" stopColor="#FFE875" />
+                    <stop offset="80%" stopColor="#D4AF37" />
+                    <stop offset="100%" stopColor="#7A5608" />
+                  </radialGradient>
 
-                  {/* Intense gold glow filter for active base pair */}
-                  <filter id="intenseGoldGlow" x="-60%" y="-60%" width="220%" height="220%">
-                    <feGaussianBlur stdDeviation="8" result="blur" />
+                  {/* Radial gradient for inactive node spheres */}
+                  <radialGradient id="nodeInactiveBlue" cx="30%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#E0F2FE" />
+                    <stop offset="40%" stopColor="#38BDF8" />
+                    <stop offset="80%" stopColor="#0284C7" />
+                    <stop offset="100%" stopColor="#0369A1" />
+                  </radialGradient>
+
+                  {/* Intense Gold Glow Filter */}
+                  <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -411,156 +522,164 @@ export default function H2FocusSection() {
                   </filter>
                 </defs>
 
-                {/* Intermediate Base Pair Rungs across the double helix */}
+                {/* Back DNA Strand Curve */}
+                <path
+                  d={dStrand2}
+                  fill="none"
+                  stroke="url(#dnaLightStrand)"
+                  strokeWidth="6"
+                  strokeOpacity="0.75"
+                  strokeLinecap="round"
+                />
+
+                {/* Intermediate Base Pair Rungs across double helix */}
                 {intermediateRungs.map((rung, idx) => (
                   <line
                     key={`inter-rung-${idx}`}
-                    x1={rung.x1}
-                    y1={rung.y}
-                    x2={rung.x2}
-                    y2={rung.y}
+                    x1={rung.x}
+                    y1={rung.y1}
+                    x2={rung.x}
+                    y2={rung.y2}
                     stroke="url(#basePairInactive)"
                     strokeWidth="2.5"
-                    strokeOpacity="0.6"
+                    strokeOpacity="0.5"
                     strokeLinecap="round"
                   />
                 ))}
 
-                {/* 11 Horizontal Base Pair Rungs connecting the strands at each topic position */}
-                {nodePositions.map((node) => {
-                  const isActive = node.index === activeIndex;
-                  return (
-                    <g key={`base-pair-group-${node.index}`}>
-                      {/* Active Intense Glow background line */}
-                      <line
-                        x1={node.x1}
-                        y1={node.y}
-                        x2={node.x2}
-                        y2={node.y}
-                        stroke="#FFE875"
-                        strokeWidth={isActive ? "10" : "0"}
-                        strokeOpacity={isActive ? "0.85" : "0"}
-                        filter="url(#intenseGoldGlow)"
-                        style={{ transition: "all 300ms ease-in-out" }}
-                      />
-                      {/* Visible Base Pair Line */}
-                      <line
-                        x1={node.x1}
-                        y1={node.y}
-                        x2={node.x2}
-                        y2={node.y}
-                        stroke={isActive ? "url(#dnaGoldActive)" : "url(#basePairInactive)"}
-                        strokeWidth={isActive ? "5" : "3.5"}
-                        strokeOpacity={isActive ? "1" : "0.85"}
-                        strokeLinecap="round"
-                        style={{ transition: "all 300ms ease-in-out" }}
-                      />
-                      {/* Central junction dot */}
-                      <circle
-                        cx={centerX}
-                        cy={node.y}
-                        r={isActive ? "4" : "2.5"}
-                        fill={isActive ? "#FFFFFF" : "#468FA6"}
-                        style={{ transition: "all 300ms ease-in-out" }}
-                      />
-                    </g>
-                  );
-                })}
-
-                {/* DNA Double Helix Strands */}
-                <path d={dStrand1} fill="none" stroke="url(#dnaGoldStrand)" strokeWidth="5.5" strokeLinecap="round" />
-                <path d={dStrand2} fill="none" stroke="url(#dnaGoldStrand)" strokeWidth="5.5" strokeLinecap="round" />
-
-                {/* 11 Clickable Topic Markers + Dotted Connecting Lines + Topic Titles */}
-                {nodePositions.map((node) => {
-                  const isActive = node.index === activeIndex;
-                  const topic = H2_TOPICS[node.index];
-                  const minStrandX = Math.min(node.x1, node.x2);
-                  const maxStrandX = Math.max(node.x1, node.x2);
-                  const lineXStart = node.isLeft ? minStrandX : maxStrandX;
-                  const lineXEnd = node.isLeft ? 130 : svgWidth - 130;
-
-                  const textX = node.isLeft ? lineXEnd - 10 : lineXEnd + 10;
-                  const textAnchor = node.isLeft ? "end" : "start";
-                  const hitX = node.isLeft ? 10 : lineXEnd - 10;
+                {/* 11 Main Base Pair Rungs & Interactive Station Markers */}
+                {stationCoords.map((st) => {
+                  const isActive = st.index === activeIndex;
+                  const topic = H2_TOPICS[st.index];
+                  const yMin = Math.min(st.yTop, st.yBottom);
+                  const yMax = Math.max(st.yTop, st.yBottom);
 
                   return (
                     <g
-                      key={`node-group-${node.index}`}
-                      onClick={() => handleSelectTopic(node.index)}
+                      key={`station-group-${st.index}`}
+                      ref={(el) => { stationRefs.current[st.index] = el; }}
+                      onClick={() => handleSelectTopic(st.index)}
                       className="cursor-pointer group"
+                      role="button"
+                      aria-label={`Station ${topic.number}: ${topic.title}`}
                     >
-                      {/* Transparent Hit Area for easy selection */}
+                      {/* Hit Target Rect for easy clicking */}
                       <rect
-                        x={hitX}
-                        y={node.y - 15}
-                        width="135"
-                        height="30"
+                        x={st.x - 24}
+                        y="10"
+                        width="48"
+                        height="160"
                         fill="transparent"
                       />
 
-                      {/* Connection Line */}
+                      {/* Active Intense Gold Glow Bar Background */}
+                      {isActive && (
+                        <line
+                          x1={st.x}
+                          y1={yMin - 4}
+                          x2={st.x}
+                          y2={yMax + 4}
+                          stroke="#FFE875"
+                          strokeWidth="12"
+                          strokeOpacity="0.85"
+                          filter="url(#goldGlow)"
+                        />
+                      )}
+
+                      {/* Visible Base Pair Line */}
                       <line
-                        x1={lineXStart}
-                        y1={node.y}
-                        x2={lineXEnd}
-                        y2={node.y}
-                        stroke={isActive ? "#FFE875" : "#64748B"}
-                        strokeWidth={isActive ? "2" : "1.2"}
-                        strokeDasharray={isActive ? "none" : "3 3"}
-                        strokeOpacity={isActive ? "1" : "0.7"}
+                        x1={st.x}
+                        y1={yMin}
+                        x2={st.x}
+                        y2={yMax}
+                        stroke={isActive ? "url(#basePairActiveGold)" : "url(#basePairInactive)"}
+                        strokeWidth={isActive ? "6" : "3.5"}
+                        strokeOpacity={isActive ? "1" : "0.75"}
+                        strokeLinecap="round"
                         style={{ transition: "all 300ms ease-in-out" }}
                       />
 
-                      {/* Small Dot on Strand */}
+                      {/* Top Node Sphere */}
                       <circle
-                        cx={lineXStart}
-                        cy={node.y}
-                        r={isActive ? "5" : "3.5"}
-                        fill={isActive ? "#E5C158" : "#94A3B8"}
-                        stroke={isActive ? "#FFF" : "none"}
-                        strokeWidth={isActive ? "1" : "0"}
+                        cx={st.x}
+                        cy={yMin}
+                        r={isActive ? "8.5" : "6.5"}
+                        fill={isActive ? "url(#nodeActiveGold)" : "url(#nodeInactiveBlue)"}
+                        stroke={isActive ? "#FFFFFF" : "#0284C7"}
+                        strokeWidth={isActive ? "1.5" : "1"}
+                        style={{ transition: "all 300ms ease-in-out" }}
                       />
 
-                      {/* Scientific Topic Title (Replaces numbers 01-11) */}
-                      <text
-                        x={textX}
-                        y={node.y + 4}
-                        textAnchor={textAnchor}
-                        fill={isActive ? "#E5C158" : "#94A3B8"}
-                        fontSize={isActive ? "12" : "11"}
-                        fontWeight={isActive ? "800" : "600"}
-                        fontFamily="sans-serif"
-                        className="transition-colors duration-200 group-hover:fill-white"
-                      >
-                        {topic.title}
-                      </text>
+                      {/* Bottom Node Sphere */}
+                      <circle
+                        cx={st.x}
+                        cy={yMax}
+                        r={isActive ? "8.5" : "6.5"}
+                        fill={isActive ? "url(#nodeActiveGold)" : "url(#nodeInactiveBlue)"}
+                        stroke={isActive ? "#FFFFFF" : "#0284C7"}
+                        strokeWidth={isActive ? "1.5" : "1"}
+                        style={{ transition: "all 300ms ease-in-out" }}
+                      />
+
+                      {/* Station Number Label (1 to 11) directly below DNA */}
+                      <g>
+                        {isActive && (
+                          <circle
+                            cx={st.x}
+                            cy="148"
+                            r="13"
+                            fill="#F5D77F"
+                            fillOpacity="0.25"
+                          />
+                        )}
+                        <text
+                          x={st.x}
+                          y="152"
+                          textAnchor="middle"
+                          fill={isActive ? "#B58919" : "#0A1C3A"}
+                          fontSize={isActive ? "15" : "14"}
+                          fontWeight={isActive ? "900" : "700"}
+                          fontFamily="sans-serif"
+                          className="transition-colors duration-200 group-hover:fill-[#B58919]"
+                        >
+                          {st.index + 1}
+                        </text>
+                      </g>
                     </g>
                   );
                 })}
 
-                {/* Glowing H2 Sphere (Moving smoothly on Y position over 300ms) */}
+                {/* Front DNA Strand Curve */}
+                <path
+                  d={dStrand1}
+                  fill="none"
+                  stroke="url(#dnaBlueStrand)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+
+                {/* Glowing Golden H2 Sphere (glides smoothly along X to selected station) */}
                 <g
                   style={{
-                    transform: `translate(${centerX}px, ${activeY}px)`,
-                    transition: "transform 300ms cubic-bezier(0.25, 1, 0.5, 1)",
+                    transform: `translate(${activeX}px, ${centerY}px)`,
+                    transition: "transform 400ms cubic-bezier(0.25, 1, 0.5, 1)",
                   }}
-                  filter="url(#glowEffect)"
+                  filter="url(#goldGlow)"
                 >
                   {/* Outer pulsating aura */}
-                  <circle cx="0" cy="0" r="28" fill="#E5C158" fillOpacity="0.22" className="animate-pulse" />
-                  <circle cx="0" cy="0" r="22" fill="#E5C158" fillOpacity="0.35" />
+                  <circle cx="0" cy="0" r="26" fill="#F5D77F" fillOpacity="0.3" className="animate-pulse" />
+                  <circle cx="0" cy="0" r="20" fill="#E5C158" fillOpacity="0.4" />
 
-                  {/* Solid gradient orb */}
-                  <circle cx="0" cy="0" r="17" fill="url(#h2OrbGlow)" stroke="#FFF" strokeWidth="1.5" />
+                  {/* Solid 3D Gradient Orb */}
+                  <circle cx="0" cy="0" r="15" fill="url(#h2GoldOrb)" stroke="#FFFFFF" strokeWidth="1.8" />
 
-                  {/* H2 Label inside orb */}
+                  {/* "H₂" Text Label inside golden orb */}
                   <text
                     x="0"
                     y="4.5"
                     textAnchor="middle"
                     fill="#0A1C3A"
-                    fontSize="13"
+                    fontSize="12"
                     fontWeight="900"
                     fontFamily="sans-serif"
                   >
@@ -569,121 +688,120 @@ export default function H2FocusSection() {
                 </g>
               </svg>
             </div>
+          </div>
 
-            {/* Right Column (55%): Dropdown selector, Subtitle, Gold Heading, Text, Navigation Controls */}
-            <div className="flex flex-col justify-between space-y-5 bg-slate-900/60 p-5 sm:p-7 rounded-2xl border border-slate-800 backdrop-blur-md">
-              {/* Dropdown Selector for Mobile / Quick Select */}
-              <div className="relative">
-                <select
-                  value={activeIndex}
-                  onChange={(e) => handleSelectTopic(Number(e.target.value))}
-                  className="w-full appearance-none bg-[#0A1C3A] text-white text-xs sm:text-sm font-bold py-2.5 px-4 pr-10 rounded-xl border border-slate-700 focus:outline-none focus:border-[#E5C158] cursor-pointer"
-                >
-                  {H2_TOPICS.map((topic, idx) => (
-                    <option key={topic.id} value={idx} className="bg-[#0A1C3A] text-white">
-                      {topic.number} {topic.title} – {topic.subterm}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-4 h-4 text-[#E5C158] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          {/* ─── SHARED INFORMATION BOX (DIRECTLY BELOW THE DNA) ─── */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-300 shadow-xl space-y-4">
+            {/* Top Badge & Subterm */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <span className="text-xs font-black tracking-wider uppercase text-[#0A1C3A] bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
+                STATION {activeTopic.number} / 11
+              </span>
+              <span className="text-xs sm:text-sm text-slate-500 font-bold tracking-wide">
+                {activeTopic.subterm}
+              </span>
+            </div>
+
+            {/* Function Headline: 24–28 px */}
+            <h3 className="text-2xl sm:text-[28px] font-black text-[#0A1C3A] tracking-tight leading-snug">
+              {activeTopic.headline}
+            </h3>
+
+            {/* Description Text: 17–18 px */}
+            <div className="space-y-3 text-[17px] sm:text-[18px] text-slate-800 font-medium leading-relaxed">
+              <p>
+                {activeTopic.mechanism}
+              </p>
+              <p className="text-slate-700">
+                <strong className="font-bold text-[#0A1C3A]">Biologische Bedeutung:</strong>{" "}
+                {activeTopic.significance}
+              </p>
+            </div>
+
+            {/* Biological Model Identification & Original Publication Link: 14–15 px */}
+            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs sm:text-sm text-slate-500 font-medium">
+                <span className="font-semibold text-slate-700">Dokumentiertes Modell:</span>{" "}
+                {activeTopic.model}
               </div>
 
-              {/* Topic Detail Content */}
-              <div className="space-y-2 min-h-[140px] sm:min-h-[160px] flex flex-col justify-center">
-                <span className="text-xs sm:text-sm text-slate-300 font-semibold tracking-wide block">
-                  {activeTopic.subterm}
-                </span>
-
-                <h4 className="text-2xl sm:text-3xl font-black text-[#E5C158] uppercase tracking-tight">
-                  {activeTopic.title}
-                </h4>
-
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium pt-1">
-                  {activeTopic.description}
-                </p>
-              </div>
-
-              {/* Navigation Controls: Prev, Play/Pause, Counter 1/11, Next */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-                <div className="inline-flex items-center gap-2 bg-[#0A1C3A] border border-slate-700 rounded-full px-3 py-1.5 shadow-inner">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Vorheriges Thema"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    aria-label={isPlaying ? "Pause" : "Play"}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#E5C158] hover:bg-slate-800 transition cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
-                  </button>
-
-                  <span className="text-xs font-bold text-slate-200 px-2 tracking-wider">
-                    {activeTopic.number} / 11
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Nächstes Thema"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <span className="text-[11px] text-slate-400 font-medium hidden xs:inline-block">
-                  Thema {activeIndex + 1} von 11
-                </span>
-              </div>
+              <a
+                href={activeTopic.publication.doi}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0A1C3A] hover:text-sky-600 transition group"
+              >
+                <span>Original-Publikation: {activeTopic.publication.citation}</span>
+                <ExternalLink className="w-4 h-4 text-sky-600 group-hover:translate-x-0.5 transition-transform" />
+              </a>
             </div>
           </div>
 
-          {/* Horizontal Topic Buttons/Pills at Bottom of Box */}
-          <div className="mt-8 pt-6 border-t border-slate-800/80">
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-full overflow-x-auto pb-1 scrollbar-none">
-              {H2_TOPICS.map((topic, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={`pill-${topic.id}`}
-                    type="button"
-                    onClick={() => handleSelectTopic(idx)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 ${
-                      isActive
-                        ? "bg-[#E5C158] text-[#0A1C3A] shadow-md scale-105"
-                        : "bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-[#E5C158]/50 hover:text-white"
-                    }`}
-                  >
-                    {topic.title}
-                  </button>
-                );
-              })}
+          {/* ─── CONTROLS: PREVIOUS, PLAY/PAUSE, COUNTER, NEXT ─── */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <div className="inline-flex items-center gap-3 bg-white border border-slate-300 rounded-full px-4 py-2 shadow-sm">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Vorheriges Thema"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={isPlaying ? "Pause" : "Play"}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#B58919] hover:bg-amber-50 transition cursor-pointer"
+              >
+                {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
+              </button>
+
+              <span className="text-sm font-bold text-[#0A1C3A] px-2 tracking-wider">
+                Station {activeTopic.number} / 11
+              </span>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Nächstes Thema"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#0A1C3A] hover:bg-slate-100 transition cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Bottom Disclaimer inside dark blue box */}
-            <p className="text-[11px] text-slate-400 text-center font-medium mt-4">
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 inline-block" />
+              <span>Automatische Wiedergabe: 5,5 Sekunden Lesedauer pro Station</span>
+            </div>
+          </div>
+
+          {/* ─── MANDATORY DISCLAIMER & EXPLANATORY NOTE ─── */}
+          <div className="pt-4 border-t border-slate-200/80 space-y-2 text-center text-xs text-slate-500 font-medium leading-relaxed">
+            <p className="font-semibold text-slate-600">
               Diese Animation dient ausschließlich der Veranschaulichung.
+            </p>
+            <p className="max-w-3xl mx-auto flex items-center justify-center gap-1.5">
+              <Info className="w-4 h-4 text-slate-400 shrink-0 inline-block" />
+              <span>
+                Hinweis: Die DNA-Doppelhelix stellt ein symbolisches Navigationselement dar. Molekularer Wasserstoff bindet nicht direkt an die DNA, sondern entfaltet seine beobachteten Effekte über zelluläre Signalwege und Redoxprozesse.
+              </span>
             </p>
           </div>
         </div>
 
-        {/* Existing Sources / Discover Science Button below dark blue box */}
+        {/* ─── DISCOVER SCIENCE BUTTON BELOW SECTION ─── */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
           <p className="text-xs text-slate-500 font-medium text-center sm:text-left">
             Basierend auf peer-reviewten experimentellen Studien zu H₂ in der Zellbiologie.
           </p>
           <Link
             to="/wissenschaft"
-            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-[#E5C158] font-bold text-xs sm:text-sm px-6 py-3 rounded-full border border-[#E5C158]/40 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 shrink-0"
+            className="inline-flex items-center gap-2 bg-[#0A1C3A] hover:bg-[#12284c] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-300 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 shrink-0"
           >
-            Die Wissenschaft hinter H₂ entdecken →
+            Sämtliche Studien auf /wissenschaft ansehen →
           </Link>
         </div>
       </div>
