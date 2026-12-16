@@ -1296,7 +1296,7 @@ export default function SaeftePage() {
           className="relative rounded-3xl overflow-hidden border-2 border-amber-400/80 shadow-2xl group bg-white/40 backdrop-blur-md"
         >
           <Media
-            src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1795660656826-jcetsu9g.png"
+            src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797424470626-oboda5ht.png"
             alt="Die Frucht-Entdecker Originalbanner"
             className="w-full h-auto object-cover max-h-[550px] transition-transform duration-700 group-hover:scale-[1.01]"
           />
