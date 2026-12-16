@@ -205,18 +205,130 @@ export default function H2FocusSection() {
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6 bg-transparent text-[#0A1C3A] font-sans">
-      <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
-        {/* Intro Headline Block */}
-        <div className="text-center space-y-3">
-          <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
-            KLEIN, ABER ERSTAUNLICH STABIL
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight">
-            Klein, aber erstaunlich stabil.
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
-            Wie kann ein Molekül, das chemisch vergleichsweise reaktionsträge ist, dennoch komplexe biologische Prozesse beeinflussen? Genau diese Frage beschäftigt Wissenschaftler weltweit.
-          </p>
+      <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
+        {/* SECTION: Molekularer Wasserstoff */}
+        <div className="space-y-6 sm:space-y-8">
+          {/* Header */}
+          <div className="text-center space-y-2.5 max-w-3xl mx-auto">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
+              Molekularer Wasserstoff
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
+              Das kleinste Molekül im Fokus der modernen Wissenschaft.
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
+              Ein faszinierendes Molekül. Besondere physikalische Eigenschaften. Ein international erforschtes wissenschaftliches Potenzial.
+            </p>
+          </div>
+
+          {/* Compact Two-Column Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+            {/* LEFT SIDE */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md flex flex-col justify-between space-y-4">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-black text-[#0A1C3A] mb-4">
+                  Was ist H₂-Wasser?
+                </h3>
+                <div className="space-y-4 text-slate-700 text-base leading-relaxed font-medium">
+                  <p>
+                    Wasserstoff ist das häufigste Element im Universum. In molekularer Form verbinden sich zwei Wasserstoffatome zu H₂. Anders als der chemisch gebundene Wasserstoff in H₂O liegt H₂ in unserem Wasser zusätzlich als gelöstes Gas vor. Das Wasser selbst bleibt H₂O.
+                  </p>
+                  <p>
+                    Die H–H-Bindung hat eine Bindungsenergie von rund 436 kJ/mol. H₂ ist deshalb unter physiologischen Bedingungen vergleichsweise reaktionsträge; seine geringe Größe ermöglicht eine schnelle Diffusion.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT SIDE */}
+            <div className="bg-gradient-to-b from-sky-50/70 to-blue-50/40 p-6 sm:p-8 rounded-3xl border border-slate-300 shadow-md flex flex-col items-center justify-between space-y-4 text-center">
+              <div className="w-full flex justify-center items-center py-2">
+                <img
+                  src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797414446072-8y42yayf.png"
+                  alt="H / H₂ / H₂O Molekülvergleich"
+                  className="max-h-44 sm:max-h-52 object-contain w-auto rounded-xl"
+                />
+              </div>
+
+              <div className="space-y-1.5 w-full bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <div className="text-2xl sm:text-3xl font-black text-[#0A1C3A] tracking-tight">
+                  0,289 nm
+                </div>
+                <p className="text-slate-700 text-base font-medium leading-normal max-w-md mx-auto">
+                  Kinetischer Durchmesser von H₂ – etwa 240.000 Moleküle nebeneinander entsprechen rechnerisch einer Haarbreite von 70.000 nm.
+                </p>
+                <p className="text-xs text-slate-500 italic pt-1">
+                  Schematische Darstellung, nicht maßstabsgetreu.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Compact Information Cards in a 2x2 Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Card 1: PHYSIKALISCHE EIGENSCHAFTEN */}
+            <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
+              <div>
+                <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
+                  PHYSIKALISCHE EIGENSCHAFTEN
+                </h4>
+                <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
+                  Molekularer Wasserstoff ist ein farbloses, geruchloses und elektrisch neutrales Gas. Mit einer molaren Masse von rund 2,016 g/mol ist H₂ das leichteste Molekül. Seine geringe Wasserlöslichkeit und hohe Beweglichkeit stellen besondere Anforderungen an Anreicherung und Verpackung.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: DIFFUSION */}
+            <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
+              <div>
+                <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
+                  DIFFUSION
+                </h4>
+                <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
+                  Aufgrund seiner geringen Größe und unpolaren Struktur kann H₂ biologische Membranen durch passive Diffusion passieren. Es benötigt dafür keinen spezifischen Membrantransporter. Die Verteilung erfolgt entlang von Konzentrationsgefällen.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3: DARMMIKROBIOTA */}
+            <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
+              <div>
+                <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
+                  DARMMIKROBIOTA
+                </h4>
+                <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
+                  Molekularer Wasserstoff entsteht auch auf natürliche Weise im menschlichen Darm. Bestimmte Mikroorganismen bilden H₂ bei der Fermentation unverdaulicher Kohlenhydrate. Ein Teil wird von anderen Mikroorganismen verbraucht oder über die Atemluft ausgeschieden.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 4: MODERNE FORSCHUNG */}
+            <div className="bg-white p-6 rounded-3xl border border-slate-300 shadow-md space-y-3 flex flex-col justify-between">
+              <div>
+                <h4 className="text-base sm:text-lg font-black uppercase text-[#0A1C3A] tracking-wide flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shrink-0" />
+                  MODERNE FORSCHUNG
+                </h4>
+                <p className="text-slate-700 text-base leading-relaxed font-medium mt-2">
+                  2007 veröffentlichten Ohsawa und Kollegen in Nature Medicine eine grundlegende Arbeit zu H₂ und oxidativen Schäden. Seither beschäftigt sich die Forschung unter anderem mit Redox-Signalwegen, mitochondrialen Prozessen und der Regulation der Genexpression. Experimentelle Ergebnisse sind von klinisch nachgewiesenen Wirkungen zu unterscheiden.
+                </p>
+              </div>
+              <div className="pt-3 border-t border-slate-100 mt-2">
+                <a
+                  href="https://doi.org/10.1038/nm1577"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0A1C3A] hover:text-sky-600 transition group"
+                >
+                  <span>Publikation ansehen</span>
+                  <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Main Dark Blue Container Box */}
