@@ -751,7 +751,7 @@ export default function SaeftePage() {
               className="w-full h-auto object-cover min-h-[320px] max-h-[540px]"
             />
 
-            {/* Character Figures Placed Directly Inside Illustration at respective stations */}
+            {/* Character Figures Placed Directly Inside Illustration at respective stations (Hidden by default, visible only when station is clicked) */}
             {STATION_CHARACTER_POSITIONS.map((pos, idx) => {
               const isActiveStation = pos.stationId === activeStationId;
               const char = CHARACTER_MAP[pos.characterId];
@@ -767,17 +767,11 @@ export default function SaeftePage() {
                   }}
                   className={`absolute -translate-x-1/2 transition-all duration-500 flex flex-col items-center cursor-pointer group ${
                     isActiveStation
-                      ? "scale-110 sm:scale-125 z-30 opacity-100 filter drop-shadow-[0_8px_16px_rgba(245,158,11,0.8)]"
-                      : "scale-90 sm:scale-100 z-10 opacity-75 hover:opacity-100 hover:scale-105 filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
+                      ? "scale-110 sm:scale-125 z-30 opacity-100 filter drop-shadow-[0_8px_16px_rgba(245,158,11,0.8)] pointer-events-auto"
+                      : "scale-75 z-0 opacity-0 pointer-events-none"
                   }`}
                   title={`${char.name} – Station 0${pos.stationId}`}
                 >
-                  {/* Subtle active glow badge overhead */}
-                  {isActiveStation && (
-                    <span className="mb-1 px-1.5 py-0.5 rounded-md bg-amber-400 text-[#0A1C3A] font-black text-[9px] sm:text-[10px] shadow-sm animate-bounce">
-                      {char.name}
-                    </span>
-                  )}
                   <img
                     src={char.image}
                     alt={char.name}
