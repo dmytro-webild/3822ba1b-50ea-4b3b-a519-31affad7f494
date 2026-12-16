@@ -55,7 +55,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "quelle",
     title: "Natürliches Quellwasser",
-    subtitle: "Aus 136 Metern Tiefe",
+    subtitle: "Aus 136 Metern Tiefe aus einem Naturschutzgebiet.",
     popupContent:
       "Gefiltert durch tiefe Gesteinsschichten. Reinste Quellwasserqualität, unverfälscht und natürlich rein.",
     icon: Mountain,
