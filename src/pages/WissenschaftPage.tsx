@@ -416,8 +416,8 @@ export default function WissenschaftPage() {
               <div className="lg:col-span-5 space-y-4">
                 <div className="relative rounded-2xl overflow-hidden aspect-video sm:aspect-square bg-slate-900 shadow-xl border border-white/20 group">
                   <img
-                    src="https://images.pexels.com/photos/3764011/pexels-photo-3764011.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                    alt="Wissenschaft, Sport & Performance"
+                    src="https://img.b2bpic.net/free-photo/full-length-portrait-muscular-sportsman-running_171337-9423.jpg"
+                    alt="Full length portrait of a muscular sportsman running"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-80" />
@@ -667,8 +667,8 @@ export default function WissenschaftPage() {
               <div className="space-y-6">
                 <div className="relative aspect-video overflow-hidden bg-slate-900">
                   <img
-                    src="https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                    alt="University of Chemistry and Technology, Prague – Technopark Kralupy"
+                    src="https://img.b2bpic.net/free-photo/neurology-medical-clinic-with-nobody-it-modernly-equipped-prepared-treatment-innovation-nervous-system-using-high-tech-microbiology-tools-scientific-research-laboratory_482257-16415.jpg"
+                    alt="Neurology medical clinic with nobody in it modernly equipped prepared for treatment innovation of nervous. System using "
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-90" />
@@ -686,8 +686,8 @@ export default function WissenschaftPage() {
                 <div className="px-6 sm:px-8 space-y-4">
                   <div className="flex items-center gap-4 bg-[#f8fafc] p-4 rounded-2xl border border-slate-200">
                     <img
-                      src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                      alt="Mgr. Jiří Čmelík, Ph.D. portrait"
+                      src="https://img.b2bpic.net/free-photo/medium-shot-smiley-scientist_23-2148969947.jpg"
+                      alt="Medium shot smiley scientist"
                       className="w-16 h-16 rounded-xl object-cover border-2 border-[#0A1C3A] shadow-md shrink-0"
                     />
                     <div>
@@ -725,8 +725,8 @@ export default function WissenschaftPage() {
               <div className="space-y-6">
                 <div className="relative aspect-video overflow-hidden bg-slate-900">
                   <img
-                    src="https://images.pexels.com/photos/159775/library-la-trobe-study-students-159775.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                    alt="Palacký University Olomouc – Fakultät für Sportwissenschaften"
+                    src="https://img.b2bpic.net/free-photo/modern-buildings_1127-3313.jpg"
+                    alt="modern buildings"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C3A] via-transparent to-transparent opacity-90" />
@@ -744,8 +744,8 @@ export default function WissenschaftPage() {
                 <div className="px-6 sm:px-8 space-y-4">
                   <div className="flex items-center gap-4 bg-[#f8fafc] p-4 rounded-2xl border border-slate-200">
                     <img
-                      src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                      alt="Prof. PhDr. Michal Botek, Ph.D. verified portrait"
+                      src="https://img.b2bpic.net/free-photo/close-up-old-person-portrait_23-2149254432.jpg"
+                      alt="Close up on old person portrait"
                       className="w-16 h-16 rounded-xl object-cover border-2 border-[#0A1C3A] shadow-md shrink-0"
                     />
                     <div>
