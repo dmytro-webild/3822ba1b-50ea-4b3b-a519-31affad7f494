@@ -6,16 +6,16 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const PRODUCT_KEYS: Record<string, string> = {
   "FONTES VITAE H2 (250 ml)": "h2-water",
-  "FONTES VITAE Blaubeere (Blueberry)": "juice-blaubeere",
+  "MATCHINA (MATCHA)": "juice-blaubeere",
   "FONTES VITAE Traube (Grape)": "juice-traube",
   "FONTES VITAE Himbeere (Raspberry)": "juice-himbeere",
   "FONTES VITAE Ingwer (Ginger Tonic)": "juice-ingwer",
   "FONTES VITAE Apfel Limette (Apple Lime)": "juice-apfel-limette",
   "FONTES VITAE Apfel Ingwer (Apple Ginger)": "juice-apfel-ingwer",
-  "Kinderserie - Gingerix (Ingwer Tonic)": "kids-gingerix",
+  "APINGERIX (Ingwer Tonic)": "kids-gingerix",
   "Kinderserie - Limetix (Limette mit Apfel)": "kids-limetix",
   "Kinderserie - Heidelberix (Heidelbeere)": "kids-heidelberix",
-  "Kinderserie - Himbeerixa (Himbeere)": "kids-himbeerixa",
+  "Himbella  (Himbeere)": "kids-himbeerixa",
   "Kinderserie - Apfelrix (Apfel)": "kids-apfelrix",
 };
 
