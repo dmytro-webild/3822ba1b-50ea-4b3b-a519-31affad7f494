@@ -41,14 +41,14 @@ const LIFESTYLE_ITEMS: LifestyleItem[] = [
     id: "beim-sport",
     title: "Beim Sport",
     description: "Zelluläre Erfrischung vor, während & nach dem Workout. Unterstützt Ausdauer und eine effiziente Erholung.",
-    image: "https://img.b2bpic.net/free-photo/side-view-woman-drinking-water_23-2149436762.jpg",
+    image: "https://images.pexels.com/photos/9207391/pexels-photo-9207391.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=9207391",
     imageAlt: "Side view woman drinking water"
   },
   {
     id: "am-abend",
     title: "Am Abend",
     description: "Reiner Genuss für unterwegs, Reisen & entspannte Abende. Natürliches H₂-Quellwasser in seiner reinsten Form.",
-    image: "https://img.b2bpic.net/free-photo/front-view-girl-with-champagne-glass_23-2148270843.jpg",
+    image: "https://images.pexels.com/photos/4881611/pexels-photo-4881611.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=4881611",
     imageAlt: "Front view girl with champagne glass"
   }
 ];
