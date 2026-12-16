@@ -48,7 +48,7 @@ const CATEGORIES: CategoryItem[] = [
     id: "krankenhaeuser",
     title: "Krankenhäuser",
     icon: Hospital,
-    image: "https://img.b2bpic.net/free-photo/person-suffering-from-ptsd_23-2149280856.jpg",
+    image: "https://images.pexels.com/photos/31499386/pexels-photo-31499386.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=31499386",
     subcategories: ["Kliniken", "Arztpraxen", "Pflegeeinrichtungen", "Klinikpersonal"],
     description: "Reine und verlässliche Getränkeversorgung für Patienten, medizinisches Personal und Pflegekräfte."
   },
