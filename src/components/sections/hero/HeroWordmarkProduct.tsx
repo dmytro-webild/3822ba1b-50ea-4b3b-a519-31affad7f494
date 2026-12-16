@@ -46,7 +46,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   {
     id: "h2-konzentration",
     title: "min. 2,8 mg/L H₂",
-    subtitle: "Messbarer molekularer Wasserstoff H₂ ",
+    subtitle: "Messbarer molekularer Wasserstoff",
     popupContent:
       "Reines Quellwasser angereichert mit 2,8 mg/L molekularem Wasserstoff. Hochstabil und in jeder Charge messbar.",
     icon: Droplets,
