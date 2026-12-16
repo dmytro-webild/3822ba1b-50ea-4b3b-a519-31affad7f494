@@ -30,17 +30,6 @@ export default function KontaktPage() {
   // Tab State: B2B default, toggleable to B2C
   const [activeTab, setActiveTab] = useState<"b2b" | "b2c">("b2b");
 
-  // Detect URL search query or hash on mount/location change (e.g., /kontakt?tab=b2c or /kontakt#b2c)
-  useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    const tabParam = searchParams.get("tab") || searchParams.get("type");
-    if (tabParam === "b2c" || location.hash === "#b2c") {
-      setActiveTab("b2c");
-    } else if (tabParam === "b2b" || location.hash === "#b2b") {
-      setActiveTab("b2b");
-    }
-  }, [location]);
-
   // B2C Form state
   const [b2cFormData, setB2cFormData] = useState({
     vorname: "",
@@ -62,6 +51,31 @@ export default function KontaktPage() {
     message: "",
     privacyAccepted: false,
   });
+
+  // Detect URL search query or hash on mount/location change (e.g., /kontakt?tab=b2c or /kontakt#b2c)
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const tabParam = searchParams.get("tab") || searchParams.get("type");
+    if (tabParam === "b2c" || location.hash === "#b2c") {
+      setActiveTab("b2c");
+    } else if (tabParam === "b2b" || location.hash === "#b2b") {
+      setActiveTab("b2b");
+    }
+
+    const industryParam = searchParams.get("industry");
+    const solutionParam = searchParams.get("solution");
+    if (industryParam || solutionParam) {
+      setActiveTab("b2b");
+      const details: string[] = [];
+      if (industryParam) details.push(`Branche: ${industryParam}`);
+      if (solutionParam) details.push(`Gewünschte Getränkelösung: ${solutionParam}`);
+      
+      setB2bFormData((prev) => ({
+        ...prev,
+        message: prev.message ? prev.message : `Anfrage für ${details.join(" | ")}.`
+      }));
+    }
+  }, [location]);
 
   // Submission Status
   const [isSubmitting, setIsSubmitting] = useState(false);
