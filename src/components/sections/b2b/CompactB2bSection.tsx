@@ -184,7 +184,7 @@ export default function CompactB2bSection() {
                 01
               </span>
               <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-[#0A1C3A]">
-                Anwendungsbereiche
+                h2 Wasser kann man in allen anwendungsbereichen optimal verwenden und integrieren
               </h3>
             </div>
             
