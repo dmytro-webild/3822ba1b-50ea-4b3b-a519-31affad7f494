@@ -265,7 +265,7 @@ export default function TechnologyGraphic() {
               {t("technology.card2.value", "min. 2,8 mg/L*")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              {t("technology.card2.text", "Die dokumentierte Konzentration entspricht 0,7 mg gelöstem H₂ pro 250-ml-Dose beim angegebenen Messwert.")}
+              {t("technology.card2.text", "Die dokumentierte Konzentration beträgt mindestens 2,8 mg/L gelösten molekularen Wasserstoff (H₂).")}
             </p>
           </div>
         </div>
