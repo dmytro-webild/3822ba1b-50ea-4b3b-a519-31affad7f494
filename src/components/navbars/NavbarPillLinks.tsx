@@ -41,6 +41,7 @@ export default function NavbarPillLinks({
   navItems = [
     { name: "H2 Wasser", href: "/#top" },
     { name: "Säfte", href: "/saefte" },
+    { name: "Über H₂", href: "/wissenschaft#ueber-h2" },
     { name: "News & Studien", href: "/wissenschaft" },
     { name: "Über uns", href: "/ueber-uns" },
     { name: "Feedback & FAQ", href: "/feedback-faq" },
@@ -81,36 +82,47 @@ export default function NavbarPillLinks({
     if (href === "/ueber-uns") return p === "/ueber-uns";
     if (href === "/feedback-faq") return p === "/feedback-faq";
     if (href === "/kontakt") return p === "/kontakt";
-    if (href === "/wissenschaft") return p.startsWith("/wissenschaft");
+    if (href === "/wissenschaft#ueber-h2") return p === "/wissenschaft" && h === "#ueber-h2";
+    if (href === "/wissenschaft") return p.startsWith("/wissenschaft") && h !== "#ueber-h2";
     if (href === "/#vergleich") return p === "/" && h === "#vergleich";
     if (href === "/#top" || href === "/") return p === "/" && (!h || h === "#top");
     return false;
   };
 
   const handleNavClick = (href: string, e: React.MouseEvent) => {
-    if (href.startsWith("/#")) {
-      const targetId = href.replace("/#", "");
-      if (location.pathname === "/") {
-        e.preventDefault();
-        if (targetId === "top" || !targetId) {
+    if (href.startsWith("http")) return;
+
+    if (href.includes("#")) {
+      e.preventDefault();
+      const parts = href.split("#");
+      const targetPath = parts[0] || "/";
+      const targetHash = parts[1] || "";
+      const currentPath = location.pathname;
+
+      if (currentPath === targetPath) {
+        window.history.pushState(null, "", href);
+        if (targetHash === "top" || !targetHash) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-          const elem = document.getElementById(targetId);
-          if (elem) elem.scrollIntoView({ behavior: "smooth" });
+          const elem = document.getElementById(targetHash);
+          if (elem) {
+            elem.scrollIntoView({ behavior: "smooth" });
+          }
         }
       } else {
-        e.preventDefault();
-        navigate("/");
+        navigate(href);
         setTimeout(() => {
-          if (targetId === "top" || !targetId) {
+          if (targetHash === "top" || !targetHash) {
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
-            const elem = document.getElementById(targetId);
-            if (elem) elem.scrollIntoView({ behavior: "smooth" });
+            const elem = document.getElementById(targetHash);
+            if (elem) {
+              elem.scrollIntoView({ behavior: "smooth" });
+            }
           }
-        }, 100);
+        }, 150);
       }
-    } else if (!href.startsWith("http")) {
+    } else {
       e.preventDefault();
       navigate(href);
       window.scrollTo({ top: 0, behavior: "smooth" });
