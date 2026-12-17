@@ -2,6 +2,9 @@ import type { Bundle } from "./index";
 
 const bundle: Bundle = {
   en: {
+    "hero.bannerBrand": "FONTES VITAE®",
+    "hero.bannerHeadline": "FROM THE DEPTHS OF NATURE. WITH THE PRECISION OF SCIENCE.",
+    "hero.bannerSubtitle": "Natural Bohemian spring water from a depth of 136 metres – combined with modern hydrogen technology.",
     "hero.subtitle": "CLEAN & PURE – NEXT-GENERATION HYDRATION",
     "hero.description": "Pure spring water enriched with 2.8 mg/L of molecular hydrogen. Inspired by nature, scientifically researched and protected by innovative packaging technology.",
     "hero.tagline": "No sugar · No caffeine · No stimulants",
@@ -34,6 +37,9 @@ const bundle: Bundle = {
     "hero.close": "Close",
   },
   pl: {
+    "hero.bannerBrand": "FONTES VITAE®",
+    "hero.bannerHeadline": "Z GŁĘBI NATURY. Z PRECYZJĄ NAUKI.",
+    "hero.bannerSubtitle": "Naturalna czeska woda źródlana z głębokości 136 metrów – połączona z nowoczesną technologią wodorową.",
     "hero.subtitle": "CLEAN & PURE – NAWODNIENIE NOWEJ GENERACJI",
     "hero.description": "Czysta woda źródlana wzbogacona 2,8 mg/L wodoru cząsteczkowego. Inspirowana naturą, badana naukowo i chroniona innowacyjną technologią opakowania.",
     "hero.tagline": "Bez cukru · Bez kofeiny · Bez stymulantów",
@@ -66,6 +72,9 @@ const bundle: Bundle = {
     "hero.close": "Zamknij",
   },
   nl: {
+    "hero.bannerBrand": "FONTES VITAE®",
+    "hero.bannerHeadline": "UIT DE DIEPTE VAN DE NATUUR. MET DE PRECISIE VAN DE WETENSCHAP.",
+    "hero.bannerSubtitle": "Natuurlijk Boheems bronwater uit 136 meter diepte – gecombineerd met moderne waterstoftechnologie.",
     "hero.subtitle": "CLEAN & PURE – HYDRATATIE VAN EEN NIEUWE GENERATIE",
     "hero.description": "Puur bronwater, verrijkt met 2,8 mg/L moleculaire waterstof. Geïnspireerd door de natuur, wetenschappelijk onderzocht en beschermd door innovatieve verpakkingstechnologie.",
     "hero.tagline": "Zonder suiker · Zonder cafeïne · Zonder stimulerende middelen",
@@ -98,6 +107,9 @@ const bundle: Bundle = {
     "hero.close": "Sluiten",
   },
   es: {
+    "hero.bannerBrand": "FONTES VITAE®",
+    "hero.bannerHeadline": "DESDE LAS PROFUNDIDADES DE LA NATURALEZA. CON LA PRECISIÓN DE LA CIENCIA.",
+    "hero.bannerSubtitle": "Agua de manantial natural de Bohemia desde 136 metros de profundidad, combinada con moderna tecnología de hidrógeno.",
     "hero.subtitle": "CLEAN & PURE – HIDRATACIÓN DE NUEVA GENERACIÓN",
     "hero.description": "Agua de manantial pura enriquecida con 2,8 mg/L de hidrógeno molecular. Inspirada en la naturaleza, investigada científicamente y protegida por una innovadora tecnología de envase.",
     "hero.tagline": "Sin azúcar · Sin cafeína · Sin estimulantes",
