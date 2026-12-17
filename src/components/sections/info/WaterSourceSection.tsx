@@ -79,7 +79,7 @@ export default function WaterSourceSection() {
                 {t("watersource.storyTitle", "„Von der Quelle bis zur Dose“")}
               </h3>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-medium">
-                {t("watersource.storyText", "Die natürliche Quelle befindet sich im Naturschutzgebiet des Böhmentals, inTschechien. Das Wasser stammt aus 136 m Tiefe – nahezu so tief, wie das bekannte Gallileo-Hochhaus in Frankfurt hoch ist. Auf seinem Weg durch das Gestein nimmt das Wasser natürliche Mineralstoffe auf.")}
+                {t("watersource.storyText", "Tief unter der Oberfläche Böhmens, geschützt durch natürliche Gesteinsschichten, liegt der Ursprung unseres Wassers.Auf seinem Weg durch die geologischen Schichten wird das Wasser auf natürliche Weise gefiltert und mit Mineralstoffen angereichert. Die Natur prägt seinen unverwechselbaren mineralischen Charakter.Aus 136 Metern Tiefe gewonnen, besitzt dieses Quellwasser eine ausgewogene mineralische Zusammensetzung mit Calcium, Magnesium, den weiteren Mineralien und einem natürlichen pH-Wert von 7,3.Doch hier endet seine Geschichte nicht. Was die Natur geschaffen hat, verbindet unser europäischer Produktionspartner mit moderner Verfahrenstechnik: der Anreicherung mit hochreinem molekularem Wasserstoff.Von der Tiefe der Natur zur Präzision moderner Technologie.")}
               </p>
             </div>
 
