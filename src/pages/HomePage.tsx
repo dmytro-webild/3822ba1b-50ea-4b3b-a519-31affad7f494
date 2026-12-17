@@ -4,6 +4,7 @@ import LifestylePurchaseSection from "@/components/sections/lifestyle/LifestyleP
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
 import CompactB2bSection from "@/components/sections/b2b/CompactB2bSection";
+import WissencheckBanner from "@/components/sections/info/WissencheckBanner";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import WaterDropIntro from "@/components/loaders/WaterDropIntro";
 import { useLanguage } from "@/context/LanguageContext";
@@ -80,6 +81,11 @@ export default function HomePage() {
             <TechnologyGraphic />
           </div>
         </section>
+      </div>
+
+      {/* WISSENCHECK BANNER */}
+      <div id="wissencheck" data-webild-section="WissencheckBanner" data-webild-section-id="WissencheckBanner-1" data-section="wissencheck" className="py-6 px-4 sm:px-6 max-w-6xl mx-auto">
+        <WissencheckBanner />
       </div>
 
       {/* DEIN TAG. DEIN WASSER. (LIFESTYLE, FAQ & PURCHASE OPTIONS - NOW BELOW TECHNOLOGIE & INNOVATION) */}
