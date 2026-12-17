@@ -232,7 +232,7 @@ export default function TechnologyGraphic() {
     3: {
       number: "03",
       title: t("technology.layer3.title", "Wasserstoffwasser"),
-      desc: t("technology.layer3.desc", "Im Inneren befindet sich unser Quellwasser mit gelöstem H₂. Die sichtbaren Moleküle verändern sich mit der ausgewählten Konzentration."),
+      desc: t("technology.layer3.desc", "Die Darstellung zeigt das Wasser in der Dose. Die Anzahl der H₂-Symbole verändert sich entsprechend der ausgewählten Konzentration."),
     },
   };
 
