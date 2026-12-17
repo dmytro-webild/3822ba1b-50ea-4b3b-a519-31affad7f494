@@ -221,7 +221,7 @@ export default function TechnologyGraphic() {
   const layerData = {
     1: {
       number: "01",
-      title: t("technology.layer1.title", "Aluminiumlegierung"),
+      title: t("technology.layer1.title", "A l u m i n i u m l e g i e r u n g"),
       desc: t("technology.layer1.desc", "Hochfeste Legierung für Stabilität und 100 % Lichtschutz. Schützt das Getränk vor äußeren Einflüssen."),
     },
     2: {
