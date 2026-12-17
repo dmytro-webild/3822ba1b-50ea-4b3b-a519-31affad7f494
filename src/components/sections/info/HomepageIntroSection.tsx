@@ -3,7 +3,7 @@ import Reveal from "@/components/kit/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { Quote } from "lucide-react";
 
-const TYLER_LEBARON_PORTRAIT = "photo://Dr Tyler W LeBaron molecular hydrogen researcher portrait";
+const TYLER_LEBARON_PORTRAIT = "https://img.b2bpic.net/free-photo/one-scientist-analyzing-liquid-concentration-indoors-night-generated-by-ai_188544-44384.jpg";
 
 interface HomepageIntroSectionProps {
   title?: string;
