@@ -16,7 +16,7 @@ import {
 const SCHEMATIC_IMAGE_URL =
   "https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797414446074-qcth7h66.png";
 
-const CALCIUM_KNEE_IMAGE = "photo://knee joint anatomy bone calcium";
+const CALCIUM_KNEE_IMAGE = "https://img.b2bpic.net/free-photo/vintage-style-anatomy-drawing_23-2151782921.jpg";
 
 interface TableRow {
   parameter: string;
