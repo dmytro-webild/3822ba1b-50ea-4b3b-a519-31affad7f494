@@ -190,15 +190,15 @@ export default function UeberUnsPage() {
                     <Users className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#0A1C3A]">{t("about.family.title", "Familienführung & Kundenservice")}</h3>
+                    <h3 className="text-base font-bold text-[#0A1C3A]">{t("about.family.title", "Persönlicher Kundenservice")}</h3>
                     <p className="text-xs text-[#0A1C3A] max-w-xs mx-auto">
-                      {t("about.family.sub", "Familie FONTES VITAE – Qualität und Herzlichkeit in zweiter Generation")}
+                      {t("about.family.sub", "Direkter Kontakt. Kurze Kommunikationswege.")}
                     </p>
                   </div>
                 </div>
-                <h3 className="text-xl font-bold text-[#0A1C3A]">{t("about.family.heading", "Persönliche Betreuung in Deutschland")}</h3>
+                <h3 className="text-xl font-bold text-[#0A1C3A]">{t("about.family.heading", "Ihr Ansprechpartner in Deutschland")}</h3>
                 <p className="text-xs text-[#0A1C3A] leading-relaxed">
-                  {t("about.family.text", "Jede Anfrage und Bestellung wird von unserem eigenen Team bearbeitet. Wir legen größten Wert auf langjährige Kundenbeziehungen und ein vertrauensvolles Miteinander.")}
+                  {t("about.family.text", "Als inhabergeführtes Einzelunternehmen sind wir auf den Vertrieb der FONTES VITAE® Produkte in Deutschland spezialisiert. Wir setzen auf persönliche Beratung, zuverlässige Betreuung und langfristige Geschäftsbeziehungen.")}
                 </p>
               </div>
 
@@ -217,13 +217,13 @@ export default function UeberUnsPage() {
                   <div>
                     <h3 className="text-base font-bold text-[#0A1C3A]">{t("about.partners.title", "Sorgfältige Partnerauswahl")}</h3>
                     <p className="text-xs text-[#0A1C3A] max-w-xs mx-auto">
-                      {t("about.partners.sub", "Zusammenarbeit mit ISO-zertifizierten Abfüllbetrieben")}
+                      {t("about.partners.sub", "Qualität, Herkunft und Transparenz.")}
                     </p>
                   </div>
                 </div>
-                <h3 className="text-xl font-bold text-[#0A1C3A]">{t("about.partners.heading", "Laborgeprüfte Sicherheit")}</h3>
+                <h3 className="text-xl font-bold text-[#0A1C3A]">{t("about.partners.heading", "Dokumentierte Produktqualität")}</h3>
                 <p className="text-xs text-[#0A1C3A] leading-relaxed">
-                  {t("about.partners.text", "Jede Charge wird in unabhängigen europäischen Laboratorien auf Reinheit, H₂-Gaskonzentration und Haltbarkeit geprüft. So gewährleisten wir gleichbleibende Höchstqualität.")}
+                  {t("about.partners.text", "Wir arbeiten mit ausgewählten Herstellern zusammen und legen besonderen Wert auf nachvollziehbare Herkunft, kontrollierte Herstellungsverfahren und dokumentierte Produktqualität. Verfügbare Laboranalysen und Prüfberichte schaffen zusätzliche Transparenz.")}
                 </p>
               </div>
 
@@ -240,13 +240,13 @@ export default function UeberUnsPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-5xl">
             <div className="space-y-4 max-w-3xl">
               <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-sky-100 px-4 py-1.5 rounded-full inline-block border border-sky-300">
-                {t("about.b2b.badge", "B2B-Distributor & Partnernetzwerk DACH")}
+                {t("about.b2b.badge", "B2B-VERTRIEB & PARTNERNETZWERK DEUTSCHLAND")}
               </span>
               <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A1C3A]">
-                {t("about.b2b.title", "PARTNER WERDEN (B2B)")}
+                {t("about.b2b.title", "Gemeinsam wachsen. Partner werden.")}
               </h2>
-              <p className="text-[#0A1C3A] text-sm sm:text-base leading-relaxed font-normal">
-                {t("about.b2b.text", "Werden Sie B2B-Vertriebspartner von FONTES VITAE. Als spezialisierter Distributor (kein Eigenhersteller) beliefern wir Getränkehändler, Fitnessstudios, Biohacking-Zentren, Sportvereine, Premium-Hotels, Wellness-Resorts und den gehobenen Einzelhandel in Deutschland, Österreich und der Schweiz mit höchster Verlässlichkeit und erstklassigem Service.")}
+              <p className="text-[#0A1C3A] text-sm sm:text-base leading-relaxed font-normal whitespace-pre-line">
+                {t("about.b2b.text", "Werden Sie Geschäftspartner von FONTES VITAE®. Als spezialisierter Distributor mit Sitz in Deutschland konzentrieren wir uns auf den Vertrieb hochwertiger Getränke an Getränkehändler, Fitnessstudios, Biohacking-Zentren, Sportvereine, Premium-Hotels, Wellness-Resorts, Gastronomiebetriebe, Unternehmen und den gehobenen Einzelhandel.Unser Sortiment vereint zwei eigenständige Produktwelten: \n\nH₂ Hydrogen Water – Clean Pure und Premium Juice – Nature Pure. Damit bieten wir individuelle Getränkelösungen für unterschiedliche Branchen und Kundenbedürfnisse.Wir setzen auf persönliche Betreuung, zuverlässige Zusammenarbeit und langfristige Partnerschaften.Unsere ZukunftsvisionUnser aktueller Vertriebsschwerpunkt liegt ausschließlich in Deutschland. Langfristig streben wir die Erschließung weiterer europäischer Märkte an, darunter Finnland, Österreich, die Niederlande und die Schweiz. Unser Ziel ist es, ein nachhaltiges internationales Partner- und Vertriebsnetzwerk aufzubauen.")}
               </p>
             </div>
             <RouterLink
@@ -261,26 +261,26 @@ export default function UeberUnsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Building className="w-7 h-7 text-[#0A1C3A]" />
-              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.margins.title", "Attraktive Margen")}</h3>
-              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.margins.text", "Staffelpreise für Groß- & Einzelhändler mit hoher Rendite.")}</p>
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.margins.title", "Individuelle Konditionen")}</h3>
+              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.margins.text", "Bedarfsgerechte Angebote und individuelle Vereinbarungen für unsere Geschäftspartner.")}</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Globe2 className="w-7 h-7 text-[#0A1C3A]" />
-              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.logistics.title", "DACH-Logistik")}</h3>
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.logistics.title", "Deutschlandweiter Vertrieb")}</h3>
               <p className="text-xs text-[#0A1C3A]">{t("about.b2b.logistics.text", "Schnelle Palette- und Kartonlieferungen in DE")}</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <Sparkles className="w-7 h-7 text-[#0A1C3A]" />
-              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.marketing.title", "Marketing-Support")}</h3>
-              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.marketing.text", "Werbematerialien, POS-Displays und digitale Assets.")}</p>
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.marketing.title", "Digitale Produktpräsentation")}</h3>
+              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.marketing.text", "Gestalterische Unterstützung bei der Integration unserer Produkte in bestehende Websites und Online-Shops.")}</p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
               <ShieldCheck className="w-7 h-7 text-[#0A1C3A]" />
-              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.lab.title", "Laborzertifiziert")}</h3>
-              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.lab.text", "100% BPA-frei, laborgeprüft und verlässlich nach ISO-Standard.")}</p>
+              <h3 className="text-base font-bold text-[#0A1C3A] uppercase">{t("about.b2b.lab.title", "Transparente Qualität")}</h3>
+              <p className="text-xs text-[#0A1C3A]">{t("about.b2b.lab.text", "Zuverlässige Getränkelösungen für Geschäftskunden innerhalb Deutschlands.")}</p>
             </div>
           </div>
 
