@@ -606,7 +606,7 @@ export default function HeaderSearch() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex size-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full bg-[#0A1C3A] text-white hover:bg-[#12284c] active:scale-95 transition shadow-sm border border-slate-700/50 ${
+        className={`flex h-[44px] w-[44px] min-h-[44px] items-center justify-center rounded-full bg-[#0A1C3A] text-white hover:bg-[#12284c] active:scale-95 transition shadow-sm border border-slate-700/50 ${
           isOpen ? "ring-2 ring-sky-400 bg-[#12284c]" : ""
         }`}
         aria-label={isOpen ? t("search.close", "Suche schließen") : t("search.open", "Suche öffnen")}

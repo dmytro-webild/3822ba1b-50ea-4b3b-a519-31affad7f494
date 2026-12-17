@@ -34,7 +34,7 @@ export default function LanguageSelector({ compact = false }: LanguageSelectorPr
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex h-[2.35rem] items-center gap-1.5 rounded-xl bg-white/90 backdrop-blur-md px-2.5 sm:px-3 text-[#0A1C3A] border border-slate-200/90 font-bold hover:bg-[#0A1C3A] hover:text-white hover:border-sky-400 hover:border-2 transition-all shadow-xs text-xs sm:text-sm active:scale-95"
+        className="flex h-[44px] min-h-[44px] items-center gap-1.5 rounded-xl bg-white/90 backdrop-blur-md px-3 text-[#0A1C3A] border border-slate-200/90 font-bold hover:bg-[#0A1C3A] hover:text-white hover:border-sky-400 hover:border-2 transition-all shadow-xs text-base active:scale-95"
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label={t("lang.select", "Sprache wählen")}

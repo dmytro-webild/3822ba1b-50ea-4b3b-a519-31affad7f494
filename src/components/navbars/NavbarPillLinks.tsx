@@ -147,20 +147,20 @@ export default function NavbarPillLinks({
       <motion.nav
         aria-label={t("navbar.mainLabel", "Main")}
         style={{ y: shift }}
-        className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-[clamp(1rem,2.2vw,2rem)] font-sans"
+        className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] py-2 sm:py-3 lg:py-3.5 font-sans"
       >
-        <div className="flex items-center justify-between gap-[0.5rem] sm:gap-[1rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center justify-between gap-[0.5rem] sm:gap-[1rem] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:min-h-[80px]">
           
           {/* Left: Brand Logo & Social Icons */}
           <div className="flex min-w-0 items-center gap-[0.75rem]">
             <Link
               to="/"
-              className="min-w-0 flex items-center p-0 transition opacity-95 hover:opacity-100 bg-transparent border-0 shadow-none"
+              className="min-w-0 flex items-center p-0 transition opacity-95 hover:opacity-100 bg-transparent border-0 shadow-none min-h-[44px]"
             >
               <Media
                 src="https://storage.googleapis.com/webild/users/user_3MCHHj0ceq4NzsDGHLJ25O0JAmT/uploaded-1797420843314-6ty82xzz.png"
                 alt={t("navbar.logoAlt", "FONTES VITAE Logo")}
-                className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-md"
+                className="h-10 sm:h-11 lg:h-12 w-auto object-contain filter drop-shadow-md"
               />
             </Link>
 
@@ -176,7 +176,7 @@ export default function NavbarPillLinks({
                       initial={reduce ? false : { scale: 0.6, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.3 + i * 0.08 }}
-                      className={`flex size-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full transition-colors duration-300 shadow-xs ${
+                      className={`flex h-[44px] w-[44px] min-h-[44px] items-center justify-center rounded-full transition-colors duration-300 shadow-xs ${
                         isSaeftePage
                           ? "bg-white/90 backdrop-blur-md text-[#0A1C3A] border border-amber-300/40 hover:bg-white"
                           : "bg-white/80 backdrop-blur-md text-[#0A1C3A] border border-amber-900/10 hover:bg-white"
@@ -203,11 +203,11 @@ export default function NavbarPillLinks({
                   <a
                     href={item.href}
                     onClick={(e) => handleNavClick(item.href, e)}
-                    className={`flex h-[2.35rem] items-center rounded-xl px-3.5 sm:px-4 font-[family-name:var(--font-label)] text-xs sm:text-sm leading-none tracking-tight transition-all ${getItemClasses(
+                    className={`flex h-[44px] min-h-[44px] items-center rounded-xl px-4 font-sans text-base leading-none tracking-tight transition-all ${getItemClasses(
                       item
                     )}`}
                   >
-                    <p className="whitespace-nowrap">{item.name}</p>
+                    <p className="whitespace-nowrap text-base">{item.name}</p>
                   </a>
                 </motion.li>
               ))}
@@ -241,18 +241,18 @@ export default function NavbarPillLinks({
                     href={primaryButton.href}
                     title={t("navbar.shop", "Shop")}
                     aria-label={t("navbar.shop", "Shop")}
-                    className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
+                    className="flex h-[44px] w-[44px] min-h-[44px] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
-                    <ShoppingCart className="w-4 h-4 text-amber-300" />
+                    <ShoppingCart className="w-5 h-5 text-amber-300" />
                   </a>
                 ) : (
                   <Link
                     to={primaryButton.href}
                     title={t("navbar.shop", "Shop")}
                     aria-label={t("navbar.shop", "Shop")}
-                    className="flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
+                    className="flex h-[44px] w-[44px] min-h-[44px] items-center justify-center rounded-xl bg-[#061226] text-amber-300 hover:bg-[#030914] hover:text-amber-200 border border-amber-400/50 shadow-xs transition active:scale-95"
                   >
-                    <ShoppingCart className="w-4 h-4 text-amber-300" />
+                    <ShoppingCart className="w-5 h-5 text-amber-300" />
                   </Link>
                 )}
               </div>
@@ -262,7 +262,7 @@ export default function NavbarPillLinks({
             <button
               type="button"
               onClick={() => setOpen((prev) => !prev)}
-              className={`flex lg:hidden size-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-xl transition shadow-xs active:scale-95 ${
+              className={`flex lg:hidden h-[44px] w-[44px] min-h-[44px] items-center justify-center rounded-xl transition shadow-xs active:scale-95 ${
                 isSaeftePage
                   ? "bg-[#EA580C] text-white border border-orange-400/40 hover:bg-[#C2410C]"
                   : "bg-[#0A1C3A] text-white border border-sky-400/40 hover:bg-[#12284c]"
