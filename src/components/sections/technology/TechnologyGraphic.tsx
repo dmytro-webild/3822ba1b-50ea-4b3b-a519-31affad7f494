@@ -298,13 +298,13 @@ export default function TechnologyGraphic() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
           <div className="space-y-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full inline-block">
-              Clean Pure
+              Liefert energie OHNE ZUCKER
             </span>
             <h3 className="text-lg sm:text-xl font-black text-[#0A1C3A]">
-              {t("technology.card4.title", "Reines Quellwasser")}
+              {t("technology.card4.title", "POWER OHNE ZUCKERZUSATZ!")}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              {t("technology.card4.text", "Natürliches stilles Quellwasser, angereichert mit H₂ – ohne Zucker und Koffein.")}
+              {t("technology.card4.text", "Dein natürlicher Frischekick mit molekularem Wasserstoff – ganz ohne Zucker, Koffein und künstliche Stimulanzien.")}
             </p>
           </div>
         </div>
