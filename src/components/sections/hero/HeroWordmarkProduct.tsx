@@ -63,7 +63,7 @@ const LEFT_BUBBLES: BubbleItem[] = [
   },
   {
     id: "durchmesser",
-    title: "3 JAHRE H₂-STABILITÄTsgarantie",
+    title: "3 JAHRE H₂-STABILITÄTs garantie",
     subtitle: "Wasserstoffgehalt von ca. 2,8 mg/l auch nach 36 Monaten.",
     popupContent:
       "Stabilität in der geschlossenen Dose · Der Hersteller hat die Stabilität des gelösten Wasserstoffs in geschlossenen Dosen über einen Zeitraum von bis zu drei Jahren untersucht.",
@@ -85,7 +85,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "laborgeprueft",
     title: "Unabhänges prüflabor",
-    subtitle: "Vom Produzenten unabhängig: VŠCHT – Universität für Chemie und Technologie Prag Kralupy.",
+    subtitle: "geprüft und kontrolliert.",
     popupContent:
       "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
     icon: CheckCircle2,
