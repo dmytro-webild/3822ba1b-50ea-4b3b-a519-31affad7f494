@@ -1,6 +1,7 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import HeaderBanner from "@/components/sections/hero/HeaderBanner";
+import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import {
   Activity,
   ShieldCheck,
@@ -299,6 +300,20 @@ const RESEARCH_TOPICS: Record<ResearchTopicKey, TopicData> = {
 export default function WissenschaftPage() {
   const { openVideoModal } = useCart();
   const { t, locale } = useLanguage();
+
+  useEffect(() => {
+    const handleHashScroll = () => {
+      if (window.location.hash === "#ueber-h2") {
+        setTimeout(() => {
+          const elem = document.getElementById("ueber-h2");
+          if (elem) elem.scrollIntoView({ behavior: "smooth" });
+        }, 150);
+      }
+    };
+    handleHashScroll();
+    window.addEventListener("hashchange", handleHashScroll);
+    return () => window.removeEventListener("hashchange", handleHashScroll);
+  }, []);
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<StudyCategory>("Alle Beiträge");
@@ -822,6 +837,19 @@ export default function WissenschaftPage() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* ÜBER H₂ SECTION */}
+        <div id="ueber-h2" className="scroll-mt-24 space-y-6 pt-6 border-t border-slate-200" data-webild-section="H2FocusSection" data-section="ueber-h2">
+          <div className="text-center space-y-2 max-w-3xl mx-auto pt-2">
+            <span className="text-[#0A1C3A] text-xs font-extrabold tracking-widest uppercase bg-white px-4 py-1.5 rounded-full inline-block border border-slate-300 shadow-xs">
+              {t("wissenschaft.ueberH2Badge", "Forschung & Wirkungsweise")}
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#0A1C3A] tracking-tight">
+              Über H₂
+            </h2>
+          </div>
+          <H2FocusSection />
         </div>
 
         {/* 5. & 6. INTERNATIONALE STUDIEN & FORSCHUNGSNEWS */}

@@ -131,6 +131,10 @@ function LayoutContent() {
               href: "/saefte"
             },
             {
+              name: t("nav.ueberH2", "Über H₂"),
+              href: "/wissenschaft#ueber-h2"
+            },
+            {
               name: t("nav.news", "News & Studien"),
               href: "/wissenschaft"
             },
@@ -201,6 +205,7 @@ function LayoutContent() {
             <div className="flex flex-col space-y-1.5 text-xs text-slate-300">
               <Link to="/#top" onClick={() => { if (window.location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-white transition">{t("nav.h2", "H2 Wasser")}</Link>
               <Link to="/saefte" className="hover:text-white transition font-medium text-amber-300">{t("nav.juices", "Säfte")}</Link>
+              <Link to="/wissenschaft#ueber-h2" className="hover:text-white transition">{t("nav.ueberH2", "Über H₂")}</Link>
               <Link to="/wissenschaft" className="hover:text-white transition">{t("nav.news", "News & Studien")}</Link>
               <Link to="/ueber-uns" className="hover:text-white transition">{t("nav.about", "Über uns")}</Link>
               <Link to="/feedback-faq" className="hover:text-white transition">{t("nav.faq", "Feedback & FAQ")}</Link>

@@ -1,6 +1,5 @@
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
 import WaterSourceSection from "@/components/sections/info/WaterSourceSection";
-import H2FocusSection from "@/components/sections/info/H2FocusSection";
 import LifestylePurchaseSection from "@/components/sections/lifestyle/LifestylePurchaseSection";
 import TechnologyGraphic from "@/components/sections/technology/TechnologyGraphic";
 import CustomerReviewsSection from "@/components/sections/feedback/CustomerReviewsSection";
@@ -58,11 +57,6 @@ export default function HomePage() {
       {/* DIE HERKUNFT UNSERES WASSERS (Direkt nach dem Dr. Tyler W. LeBaron Zitat) */}
       <div id="quelle" data-webild-section="WaterSourceSection" data-webild-section-id="WaterSourceSection-1" data-section="source">
         <WaterSourceSection />
-      </div>
-
-      {/* H2 IM FOKUS DER WISSENSCHAFT */}
-      <div id="h2-fokus" data-webild-section="H2FocusSection" data-webild-section-id="H2FocusSection-1" data-section="h2-fokus">
-        <H2FocusSection />
       </div>
 
       {/* 2. TECHNOLOGIE & INNOVATION */}

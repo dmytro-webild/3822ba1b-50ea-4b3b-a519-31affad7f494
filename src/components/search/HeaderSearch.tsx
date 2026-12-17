@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Info,
   GraduationCap,
+  Atom,
   Phone,
   FileText,
   Users,
@@ -301,6 +302,18 @@ const SEARCH_DATABASE: SearchItem[] = [
     ],
     href: "/wissenschaft",
     icon: GraduationCap,
+  },
+  {
+    id: "sec-ueber-h2",
+    title: "Über H₂ – Physikalische Eigenschaften & Forschung",
+    category: "Wissenschaft",
+    description: "Molekularer Wasserstoff im Fokus der Wissenschaft: 11 interaktive Themenstationen, DNA-Animation und physikalische Eigenschaften.",
+    keywords: [
+      "über h2", "ueber h2", "h2", "molekularer wasserstoff", "dna", "doppelhelix", "11 stationen",
+      "physikalische eigenschaften", "diffusion", "darmmikrobiota", "forschung"
+    ],
+    href: "/wissenschaft#ueber-h2",
+    icon: Atom,
   },
   {
     id: "sec-faq",
