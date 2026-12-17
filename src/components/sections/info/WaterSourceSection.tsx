@@ -79,7 +79,7 @@ export default function WaterSourceSection() {
                 {t("watersource.storyTitle", "„Von der Quelle bis zur Dose“")}
               </h3>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-medium">
-                {t("watersource.storyText", "Die Quelle befindet sich nach vorliegender Standortangabe in Böhmental, Tschechien. Das Wasser stammt aus 136 m Tiefe – nahezu so tief, wie das bekannte Gallileo-Hochhaus in Frankfurt hoch ist. Auf seinem Weg durch das Gestein nimmt das Wasser natürliche Mineralstoffe auf.")}
+                {t("watersource.storyText", "Die natürliche Quelle befindet sich im Naturschutzgebiet des Böhmentals, inTschechien. Das Wasser stammt aus 136 m Tiefe – nahezu so tief, wie das bekannte Gallileo-Hochhaus in Frankfurt hoch ist. Auf seinem Weg durch das Gestein nimmt das Wasser natürliche Mineralstoffe auf.")}
               </p>
             </div>
 
