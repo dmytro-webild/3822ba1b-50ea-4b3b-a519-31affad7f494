@@ -87,7 +87,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
     title: "Unabhänges prüflabor",
     subtitle: "geprüft und kontrolliert.",
     popupContent:
-      "Jede einzelne Abfüllung unterliegt strengen unabhängigen Laboranalysen zur Sicherung höchster Qualitätsstandards.",
+      "Vom Produzenten unabhängig: hat die VŠCHT – Universität für Chemie und Technologie Prag Kralupy jede Charge überprüft und kontrolliert.",
     icon: CheckCircle2,
     floatDuration: 4.2,
   },
