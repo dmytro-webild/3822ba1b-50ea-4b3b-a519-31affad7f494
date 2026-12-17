@@ -96,7 +96,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
     title: "H₂-PASSPort ",
     subtitle: 'Die „Geburtsurkunde“ jeder Dose – mit dem dort erstellten Prüfbericht, direkt per QR-Code abrufbar; transparente und rückverfolgbare Qualitätsdaten.',
     popupContent:
-      "Erfrischung pur – 100 % frei von Zucker, Kalorien, Koffein und synthetischen Stimulanzien.",
+      'Die "Geburtsurkunde" jeder Dose - mit dem dort erstellten Prüfbericht, direkt per QR Code abrufbar, transparente und rückverlogbare Qualitätsdaten.',
     icon: Flame,
     floatDuration: 4.6,
   },
