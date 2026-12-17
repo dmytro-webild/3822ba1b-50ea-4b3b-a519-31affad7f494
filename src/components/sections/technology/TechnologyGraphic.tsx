@@ -570,7 +570,7 @@ export default function TechnologyGraphic() {
                 {formatGermanNumber(percentage, percentage % 1 === 0 ? 0 : 1)} {t("technology.ofInitial", "% des Ausgangswerts")}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed font-normal pt-1">
-                {t("technology.howTo", "Bewege den Regler oder tippe auf die Messkurve. Die Anzahl der H₂-Symbole in der Dose verändert sich mit dem Messwert. Nach sechs Stunden wurden 2,24 mg/L angegeben. Messpunkte unter Testbedingungen; dazwischen werden die Werte für die Animation rechnerisch interpoliert.*")}
+                {t("technology.howTo", "Bewege den Regler oder tippe auf die Messkurve, um zu sehen, wie sich der H₂-Gehalt in der Dose verändert. Nach sechs Stunden wurden noch 2,24 mg/L gemessen. Die Zwischenwerte werden für die Animation berechnet.*")}
               </p>
 
               <div className="pt-2">
