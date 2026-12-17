@@ -94,7 +94,7 @@ const RIGHT_BUBBLES: BubbleItem[] = [
   {
     id: "reinheit",
     title: "H₂-PASSPort ",
-    subtitle: 'Die „Geburtsurkunde“ jeder Dose – mit dem dort erstellten Prüfbericht, direkt per QR-Code abrufbar; transparente und rückverfolgbare Qualitätsdaten.',
+    subtitle: '„Geburtsurkunde“ per QR Code abrufbar ',
     popupContent:
       'Die "Geburtsurkunde" jeder Dose - mit dem dort erstellten Prüfbericht, direkt per QR Code abrufbar, transparente und rückverlogbare Qualitätsdaten.',
     icon: Flame,
