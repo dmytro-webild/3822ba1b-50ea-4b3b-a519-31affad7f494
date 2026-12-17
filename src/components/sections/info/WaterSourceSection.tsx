@@ -37,7 +37,7 @@ export default function WaterSourceSection() {
             {t("watersource.badge", "Die Herkunft unseres Wassers")}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1C3A] tracking-tight leading-tight">
-            {t("watersource.title", "Unser Quellwasser aus 136 Metern Tiefe.")}
+            {t("watersource.title", "136 Meter unter der Erde – ein Stück böhmischer Natur")}
           </h2>
         </div>
 
